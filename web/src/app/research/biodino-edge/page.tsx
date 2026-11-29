@@ -35,11 +35,12 @@ export default function BioDinoEdgePaperPage() {
   }, []);
 
   const bibtexCode = `@article{alsaadi2026biodino,
-  title={BioDINO-Edge: Biologically-Grounded Multi-Scale Vision Foundation Models for Trustworthy Few-Shot Plant Pathology on Resource-Constrained Hardware},
-  author={Alsaadi, Reyhane Javidi and Zadeh, Mohammad Reza Samad},
-  journal={Targeting IEEE Transactions on Pattern Analysis and Machine Intelligence (T-PAMI) / CVPR},
+  title={BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis},
+  author={Alsaadi, Reyhane Javidi and Samadzadeh, Mohammad Reza},
+  journal={Engineering Applications of Artificial Intelligence},
   year={2026},
-  publisher={IEEE}
+  publisher={Elsevier},
+  note={Available at: https://github.com/reyhane-code/BioDINO-Edge}
 }`;
 
   const handleCopyBibtex = () => {
@@ -66,11 +67,11 @@ export default function BioDinoEdgePaperPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-mono font-semibold tracking-wider uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#E30613]" />
-            <span>IEEE Formatting • Zero-Gradient Edge Adaptation</span>
+            <span>Elsevier EAAI Target • Gradient-Free Edge Cascades</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-950 leading-tight">
-            BioDINO-Edge: Biologically-Grounded Multi-Scale Vision Foundation Models for Trustworthy Few-Shot Plant Pathology on Resource-Constrained Hardware
+            BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis
           </h1>
 
           {/* Authors & Affiliation */}
@@ -80,7 +81,7 @@ export default function BioDinoEdgePaperPage() {
                 Reyhane Javidi Alsaadi*
               </span>
               <span className="text-zinc-400">•</span>
-              <span className="font-medium text-zinc-700">Mohammad Reza Samad Zadeh</span>
+              <span className="font-medium text-zinc-700">Mohammad Reza Samadzadeh</span>
             </div>
             <p className="text-xs text-zinc-600 font-mono">
               Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran
@@ -110,6 +111,16 @@ export default function BioDinoEdgePaperPage() {
             </Link>
 
             <a
+              href="https://github.com/reyhane-code/BioDINO-Edge"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-md bg-white text-zinc-900 font-mono text-xs uppercase tracking-wider font-medium hover:bg-zinc-100 border border-zinc-300 shadow-xs transition-colors"
+            >
+              <IconGithub className="w-4 h-4 text-zinc-600" />
+              <span>GitHub Repository</span>
+            </a>
+
+            <a
               href="#bibtex"
               className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-md bg-white text-zinc-900 font-mono text-xs uppercase tracking-wider font-medium hover:bg-zinc-100 border border-zinc-300 shadow-xs transition-colors"
             >
@@ -121,28 +132,28 @@ export default function BioDinoEdgePaperPage() {
           {/* KEY PERFORMANCE METRICS DASHBOARD */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-8">
             <div className="p-4 rounded-md bg-white border border-zinc-200 shadow-xs text-left">
-              <div className="text-2xl font-black text-zinc-950 font-mono">98.72%</div>
+              <div className="text-2xl font-black text-zinc-950 font-mono">98.67%</div>
               <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-1">Peak Accuracy (PV-11)</div>
             </div>
             <div className="p-4 rounded-md bg-white border border-zinc-200 shadow-xs text-left">
-              <div className="text-2xl font-black text-zinc-950 font-mono">97.37%</div>
+              <div className="text-2xl font-black text-zinc-950 font-mono">97.41%</div>
               <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-1">30-Ep. Mean Acc</div>
             </div>
             <div className="p-4 rounded-md bg-white border border-zinc-200 shadow-xs text-left">
               <div className="text-2xl font-black text-[#E30613] font-mono">83.61%</div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-1">PlantDoc SOTA (+13%)</div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-1">PlantDoc 5-Way SOTA</div>
             </div>
             <div className="p-4 rounded-md bg-white border border-zinc-200 shadow-xs text-left">
-              <div className="text-2xl font-black text-zinc-950 font-mono">22.05 MB</div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-1">INT8 Standalone</div>
+              <div className="text-2xl font-black text-zinc-950 font-mono">22.8 MB</div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-1">Standalone Base APK</div>
             </div>
             <div className="p-4 rounded-md bg-white border border-zinc-200 shadow-xs text-left">
-              <div className="text-2xl font-black text-zinc-950 font-mono">&lt; 22 ms</div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-1">Edge CPU Latency</div>
+              <div className="text-2xl font-black text-zinc-950 font-mono">59.78 ms</div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-1">Tier-1 Fast Path</div>
             </div>
             <div className="p-4 rounded-md bg-white border border-zinc-200 shadow-xs text-left">
-              <div className="text-2xl font-black text-zinc-950 font-mono">0.81%</div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-1">Calib. Error (ECE)</div>
+              <div className="text-2xl font-black text-zinc-950 font-mono">0.53 s</div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mt-1">Mobile CPU Adaptation</div>
             </div>
           </div>
         </div>

@@ -131,7 +131,7 @@ export default function HomePage() {
               </div>
 
               <p className="text-zinc-700 text-base leading-relaxed max-w-2xl">
-                Undergraduate researcher working at the intersection of <strong className="text-zinc-950 font-semibold">Vision Foundation Models (DINOv2, BioCLIP)</strong> and <strong className="text-zinc-950 font-semibold">Resource-Constrained Edge AI</strong>. Lead author of the BioDINO-Edge framework (targeting IEEE T-PAMI / CVPR / CompAg), university Teaching Assistant, and recipient of the official university Presidential Letter of Commendation.
+                Undergraduate researcher working at the intersection of <strong className="text-zinc-950 font-semibold">Vision Foundation Models (DINOv2, BioCLIP)</strong>, <strong className="text-zinc-950 font-semibold">Resource-Constrained Edge AI</strong>, and <strong className="text-zinc-950 font-semibold">Full-Stack Web Systems</strong>. Lead author of the BioDINO-Edge research framework, university Teaching Assistant, and recipient of the official university Presidential Letter of Commendation.
               </p>
 
               {/* Action Buttons — Categorized 3x2 Grid */}
@@ -286,19 +286,27 @@ export default function HomePage() {
                 Lead / First Author
               </span>
               <span className="px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-xs font-mono">
-                Submitted to CompAg [14-page IEEEtran, 2026]
+                Target: Engineering Applications of Artificial Intelligence (Elsevier, EAAI)
               </span>
+              <a
+                href="https://github.com/reyhane-code/BioDINO-Edge"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-0.5 rounded bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-200 text-xs font-mono inline-flex items-center space-x-1 transition-colors"
+              >
+                <span>Code: github.com/reyhane-code/BioDINO-Edge</span>
+              </a>
               <span className="px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-xs font-mono">
-                Analytical Zero-Gradient Alignment
+                Gradient-Free Edge Cascades
               </span>
             </div>
 
             <div className="space-y-2 border-b border-zinc-200 pb-5">
               <h3 className="text-xl sm:text-2xl font-bold text-zinc-950 leading-snug tracking-tight">
-                BioDINO-Edge: Biologically-Grounded Multi-Scale Vision Foundation Models for Trustworthy Few-Shot Plant Pathology on Resource-Constrained Hardware
+                BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis
               </h3>
               <p className="text-sm text-zinc-800 font-medium">
-                <strong className="text-zinc-950 underline decoration-zinc-400">Reyhane Javidi Alsaadi</strong> and Mohammad Reza Samad Zadeh
+                <strong className="text-zinc-950 underline decoration-zinc-400">Reyhane Javidi Alsaadi</strong> (Corresponding Author) and Mohammad Reza Samadzadeh
               </p>
               <p className="text-xs text-zinc-500 font-mono">
                 Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran
@@ -306,7 +314,7 @@ export default function HomePage() {
             </div>
 
             <p className="text-sm text-zinc-700 leading-relaxed">
-              We present <strong>BioDINO-Edge</strong>, a dual-foundation framework uniting self-supervised spatial patch modeling (<strong>DINOv2 Small</strong>) with organismal vision-language hierarchies (<strong>BioCLIP ViT-B</strong>). Introduces <em>Purified Taxonomic Domain Synthesis</em> and <em>Regularized Fisher-Discriminant Alignment with analytical Ledoit-Wolf covariance shrinkage</em>, resolving singular covariance matrices without backpropagation in &lt;0.003 ms. A <em>Soft-Anchored Transductive Self-Calibration</em> removes 5-shot prototype shift, yielding a <strong className="text-zinc-950">98.72% peak accuracy</strong> on PlantVillage and <strong className="text-zinc-950">83.61%</strong> on PlantDoc in-the-wild (<strong className="text-[#E30613]">+13.00%</strong> over 2026 SOTA).
+              We propose <strong>BioDINO-Edge</strong>, a gradient-free few-shot framework adapting frozen vision foundation models without fine-tuning or GPU acceleration. It fuses localized spatial patch representations (<strong>DINOv2 Small</strong>) with taxonomic phylogenetic hierarchies (<strong>BioCLIP ViT-B/16</strong>) in an 896-d manifold. Closed-form <em>Ledoit-Wolf covariance shrinkage</em> suppresses shared vegetative background variance and derives Fisher discriminant boundaries in <strong>0.53 s</strong> on mobile CPU. A joint <em>Shannon entropy and top-2 margin uncertainty gate</em> directs routine foliage through a <strong>59.78 ms Tier-1 fast path</strong> ($\approx$16.7 FPS), while soft-anchored transductive recalibration adapts to field shifts in under 0.6 s. Reaches <strong className="text-zinc-950">97.41% &plusmn; 0.71%</strong> 30-episode mean accuracy (peak 98.67%, macro F1 98.41%) on 11-class PlantVillage and <strong className="text-zinc-950">83.61% &plusmn; 11.69%</strong> on in-the-wild PlantDoc.
             </p>
 
             {/* Research Problem / Innovation / Impact Grid */}
@@ -314,19 +322,19 @@ export default function HomePage() {
               <div className="p-3.5 space-y-1">
                 <span className="text-zinc-500 font-mono text-[11px] font-bold block uppercase">• Problem:</span>
                 <p className="text-zinc-700 text-[11px] leading-relaxed">
-                  Severe data scarcity for novel crop pathogens &amp; memory-compute constraints on agricultural edge microprocessors.
+                  Scarce crop annotations, vegetative background clutter, and prohibitive on-device backpropagation cost.
                 </p>
               </div>
               <div className="p-3.5 space-y-1">
                 <span className="text-zinc-950 font-mono text-[11px] font-bold block uppercase">• Core Innovation:</span>
                 <p className="text-zinc-700 text-[11px] leading-relaxed">
-                  Joint 896-d DINOv2 + BioCLIP manifold with closed-form Ledoit-Wolf covariance shrinkage in &lt;0.003 ms (zero backprop).
+                  Closed-form Ledoit-Wolf shrinkage (0.53 s on mobile CPU) and Shannon-margin confidence gating (59.78 ms fast path).
                 </p>
               </div>
               <div className="p-3.5 space-y-1">
                 <span className="text-zinc-950 font-mono text-[11px] font-bold block uppercase">• Empirical Impact:</span>
                 <p className="text-zinc-700 text-[11px] leading-relaxed">
-                  <strong>98.72%</strong> peak accuracy, <strong>0.011%</strong> cross-species confusion, and <strong>22.05 MB</strong> INT8 edge model.
+                  <strong>97.41% &plusmn; 0.71%</strong> mean (98.67% peak), <strong>0.702%</strong> false-negative rate, <strong>83.61%</strong> PlantDoc.
                 </p>
               </div>
             </div>
@@ -711,43 +719,44 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 05. EDGE AI SYSTEMS & ON-DEVICE PROTOTYPING */}
+        {/* 05. SYSTEMS PROTOTYPING & SOFTWARE ENGINEERING */}
         <section id="engineering" className="space-y-4">
           <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
             <div className="flex items-center space-x-2">
               <span className="w-2 h-2 bg-[#E30613] rounded-xs" />
               <h2 className="text-xs font-mono font-bold text-zinc-950 uppercase tracking-wider">
-                05 // Edge AI Deployment &amp; Systems Prototyping
+                05 // Systems Prototyping &amp; Software Engineering
               </h2>
             </div>
             <Link
-              href="/projects/biodino-edge-android/"
+              href="/projects/"
               className="text-xs text-zinc-900 hover:text-zinc-600 flex items-center space-x-1 font-mono font-semibold"
             >
-              <span>Explore Mobile Edge Showcase</span>
+              <span>Explore All Projects</span>
               <IconChevronRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
+          {/* Prototype 1: Edge AI */}
           <div className="border border-zinc-200 bg-white p-6 sm:p-7 shadow-xs space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-zinc-200 pb-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2 py-0.5 rounded bg-zinc-950 text-white text-[10px] font-mono uppercase tracking-wider font-semibold">
-                    Edge SysML Prototype
+                    Edge SysML Testbed
                   </span>
                   <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-[10px] font-mono">
-                    ONNX Runtime Mobile NNAPI
+                    Samsung Galaxy S24 FE (Exynos 2400e)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-[10px] font-mono">
-                    22.05 MB INT8 Model
+                    22.8 MB Standalone Package
                   </span>
                 </div>
                 <h3 className="text-xl font-bold text-zinc-950 tracking-tight mt-1.5">
-                  BioDINO-Edge Mobile: 100% Offline Edge Inference Prototyping
+                  BioDINO-Edge Mobile: On-Device Deployment &amp; Hardware Benchmarking
                 </h3>
                 <p className="text-xs text-zinc-600 font-mono mt-0.5">
-                  Benchmarked on ARM Cortex Processors • Zero Cloud Dependency
+                  Benchmarked on Physical Android Hardware • INT8 CPU Quantization • Zero Cloud Dependence
                 </p>
               </div>
 
@@ -765,23 +774,83 @@ export default function HomePage() {
             {/* 3 Core Systems Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-3 border border-zinc-200 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 bg-white text-xs">
               <div className="p-4 space-y-1.5">
-                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">1. Zero-GC Direct Memory</span>
+                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">1. Zero-GPU Closed-Form Adaptation</span>
                 <p className="text-zinc-600 leading-relaxed text-[11px]">
-                  Preallocated direct byte buffer pipeline extracting normalized camera pixels via bitwise shifts, eliminating Garbage Collector pauses and sustaining &gt;55 FPS.
+                  Closed-form Ledoit-Wolf shrinkage computes linear discriminant boundaries in 0.53 s on mobile CPU without backpropagation or GPU acceleration.
                 </p>
               </div>
 
               <div className="p-4 space-y-1.5">
-                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">2. Hardware Acceleration</span>
+                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">2. Two-Tier Confidence Cascade</span>
                 <p className="text-zinc-600 leading-relaxed text-[11px]">
-                  ONNX Runtime Mobile initialized with Android NNAPI targeting Qualcomm Hexagon NPU / Adreno GPU (14.2 ms latency) with seamless 4-thread CPU fallback.
+                  Joint Shannon entropy and top-2 margin gate routes routine foliage through a 59.78 ms Tier-1 fast path ($\approx$16.7 FPS) on physical handset hardware.
                 </p>
               </div>
 
               <div className="p-4 space-y-1.5">
-                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">3. 3-Layer Safety Gate</span>
+                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">3. Offline INT8 Footprint</span>
                 <p className="text-zinc-600 leading-relaxed text-[11px]">
-                  Rejects dark frames (&lt;22 lux), non-foliar objects (botanical cosine score &lt;0.40), and ambiguous lesions via predictive Shannon margin-entropy confidence gating.
+                  Quantized ONNX Runtime pipeline within a $\approx$22.8 MB base APK ($\approx$107 MB total model storage: $\approx$23 MB base + $\approx$85 MB on-demand companion).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Prototype 2: Full-Stack Web Development & Microservices */}
+          <div className="border border-zinc-200 bg-white p-6 sm:p-7 shadow-xs space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-zinc-200 pb-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-zinc-950 text-white text-[10px] font-mono uppercase tracking-wider font-semibold">
+                    Full-Stack Web Systems
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-[10px] font-mono">
+                    Next.js 16 &amp; React 19
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-[10px] font-mono">
+                    Node.js / NestJS • PostgreSQL • Redis
+                  </span>
+                </div>
+                <h3 className="text-xl font-bold text-zinc-950 tracking-tight mt-1.5">
+                  Full-Stack Web Platforms &amp; Scalable Microservices Architecture
+                </h3>
+                <p className="text-xs text-zinc-600 font-mono mt-0.5">
+                  Production-Grade Modern Web Engineering • Automated CI/CD • RESTful Service Architecture
+                </p>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <a
+                  href="https://github.com/reyhane-code"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition-colors shadow-2xs"
+                >
+                  <IconGithub className="w-3.5 h-3.5" />
+                  <span>GitHub Profile</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 border border-zinc-200 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 bg-white text-xs">
+              <div className="p-4 space-y-1.5">
+                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">1. Modern Frontend Architecture</span>
+                <p className="text-zinc-600 leading-relaxed text-[11px]">
+                  Built with Next.js 16 App Router, TypeScript, and Tailwind CSS. Static export architecture with zero layout shift, sub-second loads, and automated GitHub Actions CI/CD.
+                </p>
+              </div>
+
+              <div className="p-4 space-y-1.5">
+                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">2. Modular Backend Services</span>
+                <p className="text-zinc-600 leading-relaxed text-[11px]">
+                  Engineered layered microservices and RESTful APIs using Node.js and NestJS, enforcing strict dependency injection, request validation, and domain separation.
+                </p>
+              </div>
+
+              <div className="p-4 space-y-1.5">
+                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">3. Relational Data &amp; Caching</span>
+                <p className="text-zinc-600 leading-relaxed text-[11px]">
+                  Modeled relational database schemas in PostgreSQL with index optimization; integrated in-memory Redis stores for caching, session stores, and rate-limiting.
                 </p>
               </div>
             </div>
@@ -827,16 +896,16 @@ export default function HomePage() {
               </ul>
             </div>
 
-            {/* Box 3: Scientific Writing, Web & Tooling */}
+            {/* Box 3: Web & Full-Stack Development */}
             <div className="p-5 space-y-3">
-              <h3 className="text-xs font-bold text-zinc-950 uppercase tracking-wider font-mono">Scientific Writing &amp; Research Tooling</h3>
+              <h3 className="text-xs font-bold text-zinc-950 uppercase tracking-wider font-mono">Web &amp; Full-Stack Development</h3>
               <ul className="space-y-1.5 text-xs text-zinc-600">
-                <li>• <strong className="text-zinc-900">LaTeX</strong> (IEEEtran &amp; Scientific Typesetting)</li>
-                <li>• Linux</li>
-                <li>• <strong className="text-zinc-900">Git</strong> (Feature Branching, Rebase, PR Hygiene)</li>
-                <li>• TypeScript &amp; JavaScript (ES6+)</li>
-                <li>• <strong className="text-zinc-900">Next.js</strong> (App Router, Static Export) &amp; React</li>
-                <li>• Tailwind CSS &amp; Modern Web Tooling</li>
+                <li>• <strong className="text-zinc-900">Next.js 16</strong> (App Router, Static Export) &amp; React 19</li>
+                <li>• <strong className="text-zinc-900">TypeScript</strong> &amp; JavaScript (ES6+)</li>
+                <li>• <strong className="text-zinc-900">Tailwind CSS</strong>, Responsive UI/UX &amp; CI/CD</li>
+                <li>• <strong className="text-zinc-900">Node.js</strong>, NestJS &amp; RESTful APIs</li>
+                <li>• <strong className="text-zinc-900">PostgreSQL</strong> (Relational Modeling) &amp; Redis</li>
+                <li>• <strong className="text-zinc-900">LaTeX</strong> (IEEEtran, Scientific Typesetting) &amp; Git</li>
               </ul>
             </div>
           </div>
@@ -878,7 +947,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 border border-zinc-200 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 bg-white text-xs text-zinc-600">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-zinc-200 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 bg-white text-xs text-zinc-600">
             <div className="p-4 space-y-1">
               <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">Virtual Interview Availability</span>
               <p className="text-zinc-600 leading-relaxed text-[11px]">
@@ -889,7 +958,15 @@ export default function HomePage() {
             <div className="p-4 space-y-1">
               <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">Official Verifiable Records</span>
               <p className="text-zinc-600 leading-relaxed text-[11px]">
-                Official university transcripts (19.16 B.Sc. GPA), Dean&apos;s commendation letter, and Teaching Assistant verification letter are immediately available upon request.
+                Official university transcripts (19.16 B.Sc. &amp; 18.96 A.Sc. GPA, Rank 1 Distinction), Presidential commendation, and TA certificate available upon request.
+              </p>
+            </div>
+
+            <div className="p-4 space-y-1">
+              <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">Languages &amp; Testing</span>
+              <p className="text-zinc-600 leading-relaxed text-[11px]">
+                <strong>English:</strong> Professional Academic Proficiency (TOEFL iBT in preparation).<br />
+                <strong>Persian (Farsi):</strong> Native Proficiency.
               </p>
             </div>
 

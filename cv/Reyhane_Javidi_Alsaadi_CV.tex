@@ -1,14 +1,16 @@
 \documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=0.7in]{geometry}
+\usepackage[margin=0.65in]{geometry}
 \usepackage{hyperref}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{xcolor}
 
-\definecolor{primary}{RGB}{16, 140, 100}
+\definecolor{primary}{RGB}{15, 80, 115}
 \definecolor{dark}{RGB}{20, 25, 35}
-\definecolor{gray}{RGB}{90, 100, 115}
+\definecolor{gray}{RGB}{85, 95, 110}
 
 \hypersetup{
     colorlinks=true,
@@ -18,73 +20,93 @@
 }
 
 \titleformat{\section}{\large\bfseries\color{dark}\uppercase}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{10pt}{6pt}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
 
-\setlist[itemize]{leftmargin=1.5em, itemsep=2pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=1.5pt, parsep=0pt, topsep=1.5pt}
 
 \begin{document}
 \pagestyle{empty}
 
 % HEADER
 \begin{center}
-    {\huge\bfseries \textcolor{dark}{Reyhane Javidi Alsaadi}}\\[4pt]
-    \textcolor{gray}{Computer Engineering Scholar $\cdot$ Edge AI \& Vision Foundation Models Researcher}\\[3pt]
+    {\huge\bfseries \textcolor{dark}{Reyhane Javidi Alsaadi}}\\[3pt]
+    \textcolor{gray}{Computer Engineering Scholar $\cdot$ Vision Foundation Models \& Full-Stack AI Systems}\\[3pt]
     Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran\\[3pt]
     \href{mailto:reyhane.code@gmail.com}{\texttt{reyhane.code@gmail.com}} $\;\cdot\;$ 
-    \href{https://github.com}{\texttt{GitHub Profile}} $\;\cdot\;$
-    \textbf{Portfolio:} \href{https://reyhane-javidi.github.io}{\texttt{reyhane-javidi.github.io}}
+    \href{https://github.com/reyhane-code}{\texttt{github.com/reyhane-code}} $\;\cdot\;$
+    \href{https://reyhane-alsaadi.github.io}{\texttt{reyhane-alsaadi.github.io}} $\;\cdot\;$
+    Tehran, Iran
 \end{center}
 
 \vspace{-4pt}
 
+% RESEARCH INTERESTS
+\section{Research Interests}
+Vision Foundation Models (DINOv2, BioCLIP), Resource-Constrained Edge AI, Few-Shot Learning (FSL), Analytical Covariance Regularization (Ledoit-Wolf), Model Uncertainty Calibration, Scalable Full-Stack Web Systems.
+
 % EDUCATION
 \section{Education \& Scholastic Standing}
 \textbf{Dr. Shariaty Technical University} \hfill Tehran, Iran\\
-\textit{Bachelor of Science in Computer Engineering} \hfill \textbf{Cumulative GPA: 19.00 / 20.00} ($\approx$\textbf{3.95 / 4.00})\\
-$\bullet$ \textbf{Academic Standing:} \textbf{Rank 1} in Department / Dean's Honor Roll (Summa Cum Laude equivalent).\\
-$\bullet$ \textbf{Selected High-Distinction Coursework (All Top Grades):}
-Linear Algebra \& Vector Calculus (\textbf{20.00/20}), Advanced Algorithms \& Data Structures (\textbf{20.00/20}), Machine Learning \& Neural Networks (\textbf{20.00/20}), Probability \& Engineering Statistics (\textbf{19.50/20}), Software Architecture (\textbf{20.00/20}), Operating Systems (\textbf{19.50/20}).
+\textit{Bachelor of Science (B.Sc.) in Computer Engineering --- Software} \hfill \textbf{2024 -- Expected 2026}\\
+$\bullet$ \textbf{Cumulative GPA:} \textbf{19.16 / 20.00} ($\approx$\textbf{3.97 / 4.00}) $\;\cdot\;$ \textbf{Academic Standing:} \textbf{Rank 1 / Top 5\% Distinction} (Dean's Honor List).\\
+$\bullet$ \textbf{Selected Core Coursework (Grade 20.00 / 20.00):} Algorithm Design, Artificial Intelligence, AI Laboratory, Theory of Automata \& Formal Languages, Software Engineering, Internet of Things (IoT), Probability \& Statistics (\textbf{19.50/20}).
 
-% PUBLICATIONS
-\section{Publications \& Scientific Preprints}
-\textbf{BioDINO-Edge: Biologically-Grounded Multi-Scale Vision Foundation Models for Trustworthy Few-Shot Plant Pathology on Resource-Constrained Hardware}\\
-\textit{\textbf{Reyhane Javidi Alsaadi} (Lead Author), Mohammad Reza Samad Zadeh} \hfill \textit{Target: IEEE T-PAMI / CVPR (2026)}\\
-$\bullet$ Formulated an analytical closed-form Fisher-LDA alignment via \textbf{Ledoit-Wolf covariance shrinkage} on a joint 896-d manifold fusing \textbf{DINOv2 Small} (spatial visual embeddings) and \textbf{BioCLIP ViT-B} (taxonomic hierarchies), resolving high-dimensional singularity in $<0.003$\,ms.\\
-$\bullet$ Introduced \textbf{Purified Botanical Prompts} and \textbf{Soft-Anchored Transductive Calibration}, reaching \textbf{98.72\% peak accuracy} on PlantVillage (11 novel classes) and \textbf{83.61\%} on in-the-wild PlantDoc (\textbf{+13.00\%} over recent 2026 multimodal SOTA).\\
-$\bullet$ Packaged as a Dual-Tier Edge architecture: 22.05\,MB standalone INT8 model ($>$45 FPS on CPU, ECE calibrated to 0.81\%).
+\vspace{3pt}
+\textbf{Dr. Shariaty Technical University} \hfill Tehran, Iran\\
+\textit{Associate of Science (A.Sc.) in Computer Software Applications} \hfill \textbf{2022 -- 2024 (Conferred)}\\
+$\bullet$ \textbf{Cumulative GPA:} \textbf{18.96 / 20.00} ($\approx$\textbf{3.91 / 4.00}) $\;\cdot\;$ \textbf{Academic Standing:} \textbf{Rank 1 / Top 5\% Distinction} (70 Credits Completed).\\
+$\bullet$ \textbf{Selected Coursework (Grade 20.00 / 20.00):} Data Structures, Advanced Programming, Database Systems, Hardware \& Embedded Programming, Computer Networks (\textbf{19.50/20}), Network Security (\textbf{19.25/20}).
+
+% PUBLICATIONS & WORKING PAPERS
+\section{Publications \& Working Papers}
+\textbf{BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis}\\
+\textit{\textbf{Reyhane Javidi Alsaadi} (Lead / First \& Corresponding Author), Mohammad Reza Samadzadeh}\\
+\textit{Target: Engineering Applications of Artificial Intelligence (Elsevier, EAAI)} \hfill \textbf{Code \& Artifacts:} \href{https://github.com/reyhane-code/BioDINO-Edge}{\texttt{github.com/reyhane-code/BioDINO-Edge}}\\
+$\bullet$ Formulated an analytical closed-form Fisher-LDA projection using parameter-free \textbf{Ledoit-Wolf covariance shrinkage} on an 896-d multimodal manifold fusing \textbf{DINOv2 Small} and \textbf{BioCLIP ViT-B/16}, computing discriminant boundaries in \textbf{0.53\,s} on mobile CPU without GPU or backpropagation.\\
+$\bullet$ Built a joint \textbf{Shannon entropy and top-2 margin uncertainty gate} routing routine leaves through a \textbf{59.78\,ms Tier-1 fast path} ($\approx$16.7 FPS), reserving the Tier-2 consensus path only for ambiguous queries.\\
+$\bullet$ Developed \textbf{soft-anchored transductive recalibration} adapting to field shifts in under 0.6\,s, achieving \textbf{97.41\% $\pm$ 0.71\%} 30-episode mean accuracy (peak \textbf{98.67\%}, macro F1 \textbf{98.41\%}) with a \textbf{0.702\%} false-negative rate on 11-class PlantVillage, and \textbf{83.61\% $\pm$ 11.69\%} on in-the-wild PlantDoc.\\
+$\bullet$ Evaluated on a physical Android testbed (Samsung Galaxy S24 FE / Exynos 2400e), achieving fully offline execution within a $\approx$22.8\,MB base package ($\approx$107\,MB total model footprint).
 
 % HONORS & AWARDS
 \section{Honors, Awards \& Commendations}
-$\bullet$ \textbf{University Official Letter of Commendation:} Awarded a formal letter of honor by university department leadership in recognition of sustained academic distinction, leadership in engineering initiatives, and research dedication.\\
-$\bullet$ \textbf{First-Rank Scholar Distinction:} Recognized as the top-ranking undergraduate student across the Faculty of Computer Engineering throughout undergraduate tenure.
+$\bullet$ \textbf{Presidential Letter of Commendation (Official University Honor):} Conferred by the President of Dr. Shariaty Technical University (Ref: 5039/202/1615) for academic excellence, instructional collaboration, and peer mentorship.\\
+$\bullet$ \textbf{First-Rank Scholastic Distinction (Summa Cum Laude Equivalent):} Ranked 1st across the Department of Computer Engineering throughout both B.Sc. (19.16/20) and Associate (18.96/20) programs with straight 20.00/20.00 records across fundamental theoretical CS coursework.
 
 % TEACHING & ACADEMIC SERVICE
 \section{Teaching Experience \& Academic Mentorship}
 \textbf{Department of Computer Engineering, Dr. Shariaty Technical University} \hfill Tehran, Iran\\
-\textit{Teaching Assistant (TA) --- Game Development \& Interactive Graphics Programming} \hfill \textit{1 Academic Term}\\
-$\bullet$ Mentored over 40 undergraduate engineering students in algorithmic game architecture, state management, graphics rendering, and physics simulations.\\
-$\bullet$ Conducted weekly problem-solving and code review sessions; designed laboratory grading rubrics.\\
-$\bullet$ \textbf{Verification:} Supported by an \textbf{Official University Verification Letter} attesting to instructional excellence and student mentorship.
+\textit{Teaching Assistant (TA) --- Game Development \& Interactive Graphics Programming} \hfill \textbf{Spring 2026}\\
+\textit{Supervising Faculty: Prof. Toktam Zoghi (Assistant Professor, Dept. of Computer Engineering)}\\
+$\bullet$ Mentored over 40 undergraduate engineering students in algorithmic game architecture, state machines, graphics rendering, and physics simulations.\\
+$\bullet$ Formulated practical assignments, conducted weekly debugging office hours, and managed submission grading rubrics.\\
+$\bullet$ \textbf{Verification:} Backed by an official university certificate sealed by the Office of Academic Affairs.
 
-% SELECTED ENGINEERING PROJECTS
-\section{Selected Engineering \& Systems Projects}
-\textbf{BioDINO-Edge Mobile (100\% Offline Android AI Scanner)} \hfill \textit{Kotlin 2.0, Compose, ONNX Mobile NNAPI}\\
-$\bullet$ Native Android edge application executing foundation model inference at \textbf{$>$55 FPS} on ARM Cortex processors.\\
-$\bullet$ Engineered a \textbf{Zero-GC direct memory pipeline} (\texttt{PreallocatedTensor}) eliminating Garbage Collector stutter; integrated a 3-layer security gate (Luminance, Foliage Manifold score $\ge 0.40$, Shannon Margin-Entropy confidence) to prevent false positives on dark or non-leaf frames.
+% SELECTED PROJECTS & SYSTEMS
+\section{Selected Engineering \& Web Development Projects}
+\textbf{Full-Stack Academic Portfolio \& Interactive Research Platform} \hfill \textit{Next.js 16, TypeScript, React, Tailwind CSS}\\
+$\bullet$ Architected and deployed a production-grade, fully responsive web application showcasing academic credentials, interactive research visualizers, and verified transcript registries with 100\% offline client-side performance.\\
+$\bullet$ Built modular components with TypeScript and Tailwind CSS; configured automated CI/CD static export deployment pipelines via GitHub Actions (\href{https://reyhane-alsaadi.github.io}{\texttt{reyhane-alsaadi.github.io}}).
 
 \vspace{3pt}
-\textbf{Scalable AI Backend \& Microservices Architecture} \hfill \textit{NestJS, PostgreSQL, Redis, Next.js 16}\\
-$\bullet$ Designed modular backend ingestion microservices in \textbf{NestJS} (TypeScript) with strict dependency injection principles.\\
-$\bullet$ Modeled relational time-series foliar diagnostics in \textbf{PostgreSQL}; implemented high-throughput in-memory caching and queuing in \textbf{Redis}.\\
-$\bullet$ Developed reactive frontend dashboards using \textbf{React} and \textbf{Next.js 16} under strict Git workflow discipline.
+\textbf{BioDINO-Edge Mobile Deployment \& Edge Benchmarking Testbed} \hfill \textit{PyTorch, ONNX Runtime Mobile, Android NNAPI}\\
+$\bullet$ Quantized the dual-foundation backbone into an INT8 ONNX pipeline and profiled on-device latency across mobile CPU threads and NNAPI delegates, sustaining 59.78\,ms fast-path inference on mobile hardware.\\
+$\bullet$ Built an offline Android demonstration testbed to validate on-device query streaming, input luminance filtering, and confidence-gated two-tier cascade execution without cloud communication.
+
+\vspace{3pt}
+\textbf{Scalable Enterprise Web Services \& Microservice Architecture} \hfill \textit{Node.js / NestJS, PostgreSQL, Redis, REST APIs}\\
+$\bullet$ Designed modular backend services applying strict dependency injection, layered domain architecture, and RESTful APIs.\\
+$\bullet$ Modeled relational databases and optimized queries with PostgreSQL; integrated Redis for high-throughput caching and request queues.
 
 % TECHNICAL SKILLS
 \section{Technical \& Research Competencies}
-$\bullet$ \textbf{AI \& Computer Vision:} PyTorch, TorchVision, Timm, OpenCLIP, Vision Transformers (ViT), DINOv2, BioCLIP, Few-Shot Learning (Fisher-LDA, MAML), Covariance Shrinkage (Ledoit-Wolf), Self-Attention Rollout, Scikit-Learn, NumPy, SciPy.\\
-$\bullet$ \textbf{Backend \& Databases:} NestJS, Node.js, TypeScript, PostgreSQL (SQL, Relational Modeling), Redis (Caching \& Queues), REST APIs.\\
-$\bullet$ \textbf{Frontend \& Web:} React, Next.js 16 (App Router, Static Export), JavaScript (ES6+), Tailwind CSS, Responsive Web Design.\\
-$\bullet$ \textbf{Edge \& Mobile:} Kotlin 2.0, Jetpack Compose, ONNX Runtime Mobile, Android NNAPI, INT8 Dynamic Quantization, Android NDK.\\
-$\bullet$ \textbf{Developer Tools:} Git, GitHub Actions (CI/CD), Linux/Bash, \LaTeX{} (IEEEtran, Article), Technical Research Writing.
+$\bullet$ \textbf{AI \& Computer Vision:} PyTorch, TorchVision, Timm, OpenCLIP, Vision Transformers (ViT), DINOv2, BioCLIP, Few-Shot Learning (Fisher-LDA), Covariance Shrinkage (Ledoit-Wolf), Model Uncertainty Calibration, Scikit-Learn, NumPy, SciPy.\\
+$\bullet$ \textbf{Edge ML Deployment:} ONNX, ONNX Runtime Mobile, Dynamic INT8 Quantization, Edge Latency \& PSS Memory Profiling, Hardware Benchmarking (ARM Cortex SoCs).\\
+$\bullet$ \textbf{Web \& Full-Stack Development:} Next.js 16 (App Router, Static Export), React 19, TypeScript, JavaScript (ES6+), Tailwind CSS, Node.js, NestJS, Express, PostgreSQL, Redis, RESTful APIs, Responsive UI/UX.\\
+$\bullet$ \textbf{Developer Tools \& Workflow:} Git, GitHub Actions (CI/CD), Linux / Bash, \LaTeX{} (Elsevier elsarticle, IEEEtran), Vite, npm/pnpm.
+
+% LANGUAGES & STANDARDIZED TESTS
+\section{Languages \& Standardized Testing}
+$\bullet$ \textbf{English:} Professional Working \& Academic Proficiency $\;\cdot\;$ \textbf{TOEFL iBT:} In Preparation (Exam date to be scheduled).\\
+$\bullet$ \textbf{Persian (Farsi):} Native Language.
 
 \end{document}
-
