@@ -27,6 +27,11 @@ plantvillage/
 *.rar
 plantdoc/
 plantdoc_extracted/
+
+# ==============================================================================
+# Internal Documentation & Rebuttal Guides (Omitted from Public Repo)
+# ==============================================================================
+docs/
 # ==============================================================================
 # Model Weights & Checkpoints (Heavy Artifacts)
 # ==============================================================================
@@ -58,6 +63,7 @@ paper/*.toc
 paper/*.nav
 paper/*.snm
 paper/*.vrb
+paper/*.spl
 *.aux
 *.bbl
 *.blg

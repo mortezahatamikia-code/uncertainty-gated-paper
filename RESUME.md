@@ -190,7 +190,7 @@ reduces Expected Calibration Error (**ECE**) from **37.97%** to **0.81%** on 9,3
 
 ### 6.4. Empirical Benchmarks & Quantitative Results
 
-#### Table 1: 5-Shot Benchmark on PlantVillage (11 Novel Classes) & PlantDoc In-The-Wild
+#### Table 2 & Table 3: 5-Shot Benchmark on PlantVillage (Table 2) & PlantDoc In-The-Wild (Table 3)
 *(30-Episode Empirical Mean $\pm$ 95% Confidence Intervals)*
 
 | Architecture / Method | PlantVillage Acc (%) | PlantVillage F1 (%) | PlantDoc (5-Way Episodic) | PlantDoc (27-Way Global) |
@@ -211,7 +211,7 @@ reduces Expected Calibration Error (**ECE**) from **37.97%** to **0.81%** on 9,3
 
 ---
 
-#### Table 2: Component-by-Component Ablation Study (9,330 Test Queries)
+#### Table 8: Component-by-Component Ablation Study (9,330 Test Queries)
 
 | Stage | Ablation Component | Accuracy (%) | Macro F1 (%) | Contribution / Insight |
 | :---: | :--- | :---: | :---: | :--- |
@@ -226,7 +226,7 @@ reduces Expected Calibration Error (**ECE**) from **37.97%** to **0.81%** on 9,3
 
 ---
 
-#### Table 3: Edge Quantization & Hardware Execution Profile (ONNX Runtime Mobile)
+#### Table 14: Edge Quantization & Hardware Execution Profile (ONNX Runtime Mobile)
 
 | Component / Tier | Parameters | INT8 Model Footprint | Latency (CPU 4-Thread) | Throughput |
 | :--- | :---: | :---: | :---: | :---: |
