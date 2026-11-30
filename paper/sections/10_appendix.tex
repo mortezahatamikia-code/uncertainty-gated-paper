@@ -80,7 +80,7 @@ An MD5 (Message Digest Algorithm 5) hash audit identified six test images byte-i
 \end{table}
 
 \subsection{Models and Hyperparameters}
-Table~\ref{tab:hyperparameters} summarizes architecture and solver configurations across all regimes; anchor constants apply to PlantVillage, whereas PlantDoc uses two anchors per class, $w_{\text{sup}}\in\{1,2\}$, and unconstrained entry. The Python implementation uses scikit-learn (\texttt{solver=lsqr}) and mobile deployment uses dense Cholesky in EJML; both solve the identical normal equations within machine precision. Quantization audits (Table~\ref{tab:quantization}) confirm transductive accuracy changes by at most 0.40\,pp on PlantDoc and 0.24\,pp on PlantVillage under INT8 ONNX execution.
+Table~\ref{tab:hyperparameters} summarizes architecture and solver configurations across all regimes; anchor constants apply to streaming PlantVillage evaluation, whereas PlantDoc scales buffer capacity to sample availability using relative top-$k$ confidence ranking ($k=2$ anchors per class, $w_{\text{sup}} \in \{1, 2\}$) to prevent buffer starvation while ensuring verified support dominance ($\ge 71.4\%$ of prototype mass). The Python implementation uses scikit-learn (\texttt{solver=lsqr}) and mobile deployment uses dense Cholesky in EJML; both solve the identical normal equations within machine precision. Quantization audits (Table~\ref{tab:quantization}) confirm transductive accuracy changes by at most 0.40\,pp on PlantDoc and 0.24\,pp on PlantVillage under INT8 ONNX execution.
 
 \begin{table}[htbp]
 \caption{System hyperparameters and implementation specifications.}
@@ -107,6 +107,12 @@ Tip-Adapter baseline & Blending constants ($\alpha, \beta$) & 1.0, 5.5 \\
 Mobile / Server solvers & Dense Cholesky (EJML) $\equiv$ Iterative LSQR & Equivalent ($<10^{-6}$) \\
 \bottomrule
 \end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\columnwidth}
+\footnotesize
+\textit{Notes.} Anchor buffer parameters apply to streaming PlantVillage evaluation. On PlantDoc (averaging $<10$ test queries per class), relative top-$k$ confidence ranking ($k=2$ anchors per class, $w_{\text{sup}}\in\{1,2\}$) prevents buffer starvation while maintaining verified support dominance ($\ge 71.4\%$ of prototype mass).
+\end{minipage}
 \end{table}
 
 \subsection{Environment and Code}

@@ -1,4 +1,5 @@
 # Taste
+- When a paper is criticized, prefers each weakness be closed with the cheapest intervention that works — clarified/disambiguating prose, an explicit explanation to the reviewer, or a cheap re-analysis — and treats architecture or model redesign as a last resort, proposed only where the gap is genuinely empirical. Confidence: 0.55
 - Never run any git command (commit, add, reset, checkout, status, log, etc.) — the user manages version control themselves and commits on their own; after code or paper edits, just report what changed and stop. Confidence: 0.95
 - When asked to read/familiarize with code or a paper as groundwork, does not want a recap of what was understood — just absorb it silently and report readiness briefly, then wait for the next instruction. Confidence: 0.6
 - Prefers artifact/footprint sizes (APK, model binaries) reported as approximate values (`≈`, one decimal) with an explicit unit definition (e.g. MiB = 2^20 bytes), while accuracy/F1/FNR/latency stay exact with ± and CIs. Confidence: 0.7
