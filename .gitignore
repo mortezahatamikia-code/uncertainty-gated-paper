@@ -26,6 +26,7 @@ plantvillage/
 *.tgz
 *.rar
 plantdoc/
+plantdoc_extracted/
 # ==============================================================================
 # Model Weights & Checkpoints (Heavy Artifacts)
 # ==============================================================================
@@ -97,7 +98,9 @@ scratch/
 *.bak
 *.jks
 keystore.properties
-web/*
+web/node_modules/
+web/.next/
+web/out/
 android_app/build/
 android_app/app/build/
 android_app/.gradle/

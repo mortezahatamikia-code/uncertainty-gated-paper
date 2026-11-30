@@ -62,8 +62,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="/biodino_edge_paper.pdf" target="_blank" className="hover:text-zinc-950 text-zinc-600 transition-colors">
-                  Download Full Manuscript (PDF)
+                <a href="mailto:reyhane.code@gmail.com?subject=BioDINO-Edge%20Manuscript%20Request" className="hover:text-zinc-950 text-zinc-600 transition-colors">
+                  Request Working Manuscript (Draft)
                 </a>
               </li>
               <li>

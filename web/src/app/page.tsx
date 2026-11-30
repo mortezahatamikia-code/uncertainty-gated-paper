@@ -131,7 +131,7 @@ export default function HomePage() {
               </div>
 
               <p className="text-zinc-700 text-base leading-relaxed max-w-2xl">
-                Undergraduate researcher working at the intersection of <strong className="text-zinc-950 font-semibold">Vision Foundation Models (DINOv2, BioCLIP)</strong>, <strong className="text-zinc-950 font-semibold">Resource-Constrained Edge AI</strong>, and <strong className="text-zinc-950 font-semibold">Full-Stack Web Systems</strong>. Lead author of the BioDINO-Edge research framework, university Teaching Assistant, and recipient of the official university Presidential Letter of Commendation.
+                Undergraduate researcher working at the intersection of <strong className="text-zinc-950 font-semibold">Vision Foundation Models</strong>, <strong className="text-zinc-950 font-semibold">Resource-Constrained Edge AI</strong>, and <strong className="text-zinc-950 font-semibold">Full-Stack Web Systems</strong>. Lead author of the BioDINO-Edge research framework, university Teaching Assistant, and recipient of the official university Presidential Letter of Commendation.
               </p>
 
               {/* Action Buttons — Categorized 3x2 Grid */}
@@ -148,12 +148,12 @@ export default function HomePage() {
                   </a>
 
                   <a
-                    href="/biodino_edge_paper.pdf"
-                    target="_blank"
+                    href="mailto:reyhane.code@gmail.com?subject=BioDINO-Edge%20Manuscript%20Request&body=Dear%20Reyhane,%0A%0AI%20am%20interested%20in%20reviewing%20the%20working%20manuscript%20draft%20of%20BioDINO-Edge...%0A%0ABest%20regards,"
                     className="flex items-center justify-center space-x-2 px-3 py-2.5 rounded bg-white text-zinc-900 font-medium text-xs hover:bg-zinc-100 border border-zinc-300 hover:border-zinc-950 transition-colors text-center"
+                    title="Request full working draft via email"
                   >
-                    <IconPaper className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
-                    <span className="truncate">Lead Paper (PDF)</span>
+                    <IconMail className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
+                    <span className="truncate">Request Draft</span>
                   </a>
 
                   <Link
@@ -209,27 +209,27 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* 4 Core Pillars at a Glance — Minimalist Metric Matrix */}
+              {/* 4 Core Pillars at a Glance — Scholastic & Research Standing */}
               <div className="grid grid-cols-2 sm:grid-cols-4 border border-zinc-200 divide-x divide-y sm:divide-y-0 divide-zinc-200 bg-white max-w-2xl shadow-xs mt-4">
                 <div className="p-3.5">
                   <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Cumulative GPA</div>
                   <div className="text-xl font-bold text-zinc-950 font-mono mt-0.5">19.16 <span className="text-xs font-normal text-zinc-500">/ 20</span></div>
-                  <div className="text-[11px] text-zinc-600 mt-0.5">Rank 1 • Dean&apos;s List</div>
+                  <div className="text-[11px] text-zinc-600 mt-0.5">Rank 1 • Top 5% Distinction</div>
                 </div>
                 <div className="p-3.5">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Peak Accuracy</div>
-                  <div className="text-xl font-bold text-zinc-950 font-mono mt-0.5">98.72%</div>
-                  <div className="text-[11px] text-zinc-600 mt-0.5">BioDINO-Edge (PV-11)</div>
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">University Honor</div>
+                  <div className="text-xl font-bold text-zinc-950 font-mono mt-0.5">Presidential</div>
+                  <div className="text-[11px] text-zinc-600 mt-0.5">Commendation Letter</div>
                 </div>
                 <div className="p-3.5">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#E30613]">In-The-Wild Gain</div>
-                  <div className="text-xl font-bold text-[#E30613] font-mono mt-0.5">+13.00%</div>
-                  <div className="text-[11px] text-zinc-600 mt-0.5">Over 2026 SOTA (PlantDoc)</div>
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#0F5073]">Lead Research</div>
+                  <div className="text-xl font-bold text-[#0F5073] font-mono mt-0.5">First Author</div>
+                  <div className="text-[11px] text-zinc-600 mt-0.5">Vision Models &amp; Edge AI</div>
                 </div>
                 <div className="p-3.5">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Edge CPU Latency</div>
-                  <div className="text-xl font-bold text-zinc-950 font-mono mt-0.5">&lt; 22 ms</div>
-                  <div className="text-[11px] text-zinc-600 mt-0.5">22 MB INT8 Model</div>
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Academic Service</div>
+                  <div className="text-xl font-bold text-zinc-950 font-mono mt-0.5">Teaching Asst.</div>
+                  <div className="text-[11px] text-zinc-600 mt-0.5">Graphics &amp; Game Dev</div>
                 </div>
               </div>
             </div>
@@ -306,7 +306,7 @@ export default function HomePage() {
                 BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis
               </h3>
               <p className="text-sm text-zinc-800 font-medium">
-                <strong className="text-zinc-950 underline decoration-zinc-400">Reyhane Javidi Alsaadi</strong> (Corresponding Author) and Mohammad Reza Samadzadeh
+                <strong className="text-zinc-950 underline decoration-zinc-400">Reyhane Javidi Alsaadi</strong> (Lead / First &amp; Corresponding Author) and Mohammad Reza Samadzadeh
               </p>
               <p className="text-xs text-zinc-500 font-mono">
                 Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran
@@ -688,7 +688,7 @@ export default function HomePage() {
                   Supervised by Prof. Toktam Zoghi • Department of Computer Engineering
                 </p>
                 <p className="text-xs text-zinc-600 leading-relaxed">
-                  Conducted weekly problem-solving labs and code reviews for 40+ engineering students on state machines, interactive graphics rendering, and physics simulations, supported by an official verification letter stamped by the Office of Academic Affairs.
+                  Designed practical course assignments, graded student code submissions with technical feedback, held weekly Q&amp;A and debugging office hours for 40+ students, and defined and evaluated final course capstone projects under Prof. Toktam Zoghi.
                 </p>
               </div>
 
@@ -876,8 +876,8 @@ export default function HomePage() {
               <ul className="space-y-1.5 text-xs text-zinc-600">
                 <li>• <strong className="text-zinc-900">PyTorch</strong>, TorchVision, Timm, OpenCLIP</li>
                 <li>• <strong className="text-zinc-900">Vision Transformers (ViT)</strong>, DINOv2, BioCLIP</li>
-                <li>• <strong className="text-zinc-900">Few-Shot Learning</strong> &amp; Regularized Fisher-LDA</li>
-                <li>• Analytical Covariance Shrinkage (<strong className="text-zinc-900">Ledoit-Wolf</strong>)</li>
+                <li>• <strong className="text-zinc-900">Few-Shot Learning</strong> &amp; Linear Discriminant Analysis</li>
+                <li>• Model Uncertainty Calibration &amp; Conformal Guarantees</li>
                 <li>• Self-Attention Rollout &amp; Model Calibration</li>
                 <li>• Scikit-Learn, <strong className="text-zinc-900">NumPy</strong>, SciPy</li>
               </ul>
@@ -905,7 +905,7 @@ export default function HomePage() {
                 <li>• <strong className="text-zinc-900">Tailwind CSS</strong>, Responsive UI/UX &amp; CI/CD</li>
                 <li>• <strong className="text-zinc-900">Node.js</strong>, NestJS &amp; RESTful APIs</li>
                 <li>• <strong className="text-zinc-900">PostgreSQL</strong> (Relational Modeling) &amp; Redis</li>
-                <li>• <strong className="text-zinc-900">LaTeX</strong> (IEEEtran, Scientific Typesetting) &amp; Git</li>
+                <li>• <strong className="text-zinc-900">LaTeX</strong> &amp; Git</li>
               </ul>
             </div>
           </div>
@@ -965,7 +965,7 @@ export default function HomePage() {
             <div className="p-4 space-y-1">
               <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">Languages &amp; Testing</span>
               <p className="text-zinc-600 leading-relaxed text-[11px]">
-                <strong>English:</strong> Professional Academic Proficiency (TOEFL iBT in preparation).<br />
+                <strong>English:</strong> Professional Academic Proficiency (IELTS Academic in preparation).<br />
                 <strong>Persian (Farsi):</strong> Native Proficiency.
               </p>
             </div>
@@ -1035,11 +1035,6 @@ export default function HomePage() {
                   >
                     Original Persian Document
                   </button>
-                </div>
-                <div className="text-[11px] font-mono text-zinc-600 hidden sm:block">
-                  {transcriptTab === "en"
-                    ? "Evaluative Record (Canada / NZ / US Standards)"
-                    : "Authentic Official University Record"}
                 </div>
               </div>
             )}

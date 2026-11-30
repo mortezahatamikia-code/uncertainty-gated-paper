@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://reyhane-code.github.io"),
   title: "Reyhane Javidi Alsaadi | AI Researcher & BioDINO-Edge Lead Author",
   description:
-    "Computer Engineering Scholar (Top 5%, 19.16/20 GPA) & Lead Author of BioDINO-Edge (98.72% accuracy). Prospective M.Sc./Ph.D. AI Researcher.",
+    "Computer Engineering Scholar (Top 5%, 19.16/20 GPA) & Lead Author in Vision Foundation Models & Edge AI. Prospective M.Sc./Ph.D. Researcher.",
   alternates: {
     canonical: "https://reyhane-code.github.io/",
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Reyhane Javidi Alsaadi | AI Researcher & BioDINO-Edge Lead Author",
     description:
-      "Top 5% Scholar (19.16/20 GPA) & Lead Author of BioDINO-Edge (98.72% accuracy). Seeking graduate research assistantships in Edge AI & Vision Models.",
+      "Top 5% Scholar (19.16/20 GPA) & Lead Author in Vision Foundation Models & Edge AI. Seeking graduate research assistantships in Edge AI & Vision Models.",
     url: "https://reyhane-code.github.io/",
     type: "website",
     siteName: "Reyhane Javidi Alsaadi - Academic Research Portfolio",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Reyhane Javidi Alsaadi | AI Researcher & BioDINO-Edge Lead Author",
     description:
-      "Top 5% Scholar (19.16/20 GPA) & Lead Author of BioDINO-Edge (98.72% accuracy). Seeking graduate research assistantships in Edge AI & Vision Models.",
+      "Top 5% Scholar (19.16/20 GPA) & Lead Author in Vision Foundation Models & Edge AI. Seeking graduate research assistantships in Edge AI & Vision Models.",
     images: ["https://reyhane-code.github.io/reyhane-javidi.webp"],
   },
   icons: {
