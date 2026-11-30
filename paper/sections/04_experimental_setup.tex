@@ -16,7 +16,7 @@ For few-shot calibration, five support images per class ($K=5$) are drawn at ran
 \subsubsection{PlantDoc In-The-Wild Field Benchmark}
 To evaluate diagnostic robustness under challenging field conditions (such as sunlight glare, canopy shadows, soil clutter, and overlapping foliage), we use the in-the-wild PlantDoc benchmark~\cite{singh2020plantdoc}, spanning 27 shared pathology classes across 2{,}668 training images and 252 field test images (\ref{app:plantdoc_official} verifies consistency against the official release). Support and query splits are strictly disjoint ($\mathcal{S} \cap \mathcal{Q} = \emptyset$). We test under two evaluation settings:
 \begin{itemize}
-    \item \textbf{5-way 5-shot episodic:} Under the standard episodic $N$-way $K$-shot protocol~\cite{snell2017prototypical}, we run 50 independent Monte Carlo episodes. In each episode $e$, 5 classes are drawn without replacement ($\mathcal{C}_e \subset \{1, \dots, 27\}$), and the support set $\mathcal{S}_e$ contains 5 labeled leaves per class (25 total) from the training split. The query set $\mathcal{Q}_e$ contains all test images from those 5 classes (averaging 46.7 query leaves per episode).
+    \item \textbf{5-way 5-shot episodic:} Under the standard episodic $N$-way $K$-shot protocol, we run 50 independent Monte Carlo episodes. In each episode $e$, 5 classes are drawn without replacement ($\mathcal{C}_e \subset \{1, \dots, 27\}$), and the support set $\mathcal{S}_e$ contains 5 labeled leaves per class (25 total) from the training split. The query set $\mathcal{Q}_e$ contains all test images from those 5 classes (averaging 46.7 query leaves per episode).
     \item \textbf{27-way all-class evaluation:} All 27 classes are evaluated simultaneously (where random-guess accuracy is $1/27 \approx 3.70\%$). The model receives 5 support leaves per class (135 total), expanded by 8-view augmentation to $N = 1{,}080$ feature vectors, and scores all 252 field queries in closed form.
 \end{itemize}
 
@@ -34,7 +34,7 @@ Experiments on PlantVillage are evaluated over 30 independent Monte Carlo episod
         \text{Brier} &= \frac{1}{N}\sum_{i=1}^N \sum_{c=1}^C \big(p_{ic} - \mathbb{I}(y_i = c)\big)^2.
     \end{aligned}
     \end{equation}
-    \item \textbf{Selective Classification Ranking (AURC):} Distinct from probabilistic calibration (ECE, MCE, and Brier Score), the Area Under the Risk--Coverage Curve evaluates the quality of sample ranking for selective routing and early exit. It integrates selective risk (error rate among accepted queries) across coverage levels ($0$ to $100\%$); lower values denote superior diagnostic ordering and safer selective triage.
+    \item \textbf{Selective Classification Ranking:} Distinct from probabilistic calibration (ECE, MCE, and Brier Score), the Area Under the Risk--Coverage Curve (AURC) evaluates the quality of sample ranking for selective routing and early exit. It integrates selective risk (error rate among accepted queries) across coverage levels ($0$ to $100\%$); lower values denote superior diagnostic ordering and safer selective triage.
 \end{itemize}
 
 To ensure unbiased cross-domain evaluation, shared parameters ($\gamma = 20.0$, $w_{\text{lda}} = 0.75$, and $\tau_{\text{conf}} = 0.35$) were calibrated strictly on independent PlantVillage validation episodes and applied to PlantDoc without re-tuning. The transductive buffer is scaled to the smaller test volume of PlantDoc (252 total queries across 27 classes, averaging $<10$ leaves per class): the buffer uses relative top-$k$ confidence ranking ($k=2$ anchors per class) rather than an absolute score cutoff, preventing buffer starvation while maintaining high pseudo-label purity and support dominance. We report both static inductive and transductive results across all benchmarks to separate baseline feature discrimination from dynamic adaptation gains.
@@ -54,7 +54,7 @@ On-device profiling is conducted on a physical Samsung Galaxy S24~FE smartphone 
 \midrule
 Physical Device & Samsung SM-S721B (Galaxy S24 FE) \\
 System-on-Chip (SoC) & Samsung s5e9945 (Exynos 2400e) \\
-Operating System & Android 17 (API Level 37) \\
+Operating System & Android 17 (Application Programming Interface (API) Level 37) \\
 CPU Architecture / Cores & arm64-v8a / 10 Cores \\
 Available System RAM & 7,224.3~MB ($\approx$7.2~GB) \\
 Inference Engine & ONNX Runtime 1.18.0 (CPUExecutionProvider) \\

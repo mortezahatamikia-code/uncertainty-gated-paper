@@ -46,7 +46,7 @@ BioDINO-Edge (transductive, ours) & \textbf{93.42$\pm$6.83} & \textbf{98.77$\pm$
 
 To isolate the impact of our adaptation framework from feature dimensionality and transductive access, Table~\ref{tab:fair_baselines} compares all baselines on identical 896-D features and identical episodes. Following linear-probe evaluations on frozen embeddings~\cite{tian2020rethinking}, we include regularized multinomial logistic regression; we add a closed-form ridge-regression probe in the spirit of differentiable closed-form few-shot solvers~\cite{bertinetto2019r2d2}. Across all inductive comparators on the 896-D features, BioDINO-Edge consistently outperforms Ridge regression, logistic regression, Tip-Adapter, and Prototypical Networks.
 
-Because BioDINO-Edge incorporates transductive recalibration, we also evaluate standard transductive baselines under full-batch query access. In this offline setting with the entire test set visible simultaneously, our re-implementation of LaplacianShot~\cite{ziko2020laplacian} reaches 98.49\% on 11-class PlantVillage (1.08\,percentage points (pp) above BioDINO-Edge), whereas our re-implementations of TIM~\cite{boudiaf2020transductive} and prototype rectification~\cite{liu2020bdcspn} achieve lower accuracy. We also tested whether our regularized Fisher projection could serve as a preprocessing front-end for LaplacianShot. Running Laplacian propagation in the Fisher-projected subspace drops accuracy by 5.7\,pp (from 98.49\% down to 92.84\%). This drop occurs because Fisher-LDA projects the 896 dimensions onto $C-1$ discriminant axes to maximize global class separation, which removes the fine-grained local neighborhood manifold that graph Laplacian smoothing relies on.
+Because BioDINO-Edge incorporates transductive recalibration, we also evaluate standard transductive baselines under full-batch query access. In this offline setting with the entire test set visible simultaneously, our re-implementation of LaplacianShot reaches 98.49\% on 11-class PlantVillage (1.08\,pp above BioDINO-Edge), whereas our re-implementations of TIM and prototype rectification achieve lower accuracy. We also tested whether our regularized Fisher projection could serve as a preprocessing front-end for LaplacianShot. Running Laplacian propagation in the Fisher-projected subspace drops accuracy by 5.7\,pp (from 98.49\% down to 92.84\%). This drop occurs because Fisher-LDA projects the 896 dimensions onto $C-1$ discriminant axes to maximize global class separation, which removes the fine-grained local neighborhood manifold that graph Laplacian smoothing relies on.
 
 \begin{table*}[htbp]
 \caption{Comparison with inductive and transductive few-shot baselines on identical 896-D single-view features and episodes (PlantVillage).}
@@ -110,7 +110,7 @@ Whole query set (lab protocol) & \textbf{96.38} & 96.12 & $-0.25$ \\
 \end{minipage}
 \end{table}
 
-Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field imagery via the PlantDoc benchmark~\cite{singh2020plantdoc}. In 5-way 5-shot episodic testing over 50 Monte Carlo episodes, BioDINO-Edge reaches 84.94\% accuracy. In the simultaneous 27-class stress test over 252 field test leaves, it achieves 52.38\% accuracy and 52.52\% macro F1.
+Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field imagery via the PlantDoc benchmark. In 5-way 5-shot episodic testing over 50 Monte Carlo episodes, BioDINO-Edge reaches 84.94\% accuracy. In the simultaneous 27-class stress test over 252 field test leaves, it achieves 52.38\% accuracy and 52.52\% macro F1.
 
 \begin{table}[htbp]
 \caption{In-the-wild field evaluation of BioDINO-Edge on PlantDoc.}
@@ -262,67 +262,69 @@ DINOv2 alone & 384 & 90.60$\pm$2.02 & 95.54$\pm$1.03 \\
 \end{tabular*}
 \end{table}
 
-\textbf{Component evaluation under unconstrained field conditions.} While Table~\ref{tab:ablation} evaluates components on clean laboratory leaves, Table~\ref{tab:plantdoc_ablation} tests the identical component ladder on unconstrained field imagery across 27 crop classes in PlantDoc on the canonical single draw (\texttt{seed=42}), and Table~\ref{tab:plantdoc_27way_30seed} extends this 27-way stress test across 30 independent support selections (\texttt{seed = 42 + 17e}).
+% --- COMMENTED OUT (Issue 1 / Tables 11 & 12) ---
+% \textbf{Component evaluation under unconstrained field conditions.} While Table~\ref{tab:ablation} evaluates components on clean laboratory leaves, Table~\ref{tab:plantdoc_ablation} tests the identical component ladder on unconstrained field imagery across 27 crop classes in PlantDoc on the canonical single draw (\texttt{seed=42}), and Table~\ref{tab:plantdoc_27way_30seed} extends this 27-way stress test across 30 independent support selections (\texttt{seed = 42 + 17e}).
+%
+% On the canonical single draw (Table~\ref{tab:plantdoc_ablation}), the static multi-backbone blend achieves 54.37\% accuracy (137/252 correct), whereas transductive Fisher-LDA achieves 52.38\% (132/252, a five-leaf margin) and inductive Fisher-LDA achieves 48.81\% (123/252). Because selecting 135 support leaves across 27 disparate species introduces substantial sampling variance, Table~\ref{tab:plantdoc_27way_30seed} evaluates stability across 30 independent 5-shot support selections over the identical 252 test queries. Across all 30 seeds, inductive Fisher-LDA alone trails Static Blend ($56.22\% \pm 3.21\%$ vs.\ $57.45\% \pm 3.12\%$, paired $\Delta = -1.23$\,pp, $p = 0.0094$, 8 wins / 19 losses / 3 ties) because fitting a pooled within-class covariance across 27 diverse species on scarce support introduces scatter noise. Soft-anchored transductive recalibration recovers $+2.18$\,pp over inductive Fisher-LDA ($p = 1.89 \times 10^{-9}$, 26 wins / 2 losses / 2 ties), reaching $58.40\% \pm 3.47\%$ top-1 accuracy (95\% CI $[57.16\%, 59.64\%]$). Compared against Static Blend across the 30 seeds, transductive BioDINO-Edge yields $+0.95$\,pp in top-1 accuracy (95\% CI $[-0.10, +2.01]$\,pp, $p = 0.075$, 16 wins / 11 losses / 3 ties), while achieving statistically significant gains in macro F1 ($58.50\%$ vs.\ $56.43\%$, $\Delta = +2.07$\,pp, $p = 8.78 \times 10^{-4}$, 21/9 wins) and clinical safety (FNR $2.72\%$ vs.\ $3.44\%$, $\Delta = -0.72$\,pp, $p = 0.0015$). Notably, Static Blend retains lower raw calibration error (ECE $9.58\%$ vs.\ $23.30\%$) because Fisher-LDA shrinkage produces sharper logits prior to temperature scaling.
+%
+% \begin{table}[htbp]
+% \caption{PlantDoc component ladder (27-way, 5-shot, canonical \texttt{seed=42} single run over 252 field queries; 8-view support expansion).}
+% \label{tab:plantdoc_ablation}
+% \centering
+%
+% \footnotesize
+% \setlength{\tabcolsep}{3pt}
+% \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc}
+% \toprule
+% \textbf{Configuration / Component} & \textbf{Acc. (\%) ($\uparrow$)} & \textbf{Macro F1 (\%) ($\uparrow$)} \\
+% \midrule
+% (1) Text prototypes only & 34.92 & 29.34 \\
+% (2) Fast-path DINOv2 Small alone & 38.89 & 35.32 \\
+% (3) Deep-path BioCLIP ViT-B alone & 48.81 & 50.11 \\
+% (4) Static logit blend ($0.65$ bio $+$ $0.35$ dino) & \textbf{54.37} & \textbf{54.88} \\
+% (5) $+$ Regularized Fisher alignment (inductive) & 48.81 & 47.51 \\
+% (6) $+$ Transductive recalibration & \underline{52.38} & \underline{52.52} \\
+% \bottomrule
+% \end{tabular*}
+%
+% \vspace{3pt}
+% \begin{minipage}{\columnwidth}
+% \footnotesize
+% \textit{Notes.} Evaluated on 27 field classes (135 support leaves, 252 test queries; 8-view support expansion). Bold denotes top performance; underline denotes second-best.
+% \end{minipage}
+% \end{table}
+%
+% \begin{table*}[htbp]
+% \caption{PlantDoc 27-way 5-shot multi-seed stress test across 30 independent support selections (mean $\pm$ std over 252 field queries; 8-view support expansion).}
+% \label{tab:plantdoc_27way_30seed}
+% \centering
+% \footnotesize
+% \setlength{\tabcolsep}{3.5pt}
+% \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{5}{>{\centering\arraybackslash}p{2.15cm}}@{}}
+% \toprule
+% \textbf{Method} & \textbf{Acc. (\%) ($\uparrow$)} & \textbf{Macro F1 (\%) ($\uparrow$)} & \textbf{FNR (\%) ($\downarrow$)} & \textbf{Cross-Sp. (\%) ($\downarrow$)} & \textbf{ECE (\%) ($\downarrow$)} \\
+% \midrule
+% Text prototypes only & 34.92$\pm$0.00 & 29.29$\pm$0.00 & 9.88$\pm$0.00 & 38.49$\pm$0.00 & 13.99$\pm$0.00 \\
+% DINOv2 Small alone & 46.10$\pm$3.34 & 44.92$\pm$3.86 & 5.91$\pm$2.03 & 21.63$\pm$2.62 & \textbf{8.48$\pm$2.36} \\
+% BioCLIP ViT-B alone & 57.34$\pm$3.01 & 56.45$\pm$3.07 & 5.04$\pm$1.53 & 18.03$\pm$2.27 & 10.90$\pm$2.65 \\
+% Static logit blend ($0.65$ bio $+$ $0.35$ dino) & \underline{57.45$\pm$3.12} & 56.43$\pm$3.49 & 3.44$\pm$1.41 & 16.03$\pm$2.01 & \underline{9.58$\pm$2.28} \\
+% BioDINO-Edge (inductive) & 56.22$\pm$3.21 & 56.07$\pm$3.55 & 3.31$\pm$1.36 & 16.88$\pm$2.33 & 25.10$\pm$3.05 \\
+% BioDINO-Edge (transductive, $w_{\text{sup}}=1$) & \textbf{58.40$\pm$3.47} & \textbf{58.50$\pm$3.68} & \textbf{2.72$\pm$1.30} & \textbf{15.03$\pm$2.25} & 23.30$\pm$3.25 \\
+% Cascaded Edge ($\tau=0.35$, $w_{\text{sup}}=1$) & \underline{57.46$\pm$3.27} & \underline{57.49$\pm$3.51} & \underline{3.00$\pm$1.34} & \underline{15.42$\pm$2.29} & 22.24$\pm$3.08 \\
+% \bottomrule
+% \end{tabularx}
+%
+% \vspace{3pt}
+% \begin{minipage}{\textwidth}
+% \footnotesize
+% \textit{Notes.} Each episode draws 135 fresh training leaves ($27 \times 5$) via \texttt{random.Random(42+17e)} and evaluates all 252 test queries. Bold denotes best per column; underline denotes second-best.
+% \end{minipage}
+% \end{table*}
+%
+% \textbf{Fair equal-coverage comparison and crop-guided host conditioning.} Unlike Static Blend, which evaluates both encoders monolithically on every frame with no uncertainty gate or abstention mechanism, BioDINO-Edge provides selective early exit. At equal coverage matched to the $\tau=0.35$ Shannon gate on PlantDoc 27-way (24.03\% $\pm$ 3.05\% coverage across 30 seeds), ranking queries by Shannon confidence yields 91.48\% $\pm$ 3.67\% accepted accuracy for transductive Fisher-LDA versus 90.25\% $\pm$ 4.26\% for Static Blend (while the 59.78\,ms DINOv2-only Tier-1 gate achieves 76.74\% $\pm$ 5.92\% prior to BioCLIP escalation). On PlantVillage (raw 5-shot canonical split, 10.71\% gate coverage), Static Blend achieves 99.80\% at 10.71\% coverage (vs.\ 99.20\% for Tier-1) because it runs both backbones on all accepted frames, yet drops to 94.16\% at 100\% coverage compared to 97.74\% for transductive Fisher-LDA. Furthermore, in field scouting where the agronomist knows the crop species being inspected, conditioning Fisher-LDA within the known host species (\emph{crop-guided} mode, where host identity is explicitly supplied rather than inferred by an automatic species router) raises 27-way accuracy on the deployed INT8/8-view pipeline from 50.79\% to 65.48\% (Macro F1 65.37\%, FNR 1.85\%) and reaches 69.85\% $\pm$ 2.16\% across 30 FP32 seeds; by contrast, fully automated species routing achieves 77.78\% top-1 router accuracy (89.29\% top-2, 94.05\% top-3) on INT8/8-view (82.28\% $\pm$ 2.49\% across 30 FP32 seeds), yielding 46.83\% end-to-end hard-router accuracy (56.57\% $\pm$ 3.24\% across 30 FP32 seeds) due to cascading species-routing errors.
+% --- END COMMENTED OUT (Issue 1 / Tables 11 & 12) ---
 
-On the canonical single draw (Table~\ref{tab:plantdoc_ablation}), the static multi-backbone blend achieves 54.37\% accuracy (137/252 correct), whereas transductive Fisher-LDA achieves 52.38\% (132/252, a five-leaf margin) and inductive Fisher-LDA achieves 48.81\% (123/252). Because selecting 135 support leaves across 27 disparate species introduces substantial sampling variance, Table~\ref{tab:plantdoc_27way_30seed} evaluates stability across 30 independent 5-shot support selections over the identical 252 test queries. Across all 30 seeds, inductive Fisher-LDA alone trails Static Blend ($56.22\% \pm 3.21\%$ vs.\ $57.45\% \pm 3.12\%$, paired $\Delta = -1.23$\,pp, $p = 0.0094$, 8 wins / 19 losses / 3 ties) because fitting a pooled within-class covariance across 27 diverse species on scarce support introduces scatter noise. Soft-anchored transductive recalibration recovers $+2.18$\,pp over inductive Fisher-LDA ($p = 1.89 \times 10^{-9}$, 26 wins / 2 losses / 2 ties), reaching $58.40\% \pm 3.47\%$ top-1 accuracy (95\% CI $[57.16\%, 59.64\%]$). Compared against Static Blend across the 30 seeds, transductive BioDINO-Edge yields $+0.95$\,pp in top-1 accuracy (95\% CI $[-0.10, +2.01]$\,pp, $p = 0.075$, 16 wins / 11 losses / 3 ties), while achieving statistically significant gains in macro F1 ($58.50\%$ vs.\ $56.43\%$, $\Delta = +2.07$\,pp, $p = 8.78 \times 10^{-4}$, 21/9 wins) and clinical safety (FNR $2.72\%$ vs.\ $3.44\%$, $\Delta = -0.72$\,pp, $p = 0.0015$). Notably, Static Blend retains lower raw calibration error (ECE $9.58\%$ vs.\ $23.30\%$) because Fisher-LDA shrinkage produces sharper logits prior to temperature scaling.
-
-\begin{table}[htbp]
-\caption{PlantDoc component ladder (27-way, 5-shot, canonical \texttt{seed=42} single run over 252 field queries; 8-view support expansion).}
-\label{tab:plantdoc_ablation}
-\centering
-
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc}
-\toprule
-\textbf{Configuration / Component} & \textbf{Acc. (\%) ($\uparrow$)} & \textbf{Macro F1 (\%) ($\uparrow$)} \\
-\midrule
-(1) Text prototypes only & 34.92 & 29.34 \\
-(2) Fast-path DINOv2 Small alone & 38.89 & 35.32 \\
-(3) Deep-path BioCLIP ViT-B alone & 48.81 & 50.11 \\
-(4) Static logit blend ($0.65$ bio $+$ $0.35$ dino) & \textbf{54.37} & \textbf{54.88} \\
-(5) $+$ Regularized Fisher alignment (inductive) & 48.81 & 47.51 \\
-(6) $+$ Transductive recalibration & \underline{52.38} & \underline{52.52} \\
-\bottomrule
-\end{tabular*}
-
-\vspace{3pt}
-\begin{minipage}{\columnwidth}
-\footnotesize
-\textit{Notes.} Evaluated on 27 field classes (135 support leaves, 252 test queries; 8-view support expansion). Bold denotes top performance; underline denotes second-best.
-\end{minipage}
-\end{table}
-
-\begin{table*}[htbp]
-\caption{PlantDoc 27-way 5-shot multi-seed stress test across 30 independent support selections (mean $\pm$ std over 252 field queries; 8-view support expansion).}
-\label{tab:plantdoc_27way_30seed}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{5}{>{\centering\arraybackslash}p{2.15cm}}@{}}
-\toprule
-\textbf{Method} & \textbf{Acc. (\%) ($\uparrow$)} & \textbf{Macro F1 (\%) ($\uparrow$)} & \textbf{FNR (\%) ($\downarrow$)} & \textbf{Cross-Sp. (\%) ($\downarrow$)} & \textbf{ECE (\%) ($\downarrow$)} \\
-\midrule
-Text prototypes only & 34.92$\pm$0.00 & 29.29$\pm$0.00 & 9.88$\pm$0.00 & 38.49$\pm$0.00 & 13.99$\pm$0.00 \\
-DINOv2 Small alone & 46.10$\pm$3.34 & 44.92$\pm$3.86 & 5.91$\pm$2.03 & 21.63$\pm$2.62 & \textbf{8.48$\pm$2.36} \\
-BioCLIP ViT-B alone & 57.34$\pm$3.01 & 56.45$\pm$3.07 & 5.04$\pm$1.53 & 18.03$\pm$2.27 & 10.90$\pm$2.65 \\
-Static logit blend ($0.65$ bio $+$ $0.35$ dino) & \underline{57.45$\pm$3.12} & 56.43$\pm$3.49 & 3.44$\pm$1.41 & 16.03$\pm$2.01 & \underline{9.58$\pm$2.28} \\
-BioDINO-Edge (inductive) & 56.22$\pm$3.21 & 56.07$\pm$3.55 & 3.31$\pm$1.36 & 16.88$\pm$2.33 & 25.10$\pm$3.05 \\
-BioDINO-Edge (transductive, $w_{\text{sup}}=1$) & \textbf{58.40$\pm$3.47} & \textbf{58.50$\pm$3.68} & \textbf{2.72$\pm$1.30} & \textbf{15.03$\pm$2.25} & 23.30$\pm$3.25 \\
-Cascaded Edge ($\tau=0.35$, $w_{\text{sup}}=1$) & \underline{57.46$\pm$3.27} & \underline{57.49$\pm$3.51} & \underline{3.00$\pm$1.34} & \underline{15.42$\pm$2.29} & 22.24$\pm$3.08 \\
-\bottomrule
-\end{tabularx}
-
-\vspace{3pt}
-\begin{minipage}{\textwidth}
-\footnotesize
-\textit{Notes.} Each episode draws 135 fresh training leaves ($27 \times 5$) via \texttt{random.Random(42+17e)} and evaluates all 252 test queries. Bold denotes best per column; underline denotes second-best.
-\end{minipage}
-\end{table*}
-
-\textbf{Fair equal-coverage comparison and crop-guided host conditioning.} Unlike Static Blend, which evaluates both encoders monolithically on every frame with no uncertainty gate or abstention mechanism, BioDINO-Edge provides selective early exit. At equal coverage matched to the $\tau=0.35$ Shannon gate on PlantDoc 27-way (24.03\% $\pm$ 3.05\% coverage across 30 seeds), ranking queries by Shannon confidence yields 91.48\% $\pm$ 3.67\% accepted accuracy for transductive Fisher-LDA versus 90.25\% $\pm$ 4.26\% for Static Blend (while the 59.78\,ms DINOv2-only Tier-1 gate achieves 76.74\% $\pm$ 5.92\% prior to BioCLIP escalation). On PlantVillage (raw 5-shot canonical split, 10.71\% gate coverage), Static Blend achieves 99.80\% at 10.71\% coverage (vs.\ 99.20\% for Tier-1) because it runs both backbones on all accepted frames, yet drops to 94.16\% at 100\% coverage compared to 97.74\% for transductive Fisher-LDA. Furthermore, in field scouting where the agronomist knows the crop species being inspected, conditioning Fisher-LDA within the known host species (\emph{crop-guided} mode, where host identity is explicitly supplied rather than inferred by an automatic species router) raises 27-way accuracy on the deployed INT8/8-view pipeline from 50.79\% to 65.48\% (Macro F1 65.37\%, FNR 1.85\%) and reaches 69.85\% $\pm$ 2.16\% across 30 FP32 seeds; by contrast, fully automated species routing achieves 77.78\% top-1 router accuracy (89.29\% top-2, 94.05\% top-3) on INT8/8-view (82.28\% $\pm$ 2.49\% across 30 FP32 seeds), yielding 46.83\% end-to-end hard-router accuracy (56.57\% $\pm$ 3.24\% across 30 FP32 seeds) due to cascading species-routing errors.
-
-\textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-point (FP32) against INT8-quantized ONNX binaries on identical splits. Quantizing the foundation backbones delivers an approximate $4\times$ reduction in model storage footprint (from $\approx$430\,MB down to 107.3\,MB total on-device storage) while reducing runtime memory bandwidth. While individual intermediate feature stages exhibit minor sensitivity to integer rounding (up to 1.99\,pp on PlantDoc), the closed-form regularized projection and transductive recalibration effectively buffer this precision loss. End-to-end transductive accuracy degrades by only 0.24\,pp on PlantVillage (98.32\% to 98.08\%) and 0.40\,pp on PlantDoc (51.19\% to 50.79\%); because this quantization audit executes in a standalone ONNX runtime harness on an independent support sample, its absolute baseline numbers differ slightly from the headline evaluations in Tables~\ref{tab:plantdoc_context} and~\ref{tab:plantdoc_ablation}, while isolating the relative FP32 vs.\ INT8 delta. These results confirm that BioDINO-Edge preserves diagnostic precision under 8-bit quantization.
+\textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-point (FP32) against INT8-quantized ONNX binaries on identical splits. Quantizing the foundation backbones delivers an approximate $4\times$ reduction in model storage footprint (from $\approx$430\,MB down to 107.3\,MB total on-device storage) while reducing runtime memory bandwidth. While individual intermediate feature stages exhibit minor sensitivity to integer rounding (up to 1.99\,pp on PlantDoc), the closed-form regularized projection and transductive recalibration effectively buffer this precision loss. End-to-end transductive accuracy degrades by only 0.24\,pp on PlantVillage (98.32\% to 98.08\%) and 0.40\,pp on PlantDoc (51.19\% to 50.79\%); because this quantization audit executes in a standalone ONNX runtime harness on an independent support sample, its absolute baseline numbers differ slightly from the headline evaluations in Table~\ref{tab:plantdoc_context}, while isolating the relative FP32 vs.\ INT8 delta. These results confirm that BioDINO-Edge preserves diagnostic precision under 8-bit quantization.
 
 \begin{table}[htbp]
 \caption{Full-pipeline diagnostic accuracy under FP32 versus INT8 ONNX execution.}
@@ -360,7 +362,7 @@ PlantDoc (27) & Tier-1 DINOv2 & 40.87 & 40.08 & $-0.79$ \\
 \subsection{Computational Cost and Real-Time Edge Feasibility}
 \label{sec:edge_hardware}
 
-To demonstrate practical utility for field agronomists and autonomous scouting platforms, we evaluate the standalone BioDINO-Edge Android application on the commodity handset detailed in Table~\ref{tab:device_spec}. Execution runs entirely on-device using CPU threads via INT8 ONNX Runtime, ensuring dependable offline diagnostics in remote agricultural environments without cloud access or dedicated AI accelerators.
+To demonstrate practical utility for field agronomists and autonomous scouting platforms, we evaluate the standalone BioDINO-Edge Android application on the commodity handset detailed in Table~\ref{tab:device_spec}. Execution runs entirely on-device using CPU threads via INT8 ONNX Runtime, ensuring dependable offline diagnostics in remote agricultural environments without cloud access or dedicated artificial intelligence (AI) accelerators.
 
 \textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 59.78\,ms, while an escalated Tier-2 query takes 164.52\,ms. On the 11-class physical handset test set (one representative query leaf per class), cascaded pipeline latency averages 145.37\,ms with an 18.00\% fast-exit acceptance ratio (Table~\ref{tab:hardware_footprint}). Across the full 30-episode stream (9,330 queries), with 14.02\% of queries exiting via Tier-1 and 85.98\% escalating to Tier-2, the weighted streaming latency averages 149.84\,ms ($\approx$6.7\,FPS; Table~\ref{tab:tier_routing}), meeting the mean-stream budget ($\overline{L}_{\text{inf}} \le 170$\,ms); as detailed below, the sustained 100\%-duty-cycle thermal envelope on passively cooled hardware is 4.26\,FPS. Because 85.98\% of the queries receive full Tier-2 analysis to preserve the 97.41\% diagnostic accuracy, the 95th-percentile tail latency reflects the upper tail of the Tier-2 execution distribution ($p_{95} = 196.36$\,ms). At row speeds of 1--2\,m/s, this 26.36\,ms excursion beyond $L_{\max}$ corresponds to an incremental travel distance of only 2.6--5.3\,cm along the crop row, which remains well within contiguous canopy viewing footprints.
 
@@ -459,7 +461,7 @@ This section evaluates the operational robustness and sensitivity of BioDINO-Edg
 
 \textbf{Selective sample-ranking and AURC.} We evaluate selective routing confidence using AURC, which measures how well uncertainty scores rank queries for early exit versus escalation. On the 11-class PlantVillage benchmark, the dual-metric Shannon gate score $\mathcal{C}(\mathbf{x})$ achieves an AURC of 3.33\% (Fig.~\ref{fig:risk_coverage}), lower than raw Tier-1 maximum softmax probability (3.95\%) and approaching Tier-2 refined consensus (1.82\%). At the deployed threshold $\tau = 0.35$, the gate routes 14.0\% of queries (mean over 30 episodes; 10.0\% canonical) through the Tier-1 fast path with 0.21\% selective risk and 0.25\% FNR, safely escalating the remaining 86.0\% ambiguous queries to Tier-2. On the challenging PlantDoc benchmark, the cascaded gate attains 7.37\% $\pm$ 7.35\% AURC.
 
-\textbf{Probabilistic calibration (ECE, MCE, and Brier Score).} Distinct from AURC, which evaluates selective query ranking, ECE, MCE, and multiclass Brier Score evaluate probabilistic calibration---how closely predicted posterior probabilities align with empirical outcome frequencies. As reported in Table~\ref{tab:calibration_metrics}, raw Tier-1 cosine probabilities on PlantVillage underestimate empirical accuracy across all populated bins, yielding an ECE of 32.07\%, an MCE of 38.07\%, and a Brier Score of 0.344 (held-out ECE 31.76\%). Applying standard post-hoc temperature scaling ($T \approx 0.27$, fitted by minimizing negative log-likelihood on a separate 50\% calibration split) reduces held-out ECE to 1.21\%, MCE to 16.71\%, and Brier Score to 0.194. Tier-2 multi-modal Fisher projection lowers raw calibration error to 17.44\% ECE / 0.111 Brier (inductive) and 19.43\% ECE / 0.085 Brier (refined consensus) without post-hoc scaling, while calibrated $T=0.50$ power scaling reduces Tier-2 ECE to 0.51\% and Brier Score to 0.040 (0.042 held-out). On PlantDoc 5-way 5-shot, Cascaded Edge achieves 10.13\% $\pm$ 5.66\% ECE and 0.288 Brier Score, while transductive covariance shrinkage reduces MCE from 38.32\% $\pm$ 13.43\% (Static Blend) to 25.83\% $\pm$ 17.89\% ($w=2$) and Static Blend achieves a lower raw Brier Score (0.229 vs.\ 0.257) owing to softer cosine logits.
+\textbf{Probabilistic calibration (ECE, MCE, and Brier Score).} Distinct from AURC, which evaluates selective query ranking, ECE, MCE, and multiclass Brier Score evaluate probabilistic calibration---how closely predicted posterior probabilities align with empirical outcome frequencies. As summarized in Table~\ref{tab:calibration_metrics}, raw Tier-1 cosine probabilities on PlantVillage systematically underestimate empirical accuracy (32.07\% ECE, 0.344 Brier Score). Post-hoc temperature scaling ($T \approx 0.27$, fitted on a 50\% calibration split) achieves the largest relative gain, cutting held-out Tier-1 ECE to 1.21\% and Brier Score to 0.194. Moving to Tier-2 Fisher projection lowers uncalibrated error substantially without post-hoc fitting, and $T=0.50$ scaling attains the best overall calibration on PlantVillage (0.51\% ECE and 0.040 Brier Score; 0.61\% / 0.042 held-out), albeit with high worst-bin MCE (71.88\%) in sparsely populated confidence bins. On the 50-episode PlantDoc 5-way 5-shot benchmark, Cascaded Edge ($w=1$) yields the lowest mean ECE (10.13\%), transductive shrinkage ($w=2$) delivers a 12.49\,pp MCE reduction over Static Blend (down to 25.83\%), and Static Blend maintains the lowest raw Brier Score (0.229) and AURC (5.41\%) owing to softer cosine logits.
 
 \begin{table*}[htbp]
 \caption{Predictive uncertainty, probabilistic calibration (ECE, MCE, Brier Score), and selective ranking (AURC) across model tiers and datasets.}
