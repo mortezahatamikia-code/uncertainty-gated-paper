@@ -424,9 +424,43 @@ Complete end-to-end adaptation (Extraction + Algebra) & 88,589.60 & $O(N(C_{\tex
 \label{sec:calibration}
 \label{sec:aug_sensitivity}
 
-This section evaluates the operational robustness and sensitivity of BioDINO-Edge across three core practical dimensions: (i) confidence calibration, threshold selection, and selective routing trade-offs (Figs.~\ref{fig:risk_coverage}--\ref{fig:tau_sensitivity}, Tables~\ref{tab:threshold_sweep}--\ref{tab:tier_routing}); (ii) hyperparameter stability during continuous field streaming (Table~\ref{tab:transductive_sensitivity}); and (iii) the impact of multi-view support generation on Ledoit--Wolf shrinkage and covariance conditioning (Table~\ref{tab:aug_sensitivity}).
+This section evaluates the operational robustness and sensitivity of BioDINO-Edge across three core practical dimensions: (i) confidence calibration, threshold selection, and selective routing trade-offs (Figs.~\ref{fig:risk_coverage}--\ref{fig:tau_sensitivity}, Tables~\ref{tab:calibration_metrics}--\ref{tab:tier_routing}); (ii) hyperparameter stability during continuous field streaming (Table~\ref{tab:transductive_sensitivity}); and (iii) the impact of multi-view support generation on Ledoit--Wolf shrinkage and covariance conditioning (Table~\ref{tab:aug_sensitivity}).
 
-\textbf{Confidence calibration and selective routing dynamics.} Fig.~\ref{fig:risk_coverage} evaluates confidence estimation quality using the AURC metric. The dual-metric Shannon gate score achieves an AURC of 3.33\%, outperforming raw maximum softmax probability (3.95\%) and approaching full Tier-2 refined consensus (1.75\%).
+\textbf{Selective sample-ranking and AURC.} We evaluate selective routing confidence using the Area Under the Risk--Coverage Curve (AURC), which measures how well uncertainty scores rank queries for early exit versus escalation. On the 11-class PlantVillage benchmark, the dual-metric Shannon gate score $\mathcal{C}(\mathbf{x})$ achieves an AURC of 3.33\% (Fig.~\ref{fig:risk_coverage}), lower than raw Tier-1 maximum softmax probability (3.95\%) and approaching Tier-2 refined consensus (1.75\%). At the deployed threshold $\tau = 0.35$, the gate routes 10.0\% of canonical queries (14.0\% across 30 episodes) through Tier-1 with 0.21\% selective risk and 0.25\% FNR. On PlantDoc 5-way 5-shot episodes, the cascaded gate attains 7.37\% $\pm$ 7.35\% AURC while routing 61.6\% of queries to Tier-1 fast exit.
+
+\textbf{Probabilistic calibration (ECE and MCE).} While AURC evaluates query ordering, Expected Calibration Error (ECE) and Maximum Calibration Error (MCE) assess whether predicted probabilities match empirical accuracy. As reported in Table~\ref{tab:calibration_metrics}, raw Tier-1 cosine probabilities on PlantVillage underestimate empirical accuracy across all populated bins, yielding an ECE of 32.07\% and an MCE of 38.07\% (held-out ECE 31.76\%). Fitting a single temperature parameter ($T = 0.267$) on the calibration split reduces held-out ECE to 1.21\% and MCE to 16.71\%. Tier-2 multi-modal Fisher projection lowers raw calibration error to 17.44\% (inductive) and 19.43\% (refined consensus) without post-hoc scaling, with residual error concentrated in the 0.7--0.8 confidence bin (98.0\% accuracy vs.\ 77.5\% mean confidence). On PlantDoc, Cascaded Edge achieves 10.13\% $\pm$ 5.66\% ECE, and transductive covariance shrinkage reduces MCE from 38.32\% $\pm$ 13.43\% (Static Blend) to 25.83\% $\pm$ 17.89\% ($w=2$), mitigating large confidence gaps on cluttered field imagery.
+
+\begin{table}[htbp]
+\caption{Predictive uncertainty, probabilistic calibration, and selective ranking metrics across model tiers and datasets.}
+\label{tab:calibration_metrics}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{4}{>{\centering\arraybackslash}p{2.2cm}}@{}}
+\toprule
+\textbf{Inference Tier / Configuration} & \textbf{ECE (\%) ($\downarrow$)} & \textbf{MCE (\%) ($\downarrow$)} & \textbf{AURC (\%) ($\downarrow$)} & \textbf{Risk / FNR (\%)} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{PlantVillage Benchmark (11-class, 9,330 queries)}} \\
+Tier-1 Mobile Engine (raw softmax) & 32.07 & 38.07 & 3.95 & -- \\
+Tier-1 Mobile Engine (temp.\ scaled, $T=0.267$) & 1.21$^\dagger$ & 16.71$^\dagger$ & 3.95 & -- \\
+Shannon Gate $\mathcal{C}(\mathbf{x})$ ($\tau=0.35$ operating point) & -- & -- & \textbf{3.33} & \textbf{0.21}$^\ast$ \\
+Tier-2 Inductive Fisher-LDA & 17.44 & 39.63 & 2.12 & 1.30 \\
+Tier-2 Refined Transductive Consensus & 19.43 & 41.75 & \textbf{1.75} & 0.81 \\
+Tier-2 Refined Consensus (calibrated, $T=0.50$) & \textbf{0.51} ($0.61^\dagger$) & 71.88 & \textbf{1.75} & 0.81 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{PlantDoc In-The-Wild Benchmark (5-way 5-shot, 50 episodes)}} \\
+Cascaded Edge ($w=1$, deployed) & \textbf{10.13$\pm$5.66} & 35.12$\pm$19.92 & 7.37$\pm$7.35 & 1.71$\pm$3.11 \\
+Fisher + LW Transductive ($w=1$) & 10.65$\pm$4.30 & 27.96$\pm$18.22 & 7.78$\pm$8.61 & 1.55$\pm$2.73 \\
+Fisher + LW Transductive ($w=2$) & 10.61$\pm$4.41 & \textbf{25.83$\pm$17.89} & 7.89$\pm$8.68 & 1.55$\pm$2.73 \\
+Static Multi-Backbone Blend & 11.11$\pm$3.96 & 38.32$\pm$13.43 & \textbf{5.41$\pm$6.37} & 1.55$\pm$2.92 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes.} $^\dagger$Evaluated on held-out 50\% test split (4,668 queries). $^\ast$Selective risk on accepted queries at 10.03\% coverage. ECE and MCE computed with $M=10$ equal-width bins.
+\end{minipage}
+\end{table}
 
 Fig.~\ref{fig:tau_sensitivity} evaluates how routing performance responds to continuous threshold variations across $\tau \in [0.05, 0.70]$. As $\tau$ increases, the fast-exit rate declines monotonically from over 60\% to under 5\%, while Tier-1 accepted accuracy rises from 94.0\% and stays above 99.5\% for $\tau \ge 0.35$. Sweeps across split episode subsets (episodes 0--14 for tuning vs.\ 15--29 for testing) yield identical saturation thresholds, indicating that $\tau = 0.35$ generalizes reliably across independent support sets.
 
