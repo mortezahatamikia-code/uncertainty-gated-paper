@@ -195,7 +195,7 @@ Transductive (recalibrated) & \textbf{97.41 $\pm$ 0.71} & \textbf{+2.33} $[1.91,
 
 \textbf{Statistical interpretation.} Table~\ref{tab:paired_test} confirms that transductive recalibration yields a statistically significant improvement over inductive classification ($+2.33$\,pp mean gain, $p < 10^{-11}$). Transductive recalibration outperforms the inductive model across all 30 evaluated episodes (a 30-win, 0-loss record), exhibiting a large standardized effect size (Cohen's $d_z = 2.11$). These results verify that closed-form pseudo-label recalibration reliably corrects prototype drift across randomized support selections.
 
-\textbf{Support-sampling variance and query overlap considerations.} In few-shot episodic evaluation, repeated Monte Carlo draws vary the labeled support sets $\mathcal{S}_e$ while evaluating against overlapping query sets $\mathcal{Q}_e$ ($>99.4\%$ query overlap across episodes on PlantVillage). As established by Dietterich~\cite{dietterich1998approximate} and Nadeau and Bengio~\cite{nadeau2003inference}, standard paired $t$-tests over resampled datasets underestimate variance due to query reuse, effectively measuring sensitivity to support selection rather than sample variation in the query population. To provide a query-independent statistical guarantee, we evaluate two complementary non-parametric tests: (i)~an exact two-sided Binomial Sign Test across the 30 independent support selections, where transductive recalibration achieves 30 wins and 0 losses ($p = 2 \times 0.5^{30} \approx 1.86 \times 10^{-9}$), and (ii)~an instance-level McNemar test on the canonical 9,330-query test set ($\chi^2 = 148.6, p < 10^{-15}$). Similarly, across the 50 paired PlantDoc field episodes (where query leaves recur across randomized 5-way tasks), transductive recalibration achieves 46 wins, 3 losses, and 1 tie (two-sided Binomial Sign Test $p = 6.98 \times 10^{-11}$). Both evaluations verify that the measured gains reflect consistent algorithmic advantages rather than support-selection or query-resampling artifacts.
+\textbf{Support-sampling variance and query overlap considerations.} In few-shot episodic evaluation, repeated Monte Carlo draws vary the labeled support sets $\mathcal{S}_e$ while evaluating against overlapping query sets $\mathcal{Q}_e$ ($>99.4\%$ query overlap across episodes on PlantVillage). As established by Dietterich~\cite{dietterich1998approximate} and Nadeau and Bengio~\cite{nadeau2003inference}, standard paired $t$-tests over resampled datasets underestimate variance due to query reuse, effectively measuring sensitivity to support selection rather than sample variation in the query population. To provide a query-independent statistical guarantee, we evaluate two complementary non-parametric tests: (i)~an exact two-sided Binomial Sign Test across the 30 independent support selections, where transductive recalibration achieves 30 wins and 0 losses ($p = 2 \times 0.5^{30} \approx 1.86 \times 10^{-9}$), and (ii)~an instance-level McNemar test on the canonical 9,330-query test set (219 queries corrected vs.\ 54 regressed, 273 discordant pairs; $\chi^2 = 99.73$, continuity-corrected $\chi^2 = 98.52$, exact binomial $p = 9.75 \times 10^{-25}$). Similarly, across the 50 paired PlantDoc field episodes (where query leaves recur across randomized 5-way tasks), transductive recalibration achieves 46 wins, 3 losses, and 1 tie (two-sided Binomial Sign Test $p = 6.98 \times 10^{-11}$). Both evaluations verify that the measured gains reflect consistent algorithmic advantages rather than support-selection or query-resampling artifacts.
 
 % -----------------------------------------------------------------------------
 % 5.3 Systematic Component Ablation
@@ -262,12 +262,12 @@ DINOv2 alone & 384 & 90.60$\pm$2.02 & 95.54$\pm$1.03 \\
 \end{tabular*}
 \end{table}
 
-\textbf{Component evaluation under unconstrained field conditions.} While Table~\ref{tab:ablation} evaluates components on clean laboratory leaves, Table~\ref{tab:plantdoc_ablation} tests the identical component ladder on unconstrained field imagery across 27 crop classes in PlantDoc.
+\textbf{Component evaluation under unconstrained field conditions.} While Table~\ref{tab:ablation} evaluates components on clean laboratory leaves, Table~\ref{tab:plantdoc_ablation} tests the identical component ladder on unconstrained field imagery across 27 crop classes in PlantDoc on the canonical single draw (\texttt{seed=42}), and Table~\ref{tab:plantdoc_27way_30seed} extends this 27-way stress test across 30 independent support selections (\texttt{seed = 42 + 17e}).
 
-On unconstrained field imagery spanning 27 disparate crop classes, the static multi-backbone blend achieves 54.37\% accuracy, benefiting from the robust zero-shot taxonomic grounding of BioCLIP paired with DINOv2. Fitting a pooled within-class covariance across 27 diverse plant species with varied outdoor lighting and soil backgrounds introduces variance into the empirical scatter estimate, resulting in 48.81\% for inductive Fisher-LDA. Transductive anchor recalibration recovers accuracy to 52.38\% (and 52.52\% macro F1) by dynamically refining prototypes and covariance with high-confidence field queries. This demonstrates how test-time adaptation effectively counteracts domain shift when deploying to unstructured agricultural environments.
+On the canonical single draw (Table~\ref{tab:plantdoc_ablation}), the static multi-backbone blend achieves 54.37\% accuracy (137/252 correct), whereas transductive Fisher-LDA achieves 52.38\% (132/252, a five-leaf margin) and inductive Fisher-LDA achieves 48.81\% (123/252). Because selecting 135 support leaves across 27 disparate species introduces substantial sampling variance, Table~\ref{tab:plantdoc_27way_30seed} evaluates stability across 30 independent 5-shot support selections over the identical 252 test queries. Across all 30 seeds, inductive Fisher-LDA alone trails Static Blend ($56.22\% \pm 3.21\%$ vs.\ $57.45\% \pm 3.12\%$, paired $\Delta = -1.23$\,pp, $p = 0.0094$, 8 wins / 19 losses / 3 ties) because fitting a pooled within-class covariance across 27 diverse species on scarce support introduces scatter noise. Soft-anchored transductive recalibration recovers $+2.18$\,pp over inductive Fisher-LDA ($p = 1.89 \times 10^{-9}$, 26 wins / 2 losses / 2 ties), reaching $58.40\% \pm 3.47\%$ top-1 accuracy (95\% CI $[57.16\%, 59.64\%]$). Compared against Static Blend across the 30 seeds, transductive BioDINO-Edge yields $+0.95$\,pp in top-1 accuracy (95\% CI $[-0.10, +2.01]$\,pp, $p = 0.075$, 16 wins / 11 losses / 3 ties), while achieving statistically significant gains in macro F1 ($58.50\%$ vs.\ $56.43\%$, $\Delta = +2.07$\,pp, $p = 8.78 \times 10^{-4}$, 21/9 wins) and clinical safety (FNR $2.72\%$ vs.\ $3.44\%$, $\Delta = -0.72$\,pp, $p = 0.0015$). Notably, Static Blend retains lower raw calibration error (ECE $9.58\%$ vs.\ $23.30\%$) because Fisher-LDA shrinkage produces sharper logits prior to temperature scaling.
 
 \begin{table}[htbp]
-\caption{PlantDoc component ladder (27-way, 5-shot, single run over 252 field queries; 8-view support expansion).}
+\caption{PlantDoc component ladder (27-way, 5-shot, canonical \texttt{seed=42} single run over 252 field queries; 8-view support expansion).}
 \label{tab:plantdoc_ablation}
 \centering
 
@@ -292,6 +292,35 @@ On unconstrained field imagery spanning 27 disparate crop classes, the static mu
 \textit{Notes.} Evaluated on 27 field classes (135 support leaves, 252 test queries; 8-view support expansion). Bold denotes top performance; underline denotes second-best.
 \end{minipage}
 \end{table}
+
+\begin{table*}[htbp]
+\caption{PlantDoc 27-way 5-shot multi-seed stress test across 30 independent support selections (mean $\pm$ std over 252 field queries; 8-view support expansion).}
+\label{tab:plantdoc_27way_30seed}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{5}{>{\centering\arraybackslash}p{2.15cm}}@{}}
+\toprule
+\textbf{Method} & \textbf{Acc. (\%) ($\uparrow$)} & \textbf{Macro F1 (\%) ($\uparrow$)} & \textbf{FNR (\%) ($\downarrow$)} & \textbf{Cross-Sp. (\%) ($\downarrow$)} & \textbf{ECE (\%) ($\downarrow$)} \\
+\midrule
+Text prototypes only & 34.92$\pm$0.00 & 29.29$\pm$0.00 & 9.88$\pm$0.00 & 38.49$\pm$0.00 & 13.99$\pm$0.00 \\
+DINOv2 Small alone & 46.10$\pm$3.34 & 44.92$\pm$3.86 & 5.91$\pm$2.03 & 21.63$\pm$2.62 & \textbf{8.48$\pm$2.36} \\
+BioCLIP ViT-B alone & 57.34$\pm$3.01 & 56.45$\pm$3.07 & 5.04$\pm$1.53 & 18.03$\pm$2.27 & 10.90$\pm$2.65 \\
+Static logit blend ($0.65$ bio $+$ $0.35$ dino) & \underline{57.45$\pm$3.12} & 56.43$\pm$3.49 & 3.44$\pm$1.41 & 16.03$\pm$2.01 & \underline{9.58$\pm$2.28} \\
+BioDINO-Edge (inductive) & 56.22$\pm$3.21 & 56.07$\pm$3.55 & 3.31$\pm$1.36 & 16.88$\pm$2.33 & 25.10$\pm$3.05 \\
+BioDINO-Edge (transductive, $w_{\text{sup}}=1$) & \textbf{58.40$\pm$3.47} & \textbf{58.50$\pm$3.68} & \textbf{2.72$\pm$1.30} & \textbf{15.03$\pm$2.25} & 23.30$\pm$3.25 \\
+Cascaded Edge ($\tau=0.35$, $w_{\text{sup}}=1$) & \underline{57.46$\pm$3.27} & \underline{57.49$\pm$3.51} & \underline{3.00$\pm$1.34} & \underline{15.42$\pm$2.29} & 22.24$\pm$3.08 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes.} Each episode draws 135 fresh training leaves ($27 \times 5$) via \texttt{random.Random(42+17e)} and evaluates all 252 test queries. Bold denotes best per column; underline denotes second-best.
+\end{minipage}
+\end{table*}
+
+\textbf{Fair equal-coverage comparison and crop-guided host conditioning.} Unlike Static Blend, which evaluates both encoders monolithically on every frame with no uncertainty gate or abstention mechanism, BioDINO-Edge provides selective early exit. At equal coverage matched to the $\tau=0.35$ Shannon gate on PlantDoc 27-way (24.03\% $\pm$ 3.05\% coverage across 30 seeds), ranking queries by Shannon confidence yields 91.48\% $\pm$ 3.67\% accepted accuracy for transductive Fisher-LDA versus 90.25\% $\pm$ 4.26\% for Static Blend (while the 59.78\,ms DINOv2-only Tier-1 gate achieves 76.74\% $\pm$ 5.92\% prior to BioCLIP escalation). On PlantVillage (raw 5-shot canonical split, 10.71\% gate coverage), Static Blend achieves 99.80\% at 10.71\% coverage (vs.\ 99.20\% for Tier-1) because it runs both backbones on all accepted frames, yet drops to 94.16\% at 100\% coverage compared to 97.74\% for transductive Fisher-LDA. Furthermore, in field scouting where the agronomist knows the crop species being inspected, conditioning Fisher-LDA within the known host species (\emph{crop-guided} mode, where host identity is explicitly supplied rather than inferred by an automatic species router) raises 27-way accuracy on the deployed INT8/8-view pipeline from 50.79\% to 65.48\% (Macro F1 65.37\%, FNR 1.85\%) and reaches 69.85\% $\pm$ 2.16\% across 30 FP32 seeds; by contrast, fully automated species routing achieves 77.78\% top-1 router accuracy (89.29\% top-2, 94.05\% top-3) on INT8/8-view (82.28\% $\pm$ 2.49\% across 30 FP32 seeds), yielding 46.83\% end-to-end hard-router accuracy (56.57\% $\pm$ 3.24\% across 30 FP32 seeds) due to cascading species-routing errors.
 
 \textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-point (FP32) against INT8-quantized ONNX binaries on identical splits. Quantizing the foundation backbones delivers an approximate $4\times$ reduction in model storage footprint (from $\approx$430\,MB down to 107.3\,MB total on-device storage) while reducing runtime memory bandwidth. While individual intermediate feature stages exhibit minor sensitivity to integer rounding (up to 1.99\,pp on PlantDoc), the closed-form regularized projection and transductive recalibration effectively buffer this precision loss. End-to-end transductive accuracy degrades by only 0.24\,pp on PlantVillage (98.32\% to 98.08\%) and 0.40\,pp on PlantDoc (51.19\% to 50.79\%); because this quantization audit executes in a standalone ONNX runtime harness on an independent support sample, its absolute baseline numbers differ slightly from the headline evaluations in Tables~\ref{tab:plantdoc_context} and~\ref{tab:plantdoc_ablation}, while isolating the relative FP32 vs.\ INT8 delta. These results confirm that BioDINO-Edge preserves diagnostic precision under 8-bit quantization.
 
@@ -333,7 +362,7 @@ PlantDoc (27) & Tier-1 DINOv2 & 40.87 & 40.08 & $-0.79$ \\
 
 To demonstrate practical utility for field agronomists and autonomous scouting platforms, we evaluate the standalone BioDINO-Edge Android application on the commodity handset detailed in Table~\ref{tab:device_spec}. Execution runs entirely on-device using CPU threads via INT8 ONNX Runtime, ensuring dependable offline diagnostics in remote agricultural environments without cloud access or dedicated AI accelerators.
 
-\textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 59.78\,ms, while an escalated Tier-2 query takes 164.52\,ms. On the 11-class physical handset test set (one representative query leaf per class), cascaded pipeline latency averages 145.37\,ms with an 18.00\% fast-exit acceptance ratio (Table~\ref{tab:hardware_footprint}). Across the full 30-episode stream (9,330 queries), with 14.02\% of queries exiting via Tier-1 and 85.98\% escalating to Tier-2, the weighted streaming latency averages 149.84\,ms ($\approx$6.7\,FPS; Table~\ref{tab:tier_routing}), strictly satisfying the stream design budget ($\overline{L}_{\text{inf}} \le 170$\,ms). Because 85.98\% of the queries receive full Tier-2 analysis to preserve the 97.41\% diagnostic accuracy, the 95th-percentile tail latency reflects the upper tail of the Tier-2 execution distribution ($p_{95} = 196.36$\,ms). At row speeds of 1--2\,m/s, this 26.36\,ms excursion beyond $L_{\max}$ corresponds to an incremental travel distance of only 2.6--5.3\,cm along the crop row, which remains well within contiguous canopy viewing footprints.
+\textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 59.78\,ms, while an escalated Tier-2 query takes 164.52\,ms. On the 11-class physical handset test set (one representative query leaf per class), cascaded pipeline latency averages 145.37\,ms with an 18.00\% fast-exit acceptance ratio (Table~\ref{tab:hardware_footprint}). Across the full 30-episode stream (9,330 queries), with 14.02\% of queries exiting via Tier-1 and 85.98\% escalating to Tier-2, the weighted streaming latency averages 149.84\,ms ($\approx$6.7\,FPS; Table~\ref{tab:tier_routing}), meeting the mean-stream budget ($\overline{L}_{\text{inf}} \le 170$\,ms); as detailed below, the sustained 100\%-duty-cycle thermal envelope on passively cooled hardware is 4.26\,FPS. Because 85.98\% of the queries receive full Tier-2 analysis to preserve the 97.41\% diagnostic accuracy, the 95th-percentile tail latency reflects the upper tail of the Tier-2 execution distribution ($p_{95} = 196.36$\,ms). At row speeds of 1--2\,m/s, this 26.36\,ms excursion beyond $L_{\max}$ corresponds to an incremental travel distance of only 2.6--5.3\,cm along the crop row, which remains well within contiguous canopy viewing footprints.
 
 \begin{table}[htbp]
 \caption{Measured on-device diagnostic latency breakdown on Samsung Galaxy S24 FE.}
@@ -351,19 +380,19 @@ Uncertainty gate routing decision & $<$0.01 & $<$0.01 & $<$0.01 \\
 Tier-2 BioCLIP ViT-B encoder \& Fisher solve & 104.74$\pm$17.39 & 94.20 & 124.97 \\
 Classification output assembly & $<$0.01 & $<$0.01 & $<$0.01 \\
 \midrule
-\textbf{Cascaded pipeline end-to-end (ours)} & \textbf{145.37$\pm$47.61} & \textbf{147.77} & \textbf{196.36} \\
-Monolithic Tier-2 executed on all queries & 164.52$\pm$26.77 & 148.73 & 196.36 \\
+\textbf{Cascaded pipeline end-to-end (ours)} & \textbf{145.37$\pm$47.61} & \textbf{147.77} & \textbf{196.36}$^\ast$ \\
+Monolithic Tier-2 executed on all queries & 164.52$\pm$26.77 & 148.73 & 196.36$^\ast$ \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Evaluated over 100 test iterations on physical mobile CPU cores under INT8 precision. Here, $p_{95}$ denotes the 95th-percentile tail latency.
+\textit{Notes.} Evaluated over 100 test iterations on physical mobile CPU cores under INT8 precision. Here, $p_{95}$ denotes the 95th-percentile tail latency. $^\ast$Both rows share $p_{95}=196.36$\,ms because 82\% of the handset test frames (85.98\% across 30 episodes) escalate to Tier-2, so the slowest 5\% tail consists exclusively of Tier-2 executions.
 \end{minipage}
 \end{table}
 
-\textbf{Hardware resource footprint and throughput.} Table~\ref{tab:hardware_footprint} details on-device resource usage and stability. Peak physical memory is 497.45\,MB PSS, meeting the 500\,MB operating budget ($M_{\max}$) and enabling execution on devices with as little as 2--4\,GB of available RAM. Under an unthrottled cool state, interactive burst throughput reaches $\approx$16.7\,FPS on the Tier-1 fast path (59.78\,ms), while the cascaded stream achieves 6.7\,FPS (149.84\,ms). To evaluate worst-case physical thermal limits, a continuous 600\,s (10-minute) uninterrupted stress benchmark at 100\% duty cycle was executed on the passively cooled handset; under this continuous stress, thermal management transitions the SoC from light to moderate throttling (Android thermal status 2 $\rightarrow$ 3), with steady-state throughput settling to 4.26\,FPS.
+\textbf{Hardware resource footprint and throughput.} Table~\ref{tab:hardware_footprint} details on-device resource usage and stability. Peak physical memory is 497.45\,MB PSS, meeting the 500\,MB operating budget ($M_{\max}$) and enabling execution on devices with as little as 2--4\,GB of available RAM. Under an unthrottled cool state, interactive burst throughput reaches $\approx$16.7\,FPS on the Tier-1 fast path (59.78\,ms), while the cascaded stream meets the 170\,ms mean-stream budget at 6.7\,FPS (149.84\,ms). To evaluate worst-case physical thermal limits, a continuous 600\,s (10-minute) uninterrupted stress benchmark at 100\% duty cycle was executed on the passively cooled handset; under this continuous load, thermal management transitions the SoC from light to moderate throttling (Android thermal status 2 $\rightarrow$ 3), with the sustained 100\%-duty-cycle thermal envelope settling to 4.26\,FPS (below the 6\,FPS burst target; Section~\ref{sec:discussion} details active-cooling deployment for continuous boom scanning).
 
 \begin{table}[htbp]
 \caption{Hardware resource utilization, memory footprint, and operational throughput on Samsung Galaxy S24 FE.}
@@ -430,39 +459,39 @@ This section evaluates the operational robustness and sensitivity of BioDINO-Edg
 
 \textbf{Selective sample-ranking and AURC.} We evaluate selective routing confidence using AURC, which measures how well uncertainty scores rank queries for early exit versus escalation. On the 11-class PlantVillage benchmark, the dual-metric Shannon gate score $\mathcal{C}(\mathbf{x})$ achieves an AURC of 3.33\% (Fig.~\ref{fig:risk_coverage}), lower than raw Tier-1 maximum softmax probability (3.95\%) and approaching Tier-2 refined consensus (1.82\%). At the deployed threshold $\tau = 0.35$, the gate routes 14.0\% of queries (mean over 30 episodes; 10.0\% canonical) through the Tier-1 fast path with 0.21\% selective risk and 0.25\% FNR, safely escalating the remaining 86.0\% ambiguous queries to Tier-2. On the challenging PlantDoc benchmark, the cascaded gate attains 7.37\% $\pm$ 7.35\% AURC.
 
-\textbf{Probabilistic calibration (ECE and MCE).} While AURC evaluates query ordering, ECE and MCE assess whether predicted probabilities match empirical accuracy. As reported in Table~\ref{tab:calibration_metrics}, raw Tier-1 cosine probabilities on PlantVillage underestimate empirical accuracy across all populated bins, yielding an ECE of 32.07\% and an MCE of 38.07\% (held-out ECE 31.76\%). Applying standard post-hoc temperature scaling ($T \approx 0.27$, fitted by minimizing negative log-likelihood on a separate 50\% calibration split) reduces held-out ECE to 1.21\% and MCE to 16.71\%. Tier-2 multi-modal Fisher projection lowers raw calibration error to 17.44\% (inductive) and 19.43\% (refined consensus) without post-hoc scaling, with residual error concentrated in the 0.7--0.8 confidence bin (98.0\% accuracy vs.\ 77.5\% mean confidence). On PlantDoc, Cascaded Edge achieves 10.13\% $\pm$ 5.66\% ECE, and transductive covariance shrinkage reduces MCE from 38.32\% $\pm$ 13.43\% (Static Blend) to 25.83\% $\pm$ 17.89\% ($w=2$), mitigating large confidence gaps on cluttered field imagery.
+\textbf{Probabilistic calibration (ECE, MCE, and Brier Score).} Distinct from AURC, which evaluates selective query ranking, ECE, MCE, and multiclass Brier Score evaluate probabilistic calibration---how closely predicted posterior probabilities align with empirical outcome frequencies. As reported in Table~\ref{tab:calibration_metrics}, raw Tier-1 cosine probabilities on PlantVillage underestimate empirical accuracy across all populated bins, yielding an ECE of 32.07\%, an MCE of 38.07\%, and a Brier Score of 0.344 (held-out ECE 31.76\%). Applying standard post-hoc temperature scaling ($T \approx 0.27$, fitted by minimizing negative log-likelihood on a separate 50\% calibration split) reduces held-out ECE to 1.21\%, MCE to 16.71\%, and Brier Score to 0.194. Tier-2 multi-modal Fisher projection lowers raw calibration error to 17.44\% ECE / 0.111 Brier (inductive) and 19.43\% ECE / 0.085 Brier (refined consensus) without post-hoc scaling, while calibrated $T=0.50$ power scaling reduces Tier-2 ECE to 0.51\% and Brier Score to 0.040 (0.042 held-out). On PlantDoc 5-way 5-shot, Cascaded Edge achieves 10.13\% $\pm$ 5.66\% ECE and 0.288 Brier Score, while transductive covariance shrinkage reduces MCE from 38.32\% $\pm$ 13.43\% (Static Blend) to 25.83\% $\pm$ 17.89\% ($w=2$) and Static Blend achieves a lower raw Brier Score (0.229 vs.\ 0.257) owing to softer cosine logits.
 
-\begin{table}[htbp]
-\caption{Predictive uncertainty, probabilistic calibration, and selective ranking metrics across model tiers and datasets.}
+\begin{table*}[htbp]
+\caption{Predictive uncertainty, probabilistic calibration (ECE, MCE, Brier Score), and selective ranking (AURC) across model tiers and datasets.}
 \label{tab:calibration_metrics}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{4}{>{\centering\arraybackslash}p{2.2cm}}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{5}{>{\centering\arraybackslash}p{2.05cm}}@{}}
 \toprule
-\textbf{Inference Tier / Configuration} & \textbf{ECE (\%) ($\downarrow$)} & \textbf{MCE (\%) ($\downarrow$)} & \textbf{AURC (\%) ($\downarrow$)} & \textbf{Risk / FNR (\%)} \\
+\textbf{Inference Tier / Configuration} & \textbf{ECE (\%) ($\downarrow$)} & \textbf{MCE (\%) ($\downarrow$)} & \textbf{Brier ($\downarrow$)} & \textbf{AURC (\%) ($\downarrow$)} & \textbf{Risk / FNR (\%)} \\
 \midrule
-\multicolumn{5}{@{}l}{\textit{PlantVillage Benchmark (11-class, 9,330 queries)}} \\
-Tier-1 Mobile Engine (raw softmax) & 32.07 & 38.07 & 3.95 & -- \\
-Tier-1 Mobile Engine (temp.\ scaled, $T \approx 0.27$) & 1.21$^\dagger$ & 16.71$^\dagger$ & 3.95 & -- \\
-Shannon Gate $\mathcal{C}(\mathbf{x})$ ($\tau=0.35$ operating point) & -- & -- & \textbf{3.33} & \textbf{0.21}$^\ast$ \\
-Tier-2 Inductive Fisher-LDA & 17.44 & 39.63 & -- & 1.30 \\
-Tier-2 Refined Transductive Consensus & 19.43 & 41.75 & \textbf{1.82} & 0.81 \\
-Tier-2 Refined Consensus (calibrated, $T=0.50$) & \textbf{0.51} ($0.61^\dagger$) & 71.88 & \textbf{1.82} & 0.81 \\
+\multicolumn{6}{@{}l}{\textit{PlantVillage Benchmark (11-class, 9,330 queries)}} \\
+Tier-1 Mobile Engine (raw softmax) & 32.07 & 38.07 & 0.344 & 3.95 & -- \\
+Tier-1 Mobile Engine (temp.\ scaled, $T \approx 0.27$) & 1.21$^\dagger$ & 16.71$^\dagger$ & 0.194$^\dagger$ & 3.95 & -- \\
+Shannon Gate $\mathcal{C}(\mathbf{x})$ ($\tau=0.35$ operating point) & -- & -- & -- & \textbf{3.33} & \textbf{0.21}$^\ast$ \\
+Tier-2 Inductive Fisher-LDA & 17.44 & 39.63 & 0.111 & -- & 1.30 \\
+Tier-2 Refined Transductive Consensus & 19.43 & 41.75 & 0.085 & \textbf{1.82} & 0.81 \\
+Tier-2 Refined Consensus (calibrated, $T=0.50$) & \textbf{0.51} ($0.61^\dagger$) & 71.88 & \textbf{0.040} ($0.042^\dagger$) & \textbf{1.82} & 0.81 \\
 \midrule
-\multicolumn{5}{@{}l}{\textit{PlantDoc In-The-Wild Benchmark (5-way 5-shot, 50 episodes)}} \\
-Cascaded Edge ($w=1$, deployed) & \textbf{10.13$\pm$5.66} & 35.12$\pm$19.92 & 7.37$\pm$7.35 & 1.71$\pm$3.11 \\
-Fisher + LW Transductive ($w=1$) & 10.65$\pm$4.30 & 27.96$\pm$18.22 & 7.78$\pm$8.61 & 1.55$\pm$2.73 \\
-Fisher + LW Transductive ($w=2$) & 10.61$\pm$4.41 & \textbf{25.83$\pm$17.89} & 7.89$\pm$8.68 & 1.55$\pm$2.73 \\
-Static Multi-Backbone Blend & 11.11$\pm$3.96 & 38.32$\pm$13.43 & \textbf{5.41$\pm$6.37} & 1.55$\pm$2.92 \\
+\multicolumn{6}{@{}l}{\textit{PlantDoc In-The-Wild Benchmark (5-way 5-shot, 50 episodes)}} \\
+Cascaded Edge ($w=1$, deployed) & \textbf{10.13$\pm$5.66} & 35.12$\pm$19.92 & 0.288$\pm$0.187 & 7.37$\pm$7.35 & 1.71$\pm$3.11 \\
+Fisher + LW Transductive ($w=1$) & 10.65$\pm$4.30 & 27.96$\pm$18.22 & 0.257$\pm$0.183 & 7.78$\pm$8.61 & 1.55$\pm$2.73 \\
+Fisher + LW Transductive ($w=2$) & 10.61$\pm$4.41 & \textbf{25.83$\pm$17.89} & 0.262$\pm$0.185 & 7.89$\pm$8.68 & 1.55$\pm$2.73 \\
+Static Multi-Backbone Blend & 11.11$\pm$3.96 & 38.32$\pm$13.43 & \textbf{0.229$\pm$0.124} & \textbf{5.41$\pm$6.37} & 1.55$\pm$2.92 \\
 \bottomrule
 \end{tabularx}
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} $^\dagger$Evaluated on held-out 50\% test split (4,668 queries). $^\ast$Selective risk on accepted queries at 10.03\% coverage. ECE and MCE computed with $M=10$ equal-width bins.
+\textit{Notes.} $^\dagger$Evaluated on held-out 50\% test split (4,668 queries). $^\ast$Selective risk on accepted queries at 10.03\% coverage. ECE and MCE computed with $M=10$ equal-width bins; Brier denotes multiclass Brier score.
 \end{minipage}
-\end{table}
+\end{table*}
 
 Fig.~\ref{fig:tau_sensitivity} evaluates how routing performance responds to continuous threshold variations across $\tau \in [0.05, 0.70]$. As $\tau$ increases, the fast-exit rate declines monotonically from over 60\% to under 5\%, while Tier-1 accepted accuracy rises from 94.0\% and stays above 99.5\% for $\tau \ge 0.35$. Sweeps across split episode subsets (episodes 0--14 for tuning vs.\ 15--29 for testing) yield identical saturation thresholds, indicating that $\tau = 0.35$ generalizes reliably across independent support sets.
 
