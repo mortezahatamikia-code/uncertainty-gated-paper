@@ -1,0 +1,81 @@
+p  2  HEAD  1. Introduction
+p  3  HEAD  1. Closed-form, gradient-free edge adaptation: We formulate few-shot foliar
+p  3  HEAD  2. Uncertainty-gated cascaded inference: We design an adaptive confidence gate
+p  3  HEAD  3. Physical edge benchmarking: We profile dual-foundation inference directly
+p  4  HEAD  2. Related Work
+p  4  SUB   2.1. Few-Shot Learning in Plant Pathology
+p  4  SUB   2.2. Frozen Foundation Models and Parameter-Efficient Adaptation
+p  5  SUB   2.3. Transductive Few-Shot Inference
+p  5  SUB   2.4. On-Device Edge Cascades and Uncertainty Routing
+p  5  SUB   2.5. Positioning BioDINO-Edge
+p  5  HEAD  3. Problem Formulation and Engineering Preliminaries
+p  5  SUB   3.1. Sequential Edge Few-Shot Task Formulation
+p  6  SUB   3.2. Engineering and Operational Constraints
+p  6  HEAD  2. Real-Time Stream Latency (Linf ≤ Lmax ): Field scouting platforms typically
+p  7  HEAD  3. Sub-Second On-Device Calibration (Tadapt ≤ Tmax ): When encountering a
+p  7  HEAD  4. Memory Footprint (MemPSS ≤ Mmax ): Mobile edge terminals share limited
+p  7  SUB   3.3. Small-Sample Covariance Degeneracy
+p  7  HEAD  0. This makes SW strictly singular (det(SW ) = 0) and numerically unstable under simple
+p  8  HEAD  4. Proposed Methodology: BioDINO-Edge
+p  8  SUB   4.1. Pipeline Overview
+p  8  TABLE Table 1: Summary of mathematical notations and descriptions used in BioDINO-Edge
+p  8  SUB   4.2. Dual-Foundation Foliar Representation
+p 10  HEAD  1. Host species: Botanical genus and species (e.g., Malus domestica, Vitis vinifera,
+p 10  HEAD  2. Pathogen name: Scientific name of the causal agent (e.g., Venturia inaequalis,
+p 10  HEAD  3. Visible symptoms: Diagnostic foliar symptoms (e.g., “olive-green velvety lesions”,
+p 10  SUB   4.3. Closed-Form Analytical Adaptation via Regularized Fisher-LDA
+p 11  SUB   4.4. Adaptive Two-Tier Classification and Edge Deployment
+p 13  SUB   4.5. Two-Tier Quantized Edge Model Packaging and Android Architecture
+p 13  HEAD  5. Experimental Setup
+p 13  SUB   5.1. Datasets and Diagnostic Pathology Coverage
+p 14  SUB   5.2. Evaluation Protocols and Safety Metrics
+p 15  SUB   5.3. Edge Hardware Testbed
+p 15  TABLE Table 2: On-device edge testbed configuration (physical Android device, CPU-only
+p 15  HEAD  6. Experimental Results and Practical Engineering Analysis
+p 16  SUB   6.1. Primary Benchmark Performance and Baseline Evaluation
+p 16  TABLE Table 3: Controlled comparison with few-shot baseline paradigms on PlantVillage 
+p 17  TABLE Table 4: Comparison with inductive and transductive few-shot baselines on identi
+p 17  TABLE Table 5: Diagnostic accuracy under sequential and buffered query streaming (11-c
+p 18  TABLE Table 6: In-the-wild field evaluation of BioDINO-Edge on PlantDoc (8-view suppor
+p 18  APPX  Appendix A.3 confirms that the 5-way field result on the official PlantDoc release
+p 18  TABLE Table 7: Transductive comparison against LaplacianShot on PlantDoc (identical 8-
+p 18  SUB   6.2. Statistical Significance and Hypothesis Testing
+p 19  TABLE Table 8: Paired statistical evaluation of inductive vs. transductive inference o
+p 19  SUB   6.3. Systematic Component Ablation
+p 19  HEAD  1. Dual-Backbone Synergy: DINOv2 alone reaches 87.83% (capturing fine lesion
+p 19  HEAD  2. Regularized Fisher Alignment (+2.56 pp Gain): Replacing the 8-view static
+p 20  TABLE Table 9: Systematic ablation of BioDINO-Edge architectural components on PlantVi
+p 20  TABLE Table 10: Contribution of each foundation encoder to Fisher-LDA classification (
+p 20  SUB   6.4. Computational Cost and Real-Time Edge Feasibility
+p 21  TABLE Table 11: Full-pipeline diagnostic accuracy under FP32 versus INT8 ONNX executio
+p 22  TABLE Table 12: Measured on-device diagnostic latency breakdown on Samsung Galaxy S24 
+p 22  TABLE Table 13: Hardware resource utilization, memory footprint, and operational throu
+p 22  SUB   6.5. Robustness and Sensitivity Analysis
+p 23  TABLE Table 14: Closed-form adaptation computational cost breakdown on edge CPU (N = 4
+p 24  TABLE Table 15: Predictive uncertainty, probabilistic calibration (ECE, MCE, Brier Sco
+p 25  TABLE Table 16: Selective routing policy sensitivity across gating threshold (τ ) swee
+p 25  TABLE Table 17: Tier-separated performance, diagnostic escape rate, and latency breakd
+p 26  TABLE Table 18: Sensitivity of transductive accuracy to recalibration design constants
+p 27  TABLE Table 19: Sensitivity of covariance conditioning and accuracy to augmentation co
+p 27  SUB   6.6. Physical Interpretability and Diagnostic Failure Analysis
+p 27  TABLE Table 20: BioDINO-Edge per-class diagnostic metrics across 11 novel foliar patho
+p 29  HEAD  7. Discussion and Practical Limitations
+p 29  SUB   7.1. Operational Edge Deployment Considerations
+p 29  SUB   7.2. Practical Limitations and Scope
+p 30  HEAD  8. Conclusion and Future Directions
+p 30  SUB   8.1. Future Directions
+p 31  APPX  Appendix A. Reproducibility Details
+p 31  APPX  Appendix A.1. Datasets and Splits
+p 31  APPX  Appendix A.2. Full Shot Ladder
+p 31  APPX  Appendix A.3. PlantDoc Release Robustness
+p 32  TABLE Table A.21: Full PlantVillage 5-way shot ladder (accuracy, %, single-view refere
+p 32  TABLE Table A.22: Headline PlantDoc 5-way 5-shot results on the working redistribution
+p 32  APPX  Appendix A.4. PlantDoc 27-way 30-seed Stress Test
+p 33  TABLE Table A.23: PlantDoc 27-way 5-shot stress test across 30 independent support sel
+p 33  APPX  Appendix A.5. Models and Hyperparameters
+p 33  APPX  Appendix A.6. Environment and Code
+p 34  TABLE Table A.24: System hyperparameters and implementation specifications.
+p 34  APPX  Appendix A.7. Provenance and Numerical Reproducibility
+p 34  TABLE Table A.25 documents the provenance of reported values (“Re-run”: evaluated loca
+p 35  TABLE Table A.25: Provenance of reported values.
+p 35  APPX  Appendix A.3 246-leaf dedup

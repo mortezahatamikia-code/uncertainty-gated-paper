@@ -7,9 +7,9 @@
 This appendix specifies the exact splits, seeds, model versions, hyperparameters, and code needed to reproduce every reported number, and states the provenance of each value in Table~\ref{tab:comparative}.
 
 \subsection{Datasets and Splits}
-\textbf{PlantVillage (controlled, Table~\ref{tab:comparative}).} We use the 11-class novel subset (Apple, Grape, Potato; 9{,}385 images) with frozen embeddings cached once. Reproducing these controlled runs requires only the cached embeddings and the provided script. \emph{11-class regime:} 30 Monte-Carlo episodes; episode $e$ uses \texttt{random.Random(42+17e)}; for each class the image indices are shuffled, the first 5 form the support and all remaining images form the query (9{,}330 queries/episode; support $\cap$ query $=\emptyset$). \emph{5-way $K$-shot regime:} 50 episodes per $K\in\{1,5,10,15\}$; a single \texttt{random.Random(42)} stream samples 5 of the 11 classes per episode (\texttt{rng.sample(range(11),5)}), shuffles each class, takes the first $K$ as support and the rest as query. All methods share identical support/query indices and cached backbone outputs within each episode. Zero-shot BioCLIP and Tip-Adapter use the BioCLIP branches, whereas centroid and Fisher classifiers evaluate joint BioCLIP+DINOv2 representations to isolate the effect of the adaptation rule.
+\textbf{PlantVillage (controlled, Table~\ref{tab:comparative}).} We use the 11-class novel subset (Apple, Grape, Potato; 9{,}385 images) with frozen embeddings cached once. Reproducing these controlled runs requires only the cached embeddings and the provided script. \emph{11-class regime:} 30 Monte-Carlo episodes; episode $e$ uses \texttt{random.Random(42+17e)}; for each class the image indices are shuffled, the first 5 form the support and all remaining images form the query (9{,}330 queries/episode; support $\cap$ query $=\emptyset$). \emph{5-way $K$-shot regime:} 50 episodes per $K\in\{1,5,10,15\}$; a single \texttt{random.Random(42)} stream samples 5 of the 11 classes per episode (\texttt{rng.sample(range(11),5)}), shuffles each class, takes the first $K$ as support and the rest as query. All methods share identical support/query indices and cached backbone outputs within each episode. Zero-shot BioCLIP and Tip-Adapter use the BioCLIP branches, whereas centroid and Fisher classifiers evaluate joint BioCLIP+DINOv2 representations to isolate the effect of the adaptation rule. These controlled comparisons use the single-view reference features; the method-consistent 8-view protocol used by the deployed system is used for all remaining PlantVillage analyses (Sections~\ref{sec:significance}--\ref{sec:per_class}) and for PlantDoc.
 
-\textbf{PlantDoc (field domain, labeled target-domain support).} The 27 classes shared by both splits are used; the training-only class (Tomato two-spotted spider mites, 2 images) is dropped, leaving 2{,}668 training and 252 test images. 5-way 5-shot: 50 episodes, \texttt{random.Random(42)}, \texttt{rng.sample(range(27),5)}; 5 support leaves/class drawn from the training split, all test images of the sampled classes as queries. 27-way: 135 support leaves (5/class, 8-view augmented to 1{,}080 feature vectors) and 252 field queries. PlantDoc images come from the original benchmark~\cite{singh2020plantdoc}; the main tables use the 2{,}922-image working redistribution described above, and \ref{app:plantdoc_official} compares it with the official release.
+\textbf{PlantDoc (field domain, labeled target-domain support).} The 27 classes shared by both splits are used; the training-only class (Tomato two-spotted spider mites, 2 images) is dropped, leaving 2{,}668 training and 252 test images. 5-way 5-shot: 50 episodes, \texttt{random.Random(42)}, \texttt{rng.sample(range(27),5)}; 5 support leaves/class drawn from the training split, all test images of the sampled classes as queries. 27-way: 135 support leaves (5/class, 8-view augmented to 1{,}080 feature vectors) and 252 field queries; the 30-seed stress test is reported in \ref{app:plantdoc_stress}. PlantDoc images come from the original benchmark~\cite{singh2020plantdoc}; the main tables use the 2{,}922-image working redistribution described above, and \ref{app:plantdoc_official} compares it with the official release.
 
 \subsection{Full Shot Ladder}
 \label{app:shot_ladder}
@@ -48,12 +48,12 @@ VSF-Trans (Swin-T)~\cite{zhou2026vsf} & 79.01 & 90.51 & -- & -- \\
 
 \subsection{PlantDoc Release Robustness}
 \label{app:plantdoc_official}
-The main tables evaluate 2{,}668 training and 252 test images from a 2{,}922-image working redistribution of PlantDoc (omitting two images from the unrepresented spider-mite class). To verify partition robustness, we repeated headline evaluations on the official GitHub release (2{,}342 training / 236 test images) under identical seeds, support sizes, 8-view augmentation, and shrinkage parameters. As reported in Table~\ref{tab:plantdoc_official}, performance differences between the working redistribution and official benchmark release are not statistically significant: 27-way transductive accuracy yields 52.38\% (working) vs.\ 56.78\% (official) ($z=0.98, p=0.33$), and 5-way 5-shot episodic accuracy yields 84.94\% (working) vs.\ 82.17\% (official) (Welch $t=1.15, p=0.25$).
+The main tables evaluate 2{,}668 training and 252 test images from a 2{,}922-image working redistribution of PlantDoc (omitting two images from the unrepresented spider-mite class). To verify partition robustness, we repeated the headline 5-way evaluation on the official GitHub release (2{,}342 training / 236 test images) under identical seeds, support sizes, 8-view augmentation, and shrinkage parameters. As reported in Table~\ref{tab:plantdoc_official}, the 5-way 5-shot episodic accuracy is 84.94\% (working) vs.\ 82.17\% (official) (Welch $t=1.15, p=0.25$), so the difference is not statistically significant.
 
-A Message Digest Algorithm 5 (MD5) hash audit identified six test images byte-identical to training samples (five with conflicting annotations in the benchmark, and one consistent). Crucially, none belong to the 135 support leaves ($27 \times 5$) in the canonical split, ensuring zero influence on prototype or covariance adaptation, and bounding any accuracy shift on the canonical 52.38\% ONNX/CPU 27-way single run within $[-1.16, +1.28]$\,pp. Re-evaluating on the sanitized 246-leaf query set confirms this behavior across both benchmarks: (i)~across the 30-seed 27-way 5-shot stress test on PlantDoc (\texttt{seed = 42 + 17e}, cached FP32 8-view embeddings), removing the six duplicates shifts mean accuracy on BioDINO-Edge (transductive, $w_{\text{sup}}=1$) from 58.40\% $\pm$ 3.47\% on 252 queries to 59.19\% $\pm$ 3.49\% on 246 queries ($+0.79$\,pp), on BioDINO-Edge (inductive) from 56.22\% $\pm$ 3.21\% to 56.95\% $\pm$ 3.20\% ($+0.73$\,pp), and on Static Multi-Backbone Blend from 57.45\% $\pm$ 3.12\% to 58.14\% $\pm$ 3.00\% ($+0.70$\,pp); and (ii)~on the standalone \texttt{seed=42} 27-way PlantDoc GPU audit (using the same cached FP32 8-view features), transductive BioDINO-Edge accuracy shifts from 55.56\% (140/252) to 56.50\% (139/246, $+0.95$\,pp), inductive BioDINO-Edge shifts from 51.59\% to 52.44\% ($+0.85$\,pp), and Static Blend shifts from 52.38\% to 52.44\% ($+0.06$\,pp). Because five of the six duplicate pairs carry conflicting benchmark labels, retaining them slightly depresses rather than inflates reported accuracy. The partition manifest documenting all 2{,}922 records is published in \path{plantdoc_split_manifest.csv}.
+A Message Digest Algorithm 5 (MD5) hash audit identified six test images byte-identical to training samples (five with conflicting annotations in the benchmark, and one consistent). Crucially, none belong to the 135 support leaves ($27 \times 5$) in the canonical split, ensuring zero influence on prototype or covariance adaptation. Re-evaluating the 27-way, 30-seed stress test on the sanitized 246-leaf query set confirms this behavior: removing the six duplicates shifts mean accuracy on BioDINO-Edge (transductive, $w_{\text{sup}}=1$) from 58.40\% $\pm$ 3.47\% on 252 queries to 59.19\% $\pm$ 3.49\% on 246 queries ($+0.79$\,pp), and on Static Multi-Backbone Blend from 57.45\% $\pm$ 3.12\% to 58.14\% $\pm$ 3.00\% ($+0.70$\,pp). Because five of the six duplicate pairs carry conflicting benchmark labels, retaining them slightly depresses rather than inflates reported accuracy. The partition manifest documenting all 2{,}922 records is published in \path{plantdoc_split_manifest.csv}.
 
 \begin{table}[htbp]
-\caption{Headline PlantDoc results on the working redistribution and on the official GitHub release (8-view support expansion).}
+\caption{Headline PlantDoc 5-way 5-shot results on the working redistribution and on the official GitHub release (8-view support expansion).}
 \label{tab:plantdoc_official}
 \centering
 \footnotesize
@@ -63,9 +63,6 @@ A Message Digest Algorithm 5 (MD5) hash audit identified six test images byte-id
 \textbf{Regime} & \textbf{Working copy} & \textbf{Official release} \\
  & (2{,}668 / 252) & (2{,}342 / 236) \\
 \midrule
-27-way inductive & 48.81 & 54.66 \\
-27-way transductive & 52.38 & 56.78 \\
-27-way macro F1 & 52.52 & 57.33 \\
 5-way 5-shot inductive & 82.60$\pm$11.49 & 80.33$\pm$13.94 \\
 5-way 5-shot transductive & 84.94$\pm$11.15 & 82.17$\pm$12.86 \\
 5-way 5-shot macro F1 & 84.55$\pm$11.20 & 81.48$\pm$13.48 \\
@@ -75,9 +72,40 @@ A Message Digest Algorithm 5 (MD5) hash audit identified six test images byte-id
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} Both columns evaluate 8-view support expansion under identical random seeds and shrinkage parameters. Differences between distributions are not statistically significant ($p > 0.25$).
+\textit{Notes.} Both columns evaluate 8-view support expansion under identical random seeds and shrinkage parameters. Differences between distributions are not statistically significant ($p = 0.25$).
 \end{minipage}
 \end{table}
+
+\subsection{PlantDoc 27-way 30-seed Stress Test}
+\label{app:plantdoc_stress}
+We repeat a 27-way 5-shot evaluation over 30 independent support draws (\texttt{seed = 42 + 17e}); each draw selects 135 support leaves (5 per class) and evaluates all 252 test queries with 8-view support expansion. Table~\ref{tab:plantdoc_27way_30seed} reports the mean $\pm$ std over the 30 draws. BioDINO-Edge (transductive, $w_{\text{sup}}=1$) reaches 58.40\% $\pm$ 3.47\% top-1 accuracy and 58.50\% $\pm$ 3.68\% macro F1, improving macro F1 and clinical FNR over Static Blend (56.43\% and 3.44\%), while Static Blend retains lower raw ECE (9.58\% vs.\ 23.30\%) because Fisher shrinkage produces sharper logits before temperature scaling. This 30-seed test is reported as a complementary robustness analysis.
+
+\begin{table*}[htbp]
+\caption{PlantDoc 27-way 5-shot stress test across 30 independent support selections (mean $\pm$ std over 252 field queries; 8-view support expansion). Component-level attribution is given in the main ablation (Table~\ref{tab:ablation}); this table reports the deployed system against the strongest baseline.}
+\label{tab:plantdoc_27way_30seed}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{5}{>{\centering\arraybackslash}p{2.15cm}}@{}}
+\toprule
+\textbf{Method} & \textbf{Acc. (\%) ($\uparrow$)} & \textbf{Macro F1 (\%) ($\uparrow$)} & \textbf{FNR (\%) ($\downarrow$)} & \textbf{Cross-Sp. (\%) ($\downarrow$)} & \textbf{ECE (\%) ($\downarrow$)} \\
+\midrule
+Static logit blend ($0.65$ bio $+$ $0.35$ dino) & \underline{57.45$\pm$3.12} & \underline{56.43$\pm$3.49} & \underline{3.44$\pm$1.41} & \underline{16.03$\pm$2.01} & \textbf{9.58$\pm$2.28} \\
+BioDINO-Edge (transductive, $w_{\text{sup}}=1$) & \textbf{58.40$\pm$3.47} & \textbf{58.50$\pm$3.68} & \textbf{2.72$\pm$1.30} & \textbf{15.03$\pm$2.25} & 23.30$\pm$3.25 \\
+Cascaded Edge ($\tau=0.35$, $w_{\text{sup}}=1$) & 57.46$\pm$3.27 & 57.49$\pm$3.51 & 3.00$\pm$1.34 & 15.42$\pm$2.29 & 22.24$\pm$3.08 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes.} Each episode draws 135 fresh training leaves ($27 \times 5$) via \texttt{random.Random(42+17e)} and evaluates all 252 test queries. Bold denotes best per column; underline denotes second-best.
+\end{minipage}
+\end{table*}
+
+\textbf{Equal-coverage analysis.} To compare selective ranking at a matched operating point, we fix coverage at the level of the deployed gate (24.03\% $\pm$ 3.05\% across 30 seeds) and rank queries by Shannon confidence. Transductive Fisher-LDA accepts 91.48\% $\pm$ 3.67\% of them correctly, marginally ahead of Static Blend (90.25\% $\pm$ 4.26\%), whereas the DINOv2-only Tier-1 gate reaches only 76.74\% $\pm$ 5.92\% before escalation. The gain therefore comes from the Fisher and BioCLIP stages, not from the visual gate alone.
+
+\textbf{Crop-guided analysis.} Supplying the host species as a known input is the single largest lever on 27-way accuracy. On the INT8/8-view pipeline it raises accuracy from 50.79\% to 65.48\% (macro F1 65.37\%, FNR 1.85\%), and across 30 FP32 seeds it reaches 69.85\% $\pm$ 2.16\%. Fully automated species routing is a viable substitute: the router identifies the host with 77.78\% top-1 accuracy (89.29\% top-2, 94.05\% top-3; 82.28\% $\pm$ 2.49\% across 30 FP32 seeds), but committing to that single guess as a hard route yields 46.83\% end-to-end accuracy (56.57\% $\pm$ 3.24\% across 30 FP32 seeds) — below the 50.79\% of the flat 27-way classifier. Soft crop priors are therefore preferable to a hard router when the host assignment is uncertain.
 
 \subsection{Models and Hyperparameters}
 Table~\ref{tab:hyperparameters} summarizes architecture and solver configurations across all regimes; anchor constants apply to streaming PlantVillage evaluation, whereas PlantDoc scales buffer capacity to sample availability using relative top-$k$ confidence ranking ($k=2$ anchors per class, $w_{\text{sup}} \in \{1, 2\}$) to prevent buffer starvation while ensuring verified support dominance ($\ge 71.4\%$ of prototype mass). The Python implementation uses scikit-learn (\texttt{solver=lsqr}) and mobile deployment uses dense Cholesky in EJML; both solve the identical normal equations within machine precision. Quantization audits (Table~\ref{tab:quantization}) confirm transductive accuracy changes by at most 0.40\,pp on PlantDoc and 0.24\,pp on PlantVillage under INT8 ONNX execution.
@@ -116,10 +144,10 @@ Mobile / Server solvers & Dense Cholesky (EJML) $\equiv$ Iterative least-squares
 \end{table}
 
 \subsection{Environment and Code}
-Reference environment: Python 3.12.1, torch 2.6.0 (Compute Unified Device Architecture (CUDA) 12.4 build), scikit-learn 1.9.1, numpy 2.5.4, scipy 1.18.1, timm 1.0.30, open\_clip 3.3.0. Feature extraction ran on an NVIDIA RTX 4070 Laptop GPU, while on-device latency, memory, and thermal profiling executed on the ARM64 CPU of the Galaxy S24 FE. The open-source repository (\url{https://github.com/reyhane-code/BioDINO-Edge}) provides all reproduction scripts and models: (i)~core framework and inference in \path{pipeline/biodino_edge_pipeline.py}; (ii)~ONNX model export and INT8 quantization in \path{pipeline/export_edge_models.py}; (iii)~controlled baselines in \path{experiments/baseline_comparison/run_controlled_baselines.py}; (iv)~canonical PlantVillage validation in \path{experiments/transductive_validation/run_transductive_validation.py}; (v)~routing and gating evaluation in \path{experiments/routing_calibration_validation/run_routing_validation.py}; (vi)~augmentation sensitivity in \path{experiments/augmentation_sensitivity/run_augmentation_sensitivity.py}; (vii)~McNemar, Brier, and 246-leaf deduplication audits in \path{experiments/paper_rerun/run_mcnemar_brier_dedup_audit.py}; (viii)~30-seed 27-way PlantDoc, equal-coverage, and INT8 crop-guided verification in \path{experiments/paper_rerun/run_plantdoc_27way_30seed_and_cropguided.py}; (ix)~50-episode 5-way PlantDoc comparison in \path{experiments/paper_rerun/run_plantdoc_5way_11way.py}; and (x)~mobile profiling reports in \path{experiments/edge_device_benchmark/results/benchmark_report.json}. Edge deployment instructions and pre-quantized models are provided in \path{DEPLOYMENT_GUIDE.md} and \path{models/}.
+Reference environment: Python 3.12.1, torch 2.6.0 (Compute Unified Device Architecture (CUDA) 12.4 build), scikit-learn 1.9.1, numpy 2.5.4, scipy 1.18.1, timm 1.0.30, open\_clip 3.3.0. Feature extraction ran on an NVIDIA RTX 4070 Laptop GPU, while on-device latency, memory, and thermal profiling executed on the ARM64 CPU of the Galaxy S24 FE. The open-source repository (\url{https://github.com/reyhane-code/BioDINO-Edge}) provides all reproduction scripts and models: (i)~core framework and inference in \path{pipeline/biodino_edge_pipeline.py}; (ii)~ONNX model export and INT8 quantization in \path{pipeline/export_edge_models.py}; (iii)~controlled baselines in \path{experiments/baseline_comparison/run_controlled_baselines.py}; (iv)~canonical PlantVillage validation in \path{experiments/transductive_validation/run_transductive_validation.py}; (v)~routing and gating evaluation in \path{experiments/routing_calibration_validation/run_routing_validation.py}; (vi)~augmentation sensitivity in \path{experiments/augmentation_sensitivity/run_augmentation_sensitivity.py}; (vii)~McNemar, Brier, and 246-leaf deduplication audits in \path{experiments/paper_rerun/run_mcnemar_brier_dedup_audit.py}; (viii)~30-seed 27-way PlantDoc, equal-coverage, and INT8 crop-guided verification in \path{experiments/paper_rerun/run_plantdoc_27way_30seed_and_cropguided.py}; (ix)~50-episode 5-way PlantDoc comparison in \path{experiments/paper_rerun/run_plantdoc_5way_11way.py}; (x)~mobile profiling reports in \path{experiments/edge_device_benchmark/results/benchmark_report.json}; and (xi)~the paired 8-view cascade-transductive audit in \path{experiments/paper_rerun/run_augmented_cascade.py}; (xii)~the comprehensive 8-view extraction in \path{experiments/paper_rerun/run_augmented_full_analysis.py}; (xiii)~the 8-view table and metric analysis in \path{experiments/paper_rerun/analyze_augmented_full.py}; and (xiv)~figure regeneration in \path{experiments/paper_rerun/plot_8view_figures.py}. Edge deployment instructions and pre-quantized models are provided in \path{DEPLOYMENT_GUIDE.md} and \path{models/}.
 
 \subsection{Provenance and Numerical Reproducibility}
-Table~\ref{tab:provenance} documents the provenance of reported values (``Re-run'': evaluated locally via reproduction scripts; ``As reported'': transcribed from literature). Controlled reruns reproduce canonical inductive accuracy exactly (95.08\%) and transductive accuracy within 0.04\,pp (97.37\% vs.\ 97.41\% reference, reflecting \texttt{lsqr} solver floating-point sensitivity across library releases, well below the 0.71\,pp standard deviation). Canonical reference values are reported for 11-class benchmarks to ensure consistency with paired significance and sensitivity analyses (Sections~\ref{sec:significance} and~\ref{sec:aug_sensitivity}).
+Table~\ref{tab:provenance} documents the provenance of reported values (``Re-run'': evaluated locally via reproduction scripts; ``As reported'': transcribed from literature). The 8-view headline values are computed by \path{run_augmented_full_analysis.py} and \path{analyze_augmented_full.py}: the canonical 8-view run gives 97.22\% inductive and 98.37\% transductive ablation accuracies, while the 30-episode means are 96.19\% and 97.95\%. The single-view values are retained only for the baseline-comparison tables and are reproduced within 0.04\,pp by the canonical reference run.
 
 \begin{table}[htbp]
 \caption{Provenance of reported values.}
@@ -131,16 +159,17 @@ Table~\ref{tab:provenance} documents the provenance of reported values (``Re-run
 \toprule
 \textbf{Value} & \textbf{Provenance} \\
 \midrule
-Table~\ref{tab:comparative} baselines & Re-run, shared splits/seeds; feature branches follow each method \\
-Table~\ref{tab:comparative} BioDINO 11-class & Canonical reference run (reproduced $\le$0.04\,pp) \\
-Table~\ref{tab:comparative} BioDINO 5-way & Controlled re-run (this work) \\
+Table~\ref{tab:comparative} baseline rows & Re-run on shared single-view splits/seeds; feature branches follow each method \\
+Table~\ref{tab:comparative} BioDINO rows & Single-view canonical reference (95.08\% inductive / 97.41\% transductive) \\
+Table~\ref{tab:plantdoc_context} & 8-view 50-episode PlantDoc run (\path{augmented_eval_2026-11-17.json}, \path{plantdoc_consistent_2026-11-23.json}) \\
+Table~\ref{tab:plantdoc_laplacian} & 8-view LaplacianShot comparison (\path{plantdoc_consistent_2026-11-23.json}) \\
+Tables~\ref{tab:paired_test}--\ref{tab:feature_ablation}, \ref{tab:calibration_metrics}--\ref{tab:aug_sensitivity}, \ref{tab:per_class} & Comprehensive 8-view extraction and analysis (\path{run_augmented_full_analysis.py}, \path{analyze_augmented_full.py}) \\
+Table~\ref{tab:quantization} & 8-view FP32/INT8 audit (\path{run_quantization_accuracy.py}) \\
+Tables~\ref{tab:device_perf}--\ref{tab:adaptation_breakdown} & On-device latency, memory, and adaptation profiling (\path{experiments/edge_device_benchmark/}) \\
 Table~\ref{tab:shot_ladder} literature rows & As reported, not re-run \\
-Table~\ref{tab:plantdoc_context} & Our PlantDoc field-domain run (seeded 8-view ladder, protocol above) \\
-% Table~\ref{tab:plantdoc_27way_30seed} & 30-seed PlantDoc 27-way stress test (\path{run_plantdoc_27way_30seed_and_cropguided.py}) \\
-Table~\ref{tab:calibration_metrics} & Routing/calibration validation (\path{run_routing_validation.py}) + Brier audit (\path{run_mcnemar_brier_dedup_audit.py}) \\
-Section~\ref{sec:significance} (McNemar) & Canonical 9,330-query McNemar \& Sign tests (\path{run_mcnemar_brier_dedup_audit.py}) \\
-\ref{app:plantdoc_official} (246-leaf dedup) & 30-seed \& \texttt{seed=42} MD5 dedup (\path{run_plantdoc_27way_30seed_and_cropguided.py}, \path{run_mcnemar_brier_dedup_audit.py}) \\
-Table~\ref{tab:aug_sensitivity} sensitivity & Re-run, this work (same 30-episode protocol) \\
+Table~\ref{tab:plantdoc_official} & 8-view 5-way comparison on working/official releases (\path{plantdoc_official_2026-11-23.json}) \\
+Table~\ref{tab:plantdoc_27way_30seed} & 30-seed 27-way stress test (\path{run_plantdoc_27way_30seed_and_cropguided.py}) \\
+\ref{app:plantdoc_official} 246-leaf dedup & 30-seed MD5 audit (\path{run_plantdoc_27way_30seed_and_cropguided.py}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
