@@ -1,8 +1,0 @@
-=== brier-like values in analysis_8view.json ===
-
-=== macro F1 checks ===
-per_class macro_f1 = 97.76
-ablation_canonical static_blend f1 = 92.21
-ablation_canonical fisher896_ind f1 = 96.28
-ablation_30ep static_blend f1 = 90.86
-ablation_30ep fisher896_ind f1 = 95.55
