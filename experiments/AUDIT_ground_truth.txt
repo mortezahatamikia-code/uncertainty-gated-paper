@@ -1,0 +1,144 @@
+=== SUMMARY (30 episodes, 8-view) ===
+tier1            acc   87.37 +/-  1.37   f1   85.49 +/-  1.63
+dino_only        acc   87.37 +/-  1.37   f1   85.49 +/-  1.63
+bio_only         acc   91.22 +/-  1.49   f1   88.62 +/-  1.67
+text_only        acc   19.18 +/-  0.02   f1   18.49 +/-  0.06
+static_blend     acc   92.84 +/-  1.40   f1   90.86 +/-  1.53
+fisher896_ind    acc   96.19 +/-  1.12   f1   95.55 +/-  1.15
+fisher896_tr     acc   97.95 +/-  0.49   f1   97.54 +/-  0.52
+fisher512_ind    acc   95.33 +/-  1.13   f1   94.38 +/-  1.30
+fisher512_tr     acc   97.11 +/-  0.72   f1   96.38 +/-  0.88
+fisher384_ind    acc   93.51 +/-  1.41   f1   92.51 +/-  1.70
+fisher384_tr     acc   96.30 +/-  0.73   f1   95.74 +/-  0.90
+cascaded_ind     acc   96.18 +/-  1.12   f1   95.54 +/-  1.15
+cascaded_tr      acc   97.93 +/-  0.48   f1   97.51 +/-  0.50
+
+=== FNR ===
+fisher896_tr     fnr  0.594 +/- 0.290
+cascaded_tr      fnr  0.604 +/- 0.294
+
+=== LATENCY ===
+fast_exit    11.95 +/-  2.78
+weighted    152.01 +/-  2.91 ms
+fps           6.58 +/-  0.13
+casc acc     97.93 +/-  0.48
+casc fnr      0.60 +/-  0.29
+
+=== ABLATION CANONICAL (single run) ===
+tier1            acc  87.83  f1  86.05
+dino_only        acc  87.83  f1  86.05
+bio_only         acc  93.54  f1  90.74
+text_only        acc  19.20  f1  18.55
+static_blend     acc  94.66  f1  92.21
+fisher896_ind    acc  97.22  f1  96.28
+fisher896_tr     acc  98.37  f1  97.76
+fisher512_ind    acc  96.38  f1  95.43
+fisher512_tr     acc  97.90  f1  96.98
+fisher384_ind    acc  93.67  f1  92.45
+fisher384_tr     acc  96.38  f1  95.73
+cascaded_ind     acc  97.22  f1  96.28
+cascaded_tr      acc  98.37  f1  97.76
+
+=== ABLATION 30ep ===
+tier1            acc  87.37 +/- 1.37  f1  85.49
+dino_only        acc  87.37 +/- 1.37  f1  85.49
+bio_only         acc  91.22 +/- 1.49  f1  88.62
+text_only        acc  19.18 +/- 0.02  f1  18.49
+static_blend     acc  92.84 +/- 1.40  f1  90.86
+fisher896_ind    acc  96.19 +/- 1.12  f1  95.55
+fisher896_tr     acc  97.95 +/- 0.49  f1  97.54
+fisher512_ind    acc  95.33 +/- 1.13  f1  94.38
+fisher512_tr     acc  97.11 +/- 0.72  f1  96.38
+fisher384_ind    acc  93.51 +/- 1.41  f1  92.51
+fisher384_tr     acc  96.30 +/- 0.73  f1  95.74
+cascaded_ind     acc  96.18 +/- 1.12  f1  95.54
+cascaded_tr      acc  97.93 +/- 0.48  f1  97.51
+PEAK EPISODE   component=fisher896_tr acc 98.87 f1 98.26
+
+=== FEATURE ABLATION ===
+896  ind  96.19 +/- 1.12   trans  97.95 +/- 0.49
+512  ind  95.33 +/- 1.13   trans  97.11 +/- 0.72
+384  ind  93.51 +/- 1.41   trans  96.30 +/- 0.73
+
+=== SIGNIFICANCE ===
+inductive_vs_transductive: d=+1.758pp t=11.026 p=6.883e-12 wilcox_p=1.733e-06 W/L/T=30/0/0 dz=2.013
+cascade_vs_monolithic: d=-0.021pp t=-3.132 p=3.942e-03 wilcox_p=1.269e-03 W/L/T=2/16/12 dz=-0.572
+mcnemar_canonical_ind_vs_tr: discordant=215 p=1.500e-13 chi2=53.25 chi2e=52.26 (a_right_b_wrong=54, a_wrong_b_right=161)
+mcnemar_canonical_cascade_vs_monolithic: discordant=0 p=1.000e+00 chi2=0.00 chi2e=0.00 (a_right_b_wrong=0, a_wrong_b_right=0)
+
+=== CALIBRATION ===
+tier1_raw    ece 32.89  mce 39.21  brier 0.3374  aurc 3.59
+tier1_temp   T 0.2556  ece_full 1.70  mce_full 28.78  brier_full 0.1766
+             ece_held 1.24  mce_held 29.98  brier_held 0.1811
+shannon_gate aurc 2.99  cov 10.02  acc 100.0  risk 0.0
+tier2_ind    ece 18.60  mce 20.55  brier 0.0963
+tier2_trans  ece 19.80  mce 67.58  brier 0.0788  aurc 0.94
+tier2_T050   ece_full 0.167  mce_full 72.83  brier_full 0.0318
+             ece_held 0.302  mce_held 64.97  brier_held 0.0343
+
+=== THRESHOLD SWEEP (30 ep mean) ===
+tau=0.10  fast  59.78+/-3.66  t1  96.91+/-0.96  casc  96.64+/-0.68  lat  101.91+/- 3.83
+tau=0.20  fast  31.56+/-3.62  t1  98.97+/-0.73  casc  97.74+/-0.49  lat  131.46+/- 3.80
+tau=0.30  fast  16.48+/-3.20  t1  99.63+/-0.40  casc  97.91+/-0.48  lat  147.26+/- 3.35
+tau=0.35  fast  11.95+/-2.78  t1  99.73+/-0.37  casc  97.93+/-0.48  lat  152.01+/- 2.91
+tau=0.40  fast   8.60+/-2.32  t1  99.78+/-0.37  casc  97.94+/-0.48  lat  155.52+/- 2.43
+tau=0.50  fast   4.09+/-1.57  t1  99.93+/-0.20  casc  97.95+/-0.49  lat  160.24+/- 1.64
+tau=0.60  fast   1.54+/-1.00  t1  99.97+/-0.14  casc  97.95+/-0.49  lat  162.90+/- 1.04
+tau=0.70  fast   0.37+/-0.45  t1 100.00+/-0.00  casc  97.95+/-0.49  lat  164.13+/- 0.47
+
+=== TIER ROUTING (tau=0.35) ===
+fast_coverage      11.95 +/-  2.78
+fast_acc           99.73 +/-  0.37
+fast_fnr            0.16 +/-  0.40
+deep_coverage      88.05 +/-  2.78
+deep_acc           97.68 +/-  0.57
+deep_fnr            0.66 +/-  0.33
+full_acc           97.93 +/-  0.48
+full_fnr            0.60 +/-  0.29
+latency           152.01 +/-  2.91
+
+=== HYPER SENSITIVITY ===
+support_weight     1      97.97 +/- 0.49
+support_weight     2      97.97 +/- 0.49
+support_weight     3      97.95 +/- 0.49
+support_weight     5      97.92 +/- 0.49
+support_weight     10     97.84 +/- 0.49
+anchor_threshold   0.5    97.95 +/- 0.49
+anchor_threshold   0.6    97.95 +/- 0.49
+anchor_threshold   0.7    97.95 +/- 0.49
+anchor_threshold   0.8    97.12 +/- 0.90
+anchor_threshold   0.9    96.43 +/- 1.04
+buffer_capacity    5      97.18 +/- 0.73
+buffer_capacity    10     97.56 +/- 0.58
+buffer_capacity    20     97.95 +/- 0.49
+buffer_capacity    40     98.10 +/- 0.46
+buffer_capacity    80     98.24 +/- 0.51
+
+=== TAU SENSITIVITY (canonical) ===
+tau=0.10 fast  59.72 t1 97.39770279971285 casc  97.28
+tau=0.20 fast  28.70 t1 99.29051530993279 casc  98.24
+tau=0.30 fast  13.44 t1 99.76076555023924 casc  98.35
+tau=0.35 fast  10.02 t1 100.0 casc  98.37
+tau=0.40 fast   7.40 t1 100.0 casc  98.37
+tau=0.50 fast   4.09 t1 100.0 casc  98.37
+tau=0.60 fast   1.99 t1 100.0 casc  98.37
+tau=0.70 fast   0.33 t1 100.0 casc  98.37
+
+=== PER CLASS (canonical) ===
+acc 98.3708  macroP 0.9712  macroR 0.9852  macroF1 0.9776  cross 0.0107
+  Apple___Apple_scab     P 0.978 R 0.942 F1 0.960 n 625
+  Apple___Black_rot      P 0.943 R 0.998 F1 0.970 n 616
+  Apple___Cedar_apple_rust P 0.967 R 0.989 F1 0.978 n 270
+  Apple___healthy        P 0.999 R 0.987 F1 0.993 n 1640
+  Grape___Black_rot      P 0.977 R 0.977 F1 0.977 n 1175
+  Grape___Esca_(Black_Measles) P 0.980 R 0.980 F1 0.980 n 1378
+  Grape___Leaf_blight_(Isariopsis_Leaf_Spot) P 1.000 R 0.997 F1 0.999 n 1071
+  Grape___healthy        P 0.993 R 1.000 F1 0.996 n 418
+  Potato___Early_blight  P 0.999 R 0.991 F1 0.995 n 995
+  Potato___Late_blight   P 0.992 R 0.976 F1 0.984 n 995
+  Potato___healthy       P 0.855 R 1.000 F1 0.922 n 147
+
+=== RISK COVERAGE AURC ===
+tier1_maxprob    aurc 3.59  final_acc 87.83
+gate_score       aurc 2.99  final_acc 87.83
+refined_conf     aurc 0.94  final_acc 98.37

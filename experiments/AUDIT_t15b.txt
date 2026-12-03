@@ -1,0 +1,258 @@
+routing_validation keys: ['protocol', 'single_run', 'episodes_30', 'calibration', 'risk_coverage', 'tau_sensitivity']
+contains 'brier': False
+brier keys found: 0
+
+
+=== controlled_baseline_results.json ===
+keys: ['dataset', 'n_images', 'n_classes', 'class_names', 'provenance', 'backbones', 'protocol', 'regime_11class', 'regime_5way', 'k_grid', 'runtime_seconds']
+{
+ "dataset": "PlantVillage 11-class novel subset",
+ "n_images": 9385,
+ "n_classes": 11,
+ "class_names": [
+  "Apple___Apple_scab",
+  "Apple___Black_rot",
+  "Apple___Cedar_apple_rust",
+  "Apple___healthy",
+  "Grape___Black_rot",
+  "Grape___Esca_(Black_Measles)",
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+  "Grape___healthy",
+  "Potato___Early_blight",
+  "Potato___Late_blight",
+  "Potato___healthy"
+ ],
+ "provenance": "All baselines re-run by us on identical frozen BioCLIP+DINOv2 embeddings, identical splits/seeds/K-shot/protocol as BioDINO-Edge.",
+ "backbones": {
+  "dinov2": "timm vit_small_patch14_dinov2 (ViT-S/14, 384-D)",
+  "bioclip": "open_clip hf-hub:imageomics/bioclip (ViT-B/16, 512-D)"
+ },
+ "protocol": {
+  "seed": 42,
+  "k_shot": 5,
+  "scale": 20.0,
+  "w_lda": 0.75,
+  "episode_seed_11": "42 + ep*17",
+  "n_ep_11": 30,
+  "n_ep_5way": 50,
+  "tip_alpha": 1.0,
+  "tip_beta": 5.5,
+  "transductive": {
+   "support_weight": 3,
+   "max_anchors": 20,
+   "conf_threshold": 0.7
+  }
+ },
+ "regime_11class": {
+  "n_episodes": 30,
+  "summary": {
+   "zero_shot_clip": {
+    "acc_mean": 19.176848874598072,
+    "acc_std": 0.022887627549906853,
+    "acc_peak": 19.217577706323688,
+    "f1_mean": 18.49005541108079,
+    "f1_std": 0.055881014917557065,
+    "ci95_low": 19.168658642265456,
+    "ci95_high": 19.185039106930688
+   },
+   "tip_adapter": {
+    "acc_mean": 49.965702036441584,
+    "acc_std": 1.6184361018241689,
+    "acc_peak": 53.51554126473741,
+    "f1_mean": 46.53865849035711,
+    "f1_std": 1.0982474459881415,
+    "ci95_low": 49.386552115353034,
+    "ci95_high": 50.544851957530135
+   },
+   "protonet": {
+    "acc_mean": 93.28224365844943,
+    "acc_std": 1.243786735868244,
+    "acc_peak": 95.71275455519829,
+    "f1_mean": 92.465657815628,
+    "f1_std": 1.1824232254163438,
+    "ci95_low": 92.8371602911684,
+    "ci95_high": 93.72732702573046
+   },
+   "simpleshot": {
+    "acc_mean": 93.28224365844943,
+    "acc_std": 1.243786735868244,
+    "acc_peak": 95.71275455519829,
+    "f1_mean": 92.465657815628,
+    "f1_std": 1.1824232254163438,
+    "ci95_low": 92.8371602911684,
+    "ci95_high": 93.72732702573046
+   },
+   "biodino_inductive": {
+    "acc_mean": 95.08074312254377,
+    "acc_std": 1.2668988117343167,
+    "acc_peak": 97.2454448017149,
+    "f1_mean": 94.51345493674624,
+    "f1_std": 1.102977998333067,
+    "ci95_low": 94.62738920513169,
+    "ci95_high": 95.53409703995584
+   },
+   "biodino_transductive": {
+    "acc_mean": 97.36798856734548,
+    "acc_std": 0.7292607617134217,
+    "acc_peak": 98.72454448017149,
+    "f1_mean": 97.04615567110481,
+    "f1_std": 0.6782319543300018,
+    "ci95_low": 97.10702595527617,
+    "ci95_high": 97.62895117941478
+   }
+  },
+  "per_episode": [
+   {
+    "zero_shot_clip": {
+     "acc": 19.19614147909968,
+     "f1": 18.548350261841204
+    },
+    "tip_adapter": {
+     "acc": 48.156484458735264,
+     "f1": 45.32717729222979
+    },
+    "protonet": {
+     "acc": 93.36548767416934,
+     "f1": 92.24452970833462
+    },
+    "simpleshot": {
+     "acc": 93.36548767416934,
+     "f1": 92.24452970833462
+    },
+    "biodino_inductive": {
+     "acc": 95.90568060021437,
+     "f1": 94.71535994700375
+    },
+    "biodino_transductive": {
+     "acc": 97.72775991425509,
+     "f1": 97.01494120961665
+    }
+   },
+   {
+    "zero_shot_clip": {
+     "acc": 19.217577706323688,
+     "f1": 18.55132443449495
+    },
+    "tip_adapter": {
+     "acc": 49.77491961414791,
+     "f1": 46.65665310584552
+    },
+    "protonet": {
+     "acc": 93.68703108252947,
+     "f1": 93.050078788655
+    },
+    "simpleshot": {
+     "acc": 93.68703108252947,
+     "f1": 93.050078788655
+    },
+    "biodino_inductive": {
+     "acc": 96.14147909967846,
+     "f1": 95.73236985116334
+    },
+    "biodino_transductive": {
+     "acc": 97.58842443729904,
+     "f1": 97.23146507795445
+    }
+   },
+   {
+    "zero_shot_clip": {
+     "acc": 19.185423365487676,
+     "f1": 18.48399013369481
+    },
+    "tip_adapter": {
+     "acc": 53.51554126473741,
+     "f1": 48.82072007890821
+    },
+    "protonet": {
+     "acc": 92.35798499464094,
+     "f1": 90.90619157380544
+    },
+    "simpleshot": {
+     "acc": 92.35798499464094,
+     "f1": 90.90619157380544
+    },
+    "biodino_inductive": {
+     "acc": 95.12325830653805,
+     "f1": 93.55024122505313
+    },
+    "biodino_transductive": {
+     "acc": 97.62057877813504,
+     "f1": 96.80265068004334
+    }
+   },
+   {
+    "zero_shot_clip": {
+     "acc": 19.17470525187567,
+     "f1": 18.546885067558403
+    },
+    "tip_adapter": {
+     "acc": 49.63558413719185,
+     "f1": 45.48656994602174
+    },
+    "protonet": {
+     "acc": 94.98392282958199,
+     "f1": 92.87275042100596
+    },
+    "simpleshot": {
+     "acc": 94.98392282958199,
+     "f1": 92.87275042100596
+    },
+    "biodino_inductive": {
+     "acc": 96.59163987138264,
+     "f1": 95.17918493323806
+    },
+    "biodino_transductive": {
+     "acc": 98.16720257234726,
+     "f1": 97.59015710744904
+    }
+   },
+   {
+    "zero_shot_clip": {
+     "acc": 19.163987138263668,
+     "f1": 18.50425322034989
+    },
+    "tip_adapter": {
+     "acc": 52.10075026795285,
+     "f1": 47.44181946279081
+    },
+    "protonet": {
+     "acc": 94.10503751339763,
+     "f1": 93.98516231302601
+    },
+    "simpleshot": {
+     "acc": 94.10503751339763,
+     "f1": 93.98516231302601
+    },
+    "biodino_inductive": {
+     "acc": 95.2518756698821,
+     "f1": 94.86004472286965
+    },
+    "biodino_transductive": {
+     "acc": 97.67416934619507,
+     "f1": 97.50479966767057
+    }
+   },
+   {
+    "zero_shot_clip": {
+     "acc": 19.185423365487676,
+     "f1": 18.547727165787197
+    },
+    "tip_adapter": {
+     "acc": 47.81350482315113,
+     "f1": 44.94840188178331
+    },
+    "protonet": {
+     "acc": 91.0182207931404,
+     "f1": 90.32087959436855
+    },
+    "simpleshot": {
+     "acc": 91.0182207931404,
+     "f1": 90.32087959436855
+    },
+    "biodino_inductive": {
+     "acc": 91.08252947481243,
+     "f1": 91.10134245890784
+    },
+    "biodino_transductive": {
+     "acc": 96.82743837084674,
+     "f1": 96.2420842968

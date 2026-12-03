@@ -1,5 +1,5 @@
 Fuses frozen DINOv2 and BioCLIP encoders for on-device plant disease diagnosis.
 Uncertainty gate pairs a ~60 ms fast visual path with a ~165 ms deep tier.
-Algebraic adaptation runs in 0.53 s on mobile processors without gradients.
-Achieves 97.41% accuracy and 0.79% false-negative rate on PlantVillage.
-Reaches 84.94% few-shot accuracy on PlantDoc field images.
+Closed-form algebraic parameter solve runs in 0.53 s on mobile processors.
+Full 8-view cascade achieves 97.93% accuracy (97.95% monolithic) on PlantVillage.
+Reaches 84.94% 5-way few-shot accuracy on PlantDoc field images under 8-view support.

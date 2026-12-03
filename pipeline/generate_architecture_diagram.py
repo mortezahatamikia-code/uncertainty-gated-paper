@@ -330,7 +330,7 @@ def create_architecture_diagram():
     #       -> left along y=29.25 to x=34.4 (to left of Tier-2 banner!) -> down to Card 4.1 top (34.4, 24.45)
     draw_orthogonal_arrow([(64.8, 32.05), (64.8, 29.25), (34.4, 29.25), (34.4, 24.45)],
                           color="#7C3AED", lw=1.5, ls="--",
-                          label=r"Ambiguous (86.0%): $\mathcal{C}(\mathbf{x}) < 0.35$" + "\n" + r"$\to$ Triggers BioCLIP Escalation",
+                          label=r"Ambiguous (88.05%): $\mathcal{C}(\mathbf{x}) < 0.35$" + "\n" + r"$\to$ Triggers BioCLIP Escalation",
                           label_seg=1, label_pos=0.5,
                           label_color="#6D28D9", label_bg="#FAF5FF", label_fs=6.2)
 
@@ -429,20 +429,20 @@ def create_architecture_diagram():
               items=[
                   ("Fast-Exit (Tier-1): 59.78 ms (16.7 FPS)", "#047857", 6.8, True),
                   ("Deep-Path (Tier-2): 164.52 ms (6.1 FPS)", "#0284C7", 6.8, True),
-                  ("Blended Stream: 149.84 ms (6.7 FPS)", "#334155", 6.6, True),
+                  ("Blended Stream: 152.01 ms (6.6 FPS)", "#334155", 6.6, True),
                   ("Real-Time Foliar Pathology Output", "#334155", 6.6, False)
               ], title_color="#047857")
 
     # Wire 6: Fast-Exit straight horizontal arrow from Routing Gate right edge (71.6) to Live Classification left edge (79.4)
     draw_arrow(71.6, 36.7, 79.4, 36.7, color="#059669", lw=1.6,
-               label="Fast-Exit (14.0%)\n" + r"$\mathcal{C}(\mathbf{x}) \geq 0.35$",
+               label="Fast-Exit (11.95%)\n" + r"$\mathcal{C}(\mathbf{x}) \geq 0.35$",
                label_pos=0.5, label_color="#047857", label_bg="#ECFDF5", label_fs=6.3)
 
     # Wire 7: Deep Consensus cleanly routed orthogonally (90-degree) into Immediate Classification
     # Starts at Card 4.3 right edge (71.6, 20.5), enters Card 6.1 left edge at (79.4, 34.0)
     draw_orthogonal_arrow([(71.6, 20.5), (74.8, 20.5), (74.8, 34.0), (79.4, 34.0)],
                           color="#0284C7", lw=1.5,
-                          label="Deep Consensus (86.0%)\n" + r"$0.75\,\mathbf{p}_{\mathrm{fish}} + 0.25\,\mathbf{p}_{\mathrm{text}}$",
+                          label="Deep Consensus (88.05%)\n" + r"$0.75\,\mathbf{p}_{\mathrm{fish}} + 0.25\,\mathbf{p}_{\mathrm{text}}$",
                           label_seg=1, label_pos=0.5,
                           label_color="#0369A1", label_bg="#F0F9FF", label_fs=6.2)
 
@@ -466,19 +466,23 @@ def create_architecture_diagram():
     draw_card(79.4, 2.2, 18.0, 14.0, "#064E3B", "#047857",
               title="Validated Benchmark Specs",
               items=[
-                  ("Peak Accuracy: 98.67% | Macro F1: 98.41%", "#A7F3D0", 6.8, True),
-                  ("PlantVillage Mean: 97.41% (30-Episodes)", "#FFFFFF", 6.8, True),
+                  ("Peak Accuracy: 98.87% | Macro F1: 98.26%", "#A7F3D0", 6.8, True),
+                  ("PlantVillage Mean: 97.95% (30-Episodes)", "#FFFFFF", 6.8, True),
                   ("PlantDoc In-the-Wild (5-Way): 84.94%", "#A7F3D0", 6.8, True),
-                  ("Routing Reliability: 99.7% acc, 0.25% FNR (Tier-1)", "#E2E8F0", 6.6, False),
+                  ("Routing Reliability: 99.73% acc, 0.16% FNR (Tier-1)", "#E2E8F0", 6.6, False),
                   (r"Storage: $\approx$107.3 MB total (APK $\approx$22.8 MB) $\leq$ 110 MB", "#6EE7B7", 6.8, True),
                   ("100% Offline Edge CPU (Tier-1: 16.7 FPS)", "#A7F3D0", 6.7, True)
               ], title_color="#A7F3D0", title_fs=7.5)
 
-    # Save vector PDF and high-res raster PNG
-    pdf_path = PAPER_DIR / "fig_architecture.pdf"
-    png_path = PAPER_DIR / "fig_architecture.png"
-    plt.savefig(pdf_path, format='pdf', bbox_inches='tight', pad_inches=0.03)
-    plt.savefig(png_path, format='png', bbox_inches='tight', pad_inches=0.03, dpi=300)
+    # Save vector PDF and high-res raster PNG (paper/ and paper/sections/ where LaTeX compiles)
+    sections_dir = PAPER_DIR / "sections"
+    out_dirs = [PAPER_DIR] + ([sections_dir] if sections_dir.exists() else [])
+    pdf_path = png_path = None
+    for out_dir in out_dirs:
+        pdf_path = out_dir / "fig_architecture.pdf"
+        png_path = out_dir / "fig_architecture.png"
+        plt.savefig(pdf_path, format='pdf', bbox_inches='tight', pad_inches=0.03)
+        plt.savefig(png_path, format='png', bbox_inches='tight', pad_inches=0.03, dpi=300)
     plt.close()
 
     if WEB_FIG_DIR.exists():
