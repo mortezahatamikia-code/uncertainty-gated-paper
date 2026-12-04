@@ -1,0 +1,17 @@
+PDF pages: 12
+  OLD 'برتری قطعی' as HEADING (must be ABSENT)         -> ABSENT
+  NEW heading 'عملکرد در بنچمارک'                      -> ABSENT
+  NEW 'هیچ شاخص' (should be ABSENT - was wrong)        -> ABSENT
+  NEW ECE exception clause                             -> ABSENT
+  NEW t-test 0.058 disclosure                          -> pages [1]
+  NEW win distribution 27/10/13                        -> ABSENT
+  AURC defence sentence (must be ABSENT)               -> ABSENT
+  AURC 2.99 correction kept                            -> pages [8]
+  stale 149.84 (must be ABSENT)                        -> pages [4]
+  stale 97.36 (must be ABSENT)                         -> pages [10]
+  stale 3.33 (must be ABSENT)                          -> pages [8]
+  page ref 5 (Eq.3)                                    -> ABSENT
+  page ref 21 (Tables 12-13)                           -> ABSENT
+  page ref 32 (Table A.23)                             -> ABSENT
+  README title fix                                     -> pages [9]
+  removed '60ms fast-exit' claim                       -> ABSENT
