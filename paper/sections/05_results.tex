@@ -262,15 +262,15 @@ DINOv2 alone & 384 & 93.51$\pm$1.41 & 96.30$\pm$0.73 \\
 % The PlantDoc 27-way 30-seed stress test and equal-coverage/crop-guided analysis
 % are reported in Appendix~\ref{app:plantdoc_stress}.
 
-\textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-point (FP32) against INT8-quantized ONNX binaries on identical splits. Quantizing the foundation backbones delivers an approximate $4\times$ reduction in model storage footprint (from $\approx$430\,MB down to 107.3\,MB total on-device storage) while reducing runtime memory bandwidth. While individual intermediate feature stages exhibit minor sensitivity to integer rounding (up to 1.99\,pp on PlantDoc), the closed-form regularized projection and transductive recalibration effectively buffer this precision loss. End-to-end transductive accuracy degrades by only 0.24\,pp on PlantVillage (98.32\% to 98.08\%) and 0.40\,pp on PlantDoc (51.19\% to 50.79\%); because this quantization audit executes in a standalone ONNX runtime harness on an independent support sample, its absolute baseline numbers differ slightly from the 5-way field evaluation in Table~\ref{tab:plantdoc_context}, while isolating the relative FP32 vs.\ INT8 delta. These results confirm that BioDINO-Edge preserves diagnostic precision under 8-bit quantization.
+\textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-point (FP32) against INT8-quantized ONNX binaries. Quantizing the foundation backbones delivers an approximate $4\times$ reduction in model storage footprint (from $\approx$430\,MB down to 107.3\,MB total on-device storage) while reducing runtime memory bandwidth. On PlantVillage, transductive accuracy changes by only 0.24\,pp (98.32\% to 98.08\%). On PlantDoc under the 5-way 5-shot protocol, no stage loses more than 0.70\,pp: the largest drop is end-to-end transductive accuracy (85.71\% to 85.01\%), the Tier-1 encoder loses 0.51\,pp, and the BioCLIP branch is essentially unaffected (0.06\,pp). The closed-form regularized projection and transductive recalibration therefore buffer integer rounding rather than amplify it; the recalibration recovers 2.85\,pp over the inductive Fisher projection under INT8, versus 3.11\,pp under FP32. Because this audit executes the deployed ONNX binaries directly under the same 50-episode 5-way protocol as Table~\ref{tab:plantdoc_context} but with a fixed support pool instead of a fresh draw per episode, its absolute PlantDoc values differ slightly from that cached-feature run while isolating the relative FP32 versus INT8 delta.
 
 \begin{table}[htbp]
-\caption{Full-pipeline diagnostic accuracy under FP32 versus INT8 ONNX execution (8-view support expansion; single-split quantization audit).}
+\caption{Full-pipeline diagnostic accuracy under FP32 versus INT8 ONNX execution (8-view support expansion). PlantVillage: canonical single split; PlantDoc: 50-episode 5-way 5-shot mean $\pm$ std.}
 \label{tab:quantization}
 \centering
 
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llccc}
 \toprule
 \textbf{Dataset} & \textbf{Stage} & \textbf{FP32 (\%) ($\uparrow$)} & \textbf{INT8 (\%) ($\uparrow$)} & \textbf{$\Delta$ (pp)} \\
@@ -280,17 +280,18 @@ PlantVillage (11) & Tier-1 DINOv2 & 87.33 & 87.59 & $+0.26$ \\
  & Fisher ensemble & 96.29 & 96.68 & $+0.39$ \\
  & $+$ transductive & 98.32 & 98.08 & $-0.24$ \\
 \midrule
-PlantDoc (27) & Tier-1 DINOv2 & 40.87 & 40.08 & $-0.79$ \\
- & BioCLIP alone & 51.59 & 50.00 & $-1.59$ \\
- & Fisher ensemble & 49.21 & 47.22 & $-1.99$ \\
- & $+$ transductive & 51.19 & 50.79 & $-0.40$ \\
+PlantDoc (5-way) & Tier-1 DINOv2 & 75.38 & 74.87 & $-0.51$ \\
+ & BioCLIP alone & 84.26 & 84.20 & $-0.06$ \\
+ & Fisher ensemble & 82.60 & 82.16 & $-0.44$ \\
+ & $+$ transductive & 85.71 & 85.01 & $-0.70$ \\
+ & Cascaded edge & 83.68 & 83.16 & $-0.52$ \\
 \bottomrule
 \end{tabular*}
 
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} Single-split audit using 8-view support expansion across identical splits. $\Delta$ denotes INT8 relative to FP32.
+\textit{Notes.} $\Delta$ denotes INT8 relative to FP32. PlantDoc rows are means over 50 episodes (std omitted for compactness; FP32 transductive std 10.52\,pp, INT8 10.77\,pp).
 \end{minipage}
 \end{table}
 
