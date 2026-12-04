@@ -1,0 +1,47 @@
+﻿### A. 96.12 vs 96.09 (batchsize table vs aug table)
+  05_results.tex:85  \textbf{Practical edge deployment: streaming queries and unconstrained field conditions.} While LaplacianShot achieves strong accuracy on fixed offline query pools, its formulation requires 
+  05_results.tex:98  One leaf at a time (no buffer) & 93.12 & \textbf{96.12} & $+3.00$ \\
+  05_results.tex:99  Growing buffer, 25 & 86.50 & \textbf{96.12} & $+9.62$ \\
+  05_results.tex:100  Growing buffer, 100 & 90.17 & \textbf{96.12} & $+5.96$ \\
+  05_results.tex:101  Growing buffer, 200 & 93.48 & \textbf{96.12} & $+2.65$ \\
+  05_results.tex:102  Whole query set (lab protocol) & \textbf{96.38} & 96.12 & $-0.25$ \\
+  05_results.tex:555  \textbf{Covariance conditioning and augmentation dynamics.} Table~\ref{tab:aug_sensitivity} analyzes how multi-view support generation affects Ledoit--Wolf shrinkage and covariance condition
+  05_results.tex:572  $v=8$ (full expansion) & 440 & 0.258$\pm$0.008 & 1.4$\times10^{3}$ & \textbf{96.09$\pm$1.21} & \textbf{97.98$\pm$0.47} \\
+
+### B. 52.38 / 56.35 (27-way values)
+  10_appendix.tex:108  \textbf{Crop-guided analysis.} Supplying the host species is the single largest lever on 27-way accuracy: it raises INT8/8-view accuracy from 50.79\% to 65.48\% (macro F1 65.37\%, FNR 1.85\%
+
+### C. 12.5 ms saving claim vs 164.52-152.01
+  164.52 - 152.01 = 12.51 ms
+  145.37 (device) - 152.01 = -6.64 ms
+
+### D. where 145.37 and 18.00% fast-exit appear
+  05_results.tex:306  \textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 59.78\,ms, while an es
+  05_results.tex:324  \textbf{Cascaded pipeline end-to-end (ours)} & \textbf{145.37$\pm$47.61} & \textbf{147.77} & \textbf{196.36}$^\ast$ \\
+  05_results.tex:332  \textit{Notes.} Evaluated over 100 test iterations on physical mobile CPU cores under INT8 precision. The 145.37\,ms cascaded value is a per-query measurement on this 11-query handset test set, not the 9,330-query stream average. 
+  05_results.tex:353  Fast-exit acceptance ratio (on-device test set) & 18.00\% \\
+
+### E. 22.0 / 22.8 / 85.3 / 107.3 MB
+  03_methodology.tex:172  \textbf{Tier 1 Standalone Engine} (\path{biodino_mobile_int8.onnx}): The quantized engine binary occupies $\approx$22.0\,MB on disk, packaged inside a $\approx$22.8\,MB base APK. It integrates the DIN
+  03_methodology.tex:174  \textbf{Tier 2 Companion Module} (\path{biodino_companion_int8.onnx}): The companion engine occupies $\approx$85.3\,MB on disk, containing the BioCLIP ViT-B INT8 backbone and the 896-dimensional Fishe
+  03_methodology.tex:176  Together, both binaries occupy $\approx$107.3\,MB of flash storage on device.
+  04_experimental_setup.tex:62  Application Size & Base APK: $\approx$22.8\,MB \\
+  05_results.tex:265  \textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-point (FP32) against IN
+  05_results.tex:352  Standalone application package (Base APK size) & $\approx$22.8 MB \\
+  08_discussion.tex:12  \textbf{Continuous Boom and Rover Scouting:} When deployed on autonomous rovers or tractor booms for continuous canopy scanning, operating fanless mobile hardware at an uninterrupted 100\% duty cycle 
+
+### F. 533.99 / 0.53 s
+  00_frontmatter.tex:19  Deploying few-shot plant disease diagnosis at the edge is constrained by scarce labeled samples, cluttered field backgrounds, and edge processors that cannot support iterative backpropagatio
+  00_frontmatter.tex:25  \item Closed-form algebraic parameter solve runs in 0.53\,s on mobile processors.
+  01_introduction.tex:19  \item \textbf{Closed-form, gradient-free edge adaptation:} We formulate few-shot foliar adaptation through closed-form linear algebra. Following a one-time support feature extraction pass ($
+  03_methodology.tex:162  Once the buffer fills during scouting, centroids $\boldsymbol{\mu}_c^{\text{trans}}$ and pooled scatter matrix $\mathbf{S}_W^{\text{trans}}$ are re-estimated, the shrinkage parameter $\rho^*
+  05_results.tex:367  \textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the mobile CPU. Initializing a full
+  05_results.tex:385  \textbf{Algebraic adaptation total (Closed-Form)} & \textbf{533.99$\pm$6.29} & $O(d^3/3 + Nd^2)$ \\
+  05_results.tex:511  (iii)~\emph{Buffer capacity per class}: Accuracy reaches $97.95\%$ with $20$ anchors per class. Larger capacities ($40$ and $80$) offer small accuracy increases ($+0.15$\,pp and $+0.29$\,pp)
+  09_conclusion.tex:7  This paper presented \textbf{BioDINO-Edge}, an on-device few-shot framework for foliar plant disease diagnosis that operates without gradient computation or backpropagation. By coupling froz
+
+### G. 88.06 / 8.0 s
+  00_frontmatter.tex:19  Deploying few-shot plant disease diagnosis at the edge is constrained by scarce labeled samples, cluttered field backgrounds, and edge processors that cannot support iterative backpropagatio
+  01_introduction.tex:19  \item \textbf{Closed-form, gradient-free edge adaptation:} We formulate few-shot foliar adaptation through closed-form linear algebra. Following a one-time support feature extraction pass ($
+  05_results.tex:367  \textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the mobile CPU. Initializing a full
+  09_conclusion.tex:7  This paper presented \textbf{BioDINO-Edge}, an on-device few-shot framework for foliar plant disease diagnosis that operates without gradient computation or backpropagation. By coupling froz

@@ -1,0 +1,24 @@
+﻿### 1. 'transition' / 97.36 references
+
+### 2. quantized plantdoc tier1 FP32 75.38 vs 84.26
+  283: PlantDoc (5-way) & Tier-1 DINOv2 & 75.38 & 74.87 & $-0.51$ \\
+  284: & BioCLIP alone & 84.26 & 84.20 & $-0.06$ \\
+
+### 3. intro claims vs actual
+  13: Edge diagnosis methods face two practical limitations. On-device cost is rarely measured: the computing requirements of field models remain under-researched and efficiency metrics are reported inconsistently~\cite{radocaj2025evolution}. In addition, 
+  19: \item \textbf{Closed-form, gradient-free edge adaptation:} We formulate few-shot foliar adaptation through closed-form linear algebra. Following a one-time support feature extraction pass ($\approx$8.0\,s on mobile CPU for five leaves under 8-view ex
+  20: \item \textbf{Uncertainty-gated cascaded inference:} We design an adaptive confidence gate that routes unambiguous foliage to a low-latency Tier-1 fast path while reserving deeper multimodal consensus for ambiguous queries. Under the deployed 8-view 
+  22: \item \textbf{Field-domain evaluation with target-domain support:} On PlantDoc, combining the botanical text prior with regularized visual features over the same frozen encoders reaches 84.94\% $\pm$ 11.15\% in the 5-way 5-shot protocol using support
+
+### 4. abstract numbers
+  5: \author[1]{Reyhane Javidi Alsaadi\corref{cor1}}
+  7: \ead[url]{https://orcid.org/0009-0000-0296-7467}
+  9: \author[1]{Mohammad Reza Samadzadeh}
+  12: \cortext[cor1]{Corresponding author. ORCID: \href{https://orcid.org/0009-0000-0296-7467}{0009-0000-0296-7467}}
+  14: \affiliation[1]{organization={Department of Computer Engineering, Dr. Shariaty Technical University},
+  19: Deploying few-shot plant disease diagnosis at the edge is constrained by scarce labeled samples, cluttered field backgrounds, and edge processors that cannot support iterative backpropagation. We present \textbf{BioDINO-Edge}, a gradient-free diagnostic framework that adapts frozen vision foundation models directly on device without network connectivity. Instead of fine-tuning backbones, it combin
+  23: \item Fuses frozen DINOv2 and BioCLIP encoders for on-device plant disease diagnosis.
+  24: \item Uncertainty gate pairs a $ im$60\,ms fast visual path with a $ im$165\,ms deep tier.
+  25: \item Closed-form algebraic parameter solve runs in 0.53\,s on mobile processors.
+  26: \item Full 8-view cascade achieves 97.93\% accuracy (97.95\% monolithic) on PlantVillage.
+  27: \item Reaches 84.94\% 5-way few-shot accuracy on PlantDoc field images under 8-view support.

@@ -1,0 +1,68 @@
+﻿
+### Tier-1 fallback accuracy at tau=0.35  [05_results.tex]
+   454: Table~\ref{tab:threshold_sweep} compares routing policies across $\tau$. Aggressive thresholds ($\tau \le 0.20$) maximize fast-exit throughput, up to 59.78\% coverage at 101.91\,ms, but push Tier-1 accuracy below 99\% and let dise
+   469: \textbf{Selected operating point ($\tau=0.35$)} & \textbf{11.95$\pm$2.78} & \textbf{99.73$\pm$0.37} & \textbf{97.93$\pm$0.48} & \textbf{152.01$\pm$2.91} \\
+   482: Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.35$) under the 8-view support protocol. The Tier-1 fast path (11.95\% coverage) executes in 59.78\,ms wit
+   495: Tier-1 fast path (accepted) & 11.95$\pm$2.78 & \textbf{99.73$\pm$0.37} & \textbf{0.16$\pm$0.40} & \textbf{59.78} \\
+   511: (iii)~\emph{Buffer capacity per class}: Accuracy reaches $97.95\%$ with $20$ anchors per class. Larger capacities ($40$ and $80$) offer small accuracy increases ($+0.15$\,pp and $+0.29$\,pp), so capping at $20$ captures $99.7\%$ o
+
+### Tier-1 accuracy sweep values  [05_results.tex]
+   454: Table~\ref{tab:threshold_sweep} compares routing policies across $\tau$. Aggressive thresholds ($\tau \le 0.20$) maximize fast-exit throughput, up to 59.78\% coverage at 101.91\,ms, but push Tier-1 accuracy below 99\% and let dise
+   469: \textbf{Selected operating point ($\tau=0.35$)} & \textbf{11.95$\pm$2.78} & \textbf{99.73$\pm$0.37} & \textbf{97.93$\pm$0.48} & \textbf{152.01$\pm$2.91} \\
+   470: Conservative ($\tau=0.50$) & 4.09$\pm$1.57 & 99.93$\pm$0.20 & 97.95$\pm$0.49 & 160.24$\pm$1.64 \\
+   482: Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.35$) under the 8-view support protocol. The Tier-1 fast path (11.95\% coverage) executes in 59.78\,ms wit
+   495: Tier-1 fast path (accepted) & 11.95$\pm$2.78 & \textbf{99.73$\pm$0.37} & \textbf{0.16$\pm$0.40} & \textbf{59.78} \\
+
+### Fast-exit coverage  [05_results.tex]
+   306: \textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 59.78\,ms, while an es
+   400: \textbf{Selective sample-ranking and AURC.} We evaluate selective routing confidence using the area under the risk--coverage curve (AURC), which integrates selective risk (error rate among accepted queries) over coverage levels ($
+   432: \textit{Notes.} $^\dagger$Held-out 50\% test split (4,668 queries); unparenthesized values are full-set results. $^\ast$Selective risk on accepted queries at 10.02\% coverage. ECE and MCE use $M=10$ equal-width bins. Static Multi-
+   436: Fig.~\ref{fig:tau_sensitivity} evaluates how routing performance responds to continuous threshold variations across $\tau \in [0.05, 0.70]$. As $\tau$ increases, the fast-exit rate declines monotonically from about 60\% to under 1
+   443: \caption{Risk--coverage curves comparing raw Tier-1 maximum softmax probability, the dual-metric Shannon gate score $\mathcal{C}(\mathbf{x})$, and Tier-2 refined consensus confidence (canonical 8-view run). The black diamond marks
+   454: Table~\ref{tab:threshold_sweep} compares routing policies across $\tau$. Aggressive thresholds ($\tau \le 0.20$) maximize fast-exit throughput, up to 59.78\% coverage at 101.91\,ms, but push Tier-1 accuracy below 99\% and let dise
+   469: \textbf{Selected operating point ($\tau=0.35$)} & \textbf{11.95$\pm$2.78} & \textbf{99.73$\pm$0.37} & \textbf{97.93$\pm$0.48} & \textbf{152.01$\pm$2.91} \\
+   482: Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.35$) under the 8-view support protocol. The Tier-1 fast path (11.95\% coverage) executes in 59.78\,ms wit
+   495: Tier-1 fast path (accepted) & 11.95$\pm$2.78 & \textbf{99.73$\pm$0.37} & \textbf{0.16$\pm$0.40} & \textbf{59.78} \\
+
+### Cascaded accuracy  [05_results.tex]
+    34: BioDINO-Edge (transductive, ours) & \textbf{93.42$\pm$6.83} & \textbf{98.77$\pm$1.68} & \textbf{97.41$\pm$0.71} & \textbf{97.09} \\
+    45: \textbf{Engineering interpretation of baseline performance.} As shown in the single-view controlled comparison of Table~\ref{tab:comparative}, BioDINO-Edge improves diagnostic accuracy across all few-shot regimes. In the inductive
+    74: BioDINO-Edge transductive (896-D) & \textbf{93.42$\pm$6.83} & \underline{98.77$\pm$1.68} & \underline{97.41$\pm$0.71} & \underline{97.09} \\
+   306: \textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 59.78\,ms, while an es
+   469: \textbf{Selected operating point ($\tau=0.35$)} & \textbf{11.95$\pm$2.78} & \textbf{99.73$\pm$0.37} & \textbf{97.93$\pm$0.48} & \textbf{152.01$\pm$2.91} \\
+   482: Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.35$) under the 8-view support protocol. The Tier-1 fast path (11.95\% coverage) executes in 59.78\,ms wit
+   497: \textbf{Cascaded deployment (full stream)} & \textbf{100.00} & \underline{97.93$\pm$0.48} & \underline{0.60$\pm$0.29} & \underline{152.01$\pm$2.91} \\
+   555: \textbf{Covariance conditioning and augmentation dynamics.} Table~\ref{tab:aug_sensitivity} analyzes how multi-view support generation affects Ledoit--Wolf shrinkage and covariance conditioning under scarce support ($K=5$). Pure r
+   575: Geometric only & 440 & 0.229$\pm$0.008 & 1.6$\times10^{3}$ & \textbf{95.99$\pm$1.26} & \textbf{97.93$\pm$0.39} \\
+   587: \textit{Notes.} $N$ denotes total support representations ($N = C \times K \times v$). $\rho^*$ represents the analytical Ledoit--Wolf optimal shrinkage intensity parameter. $\kappa(\hat{\mathbf{\Sigma}})$ is the regularized covar
+
+### Transition noise 0.02pp  [05_results.tex]
+   482: Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.35$) under the 8-view support protocol. The Tier-1 fast path (11.95\% coverage) executes in 59.78\,ms wit
+   504: \textit{Notes.} Values are mean $\pm$ std across 30 Monte Carlo episodes under the 8-view support protocol. Bold marks the best result per column; underline marks the full-stream cascade. The full-stream cascade is 0.02\,pp below 
+   587: \textit{Notes.} $N$ denotes total support representations ($N = C \times K \times v$). $\rho^*$ represents the analytical Ledoit--Wolf optimal shrinkage intensity parameter. $\kappa(\hat{\mathbf{\Sigma}})$ is the regularized covar
+
+### PlantDoc 27-way transductive  [10_appendix.tex]
+    53: A Message Digest Algorithm 5 (MD5) hash audit found six test images byte-identical to training samples, five with conflicting annotations in the benchmark and one consistent. None belong to the 135 support leaves ($27 \times 5$) i
+    81: We repeat a 27-way 5-shot evaluation over 30 independent support draws (\texttt{seed = 42 + 17e}); each draw selects 135 support leaves (5 per class) and evaluates all 252 test queries with 8-view support expansion. Table~\ref{tab
+    94: BioDINO-Edge (transductive, $w_{\text{sup}}=1$) & \textbf{58.40$\pm$3.47} & \textbf{58.50$\pm$3.68} & \textbf{2.72$\pm$1.30} & \textbf{15.03$\pm$2.25} & 23.30$\pm$3.25 \\
+
+### FNR values  [05_results.tex]
+   265: \textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-point (FP32) against INT8-quantized ONNX binaries. Qu
+   279: & BioCLIP alone & 92.71 & 92.29 & $-0.42$ \\
+   286: & $+$ transductive & 85.71 & 85.01 & $-0.70$ \\
+   400: \textbf{Selective sample-ranking and AURC.} We evaluate selective routing confidence using the area under the risk--coverage curve (AURC), which integrates selective risk (error rate among accepted queries) over coverage levels ($
+   419: Tier-2 Refined Transductive Consensus & 19.80 & 67.58 & 0.079 & \textbf{0.94} & 0.42 \\
+   420: Tier-2 Refined Consensus (calibrated, $T=0.50$) & \textbf{0.17} ($0.30^\dagger$) & 72.83 (64.97$^\dagger$) & \textbf{0.032} ($0.034^\dagger$) & \textbf{0.94} & 0.42 \\
+   436: Fig.~\ref{fig:tau_sensitivity} evaluates how routing performance responds to continuous threshold variations across $\tau \in [0.05, 0.70]$. As $\tau$ increases, the fast-exit rate declines monotonically from about 60\% to under 1
+   449: \caption{Parametric routing-threshold sensitivity sweep across $\tau \in [0.05, 0.70]$ under refined Tier-2 inference (canonical 8-view run). Blue circles (left axis) display fast-exit coverage (\%); green squares and red triangle
+   482: Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.35$) under the 8-view support protocol. The Tier-1 fast path (11.95\% coverage) executes in 59.78\,ms wit
+   495: Tier-1 fast path (accepted) & 11.95$\pm$2.78 & \textbf{99.73$\pm$0.37} & \textbf{0.16$\pm$0.40} & \textbf{59.78} \\
+   496: Tier-2 escalated path & 88.05$\pm$2.78 & 97.68$\pm$0.57 & 0.66$\pm$0.33 & 164.52 \\
+   497: \textbf{Cascaded deployment (full stream)} & \textbf{100.00} & \underline{97.93$\pm$0.48} & \underline{0.60$\pm$0.29} & \underline{152.01$\pm$2.91} \\
+   510: (ii)~\emph{Anchor confidence threshold}: Accuracy remains constant at $97.95\%$ across $[0.50, 0.70]$. We deploy $0.70$ to ensure pseudo-label purity against field clutter, as higher thresholds ($\ge 0.80$) induce anchor buffer st
+   525: \multicolumn{3}{@{}l}{\textit{Support weight} (threshold 0.70, 20 anchors/class)} \\
+   534: 0.60 & \textbf{97.95} & \textbf{0.49} \\
+   535: 0.70 (deployed) & \textbf{97.95} & \textbf{0.49} \\
+   539: \multicolumn{3}{@{}l}{\textit{Buffer capacity per class} ($3\times$, threshold 0.70)} \\
+   571: $v=4$ & 220 & 0.420$\pm$0.012 & 8.8$\times10^{2}$ & 95.80$\pm$1.25 & 97.83$\pm$0.63 \\
+   639: \textbf{Diagnostic error patterns and epidemiological containment.} As visualized in Fig.~\ref{fig:confusion}, classification errors are strictly confined within the same botanical host species. Residual confusion occurs primarily

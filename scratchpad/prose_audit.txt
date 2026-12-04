@@ -1,0 +1,382 @@
+﻿============================== EM-DASH occurrences (Layer 1: remove entirely) ==============================
+  03_problem_formulation.tex:50 (2x)  Foliar representations exhibit non-uniform feature variance across latent dimensions. Unrelated background patterns---such as green pigmentation, leaf veins, and surface glare---span the highest-varia
+  03_methodology.tex:166 (1x)  the verified leaves outvote pseudo-labels. In streaming benchmarks like PlantVillage (with $\approx$850 test queries per class), $w_{\mathrm{sup}}=3$ paired with the 20-anchor cap preserves a stable b
+  05_results.tex:9 (25x)  % -----------------------------------------------------------------------------
+  05_results.tex:11 (25x)  % -----------------------------------------------------------------------------
+  05_results.tex:162 (25x)  % -----------------------------------------------------------------------------
+  05_results.tex:164 (25x)  % -----------------------------------------------------------------------------
+  05_results.tex:198 (25x)  % -----------------------------------------------------------------------------
+  05_results.tex:200 (25x)  % -----------------------------------------------------------------------------
+  05_results.tex:298 (25x)  % -----------------------------------------------------------------------------
+  05_results.tex:300 (25x)  % -----------------------------------------------------------------------------
+  05_results.tex:391 (25x)  % -----------------------------------------------------------------------------
+  05_results.tex:393 (25x)  % -----------------------------------------------------------------------------
+  05_results.tex:591 (25x)  % -----------------------------------------------------------------------------
+  05_results.tex:593 (25x)  % -----------------------------------------------------------------------------
+  10_appendix.tex:108 (1x)  \textbf{Crop-guided analysis.} Supplying the host species as a known input is the single largest lever on 27-way accuracy. On the INT8/8-view pipeline it raises accuracy from 50.79\% to 65.48\% (macro
+
+============================== -ING TAILS that fake depth (Layer 1) ==============================
+  00_frontmatter.tex:19  ', enabling'
+       ...sting. The complete system deploys as an Android application that operates entirely on-device without cloud connectivity, enabling reliable in-field scouting....
+  02_related_work.tex:23  ', leading to'
+       ...leaves spend latency and energy on a full evaluation, while ambiguous lesions can be misclassified with high confidence, leading to chemical over-application or undetected spread of pathogens. BioDINO-Edge addre...
+  03_problem_formulation.tex:21  ', yielding'
+       ...cal features using DINOv2-Small ($d_1 = 384$)~\cite{oquab2023dinov2} and BioCLIP ($d_2 = 512$)~\cite{stevens2024bioclip}, yielding a fixed joint descriptor $\mathbf{z} \in \mathbb{R}^d$ ($d = 896$) without grad...
+  03_problem_formulation.tex:64  ', yielding'
+       ...\item In 5-way 5-shot field diagnosis, $N = 25$ versus $d = 896$, yielding $\text{rank}(\mathbf{S}_W) \le 20$....
+  03_problem_formulation.tex:65  ', yielding'
+       ...\item On the 11-class PlantVillage benchmark without augmentation, $N = 55$ versus $d = 896$, yielding $\text{rank}(\mathbf{S}_W) \le 44$....
+  03_methodology.tex:111  ', ensuring'
+       ...s shifts zero eigenvalues to positive values $\tilde{\lambda}_i = (1 - \rho^*)\lambda_i + \rho^* \nu \ge \rho^* \nu > 0$, ensuring that $\hat{\mathbf{\Sigma}}$ is strictly positive-definite and invertible. Its...
+  03_methodology.tex:178  ', enabling'
+       ...e regularized discriminant projection via Efficient Java Matrix Library (EJML) Cholesky factorization in sub-second time, enabling immediate subsequent detection entirely offline without network connectivity....
+  04_experimental_setup.tex:12  ', providing'
+       ...ght. This setup evaluates fine-grained lesion identification on the same plant species rather than broad crop separation, providing a genuine test of disease discrimination....
+  05_results.tex:136  ', demonstrating'
+       ...ms that the 5-way field result on the official PlantDoc release shows no statistically significant difference ($p=0.25$), demonstrating robustness across dataset redistributions. PlantDoc presents severe environment...
+  05_results.tex:304  ', ensuring'
+       ...ndset detailed in Table~\ref{tab:device_spec}. Execution runs entirely on-device using CPU threads via INT8 ONNX Runtime, ensuring dependable offline diagnostics in remote agricultural environments without clou...
+  05_results.tex:402  ', reflecting'
+       ...ransductive variant with $w=2$ the lowest MCE (25.83\%), and the Static Blend the lowest Brier (0.229) and AURC (5.41\%), reflecting its softer cosine logits....
+  05_results.tex:454  ', allowing'
+       ...20$) maximize fast-exit throughput (up to 59.78\% coverage and 101.91\,ms latency) but reduce Tier-1 accuracy below 99\%, allowing diseased leaves to escape undetected. Conservative policies ($\tau \ge 0.50$) e...
+  05_results.tex:555  ', confirming'
+       ...% in the headline paired run). Photometric jitter contributes negligible directional variance ($\kappa = 5.5\times10^3$), confirming that geometric transforms drive numerical covariance stability. The 8-view swee...
+  05_results.tex:630  ', ensuring'
+       ....987 to 1.000). Potato Healthy yields 1.000 recall and 0.855 precision (147 healthy vs.\ $\approx$2,000 infected leaves), ensuring that symptomatic foliage is reliably identified while minimizing missed infecti...
+  08_discussion.tex:12  ', allowing'
+       ...ular two-tier architecture enables rapid over-the-air deployment of the lightweight base application ($\approx$22.8\,MB), allowing companion multimodal modules to be downloaded on demand when cellular bandwidth...
+  09_conclusion.tex:7  ', demonstrating'
+       ...0.60\% $\pm$ 0.29\% false-negative rate), and reached 84.94\% $\pm$ 11.15\% in 5-way 5-shot field evaluation on PlantDoc, demonstrating efficient, real-time diagnostic capability on commodity edge hardware....
+  10_appendix.tex:53  ', ensuring'
+       ...benchmark, and one consistent). Crucially, none belong to the 135 support leaves ($27 \times 5$) in the canonical split, ensuring zero influence on prototype or covariance adaptation. Re-evaluating the 27-way,...
+
+============================== LONG SENTENCES (>45 words) (Layer 2.11) ==============================
+  03_problem_formulation.tex:~9  (65 words)
+       When deployed to a new crop or region, the system must calibrate using only a small reference set of labeled leaves collected on site:
+\begin{equation}
+    \mathcal{S} = \{(\mathbf{x}_i, y_i)\}_{i=1}^{N_s}, \qquad N_s = C \times K,
+\end{equation}
+where $C$ is the number of target pathology classes (e.g., $C \in \{5, 11...
+  03_problem_formulation.tex:~25  (107 words)
+       We define the on-device diagnostic objective as a constrained optimization problem that maximizes accuracy while bounding the disease escape rate (false-negative rate, FNR) and satisfying operational engineering boundaries:
+\begin{equation}
+\begin{aligned}
+    \max_{\mathbf{W}, \mathbf{b}, \, \tau_{\text{conf}}} \quad ...
+  03_problem_formulation.tex:~40  (49 words)
+       While the exact operational parameters $(\epsilon_{\text{esc}}, L_{\max}, T_{\max}, M_{\max})$ depend on the scouting platform and target crop pathology, we establish representative target boundaries for our edge deployment:
+\begin{enumerate}
+    \item \textbf{Agronomic Disease Escape Limit ($\text{FNR} \le \epsilon_{\...
+  03_problem_formulation.tex:~44  (50 words)
+       \item \textbf{Sub-Second On-Device Calibration ($T_{\text{adapt}} \le T_{\max}$):} When encountering a new regional pathogen variant in the field, following one-time support feature extraction, the closed-form algebraic parameter solve for calibrating the model with a few reference leaves ($K=5$) must finish within sub...
+  03_methodology.tex:~77  (46 words)
+       With the BioCLIP text encoder, the three healthy prototypes lie at a mean cosine similarity of 0.557 to the eight disease prototypes when described by negation (range 0.422--0.666), against 0.483 (range 0.359--0.633) for purely positive histological descriptions (``clean vibrant green lamina with smooth intact blade su...
+  03_methodology.tex:~91  (64 words)
+       Fisher-LDA computes a linear projection matrix $\mathbf{W} \in \mathbb{R}^{C \times d}$ and bias vector $\mathbf{b} \in \mathbb{R}^C$ that maximize between-class scatter $\mathbf{S}_B$ relative to within-class scatter $\mathbf{S}_W$:
+\begin{equation}
+    \label{eq:fisher_weights}
+    \mathbf{W} = [\boldsymbol{\mu}_1, \...
+  03_methodology.tex:~101  (49 words)
+       To restore invertibility without manual hyperparameter tuning (such as searching over an empirical grid of ridge penalties $\mathbf{S}_W + \epsilon \mathbf{I}$), we apply analytical Ledoit--Wolf shrinkage~\cite{ledoit2004well}, which contracts $\mathbf{S}_W$ toward a spherical target $\nu \mathbf{I}_d$:
+\begin{equation...
+  03_methodology.tex:~120  (59 words)
+       \subsection{Adaptive Two-Tier Classification and Edge Deployment}
+\label{sec:edge_cascade}
+
+\subsubsection{Tier-1 Fast Path and Shannon Uncertainty Gating}
+For an incoming leaf image $\mathbf{x}$, Tier~1 extracts the normalized DINOv2 embedding $\mathbf{f}_{\text{dino}} \in \mathbb{R}^{384}$ and computes fast prototype...
+  03_methodology.tex:~136  (71 words)
+       We combine the top-2 margin and normalized entropy into a confidence score $\mathcal{C}(\mathbf{x}) \in [0, 1]$:
+\begin{equation}
+    \label{eq:shannon_gate}
+    \mathcal{C}(\mathbf{x}) = \left(p_{\text{dino}, (1)} - p_{\text{dino}, (2)}\right) \cdot \left(1.0 - \mathcal{H}_{\text{norm}}(\mathbf{x})\right)_+,
+\end{equa...
+  03_methodology.tex:~166  (61 words)
+       Conversely, in small-sample field regimes such as PlantDoc (averaging fewer than 10 test queries per class), imposing an absolute score threshold induces severe buffer starvation; the field protocol therefore adopts relative top-$k$ confidence ranking ($k=2$ highest-confidence queries per class) with $w_{\mathrm{sup}} ...
+  04_experimental_setup.tex:~4  (52 words)
+       \section{Experimental Setup}
+\label{sec:experiments_setup}
+
+\subsection{Datasets and Diagnostic Pathology Coverage}
+\label{sec:datasets}
+We evaluate BioDINO-Edge across two foliar pathology benchmarks with contrasting imaging characteristics:
+
+\subsubsection{PlantVillage Controlled Benchmark}
+From the standard PlantVil...
+  04_experimental_setup.tex:~21  (46 words)
+       \end{itemize}
+
+\subsection{Evaluation Protocols and Safety Metrics}
+\label{sec:metrics}
+Experiments on PlantVillage are evaluated over 30 independent Monte Carlo episodes with randomized support splits, reporting mean accuracy $\bar{x}$, standard deviation $\sigma$, 95\% confidence intervals (CI; $95\%\,\text{CI} = \ba...
+  04_experimental_setup.tex:~30  (66 words)
+       \item \textbf{Probabilistic Calibration (ECE, MCE, and Brier Score):} To evaluate whether predicted posterior probabilities match empirical frequencies, we compute the Expected Calibration Error (ECE) and Maximum Calibration Error (MCE) across $M=10$ equal-width confidence bins $B_m$, alongside the multiclass Brier Sco...
+  04_experimental_setup.tex:~39  (51 words)
+       The transductive buffer is scaled to the smaller test volume of PlantDoc (252 total queries across 27 classes, averaging $<10$ leaves per class): the buffer uses relative top-$k$ confidence ranking ($k=2$ anchors per class) rather than an absolute score cutoff, preventing buffer starvation while maintaining high pseudo...
+  04_experimental_setup.tex:~45  (110 words)
+       \begin{table}[htbp]
+\caption{On-device edge testbed configuration (physical Android device, CPU-only INT8).}
+\label{tab:device_spec}
+\centering
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+\textbf{Hardware / Software Property} & \textbf{System Specification} \\
+\midrule
+Physical Device & Samsung SM-S721B (Galaxy S24 FE) ...
+  05_results.tex:~15  (46 words)
+       To isolate algorithmic gains from support augmentation, every row in Tables~\ref{tab:comparative}--\ref{tab:batchsize} uses the shared cached single-view reference features, so all methods receive identical support and query embeddings; single-view values are therefore confined to these controlled comparison tables, an...
+  05_results.tex:~17  (123 words)
+       \begin{table*}[htbp]
+\caption{Controlled comparison with few-shot baseline paradigms on PlantVillage under identical frozen representations, splits, and seeds (single-view reference features).}
+\label{tab:comparative}
+\centering
+
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright...
+  05_results.tex:~51  (195 words)
+       \begin{table*}[htbp]
+\caption{Comparison with inductive and transductive few-shot baselines on identical 896-D single-view features and episodes (PlantVillage).}
+\label{tab:fair_baselines}
+\centering
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{4}{>{\cente...
+  05_results.tex:~87  (104 words)
+       \begin{table}[htbp]
+\caption{Diagnostic accuracy under sequential and buffered query streaming (11-class, 5-shot on PlantVillage; single-view reference).}
+\label{tab:batchsize}
+\centering
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc}
+\toprule
+\textbf{Strategy} & \...
+  05_results.tex:~115  (69 words)
+       \begin{table}[htbp]
+\caption{In-the-wild field evaluation of BioDINO-Edge on PlantDoc (8-view support expansion).}
+\label{tab:plantdoc_context}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+\textbf{Evaluation Regime} & \textbf{Cla...
+  05_results.tex:~140  (65 words)
+       \begin{table}[htbp]
+\caption{Transductive comparison against LaplacianShot on PlantDoc (identical 8-view support features).}
+\label{tab:plantdoc_laplacian}
+\centering
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc}
+\toprule
+\textbf{Regime} & \textbf{LaplacianShot (\...
+  05_results.tex:~171  (84 words)
+       \begin{table}[htbp]
+\caption{Paired statistical evaluation of inductive vs.\ transductive inference over 30 identical episodes (PlantVillage, 5-shot; 8-view support protocol).}
+\label{tab:paired_test}
+\centering
+
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc}
+\topr...
+  05_results.tex:~196  (77 words)
+       To provide a query-independent statistical guarantee, we evaluate two complementary non-parametric tests: (i)~an exact two-sided Binomial Sign Test across the 30 independent support selections, where transductive recalibration achieves 30 wins and 0 losses ($p = 2 \times 0.5^{30} \approx 1.86 \times 10^{-9}$), and (ii)...
+  05_results.tex:~215  (99 words)
+       (\%) ($\uparrow$)} & \textbf{Macro F1 (\%) ($\uparrow$)} \\
+\midrule
+(1) Fast-Path DINOv2 Small alone & 87.83 & 86.05 \\
+(2) Deep-Path BioCLIP ViT-B alone & 93.54 & 90.74 \\
+(3) Text Prototypes Only & 19.20 & 18.55 \\
+(4) Static Cosine Blend (8-view aug.) & 94.66 & 92.21 \\
+(5) + Regularized Fisher Alignment & \underli...
+  05_results.tex:~244  (97 words)
+       \begin{table}[htbp]
+\caption{Contribution of each foundation encoder to Fisher-LDA classification (30 identical 5-shot episodes, mean $\pm$ std; 8-view support protocol).}
+\label{tab:feature_ablation}
+\centering
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc}
+\topru...
+  05_results.tex:~265  (52 words)
+       Because this audit executes the deployed ONNX binaries directly on a fixed 135-leaf support pool, its absolute PlantDoc values are not numerically identical to the cached-embedding run in Table~\ref{tab:plantdoc_context}: the inductive stage reproduces to within 0.01\,pp (82.601 here versus 82.597 in Table~\ref{tab:pla...
+  05_results.tex:~268  (140 words)
+       PlantVillage: canonical single split; PlantDoc: 50-episode 5-way 5-shot mean $\pm$ std.}
+\label{tab:quantization}
+\centering
+
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llccc}
+\toprule
+\textbf{Dataset} & \textbf{Stage} & \textbf{FP32 (\%) ($\uparrow$)} & \textbf{INT8 ...
+  05_results.tex:~306  (50 words)
+       Across the full 30-episode stream (9,330 queries), 11.95\% $\pm$ 2.78\% of queries exit via Tier-1 and 88.05\% escalate to Tier-2, giving a weighted streaming latency of 152.01\,ms ($\approx$6.6\,FPS), which meets the mean-stream budget ($\overline{L}_{\text{inf}} \le 170$\,ms); as detailed below, the sustained 100\%-d...
+  05_results.tex:~309  (162 words)
+       Timings are per-query measurements over the 11-query handset set (one representative leaf per class of the 11-class PlantVillage subset), not the 9,330-query stream average; $n = 100$ timed iterations per stage after 10 warm-up runs.}
+\label{tab:device_perf}
+\centering
+
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\...
+  05_results.tex:~336  (66 words)
+       To evaluate worst-case physical thermal limits, a continuous 600\,s (10-minute) uninterrupted stress benchmark at 100\% duty cycle was executed on the passively cooled handset; under this continuous load, thermal management transitions the SoC from light to moderate throttling (Android thermal status 2 $\rightarrow$ 3)...
+  05_results.tex:~338  (131 words)
+       \begin{table}[htbp]
+\caption{Hardware resource utilization, memory footprint, and operational throughput on Samsung Galaxy S24 FE.}
+\label{tab:hardware_footprint}
+\centering
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lc}
+\toprule
+\textbf{Hardware Resource / Deployment ...
+  05_results.tex:~369  (164 words)
+       \begin{table}[!htbp]
+\caption{Closed-form adaptation computational cost breakdown on edge CPU ($N=440$, $d=896$, $C=11$).}
+\label{tab:adaptation_breakdown}
+\centering
+
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{2}{>{\centering\arraybackslash}p{4.2cm}}@{}}
+\toprule
+\textbf{Adaptation...
+  05_results.tex:~400  (54 words)
+       \textbf{Selective sample-ranking and AURC.} We evaluate selective routing confidence using the area under the risk--coverage curve (AURC), which integrates selective risk (error rate among accepted queries) over coverage levels ($0$--$100\%$) and thus measures how well uncertainty scores rank queries for early exit ver...
+  05_results.tex:~402  (47 words)
+       On the 50-episode PlantDoc benchmark all four configurations are closely matched in ECE (10.13--11.11\%): the deployed cascade attains the lowest mean ECE, the transductive variant with $w=2$ the lowest MCE (25.83\%), and the Static Blend the lowest Brier (0.229) and AURC (5.41\%), reflecting its softer cosine logits....
+  05_results.tex:~404  (257 words)
+       \begin{table*}[htbp]
+\caption{Predictive uncertainty, probabilistic calibration (ECE, MCE, Brier Score), and selective ranking (AURC) across model tiers and datasets (PlantVillage rows: canonical 8-view run; PlantDoc rows: 8-view 5-way 5-shot).}
+\label{tab:calibration_metrics}
+\centering
+\footnotesize
+\setlength{\tabco...
+  05_results.tex:~465  (87 words)
+       (\%)} & \textbf{Latency (ms)} \\
+\midrule
+Aggressive ($\tau=0.10$) & 59.78$\pm$3.66 & 96.91$\pm$0.96 & 96.64$\pm$0.68 & 101.91$\pm$3.83 \\
+Moderate ($\tau=0.20$) & 31.56$\pm$3.62 & 98.97$\pm$0.73 & 97.74$\pm$0.49 & 131.46$\pm$3.80 \\
+\textbf{Selected operating point ($\tau=0.35$)} & \textbf{11.95$\pm$2.78} & \textbf{99...
+  05_results.tex:~484  (100 words)
+       \begin{table}[htbp]
+\caption{Tier-separated performance, diagnostic escape rate, and latency breakdown at the selected gating threshold ($\tau=0.35$; 8-view support protocol).}
+\label{tab:tier_routing}
+\centering
+
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X ...
+  05_results.tex:~523  (144 words)
+       (\%) ($\uparrow$)} & \textbf{Std ($\downarrow$)} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Support weight} (threshold 0.70, 20 anchors/class)} \\
+$1\times$ & \textbf{97.97} & \textbf{0.49} \\
+$2\times$ & \textbf{97.97} & \textbf{0.49} \\
+$3\times$ (deployed) & 97.95 & \textbf{0.49} \\
+$5\times$ & 97.92 & \textbf{0.49} ...
+  05_results.tex:~555  (47 words)
+       In contrast, geometric augmentation reduces shrinkage versus single-view ($\rho^*=0.258$ vs.\ 0.573) and condition number versus replication ($\kappa = 1.4\times10^3$ vs.\ $9.6\times10^3$), lifting inductive accuracy from 95.08\% to 96.09\% (96.19\% in the headline paired run) and transductive accuracy from 97.37\% to ...
+  05_results.tex:~514  (186 words)
+       \begin{table}[htbp]
+\caption{Sensitivity of covariance conditioning and accuracy to augmentation count and type (mean $\pm$ std over episodes; 8-view sweep implementation).}
+\label{tab:aug_sensitivity}
+\centering
+
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc}
+\to...
+  05_results.tex:~599  (247 words)
+       \begin{table*}[htbp]
+\caption{BioDINO-Edge per-class diagnostic metrics across 11 novel foliar pathologies (9,330 test leaves, canonical 8-view run).}
+\label{tab:per_class}
+\centering
+
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{4}{c}@{}}
+\toprule
+\textbf{...
+  08_discussion.tex:~4  (56 words)
+       \section{Discussion and Practical Limitations}
+\label{sec:discussion}
+
+\subsection{Operational Edge Deployment Considerations}
+BioDINO-Edge is engineered for operational deployment on resource-constrained agricultural edge platforms, accommodating two distinct practical operational regimes:
+
+\textbf{Handheld On-Demand ...
+  08_discussion.tex:~21  (51 words)
+       The Android client screens frames before diagnosis with two lightweight guards: the maximum cosine similarity between the DINOv2 embedding and the class prototypes must exceed 0.12 for the frame to count as foliage, and the mean luminance of a 64$\times$64 center crop must exceed 22/255 for it to count as illuminated....
+  09_conclusion.tex:~7  (48 words)
+       Regularized Fisher-LDA with Ledoit--Wolf shrinkage resolves the small-sample covariance singularity ($N \ll d$), completing one-time algebraic parameter adaptation across all 11 classes in 533.99\,ms on an ARM64 CPU without iterative training (following $\approx$8.0\,s of one-time support feature extraction per five-le...
+  09_conclusion.tex:~7  (52 words)
+       Across 30 benchmark episodes under the deployed 8-view support protocol, BioDINO-Edge achieved 97.95\% $\pm$ 0.49\% monolithic accuracy on PlantVillage (97.93\% $\pm$ 0.48\% full cascade with a 0.60\% $\pm$ 0.29\% false-negative rate), and reached 84.94\% $\pm$ 11.15\% in 5-way 5-shot field evaluation on PlantDoc, demo...
+  10_appendix.tex:~18  (145 words)
+       \begin{table*}[htbp]
+\caption{Full PlantVillage 5-way shot ladder (accuracy, \%, single-view reference features).}
+\label{tab:shot_ladder}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}X c c c c@{}}
+\toprule
+\textbf{Method} & \textbf{1-shot} & \textbf{5-shot} & \textbf{10-shot} & ...
+  10_appendix.tex:~53  (55 words)
+       Re-evaluating the 27-way, 30-seed stress test on the sanitized 246-leaf query set confirms this behavior: removing the six duplicates shifts mean accuracy on BioDINO-Edge (transductive, $w_{\text{sup}}=1$) from 58.40\% $\pm$ 3.47\% on 252 queries to 59.19\% $\pm$ 3.49\% on 246 queries ($+0.79$\,pp), and on Static Multi...
+  10_appendix.tex:~55  (87 words)
+       \begin{table}[htbp]
+\caption{Headline PlantDoc 5-way 5-shot results on the working redistribution and on the official GitHub release (8-view support expansion).}
+\label{tab:plantdoc_official}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc}
+\toprule
+\textbf{...
+  10_appendix.tex:~53  (46 words)
+       BioDINO-Edge (transductive, $w_{\text{sup}}=1$) reaches 58.40\% $\pm$ 3.47\% top-1 accuracy and 58.50\% $\pm$ 3.68\% macro F1, improving macro F1 and clinical FNR over Static Blend (56.43\% and 3.44\%), while Static Blend retains lower raw ECE (9.58\% vs.\ 23.30\%) because Fisher shrinkage produces sharper logits befor...
+  10_appendix.tex:~91  (80 words)
+       (\%) ($\downarrow$)} & \textbf{ECE (\%) ($\downarrow$)} \\
+\midrule
+Static logit blend ($0.65$ bio $+$ $0.35$ dino) & \underline{57.45$\pm$3.12} & \underline{56.43$\pm$3.49} & \underline{3.44$\pm$1.41} & \underline{16.03$\pm$2.01} & \textbf{9.58$\pm$2.28} \\
+BioDINO-Edge (transductive, $w_{\text{sup}}=1$) & \textbf{58....
+  10_appendix.tex:~108  (58 words)
+       Fully automated species routing is a viable substitute: the router identifies the host with 77.78\% top-1 accuracy (89.29\% top-2, 94.05\% top-3; 82.28\% $\pm$ 2.49\% across 30 FP32 seeds), but committing to that single guess as a hard route yields 46.83\% end-to-end accuracy (56.57\% $\pm$ 3.24\% across 30 FP32 seeds)...
+  10_appendix.tex:~110  (54 words)
+       \subsection{Models and Hyperparameters}
+Table~\ref{tab:hyperparameters} summarizes architecture and solver configurations across all regimes; anchor constants apply to streaming PlantVillage evaluation, whereas PlantDoc scales buffer capacity to sample availability using relative top-$k$ confidence ranking ($k=2$ ancho...
+  10_appendix.tex:~113  (183 words)
+       \begin{table}[htbp]
+\caption{System hyperparameters and implementation specifications.}
+\label{tab:hyperparameters}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}l X c@{}}
+\toprule
+\textbf{Component / Parameter} & \textbf{Symbol / Description} & \textbf{Value / Setting} \\
+\midr...
+  10_appendix.tex:~147  (99 words)
+       The open-source repository (\url{https://github.com/reyhane-code/BioDINO-Edge}) provides all reproduction scripts and models: (i)~core framework and inference in \path{pipeline/biodino_edge_pipeline.py}; (ii)~ONNX model export and INT8 quantization in \path{pipeline/export_edge_models.py}; (iii)~controlled baselines in...
+  10_appendix.tex:~152  (138 words)
+       \begin{table}[htbp]
+\caption{Provenance of reported values.}
+\label{tab:provenance}
+\centering
+
+\footnotesize
+\begin{tabularx}{\columnwidth}{l X}
+\toprule
+\textbf{Value} & \textbf{Provenance} \\
+\midrule
+Table~\ref{tab:comparative} baseline rows & Re-run on shared single-view splits/seeds; feature branches follow each ...

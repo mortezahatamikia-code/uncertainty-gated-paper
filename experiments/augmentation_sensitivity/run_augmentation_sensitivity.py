@@ -231,8 +231,8 @@ def main():
         # ---- A. view-count sweep: ONE seeded 8-view full extraction, nested prefixes ----
         n_max = max(args.views)
         bio8, dino8, lab8 = extract_views(support_samples, models, device, n_max, "full", seed=SEED + ep * 17)
-        joint8 = torch.cat([bio8, dino8], dim=-1).numpy()
-        lab8 = lab8.numpy()
+        joint8 = torch.cat([bio8, dino8], dim=-1).cpu().numpy()
+        lab8 = lab8.cpu().numpy()
         assert np.array_equal(lab8.reshape(len(support_samples), n_max)[:, 0], s_y_cached), \
             "episode support labels disagree with cache labels"
 
@@ -258,7 +258,7 @@ def main():
             for kind in ("geo", "photo"):
                 bk, dk, lk = extract_views(support_samples, models, device, 8, kind, seed=SEED + ep * 17 + 1000 * (1 if kind == "geo" else 2))
                 record(f"{kind}8", ep, evaluate_condition(
-                    torch.cat([bk, dk], dim=-1).numpy(), lk.numpy(), *eval_args))
+                    torch.cat([bk, dk], dim=-1).cpu().numpy(), lk.cpu().numpy(), *eval_args))
 
         ep_meta.append(dict(ep=ep, canonical_view_max_abs_diff=canon_err,
                             episode_seconds=round(time.time() - t_ep, 1)))

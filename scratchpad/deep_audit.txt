@@ -1,0 +1,541 @@
+﻿========================= SENTENCES > 40 WORDS in touched region =========================
+
+  [02_related_work.tex] 45 words
+  Several agricultural studies adapt this idea to crop foliage: Zhao et al.~ introduced multiscale attention (MAFDE-DN4) for localized lesions, Yang et al.~ benchmarked metric, optimization-based, and non-meta-learning variants for laboratory-to-field transfer, and Mu et al.~ used supervised contrastive learning (SC-FSL) to separate visually subtle pathologies.
+
+  [03_problem_formulation.tex] 45 words
+  When encountering a new regional pathogen variant in the field, following one-time support feature extraction, the closed-form algebraic parameter solve for calibrating the model with a few reference leaves ( [M] ) must finish within sub-second time ( [M] \,s) so scouting can resume immediately.
+
+  [03_methodology.tex] 46 words
+  With the BioCLIP text encoder, the three healthy prototypes lie at a mean cosine similarity of 0.557 to the eight disease prototypes when described by negation (range 0.422--0.666), against 0.483 (range 0.359--0.633) for purely positive histological descriptions (``clean vibrant green lamina with smooth intact blade surface'').
+
+  [03_methodology.tex] 42 words
+  Because query representations are already cached during inference, this update re-executes the identical closed-form algebraic solver as Phase~0 in approximately 0.53\,s, running asynchronously in a background thread so that Tier~1 maintains real-time streaming throughput while subsequent Tier-2 decisions benefit from updated prototypes.
+
+  [03_methodology.tex] 63 words
+  Conversely, in small-sample field regimes such as PlantDoc (averaging fewer than 10 test queries per class), imposing an absolute score threshold induces severe buffer starvation; the field protocol therefore adopts relative top- [M] confidence ranking ( [M] highest-confidence queries per class) with [M] , which guarantees that verified ground-truth support samples retain [M] � [M] of the prototype mass, actively preventing pseudo-label contamination.
+
+  [04_experimental_setup.tex] 53 words
+  The transductive buffer is scaled to the smaller test volume of PlantDoc (252 total queries across 27 classes, averaging [M] leaves per class): the buffer uses relative top- [M] confidence ranking ( [M] anchors per class) rather than an absolute score cutoff, preventing buffer starvation while maintaining high pseudo-label purity and support dominance.
+
+  [04_experimental_setup.tex] 90 words
+  [htbp]
+
+
+
+
+ll
+
+ & \\
+
+Physical Device & Samsung SM-S721B (Galaxy S24 FE) \\
+System-on-Chip (SoC) & Samsung s5e9945 (Exynos 2400e) \\
+Operating System & Android 17 (Application Programming Interface (API) Level 37) \\
+CPU Architecture / Cores & arm64-v8a / 10 Cores \\
+Available System RAM & 7,224.3~MB ( [M] 7.2~GB) \\
+Inference Engine & ONNX Runtime 1.18.0 (CPUExecutionProvider) \\
+Execution Threading & 4 intra-op / 2 inter-op threads \\
+Quantization Precision & Static INT8 (Android Neural Networks API (NNAPI) Disabled) \\
+Application Size & Base APK: [M] 22.8\,MB \\
+
+  [05_results.tex] 46 words
+  To isolate algorithmic gains from support augmentation, every row in Tables~-- uses the shared cached single-view reference features, so all methods receive identical support and query embeddings; single-view values are therefore confined to these controlled comparison tables, and all headline numbers use the deployed 8-view protocol.
+
+  [05_results.tex] 92 words
+  [htbp]
+
+
+
+
+
+3.5pt
+@>X *4>p2.6cm@
+
+& c & c \\
+(lr)2-3(lr)4-5
+ & & & & \\
+
+Zero-shot BioCLIP~ & 38.89 [M] 12.78 & 38.86 [M] 12.79 & 19.18 [M] 0.02 & 18.49 \\
+Tip-Adapter~ & 45.15 [M] 13.42 & 68.63 [M] 12.80 & 49.97 [M] 1.62 & 46.54 \\
+Prototypical Networks~ & 88.44 [M] 9.13 & 97.45 [M] 2.03 & 93.28 [M] 1.24 & 92.47 \\
+BioDINO-Edge (inductive, ours) & & & & \\
+BioDINO-Edge (transductive, ours) & & & & \\
+
+
+
+
+
+
+ Bold denotes the best performance in each column; underline denotes second-best.
+
+  [05_results.tex] 177 words
+  [htbp]
+
+
+
+
+
+4pt
+@>X *4>p2.3cm@
+
+ & & & & \\
+
+@l\\
+Tip-Adapter (512-D BioCLIP, as published) & 45.15 [M] 13.42 & 68.63 [M] 12.80 & 49.97 [M] 1.62 & 46.54 \\
+Tip-Adapter (896-D, ours) & -- & 73.02 [M] 12.21 & 55.60 [M] 1.67 & 51.15 \\
+Ridge classifier (896-D) & -- & 97.74 [M] 1.82 & 93.83 [M] 1.08 & 92.47 \\
+Multinomial logistic (896-D) & -- & 97.67 [M] 1.82 & 93.63 [M] 1.02 & 92.52 \\
+Prototypical Networks (896-D) & 88.44 [M] 9.13 & 97.45 [M] 2.03 & 93.28 [M] 1.24 & 92.47 \\
+BioDINO-Edge inductive (896-D) & & 97.96 [M] 1.85 & 95.08 [M] 1.27 & 94.51 \\
+
+@l\\
+Prototype rectification~ (896-D) & -- & 98.22 [M] 1.58 & 94.82 [M] 0.59 & 93.66 \\
+TIM~ (896-D) & -- & 96.43 [M] 2.47 & 91.40 [M] 1.38 & 89.20 \\
+LaplacianShot~ (896-D) & -- & & & \\
+BioDINO-Edge transductive (896-D) & & & & \\
+
+
+
+
+
+
+ Evaluated across 30 episodes for 11-class and 50 episodes for 5-way tasks on identical support and query splits.
+
+  [05_results.tex] 67 words
+  [htbp]
+
+
+
+
+
+4pt
+@lccc
+
+ & & & \\
+
+One leaf at a time (no buffer) & 93.12 & & [M] \\
+Growing buffer, 25 & 86.50 & & [M] \\
+Growing buffer, 100 & 90.17 & & [M] \\
+Growing buffer, 200 & 93.48 & & [M] \\
+Whole query set (lab protocol) & & 96.12 & [M] \\
+
+
+
+
+
+
+ Evaluated across 8 paired episodes with 600 queries each.
+
+  [05_results.tex] 66 words
+  To provide a query-independent statistical guarantee, we evaluate two complementary non-parametric tests: (i)~an exact two-sided Binomial Sign Test across the 30 independent support selections, where transductive recalibration achieves 30 wins and 0 losses ( [M] ), and (ii)~an instance-level McNemar test on the canonical 9,330-query 8-view test set (161 queries corrected vs.\ 54 regressed, 215 discordant pairs; [M] , continuity-corrected [M] , exact binomial [M] ).
+
+  [05_results.tex] 83 words
+  [htbp]
+
+
+
+
+
+3pt
+@lcc
+
+ & & \\
+
+(1) Fast-Path DINOv2 Small alone & 87.83 & 86.05 \\
+(2) Deep-Path BioCLIP ViT-B alone & 93.54 & 90.74 \\
+(3) Text Prototypes Only & 19.20 & 18.55 \\
+(4) Static Cosine Blend (8-view aug.) & 94.66 & 92.21 \\
+(5) + Regularized Fisher Alignment & & \\
+(6) + Transductive Recalibration (Single Run) & & \\
+
+Full System (Peak Statistical Episode) & & \\
+
+
+
+
+
+
+ Evaluated on 11-class PlantVillage (5-shot, 9,330 queries) using the canonical 8-view run.
+
+  [05_results.tex] 56 words
+  [htbp]
+
+
+
+
+
+4pt
+@lccc
+
+ & & & \\
+
+BioCLIP + DINOv2 (Full) & 896 & & \\
+BioCLIP alone & 512 & & \\
+DINOv2 alone & 384 & 93.51 [M] 1.41 & 96.30 [M] 0.73 \\
+
+
+
+
+
+
+
+ To verify numerical stability on edge runtimes, Table~ compares the pipeline executed in 32-bit floating-point (FP32) against INT8-quantized ONNX binaries.
+
+  [05_results.tex] 52 words
+  Because this audit executes the deployed ONNX binaries directly on a fixed 135-leaf support pool, its absolute PlantDoc values are not numerically identical to the cached-embedding run in Table~: the inductive stage reproduces to within 0.01\,pp (82.601 here versus 82.597 in Table~), while the transductive stage reads 85.71\% here versus 84.94\% there.
+
+  [05_results.tex] 108 words
+  [htbp]
+
+
+
+
+
+3pt
+@llccc
+
+ & & & & \\
+
+PlantVillage (11) & Tier-1 DINOv2 & 87.33 & 87.59 & [M] \\
+ & BioCLIP alone & 92.71 & 92.29 & [M] \\
+ & Fisher ensemble & 96.29 & 96.68 & [M] \\
+ & [M] transductive & 98.32 & 98.08 & [M] \\
+
+PlantDoc (5-way) & Tier-1 DINOv2 & 75.38 & 74.87 & [M] \\
+ & BioCLIP alone & 84.26 & 84.20 & [M] \\
+ & Fisher ensemble & 82.60 & 82.16 & [M] \\
+ & [M] transductive & 85.71 & 85.01 & [M] \\
+ & Cascaded edge & 83.68 & 83.16 & [M] \\
+
+
+
+
+
+
+ [M] denotes INT8 relative to FP32.
+
+  [05_results.tex] 52 words
+  Across the full 30-episode stream (9,330 queries), 11.95\% [M] 2.78\% of queries exit via Tier-1 and 88.05\% escalate to Tier-2, giving a weighted streaming latency of 152.01\,ms ( [M] 6.6\,FPS), which meets the mean-stream budget ( [M] \,ms); as detailed below, the sustained 100\%-duty-cycle thermal envelope on passively cooled hardware is 4.26\,FPS.
+
+  [05_results.tex] 111 words
+  [htbp]
+
+
+
+
+
+@>X *3>p2.8cm@
+
+ & & & \\
+
+Input preprocessing \& normalization & 2.59 [M] 0.67 & 2.36 & 4.36 \\
+Tier-1 DINOv2 Small visual encoder & 57.18 [M] 9.13 & 51.50 & 68.84 \\
+Uncertainty gate routing decision & [M] 0.01 & [M] 0.01 & [M] 0.01 \\
+Tier-2 BioCLIP ViT-B encoder \& Fisher solve & 104.74 [M] 17.39 & 94.20 & 124.97 \\
+Classification output assembly & [M] 0.01 & [M] 0.01 & [M] 0.01 \\
+
+ & & & [M] \\
+Monolithic Tier-2 executed on all queries & 164.52 [M] 26.77 & 148.73 & 196.36 [M] \\
+
+
+
+
+
+
+ Evaluated over 100 test iterations on physical mobile CPU cores under INT8 precision.
+
+  [05_results.tex] 66 words
+  To evaluate worst-case physical thermal limits, a continuous 600\,s (10-minute) uninterrupted stress benchmark at 100\% duty cycle was executed on the passively cooled handset; under this continuous load, thermal management transitions the SoC from light to moderate throttling (Android thermal status 2 [M] 3), with the sustained 100\%-duty-cycle thermal envelope settling to 4.26\,FPS (below the 6\,FPS burst target; Section~ details active-cooling deployment for continuous boom scanning).
+
+  [05_results.tex] 98 words
+  [htbp]
+
+
+
+
+
+4pt
+@lc
+
+ & \\
+
+Peak physical memory footprint (PSS RAM) & \\
+Tier-1 cold model initialization & 323.92 ms \\
+Tier-2 companion model initialization & 447.71 ms \\
+Standalone application package (Base APK size) & [M] 22.8 MB \\
+Fast-exit acceptance ratio (on-device test set) & 18.00\% \\
+Interactive burst throughput (Tier-1 fast path) & [M] 16.7 FPS (59.78 ms) \\
+Sustained continuous throughput under thermal load & (600\,s continuous stress) \\
+Android thermal status during 600\,s soak & 2 [M] 3 (light [M] moderate) \\
+
+
+
+
+
+
+ Physical measurements recorded on ARM64 CPU with background OS processes active.
+
+  [05_results.tex] 129 words
+  [!htbp]
+
+
+
+
+
+@>X *2>p4.2cm@
+
+ & & \\
+
+Support feature extraction (440 augmented views) & 88,055.60 & [M] \\
+Empirical scatter matrix accumulation & 146.19 [M] 2.15 & [M] \\
+Frobenius Ledoit--Wolf shrinkage parameter estimation & 4.49 [M] 0.85 & [M] \\
+Cholesky decomposition of regularized covariance & 332.00 [M] 2.52 & [M] \\
+Discriminant projection solve ( [M] ) & 51.31 [M] 3.68 & [M] \\
+
+ & & [M] \\
+Complete end-to-end adaptation (Extraction + Algebra) & 88,589.60 & [M] \\
+
+
+
+
+
+
+
+
+
+
+
+This section evaluates the operational robustness and sensitivity of BioDINO-Edge across three core practical dimensions: (i) confidence calibration, threshold selection, and selective routing trade-offs (Figs.~--, Tables~--); (ii) hyperparameter stability during continuous field streaming (Table~); and (iii) the impact of multi-view support generation on Ledoit--Wolf shrinkage and covariance conditioning (Table~).
+
+  [05_results.tex] 54 words
+  We evaluate selective routing confidence using the area under the risk--coverage curve (AURC), which integrates selective risk (error rate among accepted queries) over coverage levels ( [M] -- [M] ) and thus measures how well uncertainty scores rank queries for early exit versus escalation; lower values denote superior diagnostic ordering and safer selective triage.
+
+  [05_results.tex] 41 words
+  The Tier-2 Fisher projection improves calibration further with no post-hoc fitting (ECE 18.60\% inductive and 19.80\% transductive, Brier 0.096 and 0.079), and applying [M] to the refined consensus gives the best overall calibration on this benchmark (0.30\% held-out ECE, 0.034 Brier).
+
+  [05_results.tex] 47 words
+  On the 50-episode PlantDoc benchmark all four configurations are closely matched in ECE (10.13--11.11\%): the deployed cascade attains the lowest mean ECE, the transductive variant with [M] the lowest MCE (25.83\%), and the Static Blend the lowest Brier (0.229) and AURC (5.41\%), reflecting its softer cosine logits.
+
+  [05_results.tex] 226 words
+  [htbp]
+
+
+
+
+3pt
+@>X *5>p2.05cm@
+
+ & & & & & \\
+
+@l \\
+Tier-1 Mobile Engine (raw softmax) & 32.89 & 39.21 & 0.337 & 3.59 & -- \\
+Tier-1 Mobile Engine (temp.\ scaled, [M] ) & 1.24 [M] & 29.98 [M] & 0.181 [M] & 3.59 & -- \\
+Shannon Gate [M] ( [M] operating point) & -- & -- & -- & & [M] \\
+Tier-2 Inductive Fisher-LDA & 18.60 & 20.55 & 0.096 & -- & 1.00 \\
+Tier-2 Refined Transductive Consensus & 19.80 & 67.58 & 0.079 & & 0.42 \\
+Tier-2 Refined Consensus (calibrated, [M] ) & ( [M] ) & 72.83 (64.97 [M] ) & ( [M] ) & & 0.42 \\
+
+@l \\
+Cascaded Edge ( [M] , deployed) & & 35.12 [M] 19.92 & 0.288 [M] 0.187 & 7.37 [M] 7.35 & 1.71 [M] 3.11 \\
+Fisher + LW Transductive ( [M] ) & 10.65 [M] 4.30 & 27.96 [M] 18.22 & 0.257 [M] 0.183 & 7.78 [M] 8.61 & 1.55 [M] 2.73 \\
+Fisher + LW Transductive ( [M] ) & 10.61 [M] 4.41 & & 0.262 [M] 0.185 & 7.89 [M] 8.68 & 1.55 [M] 2.73 \\
+Static Multi-Backbone Blend & 11.11 [M] 3.96 & 38.32 [M] 13.43 & & & 1.55 [M] 2.92 \\
+
+
+
+
+
+ [M] Held-out 50\% test split (4,668 queries); unparenthesized values are full-set results.
+
+  [05_results.tex] 108 words
+  [htbp]
+
+
+
+
+
+5pt
+@>X *4>p2.3cm@
+
+ & & & & \\
+
+Aggressive ( [M] ) & 59.78 [M] 3.66 & 96.91 [M] 0.96 & 96.64 [M] 0.68 & 101.91 [M] 3.83 \\
+Moderate ( [M] ) & 31.56 [M] 3.62 & 98.97 [M] 0.73 & 97.74 [M] 0.49 & 131.46 [M] 3.80 \\
+ & & & & \\
+Conservative ( [M] ) & 4.09 [M] 1.57 & 99.93 [M] 0.20 & 97.95 [M] 0.49 & 160.24 [M] 1.64 \\
+No fast path (monolithic Tier-2) & 0.00 & -- & 97.95 [M] 0.49 & 164.52 \\
+
+
+
+
+
+
+ Values are mean [M] std over 30 Monte Carlo episodes under the 8-view support protocol.
+
+  [05_results.tex] 47 words
+  Compared to routing all queries through monolithic Tier-2 (which achieves 97.95\% accuracy at 164.52\,ms latency; Table~), cascaded execution reduces mean latency to 152.01\,ms (saving [M] 12.5\,ms per diagnosis) while maintaining 97.93\% overall accuracy (0.02\,pp lower; paired [M] -test [M] , operationally negligible) and an FNR of 0.60\%.
+
+  [05_results.tex] 59 words
+  [htbp]
+
+
+
+
+
+5pt
+@>X *4>p2.3cm@
+
+ & & & & \\
+
+Tier-1 fast path (accepted) & 11.95 [M] 2.78 & & & \\
+Tier-2 escalated path & 88.05 [M] 2.78 & 97.68 [M] 0.57 & 0.66 [M] 0.33 & 164.52 \\
+ & & & & \\
+
+
+
+
+
+
+ Values are mean [M] std across 30 Monte Carlo episodes under the 8-view support protocol.
+
+  [05_results.tex] 118 words
+  [htbp]
+
+
+
+
+
+4pt
+@lcc
+
+ & & \\
+
+@l (threshold 0.70, 20 anchors/class) \\
+ [M] & & \\
+ [M] & & \\
+ [M] (deployed) & 97.95 & \\
+ [M] & 97.92 & \\
+ [M] & 97.84 & \\
+
+@l ( [M] , 20 anchors/class) \\
+0.50 & & \\
+0.60 & & \\
+0.70 (deployed) & & \\
+0.80 & 97.12 & 0.90 \\
+0.90 & 96.43 & 1.04 \\
+
+@l ( [M] , threshold 0.70) \\
+5 & 97.18 & 0.73 \\
+10 & 97.56 & 0.58 \\
+20 (deployed) & 97.95 & \\
+40 & 98.10 & 0.46 \\
+80 & & 0.51 \\
+
+
+
+
+
+
+ Bold marks the best value in each parameter sweep; ties are shown in bold.
+
+  [05_results.tex] 48 words
+  In contrast, geometric augmentation reduces shrinkage versus single-view ( [M] vs.\ 0.573) and condition number versus replication ( [M] vs.\ [M] ), lifting inductive accuracy from 95.08\% to 96.09\% (96.19\% in the headline paired run) and transductive accuracy from 97.37\% to 97.96\% (97.95\% in the headline paired run).
+
+  [05_results.tex] 165 words
+  [htbp]
+
+
+
+
+
+2pt
+@lccccc
+
+ & & & & & \\
+
+@l \\
+ [M] & 55 & 0.573 [M] 0.005 & & 95.08 [M] 1.27 & 97.37 [M] 0.73 \\
+ [M] & 110 & 0.580 [M] 0.009 & 5.9 [M] & 95.50 [M] 1.21 & 97.67 [M] 0.57 \\
+ [M] & 220 & 0.420 [M] 0.012 & 8.8 [M] & 95.80 [M] 1.25 & 97.81 [M] 0.63 \\
+ [M] (full expansion) & 440 & 0.258 [M] 0.008 & 1.4 [M] & & \\
+
+@l \\
+Geometric only & 440 & 0.229 [M] 0.008 & 1.6 [M] & & \\
+Photometric only & 440 & 0.104 [M] 0.002 & 5.5 [M] & 94.70 [M] 1.90 & 97.31 [M] 0.61 \\
+Full pipeline & 440 & 0.257 [M] 0.009 & & 95.85 [M] 1.40 & 97.85 [M] 0.33 \\
+
+@l \\
+Replicate-8 (control) & 440 & 0.072 [M] 0.001 & 9.6 [M] & 95.05 [M] 1.28 & 97.01 [M] 0.79 \\
+
+
+
+
+
+
+ [M] denotes total support representations ( [M] ).
+
+  [05_results.tex] 177 words
+  [htbp]
+
+
+
+
+
+5pt
+@>X *4c@
+
+ & & & & \\
+
+Apple Scab () & 0.978 & 0.942 & 0.960 & 625 \\
+Apple Black Rot () & 0.943 & 0.998 & 0.970 & 616 \\
+Apple Cedar Rust () & 0.967 & 0.989 & 0.978 & 270 \\
+Apple Healthy Foliage & & 0.987 & 0.993 & 1,640 \\
+
+Grape Black Rot () & 0.977 & 0.977 & 0.977 & 1,175 \\
+Grape Esca () & 0.980 & 0.980 & 0.980 & 1,378 \\
+Grape Leaf Blight () & & & & 1,071 \\
+Grape Healthy Foliage & 0.993 & & & 418 \\
+
+Potato Early Blight () & & 0.991 & 0.995 & 995 \\
+Potato Late Blight () & 0.992 & 0.976 & 0.984 & 995 \\
+Potato Healthy Foliage & 0.855 & & 0.922 & 147 \\
+
+ & & & & \\
+ & c (Peak Statistical Episode: ) \\
+
+
+
+
+ Across individual pathologies, BioDINO-Edge maintains high classification fidelity, achieving macro F1-scores above 0.95 for all disease classes; Potato Healthy reaches F1 0.922 under severe class imbalance.
+
+  [05_results.tex] 43 words
+  Residual confusion occurs primarily between Apple Scab and Apple Black Rot (F1 0.960 and 0.970), where early necrotic spots share visual circularity and chlorotic borders, as well as between intermediate symptom stages of Grape Esca and Grape Black Rot (F1 0.980 and 0.977).
+
+
+========================= SUSPECT AI PHRASES (curated, no false positives) =========================
+  01_introduction.tex:7  [hype-ish adjective]  ...Early identification of foliar plant diseases is critical for timely agricultural intervention, reducing crop losses and preventing unnecessary pesticide application~\...
+  01_introduction.tex:9  [empty intensifier]  ...ntly, standard supervised pipelines fail to generalize to novel field pathologies without extensive re-annotation~\cite{yang2024laboratory,sun2024few}....
+  01_introduction.tex:9  [vague magnitude]  ...s, including convolutional neural networks (CNNs) and vision transformers (ViTs), achieve strong performance on standardized crop pathology benchmarks~\cite{gupta2024fruit,dinesh2025plant}. However, conventional superv...
+  02_related_work.tex:10  [paradigm (hype word)]  ...rge vision and vision--language models pretrained on broad data have shifted the few-shot paradigm from training from scratch to adapting fixed representations. Multimodal models such as Contrastive Language-...
+  02_related_work.tex:20  [synthesizes (AI-ish verb)]  ...ed latency, low memory footprints, and low power draw~\cite{sharif2026real}. BioDINO-Edge synthesizes these paradigms: confident queries exit immediately after Tier-1, whereas ambiguous leaves are escalated to m...
+  02_related_work.tex:20  [paradigm (hype word)]  ...mory footprints, and low power draw~\cite{sharif2026real}. BioDINO-Edge synthesizes these paradigms: confident queries exit immediately after Tier-1, whereas ambiguous leaves are escalated to multimodal Tier-...
+  02_related_work.tex:20  [-ing tail]  ...as ambiguous leaves are escalated to multimodal Tier-2 verification rather than rejected, dynamically matching computation to diagnostic difficulty....
+  02_related_work.tex:23  [which-clause tacked on]  ...nty with normalized Shannon entropy and top-2 margin and escalates only difficult leaves, which keeps diagnostic reliability high within tight edge budgets....
+  03_problem_formulation.tex:62  [paradigm (hype word)]  ...Under our few-shot design paradigm, however, the target reference budget $N$ is intentionally constrained to a few exemplar leaves ($K=5$) to mi...
+  03_methodology.tex:52  [over-claim verb]  ...ews are not strictly independent, regularized shrinkage prevents numerical degeneracy and guarantees positive-definiteness. For the controlled PlantVillage comparison we use the cached single-view features; Tab...
+  03_methodology.tex:111  [-ing tail / ensuring]  ...itive values $\tilde{\lambda}_i = (1 - \rho^*)\lambda_i + \rho^* \nu \ge \rho^* \nu > 0$, ensuring that $\hat{\mathbf{\Sigma}}$ is strictly positive-definite and invertible. Its inverse $\hat{\mathbf{\Sigma}}...
+  03_methodology.tex:118  [over-claim verb]  ...ure rescaling. Because the augmented support views are formed from real leaves, shrinkage guarantees numerical stability across all sample sizes....
+  03_methodology.tex:166  [over-claim verb]  ...($k=2$ highest-confidence queries per class) with $w_{\mathrm{sup}} \in \{1, 2\}$, which guarantees that verified ground-truth support samples retain $71.4\%$�$83.3\%$ of the prototype mass, actively preventin...
+  03_methodology.tex:178  [-ing tail / enabling]  ...ction via Efficient Java Matrix Library (EJML) Cholesky factorization in sub-second time, enabling immediate subsequent detection entirely offline without network connectivity....
+  05_results.tex:15  [paradigm (hype word)]  ...comparative} compares BioDINO-Edge against representative zero-shot and few-shot baseline paradigms. All methods are evaluated across identical support/query partitions, random seeds, and shot counts ($K \in...
+  05_results.tex:18  [paradigm (hype word)]  ...\caption{Controlled comparison with few-shot baseline paradigms on PlantVillage under identical frozen representations, splits, and seeds (single-view reference features).}...
+  05_results.tex:47  [informal filler]  ...air_baselines} compares all baselines on identical 896-D features and identical episodes. In the spirit of differentiable closed-form few-shot solvers~\cite{bertinetto2019r2d2}, we add a closed-form ridge-regression...
+  05_results.tex:136  [over-claim verb]  ...n the official PlantDoc release shows no statistically significant difference ($p=0.25$), demonstrating robustness across dataset redistributions. PlantDoc presents severe environmental challenges: uneven lighting...
+  05_results.tex:136  [over-claim verb]  ...\ref{app:plantdoc_official} confirms that the 5-way field result on the official PlantDoc release shows no statistically significant difference ($...
+  05_results.tex:194  [over-claim verb]  ...\textbf{Statistical interpretation.} Table~\ref{tab:paired_test} confirms that transductive recalibration yields a statistically significant improvement over inductive classification...
+  05_results.tex:196  [over-claim verb]  ...than sample variation in the query population. To provide a query-independent statistical guarantee, we evaluate two complementary non-parametric tests: (i)~an exact two-sided Binomial Sign Test across the 30...
+  05_results.tex:242  [over-claim verb]  ...(from 97.95\% to 97.11\%), while removing BioCLIP drops it by 1.65\,pp (to 96.30\%). This confirms that localized spatial representations and global taxonomic priors provide complementary diagnostic signals....
+  05_results.tex:304  [-ing tail / ensuring]  ...:device_spec}. Execution runs entirely on-device using CPU threads via INT8 ONNX Runtime, ensuring dependable offline diagnostics in remote agricultural environments without cloud access or dedicated artifici...
+  05_results.tex:336  [-ing tail / enabling]  ...physical memory is 497.45\,MB PSS, meeting the 500\,MB operating budget ($M_{\max}$) and enabling execution on devices with as little as 2--4\,GB of available RAM. Under an unthrottled cool state, interactiv...
+  05_results.tex:630  [-ing tail / ensuring]  ...ields 1.000 recall and 0.855 precision (147 healthy vs.\ $\approx$2,000 infected leaves), ensuring that symptomatic foliage is reliably identified while minimizing missed infections....
+  05_results.tex:639  [boilerplate emphasis]  ...tween intermediate symptom stages of Grape Esca and Grape Black Rot (F1 0.980 and 0.977). Crucially for disease containment, cross-species confusion is near-zero: across 9,330 queries, only one apple scab leaf...

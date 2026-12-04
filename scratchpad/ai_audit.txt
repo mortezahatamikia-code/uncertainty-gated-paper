@@ -1,0 +1,126 @@
+﻿
+########## 01_introduction.tex (4 hits) ##########
+     9 [empty-intensifier] 'extensive'
+        Deep learning architectures, including convolutional neural networks (CNNs) and vision transformers (ViTs), achieve strong performance on standardized crop pathology benchmarks~\ci
+     9 [novelty-padding] 'novel'
+        Deep learning architectures, including convolutional neural networks (CNNs) and vision transformers (ViTs), achieve strong performance on standardized crop pathology benchmarks~\ci
+    11 [novelty-padding] 'novel'
+        Few-shot learning (FSL) reduces this dependence by adapting to novel classes from a few labeled examples per pathology~\cite{sun2024few}. Metric-based methods compare query leaves 
+    15 [novelty-padding] 'novel'
+        We therefore developed BioDINO-Edge, a gradient-free, two-tier cascaded few-shot framework for edge execution. It couples a fast Tier-1 visual encoder (8-bit integer (INT8) quantiz
+
+########## 02_related_work.tex (2 hits) ##########
+     5 [novelty-padding] 'novel'
+        Metric-based few-shot methods map query images to support prototypes in a learned metric space~\cite{snell2017prototypical}. Foliar pathology, however, often involves novel disease
+    20 [hedge-vague] 'rather'
+        To balance accuracy and efficiency, cascaded architectures and early-exit networks allocate computation adaptively per query~\cite{viola2001rapid,teerapittayanon2016branchynet}, wh
+
+########## 03_problem_formulation.tex (6 hits) ##########
+    13 [novelty-padding] 'novel'
+        where $C$ is the number of target pathology classes (e.g., $C \in \{5, 11, 27\}$) and $K$ is the number of labeled examples per class (typically $K = 5$). The target classes themse
+    25 [hedge-vague] 'rather'
+        Because agricultural sites often have limited or unreliable connectivity, foliar diagnosis should run on edge devices rather than depend on cloud servers~\cite{sharif2026real}. We 
+    40 [overclaim-verb] 'establish'
+        While the exact operational parameters $(\epsilon_{\text{esc}}, L_{\max}, T_{\max}, M_{\max})$ depend on the scouting platform and target crop pathology, we establish representativ
+    50 [em-dash] '---'
+        Foliar representations exhibit non-uniform feature variance across latent dimensions. Unrelated background patterns---such as green pigmentation, leaf veins, and surface glare---sp
+    50 [em-dash] '---'
+        Foliar representations exhibit non-uniform feature variance across latent dimensions. Unrelated background patterns---such as green pigmentation, leaf veins, and surface glare---sp
+    55 [hedge-vague] 'rather'
+        all feature coordinates are weighted equally ($\mathbf{\Sigma} = \sigma^2 \mathbf{I}$). As a result, distance metrics are dominated by healthy leaf background rather than subtle le
+
+########## 03_methodology.tex (9 hits) ##########
+    34 [novelty-padding] 'novel'
+        $T_{\max}, T_{\text{adapt}}$ & Sub-second on-device adaptation budget ($T_{\max} = 1.0$\,s) and novel-pathology algebraic solve latency. \\
+    52 [overclaim-verb] 'guarantees'
+        To mitigate sample covariance rank deficiency and spectral ill-conditioning under scarce reference data ($K = 5$), each support leaf $\mathbf{x} \in \mathcal{S}_c$ is resized to $2
+    77 [ai-vocab] 'vibrant'
+        Syntactic negations such as ``healthy leaf without lesions'' or ``no necrotic spots'' are excluded. Vision--language models handle negation poorly, consistent with their bag-of-wor
+    77 [hedge-vague] 'rather'
+        Syntactic negations such as ``healthy leaf without lesions'' or ``no necrotic spots'' are excluded. Vision--language models handle negation poorly, consistent with their bag-of-wor
+   113 [copula-avoid] 'acts as'
+        Weighting by $\hat{\mathbf{\Sigma}}^{-1}$ acts as a whitening transform: each eigen-direction with variance $\lambda_i$ is rescaled by $1/\lambda_i$, dampening common leaf morpholo
+   118 [overclaim-verb] 'guarantees'
+        reflects the dynamic range of this feature rescaling. Because the augmented support views are formed from real leaves, shrinkage guarantees numerical stability across all sample si
+   157 [overclaim-verb] 'confirmed'
+        In 5-shot calibration, each centroid $\boldsymbol{\mu}_c$ is estimated from only five support leaves. Lighting changes, shadows, and symptom progression can shift prototypes betwee
+   166 [overclaim-verb] 'guarantees'
+        the verified leaves outvote pseudo-labels. In streaming benchmarks like PlantVillage (with $\approx$850 test queries per class), $w_{\mathrm{sup}}=3$ paired with the 20-anchor cap 
+   178 [novelty-padding] 'novel'
+        \textbf{On-Device Few-Shot Pathogen Enrollment.} To accommodate field scenarios where agronomists encounter novel or uncataloged foliar pathologies, the Android application integra
+
+########## 04_experimental_setup.tex (2 hits) ##########
+    12 [hedge-vague] 'rather'
+        From the standard PlantVillage benchmark~\cite{mohanty2016plantvillage}, we build a curated 11-class subset of 9{,}385 foliar images from three crops: Apple (\textit{Malus domestic
+    39 [hedge-vague] 'rather'
+        To ensure unbiased cross-domain evaluation, shared parameters ($\gamma = 20.0$, $w_{\text{lda}} = 0.75$, and $\tau_{\text{conf}} = 0.35$) were calibrated strictly on independent Pl
+
+########## 05_results.tex (17 hits) ##########
+    85 [hedge-vague] 'rather'
+        \textbf{Practical edge deployment: streaming queries and unconstrained field conditions.} While LaplacianShot achieves strong accuracy on fixed offline query pools, its formulation
+   136 [overclaim-verb] 'confirms'
+        \ref{app:plantdoc_official} confirms that the 5-way field result on the official PlantDoc release shows no statistically significant difference ($p=0.25$), demonstrating robustness
+   136 [overclaim-verb] 'demonstrating'
+        \ref{app:plantdoc_official} confirms that the 5-way field result on the official PlantDoc release shows no statistically significant difference ($p=0.25$), demonstrating robustness
+   194 [overclaim-verb] 'confirms'
+        \textbf{Statistical interpretation.} Table~\ref{tab:paired_test} confirms that transductive recalibration yields a statistically significant improvement over inductive classificati
+   196 [overclaim-verb] 'guarantee'
+        \textbf{Support-sampling variance and query overlap considerations.} In few-shot episodic evaluation, repeated Monte Carlo draws vary the labeled support sets $\mathcal{S}_e$ while
+   196 [hedge-vague] 'rather'
+        \textbf{Support-sampling variance and query overlap considerations.} In few-shot episodic evaluation, repeated Monte Carlo draws vary the labeled support sets $\mathcal{S}_e$ while
+   196 [hedge-vague] 'rather'
+        \textbf{Support-sampling variance and query overlap considerations.} In few-shot episodic evaluation, repeated Monte Carlo draws vary the labeled support sets $\mathcal{S}_e$ while
+   242 [overclaim-verb] 'confirms'
+        Table~\ref{tab:feature_ablation} evaluates the individual contribution of each foundation encoder across 30 identical episodes. Removing DINOv2 drops transductive accuracy by 0.84\
+   265 [hedge-vague] 'rather'
+        \textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-poi
+   304 [overclaim-verb] 'demonstrate'
+        To demonstrate practical utility for field agronomists and autonomous scouting platforms, we evaluate the standalone BioDINO-Edge Android application on the commodity handset detai
+   367 [novelty-padding] 'novel'
+        \textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the on-device computational cost of adapting BioDINO-Edge to novel foliar pathologies on
+   367 [novelty-padding] 'novel'
+        \textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the on-device computational cost of adapting BioDINO-Edge to novel foliar pathologies on
+   402 [hedge-vague] 'rather'
+        \textbf{Probabilistic calibration (ECE, MCE, and Brier Score).} Distinct from AURC, which ranks queries for selective routing, calibration asks whether a predicted posterior matche
+   555 [overclaim-verb] 'confirming'
+        \textbf{Covariance conditioning and augmentation dynamics.} Table~\ref{tab:aug_sensitivity} analyzes how multi-view support generation affects Ledoit--Wolf shrinkage and covariance
+   555 [overclaim-verb] 'confirming'
+        \textbf{Covariance conditioning and augmentation dynamics.} Table~\ref{tab:aug_sensitivity} analyzes how multi-view support generation affects Ledoit--Wolf shrinkage and covariance
+   600 [novelty-padding] 'novel'
+        \caption{BioDINO-Edge per-class diagnostic metrics across 11 novel foliar pathologies (9,330 test leaves, canonical 8-view run).}
+   639 [ai-vocab] 'Crucially'
+        \textbf{Diagnostic error patterns and epidemiological containment.} As visualized in Fig.~\ref{fig:confusion}, classification errors are strictly confined within the same botanical
+
+########## 08_discussion.tex (3 hits) ##########
+    19 [hedge-vague] 'rather'
+        \textbf{Attention artifacts in frozen backbones.} Frozen vision transformers can produce high-norm artifact tokens in background regions, and these tokens distort attention maps~\c
+    21 [hedge-vague] 'rather'
+        \textbf{Optical degradation and focus blur.} Severe defocus or motion blur degrades fine lesion textures, reducing diagnostic accuracy. The Android client screens frames before dia
+    23 [hedge-vague] 'rather'
+        \textbf{Scope and threats to validity.} The physical edge profiling in this work was conducted on a single physical device (Samsung Galaxy S24~FE) with CPU-only INT8 ONNX Runtime; 
+
+########## 09_conclusion.tex (2 hits) ##########
+     7 [overclaim-verb] 'demonstrating'
+        This paper presented \textbf{BioDINO-Edge}, an on-device few-shot framework for foliar plant disease diagnosis that operates without gradient computation or backpropagation. By cou
+     7 [novelty-padding] 'novel'
+        This paper presented \textbf{BioDINO-Edge}, an on-device few-shot framework for foliar plant disease diagnosis that operates without gradient computation or backpropagation. By cou
+
+########## 10_appendix.tex (9 hits) ##########
+    10 [novelty-padding] 'novel'
+        \textbf{PlantVillage (controlled, Table~\ref{tab:comparative}).} We use the 11-class novel subset (Apple, Grape, Potato; 9{,}385 images) with frozen embeddings cached once. Reprodu
+    16 [hedge-vague] 'rather'
+        Table~\ref{tab:shot_ladder} reports diagnostic accuracy across 1-shot, 5-shot, 10-shot, and 15-shot regimes (50 episodes/setting; \ref{app:repro}). Zero-shot BioCLIP requires no su
+    53 [overclaim-verb] 'confirms'
+        A Message Digest Algorithm 5 (MD5) hash audit identified six test images byte-identical to training samples (five with conflicting annotations in the benchmark, and one consistent)
+    53 [ai-vocab] 'Crucially'
+        A Message Digest Algorithm 5 (MD5) hash audit identified six test images byte-identical to training samples (five with conflicting annotations in the benchmark, and one consistent)
+    53 [hedge-vague] 'rather'
+        A Message Digest Algorithm 5 (MD5) hash audit identified six test images byte-identical to training samples (five with conflicting annotations in the benchmark, and one consistent)
+   108 [em-dash] '�'
+        \textbf{Crop-guided analysis.} Supplying the host species as a known input is the single largest lever on 27-way accuracy. On the INT8/8-view pipeline it raises accuracy from 50.79
+   111 [overclaim-verb] 'confirm'
+        Table~\ref{tab:hyperparameters} summarizes architecture and solver configurations across all regimes; anchor constants apply to streaming PlantVillage evaluation, whereas PlantDoc 
+   147 [empty-intensifier] 'comprehensive'
+        Reference environment: Python 3.12.1, torch 2.6.0 (Compute Unified Device Architecture (CUDA) 12.4 build), scikit-learn 1.9.1, numpy 2.5.4, scipy 1.18.1, timm 1.0.30, open\_clip 3.
+   166 [empty-intensifier] 'Comprehensive'
+        Tables~\ref{tab:paired_test}--\ref{tab:feature_ablation}, \ref{tab:calibration_metrics}--\ref{tab:aug_sensitivity}, \ref{tab:per_class} & Comprehensive 8-view extraction and analys

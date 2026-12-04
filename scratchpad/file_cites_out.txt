@@ -1,0 +1,30 @@
+﻿
+### 01_introduction.tex
+  old count=22 new count=21
+  ADDED cites: ['geifman2017selective', 'richard2022control', 'sun2024few']
+  REMOVED cites: ['radocaj2025evolution', 'radocaj2025evolution', 'shoaib2023advanced', 'shoaib2023advanced']
+
+### 02_related_work.tex
+  old count=35 new count=18
+  ADDED cites: []
+  REMOVED cites: ['bateni2020improved', 'boudiaf2020transductive', 'fisher1936use', 'guo2017calibration', 'hu2022lora', 'ledoit2004well', 'oquab2023dinov2', 'radocaj2025evolution', 'radocaj2025evolution', 'radocaj2025evolution', 'shoaib2023advanced', 'snell2017prototypical', 'stevens2024bioclip', 'sun2024few', 'yang2024laboratory', 'zhang2022tip', 'ziko2020laplacian']
+
+### 03_methodology.tex
+  old count=10 new count=6
+  ADDED cites: []
+  REMOVED cites: ['oquab2023dinov2', 'radocaj2025evolution', 'sharif2026real', 'stevens2024bioclip']
+
+### 03_problem_formulation.tex
+  old count=4 new count=1
+  ADDED cites: ['lin2022device']
+  REMOVED cites: ['radocaj2025evolution', 'radocaj2025evolution', 'richard2022control', 'sharif2026real']
+
+### 04_experimental_setup.tex
+  old count=4 new count=2
+  ADDED cites: []
+  REMOVED cites: ['hughes2015plantvillage', 'snell2017prototypical']
+
+### 05_results.tex
+  old count=17 new count=11
+  ADDED cites: ['dietterich1998approximate', 'nadeau2003inference']
+  REMOVED cites: ['babu2025agrifewnet', 'babu2025agrifewnet', 'boudiaf2020transductive', 'liu2020bdcspn', 'mu2024few', 'singh2020plantdoc', 'zhou2026vsf', 'ziko2020laplacian']

@@ -1,0 +1,293 @@
+﻿=== ADDED REFERENCES ===
+
+[dietterich1998approximate]
+  (05_results.tex) As established by Dietterich~\cite{dietterich1998approximate} and Nadeau and Bengio~\cite{nadeau2003inference}, standard paired $t$-tests over resampled datasets underestimate variance due to query reuse, effectively measuring sensitivity to support selection rather than sample variation in the query population.
+
+[lin2022device]
+  (03_problem_formulation.tex) Fine-tuning deep backbones on device requires substantial memory overhead for activation caching and optimizer state, causing severe processor latency~\cite{lin2022device}.
+
+[nadeau2003inference]
+  (05_results.tex) As established by Dietterich~\cite{dietterich1998approximate} and Nadeau and Bengio~\cite{nadeau2003inference}, standard paired $t$-tests over resampled datasets underestimate variance due to query reuse, effectively measuring sensitivity to support selection rather than sample variation in the query population.
+
+=== REMOVED REFERENCES ===
+
+[hughes2015plantvillage]
+  (04_experimental_setup.tex) \subsubsection{PlantVillage Controlled Benchmark} From the standard PlantVillage repository~\cite{hughes2015plantvillage,mohanty2016plantvillage}, we build a curated 11-class subset of 9,385 foliar images from three crops:
+
+
+=== CHANGED CONTEXTS (common keys) ===
+
+--- [babu2025agrifewnet] ---
+  OLD:
+    \begin{table*}[htbp] \caption{Full PlantVillage 5-way shot ladder (accuracy, \%, single-view reference features).} \label{tab:shot_ladder} \centering \footnotesize \setlength{\tabcolsep}{4pt} \begin{tabularx}{\textwidth}{@{}X c c c c@{}} \toprule \textbf{Method} & \textbf{1-shot} & \textbf{5-shot} & \textbf{10-shot} & \textbf{15-shot} \\ \midrule \multicolumn{5}{@{}l}{\textit{Controlled evaluation
+    Kudo et al.~\cite{kudo2024few} studied metric domain adaptation, and Babu et al.~\cite{babu2025agrifewnet} introduced AgriFewNet for foliar few-shot classification.
+    see \ref{app:shot_ladder}), they require server-side GPU training (e.g.,~\cite{babu2025agrifewnet});
+    While server-trained few-shot models in the agricultural literature (e.g., SC-FSL~\cite{mu2024few}, AgriFewNet~\cite{babu2025agrifewnet}, and VSF~\cite{zhou2026vsf}) report 5-shot accuracies between 90.5\% and 94.8\% on PlantVillage variants (protocols differ;
+  NEW:
+    \begin{table*}[htbp] \caption{Full PlantVillage 5-way shot ladder (accuracy, \%, single-view reference features).} \label{tab:shot_ladder} \centering \footnotesize \setlength{\tabcolsep}{4pt} \begin{tabularx}{\textwidth}{@{}X c c c c@{}} \toprule \textbf{Method} & \textbf{1-shot} & \textbf{5-shot} & \textbf{10-shot} & \textbf{15-shot} \\ \midrule \multicolumn{5}{@{}l}{\textit{Controlled evaluation
+    Kudo et al.~\cite{kudo2024few} studied metric domain adaptation, and Babu et al.~\cite{babu2025agrifewnet} introduced AgriFewNet for foliar few-shot classification.
+
+--- [bateni2020improved] ---
+  OLD:
+    They weight all feature dimensions uniformly and ignore class-conditional covariance~\cite{bateni2020improved}, so background clutter and variable lighting degrade predictions in field imagery~\cite{yang2024laboratory}.
+    Standard distances such as Euclidean or cosine treat feature coordinates uniformly and ignore class-conditional covariance~\cite{bateni2020improved};
+  NEW:
+    Standard distances such as Euclidean or cosine treat all feature coordinates uniformly, preventing them from separating subtle lesion symptoms from dominant foliar backgrounds~\cite{bateni2020improved}.
+
+--- [boudiaf2020transductive] ---
+  OLD:
+    In this offline setting with the entire test set visible simultaneously, our re-implementation of LaplacianShot~\cite{ziko2020laplacian} reaches 98.49\% on 11-class PlantVillage (1.08\,pp above BioDINO-Edge), whereas our re-implementations of TIM~\cite{boudiaf2020transductive} and prototype rectification~\cite{liu2020bdcspn} achieve lower accuracy.
+    \subsection{Transductive Few-Shot Inference and Its Batch Requirement} Transductive few-shot methods use the query set as well as the support set and are strong baselines when the backbone is frozen~\cite{boudiaf2020transductive,ziko2020laplacian}.
+    same features, same episodes}}\\ Prototype rectification~\cite{liu2020bdcspn} (896-D) & -- & 98.22$\pm$1.58 & 94.82$\pm$0.59 & 93.66 \\ TIM~\cite{boudiaf2020transductive} (896-D) & -- & 96.43$\pm$2.47 & 91.40$\pm$1.38 & 89.20 \\ LaplacianShot~\cite{ziko2020laplacian} (896-D) & -- & \textbf{99.50$\pm$0.82} & \textbf{98.49$\pm$0.59} & \textbf{98.70} \\ BioDINO-Edge transductive (896-D) & \textbf{93.
+    TIM~\cite{boudiaf2020transductive} optimizes query logits for confident predictions with a class-balanced marginal prior.
+  NEW:
+    Transductive Information Maximization (TIM)~\cite{boudiaf2020transductive} optimizes query logits for confident predictions with a class-balanced marginal prior.
+    same features, same episodes}}\\ Prototype rectification~\cite{liu2020bdcspn} (896-D) & -- & 98.22$\pm$1.58 & 94.82$\pm$0.59 & 93.66 \\ TIM~\cite{boudiaf2020transductive} (896-D) & -- & 96.43$\pm$2.47 & 91.40$\pm$1.38 & 89.20 \\ LaplacianShot~\cite{ziko2020laplacian} (896-D) & -- & \textbf{99.50$\pm$0.82} & \textbf{98.49$\pm$0.59} & \textbf{98.70} \\ BioDINO-Edge transductive (896-D) & \textbf{93.
+
+--- [darcet2024vision] ---
+  OLD:
+    \textbf{Attention artifacts in frozen backbones.} Frozen vision transformers can produce high-norm artifact tokens in background regions, and these tokens perturb attention maps~\cite{darcet2024vision}.
+  NEW:
+    \textbf{Attention artifacts in frozen backbones.} Frozen vision transformers can produce high-norm artifact tokens in background regions, and these tokens distort attention maps~\cite{darcet2024vision}.
+
+--- [finn2017maml] ---
+  OLD:
+    Parameter-efficient fine-tuning (PEFT) and optimization-based meta-learning can learn sharper boundaries, but they depend on iterative backpropagation and optimizer state~\cite{hu2022lora,finn2017maml}, which exceed the memory and power budgets of agricultural edge hardware~\cite{radocaj2025evolution}.
+    Optimization-based meta-learning methods such as MAML~\cite{finn2017maml} also require iterative gradient updates during adaptation, which conflicts with the memory and power budgets of agricultural edge processors~\cite{radocaj2025evolution}.
+  NEW:
+    Optimization-based meta-learning methods such as Model-Agnostic Meta-Learning (MAML)~\cite{finn2017maml} also require iterative gradient updates during adaptation, which conflicts with the memory and power budgets of agricultural edge processors.
+    Parameter-efficient fine-tuning (PEFT) and optimization-based meta-learning can learn sharper boundaries, but they depend on iterative backpropagation and optimizer state~\cite{hu2022lora,finn2017maml}, which exceed the memory and power budgets of agricultural edge hardware.
+
+--- [fisher1936use] ---
+  OLD:
+    Classical methods such as Fisher discriminant analysis~\cite{fisher1936use} and Ledoit--Wolf shrinkage~\cite{ledoit2004well} give well-conditioned closed-form projections under small samples, yet their use for adapting frozen foundation models on edge hardware has received little attention in plant pathology.
+    Multiclass Fisher Linear Discriminant Analysis (Fisher-LDA)~\cite{fisher1936use, rao1948utilization} resolves this by weighting features by $\hat{\mathbf{\Sigma}}^{-1}$, which down-weights those shared directions and amplifies low-variance directions containing discriminative lesion symptoms.
+    Adaptation to novel pathologies is computed analytically with regularized Fisher Linear Discriminant Analysis (Fisher-LDA)~\cite{fisher1936use,rao1948utilization} and Ledoit--Wolf covariance shrinkage~\cite{ledoit2004well};
+  NEW:
+    Adaptation to novel pathologies is computed analytically with regularized Fisher Linear Discriminant Analysis (Fisher-LDA)~\cite{fisher1936use,rao1948utilization} and Ledoit--Wolf covariance shrinkage~\cite{ledoit2004well}, followed by a closed-form solve that requires no backpropagation.
+    Multiclass Fisher-LDA~\cite{fisher1936use, rao1948utilization} resolves this by weighting features by $\hat{\mathbf{\Sigma}}^{-1}$, which down-weights those shared directions and amplifies low-variance directions containing discriminative lesion symptoms.
+
+--- [geifman2017selective] ---
+  OLD:
+    To balance accuracy and efficiency, cascaded architectures and early-exit networks allocate computation adaptively per query~\cite{viola2001rapid,teerapittayanon2016branchynet}, while selective classification lets a model abstain when its confidence is low~\cite{geifman2017selective,traub2024overcoming}.
+  NEW:
+    Without uncertainty-aware routing, automated scouting can lead to incorrect treatment or missed infections~\cite{geifman2017selective,richard2022control}.
+    To balance accuracy and efficiency, cascaded architectures and early-exit networks allocate computation adaptively per query~\cite{viola2001rapid,teerapittayanon2016branchynet}, while selective classification withholds predictions when confidence is insufficient~\cite{geifman2017selective,traub2024overcoming}.
+
+--- [guo2017calibration] ---
+  OLD:
+    In addition, standard few-shot classifiers return uncalibrated softmax scores that do not convey predictive uncertainty, which can produce overconfident errors on ambiguous inputs~\cite{guo2017calibration}.
+    \subsection{Positioning BioDINO-Edge} In plant pathology, most systems send every leaf through one static pipeline~\cite{zhao2026lightweight}, and their softmax scores are not calibrated for selective triage~\cite{guo2017calibration}.
+  NEW:
+    In addition, standard few-shot classifiers return uncalibrated softmax scores that do not convey predictive uncertainty, which can produce overconfident errors on ambiguous inputs~\cite{guo2017calibration}.
+
+--- [hu2022lora] ---
+  OLD:
+    Several parameter-efficient methods transfer these representations without full backbone retraining, including Low-Rank Adaptation (LoRA~\cite{hu2022lora}) and non-parametric key--value caches (Tip-Adapter~\cite{zhang2022tip}).
+    Parameter-efficient fine-tuning (PEFT) and optimization-based meta-learning can learn sharper boundaries, but they depend on iterative backpropagation and optimizer state~\cite{hu2022lora,finn2017maml}, which exceed the memory and power budgets of agricultural edge hardware~\cite{radocaj2025evolution}.
+    PEFT reduces the number of updated parameters, but gradient-based methods still require backward passes, optimizer state, and autograd graphs~\cite{hu2022lora}, which conflict with the memory and power budgets of agricultural edge processors~\cite{radocaj2025evolution}.
+  NEW:
+    Several parameter-efficient methods transfer these representations without full backbone retraining, including Low-Rank Adaptation (LoRA~\cite{hu2022lora}) and non-parametric key--value caches (Tip-Adapter~\cite{zhang2022tip}).
+    Parameter-efficient fine-tuning (PEFT) and optimization-based meta-learning can learn sharper boundaries, but they depend on iterative backpropagation and optimizer state~\cite{hu2022lora,finn2017maml}, which exceed the memory and power budgets of agricultural edge hardware.
+
+--- [ledoit2004well] ---
+  OLD:
+    \subsubsection{Analytical Ledoit--Wolf Covariance Shrinkage} \label{sec:shrinkage} To restore invertibility without manual hyperparameter tuning (such as searching over a grid of ridge penalties $\mathbf{S}_W + \epsilon \mathbf{I}$), we apply analytical Ledoit--Wolf shrinkage~\cite{ledoit2004well}, which contracts $\mathbf{S}_W$ toward a spherical target $\nu \mathbf{I}_d$:
+    Classical methods such as Fisher discriminant analysis~\cite{fisher1936use} and Ledoit--Wolf shrinkage~\cite{ledoit2004well} give well-conditioned closed-form projections under small samples, yet their use for adapting frozen foundation models on edge hardware has received little attention in plant pathology.
+    Adaptation to novel pathologies is computed analytically with regularized Fisher Linear Discriminant Analysis (Fisher-LDA)~\cite{fisher1936use,rao1948utilization} and Ledoit--Wolf covariance shrinkage~\cite{ledoit2004well};
+  NEW:
+    Adaptation to novel pathologies is computed analytically with regularized Fisher Linear Discriminant Analysis (Fisher-LDA)~\cite{fisher1936use,rao1948utilization} and Ledoit--Wolf covariance shrinkage~\cite{ledoit2004well}, followed by a closed-form solve that requires no backpropagation.
+    To restore invertibility without manual hyperparameter tuning (such as searching over an empirical grid of ridge penalties $\mathbf{S}_W + \epsilon \mathbf{I}$), we apply analytical Ledoit--Wolf shrinkage~\cite{ledoit2004well}, which contracts $\mathbf{S}_W$ toward a spherical target $\nu \mathbf{I}_d$:
+
+--- [liu2020bdcspn] ---
+  OLD:
+    In this offline setting with the entire test set visible simultaneously, our re-implementation of LaplacianShot~\cite{ziko2020laplacian} reaches 98.49\% on 11-class PlantVillage (1.08\,pp above BioDINO-Edge), whereas our re-implementations of TIM~\cite{boudiaf2020transductive} and prototype rectification~\cite{liu2020bdcspn} achieve lower accuracy.
+    same features, same episodes}}\\ Prototype rectification~\cite{liu2020bdcspn} (896-D) & -- & 98.22$\pm$1.58 & 94.82$\pm$0.59 & 93.66 \\ TIM~\cite{boudiaf2020transductive} (896-D) & -- & 96.43$\pm$2.47 & 91.40$\pm$1.38 & 89.20 \\ LaplacianShot~\cite{ziko2020laplacian} (896-D) & -- & \textbf{99.50$\pm$0.82} & \textbf{98.49$\pm$0.59} & \textbf{98.70} \\ BioDINO-Edge transductive (896-D) & \textbf{93.
+    BD-CSPN~\cite{liu2020bdcspn} separates prototype error into intra-class and cross-class bias and corrects both by confidence-based pseudo-labelling (a practical form of label propagation) and by shifting query features toward the support distribution.
+  NEW:
+    Bias-Diminishing Cosine Similarity-Based Prototypical Network (BD-CSPN)~\cite{liu2020bdcspn} decomposes prototype estimation error into internal and cross-category distortion, correcting both through confident pseudo-labels and query feature alignment.
+    same features, same episodes}}\\ Prototype rectification~\cite{liu2020bdcspn} (896-D) & -- & 98.22$\pm$1.58 & 94.82$\pm$0.59 & 93.66 \\ TIM~\cite{boudiaf2020transductive} (896-D) & -- & 96.43$\pm$2.47 & 91.40$\pm$1.38 & 89.20 \\ LaplacianShot~\cite{ziko2020laplacian} (896-D) & -- & \textbf{99.50$\pm$0.82} & \textbf{98.49$\pm$0.59} & \textbf{98.70} \\ BioDINO-Edge transductive (896-D) & \textbf{93.
+
+--- [mohanty2016plantvillage] ---
+  OLD:
+    \subsubsection{PlantVillage Controlled Benchmark} From the standard PlantVillage repository~\cite{hughes2015plantvillage,mohanty2016plantvillage}, we build a curated 11-class subset of 9,385 foliar images from three crops:
+  NEW:
+    \subsubsection{PlantVillage Controlled Benchmark} From the standard PlantVillage benchmark~\cite{mohanty2016plantvillage}, we build a curated 11-class subset of 9{,}385 foliar images from three crops:
+
+--- [mu2024few] ---
+  OLD:
+    Zhao et al.~\cite{zhao2024mafde} introduced multiscale attention (MAFDE-DN4) for localized lesions, Yang et al.~\cite{yang2024laboratory} benchmarked metric, optimization-based, and non-meta-learning variants for laboratory-to-field transfer, and Mu et al.~\cite{mu2024few} used supervised contrastive learning (SC-FSL) to separate visually subtle pathologies.
+    While server-trained few-shot models in the agricultural literature (e.g., SC-FSL~\cite{mu2024few}, AgriFewNet~\cite{babu2025agrifewnet}, and VSF~\cite{zhou2026vsf}) report 5-shot accuracies between 90.5\% and 94.8\% on PlantVillage variants (protocols differ;
+    \begin{table*}[htbp] \caption{Full PlantVillage 5-way shot ladder (accuracy, \%, single-view reference features).} \label{tab:shot_ladder} \centering \footnotesize \setlength{\tabcolsep}{4pt} \begin{tabularx}{\textwidth}{@{}X c c c c@{}} \toprule \textbf{Method} & \textbf{1-shot} & \textbf{5-shot} & \textbf{10-shot} & \textbf{15-shot} \\ \midrule \multicolumn{5}{@{}l}{\textit{Controlled evaluation
+  NEW:
+    Zhao et al.~\cite{zhao2024mafde} introduced multiscale attention (MAFDE-DN4) for localized lesions, Yang et al.~\cite{yang2024laboratory} benchmarked metric, optimization-based, and non-meta-learning variants for laboratory-to-field transfer, and Mu et al.~\cite{mu2024few} used supervised contrastive learning (SC-FSL) to separate visually subtle pathologies.
+    \begin{table*}[htbp] \caption{Full PlantVillage 5-way shot ladder (accuracy, \%, single-view reference features).} \label{tab:shot_ladder} \centering \footnotesize \setlength{\tabcolsep}{4pt} \begin{tabularx}{\textwidth}{@{}X c c c c@{}} \toprule \textbf{Method} & \textbf{1-shot} & \textbf{5-shot} & \textbf{10-shot} & \textbf{15-shot} \\ \midrule \multicolumn{5}{@{}l}{\textit{Controlled evaluation
+
+--- [oquab2023dinov2] ---
+  OLD:
+    Self-supervised transformers such as DINOv2~\cite{oquab2023dinov2} provide local patch features without label supervision, while multimodal models such as CLIP~\cite{radford2021clip} and BioCLIP~\cite{stevens2024bioclip} align visual features with botanical taxonomy.
+    It couples a fast Tier-1 visual encoder (8-bit integer (INT8) quantized DINOv2-Small~\cite{oquab2023dinov2}) with a deeper Tier-2 biological encoder (INT8-quantized BioCLIP~\cite{stevens2024bioclip}) in a joint 896-dimensional space.
+    DINOv2 ViT-S/14 (patch size 14, 384-D)~\cite{oquab2023dinov2} and BioCLIP ViT-B/16~\cite{stevens2024bioclip} extract $\ell_2$-normalized feature vectors:
+  NEW:
+    It couples a fast Tier-1 visual encoder (8-bit integer (INT8) quantized DINOv2-Small~\cite{oquab2023dinov2}) with a deeper Tier-2 biological encoder (INT8-quantized BioCLIP~\cite{stevens2024bioclip}) in a joint 896-dimensional space.
+
+--- [radford2021clip] ---
+  OLD:
+    Self-supervised transformers such as DINOv2~\cite{oquab2023dinov2} provide local patch features without label supervision, while multimodal models such as CLIP~\cite{radford2021clip} and BioCLIP~\cite{stevens2024bioclip} align visual features with botanical taxonomy.
+  NEW:
+    Self-supervised transformers such as DINOv2 provide local patch features without label supervision, while multimodal models such as Contrastive Language--Image Pre-training (CLIP)~\cite{radford2021clip} and BioCLIP align visual features with botanical taxonomy.
+
+--- [radocaj2025evolution] ---
+  OLD:
+    Because foliar lesions can spread rapidly across agricultural canopies, manual scouting by agronomists is labor-intensive, subjective, and difficult to sustain across large fields~\cite{shoaib2023advanced,radocaj2025evolution}.
+    \subsection{Two-Tier Quantized Edge Model Packaging and Android Architecture} \label{sec:packaging} Agricultural edge devices operate under limited memory and power budgets, and field connectivity is often unreliable~\cite{sharif2026real,radocaj2025evolution}.
+    the computing requirements of field models remain under-researched and efficiency metrics are reported inconsistently~\cite{radocaj2025evolution}.
+    Parameter-efficient fine-tuning (PEFT) and optimization-based meta-learning can learn sharper boundaries, but they depend on iterative backpropagation and optimizer state~\cite{hu2022lora,finn2017maml}, which exceed the memory and power budgets of agricultural edge hardware~\cite{radocaj2025evolution}.
+    \subsection{On-Device Edge Cascades and Uncertainty Routing} Deploying vision models directly on agricultural edge platforms requires bounded latency, low memory footprints, and low power draw~\cite{radocaj2025evolution,sharif2026real}.
+    PEFT reduces the number of updated parameters, but gradient-based methods still require backward passes, optimizer state, and autograd graphs~\cite{hu2022lora}, which conflict with the memory and power budgets of agricultural edge processors~\cite{radocaj2025evolution}.
+    Staying within it on device avoids the latency and bandwidth cost of off-board processing~\cite{radocaj2025evolution}.
+    Optimization-based meta-learning methods such as MAML~\cite{finn2017maml} also require iterative gradient updates during adaptation, which conflicts with the memory and power budgets of agricultural edge processors~\cite{radocaj2025evolution}.
+    \subsection{Engineering and Operational Constraints} \label{sec:engineering_constraints} Because agricultural sites often have limited or unreliable connectivity, foliar diagnosis should run on edge devices rather than depend on cloud servers~\cite{radocaj2025evolution,sharif2026real}.
+  NEW:
+    Because agricultural fields are vast and early foliar lesions are subtle, manual scouting by agronomists is labor-intensive, subjective, and difficult to sustain at scale~\cite{shoaib2023advanced,radocaj2025evolution}.
+
+--- [rao1948utilization] ---
+  OLD:
+    Multiclass Fisher Linear Discriminant Analysis (Fisher-LDA)~\cite{fisher1936use, rao1948utilization} resolves this by weighting features by $\hat{\mathbf{\Sigma}}^{-1}$, which down-weights those shared directions and amplifies low-variance directions containing discriminative lesion symptoms.
+    Adaptation to novel pathologies is computed analytically with regularized Fisher Linear Discriminant Analysis (Fisher-LDA)~\cite{fisher1936use,rao1948utilization} and Ledoit--Wolf covariance shrinkage~\cite{ledoit2004well};
+  NEW:
+    Adaptation to novel pathologies is computed analytically with regularized Fisher Linear Discriminant Analysis (Fisher-LDA)~\cite{fisher1936use,rao1948utilization} and Ledoit--Wolf covariance shrinkage~\cite{ledoit2004well}, followed by a closed-form solve that requires no backpropagation.
+    Multiclass Fisher-LDA~\cite{fisher1936use, rao1948utilization} resolves this by weighting features by $\hat{\mathbf{\Sigma}}^{-1}$, which down-weights those shared directions and amplifies low-variance directions containing discriminative lesion symptoms.
+
+--- [richard2022control] ---
+  OLD:
+    Integrated pest management treats missed infections as the costliest error~\cite{richard2022control}, so we set our own target at an FNR below $\epsilon_{\text{esc}} = 1.0\%$.
+    \section{Introduction} \label{sec:intro} Early identification of foliar plant diseases is critical for timely agricultural intervention, reducing crop losses and preventing unnecessary pesticide application~\cite{richard2022control}.
+  NEW:
+    Without uncertainty-aware routing, automated scouting can lead to incorrect treatment or missed infections~\cite{geifman2017selective,richard2022control}.
+    \section{Introduction} \label{sec:intro} Early identification of foliar plant diseases is critical for timely agricultural intervention, reducing crop losses and preventing unnecessary pesticide application~\cite{richard2022control}.
+
+--- [sharif2026real] ---
+  OLD:
+    \subsection{Two-Tier Quantized Edge Model Packaging and Android Architecture} \label{sec:packaging} Agricultural edge devices operate under limited memory and power budgets, and field connectivity is often unreliable~\cite{sharif2026real,radocaj2025evolution}.
+    \subsection{On-Device Edge Cascades and Uncertainty Routing} Deploying vision models directly on agricultural edge platforms requires bounded latency, low memory footprints, and low power draw~\cite{radocaj2025evolution,sharif2026real}.
+    \subsection{Engineering and Operational Constraints} \label{sec:engineering_constraints} Because agricultural sites often have limited or unreliable connectivity, foliar diagnosis should run on edge devices rather than depend on cloud servers~\cite{radocaj2025evolution,sharif2026real}.
+  NEW:
+    \subsection{On-Device Edge Cascades and Uncertainty Routing} Deploying vision models directly on agricultural edge platforms requires bounded latency, low memory footprints, and low power draw~\cite{sharif2026real}.
+
+--- [shoaib2023advanced] ---
+  OLD:
+    \section{Related Work} \label{sec:related_work} \subsection{Few-Shot Learning in Plant Pathology} Foliar pathology often involves novel diseases and region-specific conditions with few labeled samples~\cite{shoaib2023advanced,sun2024few}.
+    Automated vision systems offer a scalable alternative, but their heavy reliance on large labeled datasets remains a primary limitation~\cite{shoaib2023advanced}.
+    However, conventional supervised models require large labeled datasets~\cite{shoaib2023advanced}.
+    Because foliar lesions can spread rapidly across agricultural canopies, manual scouting by agronomists is labor-intensive, subjective, and difficult to sustain across large fields~\cite{shoaib2023advanced,radocaj2025evolution}.
+  NEW:
+    Because agricultural fields are vast and early foliar lesions are subtle, manual scouting by agronomists is labor-intensive, subjective, and difficult to sustain at scale~\cite{shoaib2023advanced,radocaj2025evolution}.
+
+--- [singh2020plantdoc] ---
+  OLD:
+    PlantDoc images come from the original benchmark~\cite{singh2020plantdoc};
+    \end{minipage} \end{table} Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field imagery via the PlantDoc benchmark~\cite{singh2020plantdoc}.
+    \subsubsection{PlantDoc In-The-Wild Field Benchmark} To test robustness under field conditions (sunlight glare, canopy shadows, soil clutter, and overlapping foliage), we use the in-the-wild PlantDoc benchmark~\cite{singh2020plantdoc}.
+  NEW:
+    PlantDoc images come from the original benchmark~\cite{singh2020plantdoc};
+    \subsubsection{PlantDoc In-The-Wild Field Benchmark} To evaluate diagnostic robustness under challenging field conditions (such as sunlight glare, canopy shadows, soil clutter, and overlapping foliage), we use the in-the-wild PlantDoc benchmark~\cite{singh2020plantdoc}, spanning 27 shared pathology classes across 2{,}668 training images and 252 field test images.
+
+--- [snell2017prototypical] ---
+  OLD:
+    Metric-based methods compare query leaves with support examples in a learned metric space~\cite{zhao2024mafde,snell2017prototypical}.
+    Metric-based few-shot methods address this constraint by mapping query images to support prototypes in a learned metric space~\cite{snell2017prototypical}.
+    \begin{table*}[htbp] \caption{Controlled comparison with few-shot baseline paradigms on PlantVillage under identical frozen representations, splits, and seeds (single-view reference features).} \label{tab:comparative} \centering \footnotesize \setlength{\tabcolsep}{3.5pt} \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{4}{>{\centering\arraybackslash}p{2.6cm}}@{}} \toprule & \mult
+    \begin{itemize} \item \textbf{5-way 5-shot episodic:} Following the episodic $N$-way $K$-shot protocol of Snell et al.~\cite{snell2017prototypical}, we run 50 independent Monte Carlo episodes.
+  NEW:
+    Metric-based methods compare query leaves with support examples in a learned metric space~\cite{zhao2024mafde,snell2017prototypical}.
+    \begin{table*}[htbp] \caption{Controlled comparison with few-shot baseline paradigms on PlantVillage under identical frozen representations, splits, and seeds (single-view reference features).} \label{tab:comparative} \centering \footnotesize \setlength{\tabcolsep}{3.5pt} \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{4}{>{\centering\arraybackslash}p{2.6cm}}@{}} \toprule & \mult
+
+--- [stevens2024bioclip] ---
+  OLD:
+    Self-supervised transformers such as DINOv2~\cite{oquab2023dinov2} provide local patch features without label supervision, while multimodal models such as CLIP~\cite{radford2021clip} and BioCLIP~\cite{stevens2024bioclip} align visual features with botanical taxonomy.
+    It couples a fast Tier-1 visual encoder (8-bit integer (INT8) quantized DINOv2-Small~\cite{oquab2023dinov2}) with a deeper Tier-2 biological encoder (INT8-quantized BioCLIP~\cite{stevens2024bioclip}) in a joint 896-dimensional space.
+    DINOv2 ViT-S/14 (patch size 14, 384-D)~\cite{oquab2023dinov2} and BioCLIP ViT-B/16~\cite{stevens2024bioclip} extract $\ell_2$-normalized feature vectors:
+    \begin{table*}[htbp] \caption{Controlled comparison with few-shot baseline paradigms on PlantVillage under identical frozen representations, splits, and seeds (single-view reference features).} \label{tab:comparative} \centering \footnotesize \setlength{\tabcolsep}{3.5pt} \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{4}{>{\centering\arraybackslash}p{2.6cm}}@{}} \toprule & \mult
+  NEW:
+    \begin{table*}[htbp] \caption{Controlled comparison with few-shot baseline paradigms on PlantVillage under identical frozen representations, splits, and seeds (single-view reference features).} \label{tab:comparative} \centering \footnotesize \setlength{\tabcolsep}{3.5pt} \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{4}{>{\centering\arraybackslash}p{2.6cm}}@{}} \toprule & \mult
+    It couples a fast Tier-1 visual encoder (8-bit integer (INT8) quantized DINOv2-Small~\cite{oquab2023dinov2}) with a deeper Tier-2 biological encoder (INT8-quantized BioCLIP~\cite{stevens2024bioclip}) in a joint 896-dimensional space.
+
+--- [sun2024few] ---
+  OLD:
+    \section{Related Work} \label{sec:related_work} \subsection{Few-Shot Learning in Plant Pathology} Foliar pathology often involves novel diseases and region-specific conditions with few labeled samples~\cite{shoaib2023advanced,sun2024few}.
+    Few-shot learning (FSL) reduces this dependence by adapting to novel classes from a few labeled examples per pathology~\cite{sun2024few}.
+  NEW:
+    Consequently, standard supervised pipelines fail to generalize to novel field pathologies without extensive re-annotation~\cite{yang2024laboratory,sun2024few}.
+    Few-shot learning (FSL) reduces this dependence by adapting to novel classes from a few labeled examples per pathology~\cite{sun2024few}.
+
+--- [teerapittayanon2016branchynet] ---
+  OLD:
+    To balance accuracy and efficiency, cascaded architectures and early-exit networks allocate computation adaptively per query~\cite{viola2001rapid,teerapittayanon2016branchynet}, while selective classification lets a model abstain when its confidence is low~\cite{geifman2017selective,traub2024overcoming}.
+  NEW:
+    To balance accuracy and efficiency, cascaded architectures and early-exit networks allocate computation adaptively per query~\cite{viola2001rapid,teerapittayanon2016branchynet}, while selective classification withholds predictions when confidence is insufficient~\cite{geifman2017selective,traub2024overcoming}.
+
+--- [traub2024overcoming] ---
+  OLD:
+    To balance accuracy and efficiency, cascaded architectures and early-exit networks allocate computation adaptively per query~\cite{viola2001rapid,teerapittayanon2016branchynet}, while selective classification lets a model abstain when its confidence is low~\cite{geifman2017selective,traub2024overcoming}.
+  NEW:
+    To balance accuracy and efficiency, cascaded architectures and early-exit networks allocate computation adaptively per query~\cite{viola2001rapid,teerapittayanon2016branchynet}, while selective classification withholds predictions when confidence is insufficient~\cite{geifman2017selective,traub2024overcoming}.
+
+--- [viola2001rapid] ---
+  OLD:
+    To balance accuracy and efficiency, cascaded architectures and early-exit networks allocate computation adaptively per query~\cite{viola2001rapid,teerapittayanon2016branchynet}, while selective classification lets a model abstain when its confidence is low~\cite{geifman2017selective,traub2024overcoming}.
+  NEW:
+    To balance accuracy and efficiency, cascaded architectures and early-exit networks allocate computation adaptively per query~\cite{viola2001rapid,teerapittayanon2016branchynet}, while selective classification withholds predictions when confidence is insufficient~\cite{geifman2017selective,traub2024overcoming}.
+
+--- [yang2024laboratory] ---
+  OLD:
+    They weight all feature dimensions uniformly and ignore class-conditional covariance~\cite{bateni2020improved}, so background clutter and variable lighting degrade predictions in field imagery~\cite{yang2024laboratory}.
+    Zhao et al.~\cite{zhao2024mafde} introduced multiscale attention (MAFDE-DN4) for localized lesions, Yang et al.~\cite{yang2024laboratory} benchmarked metric, optimization-based, and non-meta-learning variants for laboratory-to-field transfer, and Mu et al.~\cite{mu2024few} used supervised contrastive learning (SC-FSL) to separate visually subtle pathologies.
+    background texture and variable illumination add further error in field images~\cite{yang2024laboratory}.
+  NEW:
+    Zhao et al.~\cite{zhao2024mafde} introduced multiscale attention (MAFDE-DN4) for localized lesions, Yang et al.~\cite{yang2024laboratory} benchmarked metric, optimization-based, and non-meta-learning variants for laboratory-to-field transfer, and Mu et al.~\cite{mu2024few} used supervised contrastive learning (SC-FSL) to separate visually subtle pathologies.
+    Consequently, standard supervised pipelines fail to generalize to novel field pathologies without extensive re-annotation~\cite{yang2024laboratory,sun2024few}.
+
+--- [zhang2022tip] ---
+  OLD:
+    Several parameter-efficient methods transfer these representations without full backbone retraining, including Low-Rank Adaptation (LoRA~\cite{hu2022lora}) and non-parametric key--value caches (Tip-Adapter~\cite{zhang2022tip}).
+    Tip-Adapter avoids gradient steps but operates on a single pooled embedding with an isotropic affinity and does not model class-conditional covariance~\cite{zhang2022tip}.
+    \begin{table*}[htbp] \caption{Controlled comparison with few-shot baseline paradigms on PlantVillage under identical frozen representations, splits, and seeds (single-view reference features).} \label{tab:comparative} \centering \footnotesize \setlength{\tabcolsep}{3.5pt} \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{4}{>{\centering\arraybackslash}p{2.6cm}}@{}} \toprule & \mult
+  NEW:
+    Several parameter-efficient methods transfer these representations without full backbone retraining, including Low-Rank Adaptation (LoRA~\cite{hu2022lora}) and non-parametric key--value caches (Tip-Adapter~\cite{zhang2022tip}).
+    \begin{table*}[htbp] \caption{Controlled comparison with few-shot baseline paradigms on PlantVillage under identical frozen representations, splits, and seeds (single-view reference features).} \label{tab:comparative} \centering \footnotesize \setlength{\tabcolsep}{3.5pt} \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{4}{>{\centering\arraybackslash}p{2.6cm}}@{}} \toprule & \mult
+
+--- [zhao2024mafde] ---
+  OLD:
+    Metric-based methods compare query leaves with support examples in a learned metric space~\cite{zhao2024mafde,snell2017prototypical}.
+    MAFDE-DN4~\cite{zhao2024mafde} is therefore discussed in Section~\ref{sec:related_work} only.
+    Zhao et al.~\cite{zhao2024mafde} introduced multiscale attention (MAFDE-DN4) for localized lesions, Yang et al.~\cite{yang2024laboratory} benchmarked metric, optimization-based, and non-meta-learning variants for laboratory-to-field transfer, and Mu et al.~\cite{mu2024few} used supervised contrastive learning (SC-FSL) to separate visually subtle pathologies.
+  NEW:
+    Metric-based methods compare query leaves with support examples in a learned metric space~\cite{zhao2024mafde,snell2017prototypical}.
+    studies without verifiable 5-shot metrics (e.g., MAFDE-DN4~\cite{zhao2024mafde}) are discussed qualitatively in Section~\ref{sec:related_work}.
+    Zhao et al.~\cite{zhao2024mafde} introduced multiscale attention (MAFDE-DN4) for localized lesions, Yang et al.~\cite{yang2024laboratory} benchmarked metric, optimization-based, and non-meta-learning variants for laboratory-to-field transfer, and Mu et al.~\cite{mu2024few} used supervised contrastive learning (SC-FSL) to separate visually subtle pathologies.
+
+--- [zhao2026lightweight] ---
+  OLD:
+    While prior cross-dataset transfer models such as Zhao et al.~\cite{zhao2026lightweight} report 44.81\% on PlantDoc without any target-domain data (rising to 54.24\% after calibration on unlabeled target images), BioDINO-Edge adapts directly to labeled target-domain field support without retraining.
+    \subsection{Positioning BioDINO-Edge} In plant pathology, most systems send every leaf through one static pipeline~\cite{zhao2026lightweight}, and their softmax scores are not calibrated for selective triage~\cite{guo2017calibration}.
+  NEW:
+    Prior cross-dataset evaluations, such as the study by Zhao et al.~\cite{zhao2026lightweight}, report 44.81\% under direct unadapted transfer and 54.24\% following unsupervised target calibration.
+    \subsection{Positioning BioDINO-Edge} In plant pathology, most systems send every leaf through one static pipeline~\cite{zhao2026lightweight}, and their softmax scores are not calibrated for selective triage.
+
+--- [zhou2026vsf] ---
+  OLD:
+    \begin{table*}[htbp] \caption{Full PlantVillage 5-way shot ladder (accuracy, \%, single-view reference features).} \label{tab:shot_ladder} \centering \footnotesize \setlength{\tabcolsep}{4pt} \begin{tabularx}{\textwidth}{@{}X c c c c@{}} \toprule \textbf{Method} & \textbf{1-shot} & \textbf{5-shot} & \textbf{10-shot} & \textbf{15-shot} \\ \midrule \multicolumn{5}{@{}l}{\textit{Controlled evaluation
+    While server-trained few-shot models in the agricultural literature (e.g., SC-FSL~\cite{mu2024few}, AgriFewNet~\cite{babu2025agrifewnet}, and VSF~\cite{zhou2026vsf}) report 5-shot accuracies between 90.5\% and 94.8\% on PlantVillage variants (protocols differ;
+  NEW:
+    \begin{table*}[htbp] \caption{Full PlantVillage 5-way shot ladder (accuracy, \%, single-view reference features).} \label{tab:shot_ladder} \centering \footnotesize \setlength{\tabcolsep}{4pt} \begin{tabularx}{\textwidth}{@{}X c c c c@{}} \toprule \textbf{Method} & \textbf{1-shot} & \textbf{5-shot} & \textbf{10-shot} & \textbf{15-shot} \\ \midrule \multicolumn{5}{@{}l}{\textit{Controlled evaluation
+
+--- [ziko2020laplacian] ---
+  OLD:
+    In this offline setting with the entire test set visible simultaneously, our re-implementation of LaplacianShot~\cite{ziko2020laplacian} reaches 98.49\% on 11-class PlantVillage (1.08\,pp above BioDINO-Edge), whereas our re-implementations of TIM~\cite{boudiaf2020transductive} and prototype rectification~\cite{liu2020bdcspn} achieve lower accuracy.
+    \subsection{Transductive Few-Shot Inference and Its Batch Requirement} Transductive few-shot methods use the query set as well as the support set and are strong baselines when the backbone is frozen~\cite{boudiaf2020transductive,ziko2020laplacian}.
+    same features, same episodes}}\\ Prototype rectification~\cite{liu2020bdcspn} (896-D) & -- & 98.22$\pm$1.58 & 94.82$\pm$0.59 & 93.66 \\ TIM~\cite{boudiaf2020transductive} (896-D) & -- & 96.43$\pm$2.47 & 91.40$\pm$1.38 & 89.20 \\ LaplacianShot~\cite{ziko2020laplacian} (896-D) & -- & \textbf{99.50$\pm$0.82} & \textbf{98.49$\pm$0.59} & \textbf{98.70} \\ BioDINO-Edge transductive (896-D) & \textbf{93.
+    LaplacianShot~\cite{ziko2020laplacian} adds a graph Laplacian term that encourages queries with similar embeddings to share a label.
+  NEW:
+    same features, same episodes}}\\ Prototype rectification~\cite{liu2020bdcspn} (896-D) & -- & 98.22$\pm$1.58 & 94.82$\pm$0.59 & 93.66 \\ TIM~\cite{boudiaf2020transductive} (896-D) & -- & 96.43$\pm$2.47 & 91.40$\pm$1.38 & 89.20 \\ LaplacianShot~\cite{ziko2020laplacian} (896-D) & -- & \textbf{99.50$\pm$0.82} & \textbf{98.49$\pm$0.59} & \textbf{98.70} \\ BioDINO-Edge transductive (896-D) & \textbf{93.
+    LaplacianShot~\cite{ziko2020laplacian} adds a graph Laplacian term that encourages queries with similar embeddings to share a label.

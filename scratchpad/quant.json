@@ -1,0 +1,2690 @@
+[
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "8.0",
+"unit": "s",
+"ctx": "projections via analytical Ledoit--Wolf shrinkage. Support features are extracted once ( 8.0\\,s on mobile CPU for five leaves under 8-view augmentation); the closed-form formulation the"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "0.53",
+"unit": "s",
+"ctx": "closed-form formulation then solves the algebraic covariance and projection parameters in 0.53\\,s without iterative backpropagation. At inference, an uncertainty gate combining normalized"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "59.78",
+"unit": "ms",
+"ctx": "te combining normalized Shannon entropy and top-2 margin routes routine foliage through a 59.78\\,ms Tier-1 fast path ( 16.7 frames per second (FPS)), escalating ambiguous queries to a 164.5"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "164.52",
+"unit": "ms",
+"ctx": "8\\,ms Tier-1 fast path ( 16.7 frames per second (FPS)), escalating ambiguous queries to a 164.52\\,ms multimodal Tier-2 that transductively recalibrates projections using high-confidence pred"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "97.95",
+"unit": "\\%",
+"ctx": "e deployed 8-view support protocol, the monolithic transductive Tier-2 classifier reaches 97.95\\% 0.49\\% accuracy, and the full two-tier cascade maintains 97.93\\% 0.48\\% (0.60\\% 0.29\\% fa"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "0.49",
+"unit": "\\%",
+"ctx": "ed 8-view support protocol, the monolithic transductive Tier-2 classifier reaches 97.95\\% 0.49\\% accuracy, and the full two-tier cascade maintains 97.93\\% 0.48\\% (0.60\\% 0.29\\% false-neg"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "97.93",
+"unit": "\\%",
+"ctx": "ier-2 classifier reaches 97.95\\% 0.49\\% accuracy, and the full two-tier cascade maintains 97.93\\% 0.48\\% (0.60\\% 0.29\\% false-negative rate) at 152.0\\,ms mean stream latency ( 6.6\\,FPS)."
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "0.48",
+"unit": "\\%",
+"ctx": "assifier reaches 97.95\\% 0.49\\% accuracy, and the full two-tier cascade maintains 97.93\\% 0.48\\% (0.60\\% 0.29\\% false-negative rate) at 152.0\\,ms mean stream latency ( 6.6\\,FPS). On in-t"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "0.60",
+"unit": "\\%",
+"ctx": "reaches 97.95\\% 0.49\\% accuracy, and the full two-tier cascade maintains 97.93\\% 0.48\\% (0.60\\% 0.29\\% false-negative rate) at 152.0\\,ms mean stream latency ( 6.6\\,FPS). On in-the-wild"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "0.29",
+"unit": "\\%",
+"ctx": "s 97.95\\% 0.49\\% accuracy, and the full two-tier cascade maintains 97.93\\% 0.48\\% (0.60\\% 0.29\\% false-negative rate) at 152.0\\,ms mean stream latency ( 6.6\\,FPS). On in-the-wild PlantDo"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "152.0",
+"unit": "ms",
+"ctx": "the full two-tier cascade maintains 97.93\\% 0.48\\% (0.60\\% 0.29\\% false-negative rate) at 152.0\\,ms mean stream latency ( 6.6\\,FPS). On in-the-wild PlantDoc foliage (8-view support), it rea"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "6.6",
+"unit": "FPS",
+"ctx": "ins 97.93\\% 0.48\\% (0.60\\% 0.29\\% false-negative rate) at 152.0\\,ms mean stream latency ( 6.6\\,FPS). On in-the-wild PlantDoc foliage (8-view support), it reaches 84.94\\% 11.15\\% in 5-way 5"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "84.94",
+"unit": "\\%",
+"ctx": "stream latency ( 6.6\\,FPS). On in-the-wild PlantDoc foliage (8-view support), it reaches 84.94\\% 11.15\\% in 5-way 5-shot testing. The complete system deploys as an Android application th"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 19,
+"val": "11.15",
+"unit": "\\%",
+"ctx": "latency ( 6.6\\,FPS). On in-the-wild PlantDoc foliage (8-view support), it reaches 84.94\\% 11.15\\% in 5-way 5-shot testing. The complete system deploys as an Android application that opera"
+},
+{
+"file": "00_frontmatter.tex",
+"line": 24,
+"val": "60",
+"unit": "ms",
+"ctx": "Uncertainty gate pairs a 60\\,ms fast visual path with a 165\\,ms deep tier."
+},
+{
+"file": "00_frontmatter.tex",
+"line": 24,
+"val": "165",
+"unit": "ms",
+"ctx": "Uncertainty gate pairs a 60\\,ms fast visual path with a 165\\,ms deep tier."
+},
+{
+"file": "00_frontmatter.tex",
+"line": 25,
+"val": "0.53",
+"unit": "s",
+"ctx": "Closed-form algebraic parameter solve runs in 0.53\\,s on mobile processors."
+},
+{
+"file": "00_frontmatter.tex",
+"line": 26,
+"val": "97.93",
+"unit": "\\%",
+"ctx": "Full 8-view cascade achieves 97.93\\% accuracy (97.95\\% monolithic) on PlantVillage."
+},
+{
+"file": "00_frontmatter.tex",
+"line": 26,
+"val": "97.95",
+"unit": "\\%",
+"ctx": "Full 8-view cascade achieves 97.93\\% accuracy (97.95\\% monolithic) on PlantVillage."
+},
+{
+"file": "00_frontmatter.tex",
+"line": 27,
+"val": "84.94",
+"unit": "\\%",
+"ctx": "Reaches 84.94\\% 5-way few-shot accuracy on PlantDoc field images under 8-view support."
+},
+{
+"file": "01_introduction.tex",
+"line": 15,
+"val": "500",
+"unit": "MB",
+"ctx": "e (APK) that executes entirely offline on mobile central processing units (CPUs) within a 500\\,MB proportional set size (PSS) memory budget."
+},
+{
+"file": "01_introduction.tex",
+"line": 19,
+"val": "8.0",
+"unit": "s",
+"ctx": "hrough closed-form linear algebra. Following a one-time support feature extraction pass ( 8.0\\,s on mobile CPU for five leaves under 8-view expansion), the algebraic parameter solve exec"
+},
+{
+"file": "01_introduction.tex",
+"line": 19,
+"val": "0.53",
+"unit": "s",
+"ctx": "le CPU for five leaves under 8-view expansion), the algebraic parameter solve executes in 0.53\\,s without iterative backpropagation, autograd computational graphs, or optimizer tuning."
+},
+{
+"file": "01_introduction.tex",
+"line": 20,
+"val": "11.95",
+"unit": "\\%",
+"ctx": "odal consensus for ambiguous queries. Under the deployed 8-view support protocol, routing 11.95\\% of queries through the 59.78\\,ms fast path yields a weighted mean stream latency of 152.0"
+},
+{
+"file": "01_introduction.tex",
+"line": 20,
+"val": "59.78",
+"unit": "ms",
+"ctx": "eries. Under the deployed 8-view support protocol, routing 11.95\\% of queries through the 59.78\\,ms fast path yields a weighted mean stream latency of 152.0\\,ms while sustaining 97.93\\% cas"
+},
+{
+"file": "01_introduction.tex",
+"line": 20,
+"val": "152.0",
+"unit": "ms",
+"ctx": ".95\\% of queries through the 59.78\\,ms fast path yields a weighted mean stream latency of 152.0\\,ms while sustaining 97.93\\% cascaded accuracy."
+},
+{
+"file": "01_introduction.tex",
+"line": 20,
+"val": "97.93",
+"unit": "\\%",
+"ctx": "e 59.78\\,ms fast path yields a weighted mean stream latency of 152.0\\,ms while sustaining 97.93\\% cascaded accuracy."
+},
+{
+"file": "01_introduction.tex",
+"line": 21,
+"val": "500",
+"unit": "MB",
+"ctx": "processing unit (GPU) acceleration, quantifying end-to-end latency, memory footprint ( < 500\\,MB PSS), and sustained throughput under realistic edge operating conditions."
+},
+{
+"file": "01_introduction.tex",
+"line": 22,
+"val": "84.94",
+"unit": "\\%",
+"ctx": "tanical text prior with regularized visual features over the same frozen encoders reaches 84.94\\% 11.15\\% in the 5-way 5-shot protocol using support images from the PlantDoc training spli"
+},
+{
+"file": "01_introduction.tex",
+"line": 22,
+"val": "11.15",
+"unit": "\\%",
+"ctx": "text prior with regularized visual features over the same frozen encoders reaches 84.94\\% 11.15\\% in the 5-way 5-shot protocol using support images from the PlantDoc training split, witho"
+},
+{
+"file": "03_problem_formulation.tex",
+"line": 42,
+"val": "1.0",
+"unit": "\\%",
+"ctx": "issed infections as the costliest error, so we set our own target at an FNR below _ esc = 1.0\\% ."
+},
+{
+"file": "03_problem_formulation.tex",
+"line": 43,
+"val": "170",
+"unit": "ms",
+"ctx": "e span of one foliar cluster. We therefore set a stream-level mean-latency budget of L_ = 170 \\,ms ( 1/6 \\,s 167 \\,ms, rounded up) over the diagnostic sequence. Bounding the mean keeps sco"
+},
+{
+"file": "03_problem_formulation.tex",
+"line": 43,
+"val": "6",
+"unit": "s",
+"ctx": "foliar cluster. We therefore set a stream-level mean-latency budget of L_ = 170 \\,ms ( 1/6 \\,s 167 \\,ms, rounded up) over the diagnostic sequence. Bounding the mean keeps scouting movi"
+},
+{
+"file": "03_problem_formulation.tex",
+"line": 43,
+"val": "167",
+"unit": "ms",
+"ctx": "r cluster. We therefore set a stream-level mean-latency budget of L_ = 170 \\,ms ( 1/6 \\,s 167 \\,ms, rounded up) over the diagnostic sequence. Bounding the mean keeps scouting moving on dev"
+},
+{
+"file": "03_problem_formulation.tex",
+"line": 44,
+"val": "1.0",
+"unit": "s",
+"ctx": "ing the model with a few reference leaves ( K=5 ) must finish within sub-second time ( T_ 1.0 \\,s) so scouting can resume immediately. In addition, backpropagation and optimizer tracking"
+},
+{
+"file": "03_problem_formulation.tex",
+"line": 45,
+"val": "500",
+"unit": "MB",
+"ctx": "emory (RAM) across the operating system (OS) and camera drivers. Setting a budget of M_ = 500 \\,MB peak PSS ensures the diagnostic engine avoids memory-pressure termination and operates sa"
+},
+{
+"file": "03_methodology.tex",
+"line": 32,
+"val": "1.0",
+"unit": "\\%",
+"ctx": "_ esc , FNR & Agronomic disease escape bound ( _ esc = 1.0\\% ) and false-negative disease rate. \\\\"
+},
+{
+"file": "03_methodology.tex",
+"line": 33,
+"val": "170",
+"unit": "ms",
+"ctx": "L_ , L _ inf & Real-time stream-level average latency budget ( L_ = 170 \\,ms) and mean cascading stream latency. \\\\"
+},
+{
+"file": "03_methodology.tex",
+"line": 34,
+"val": "1.0",
+"unit": "s",
+"ctx": "T_ , T_ adapt & Sub-second on-device adaptation budget ( T_ = 1.0 \\,s) and novel-pathology algebraic solve latency. \\\\"
+},
+{
+"file": "03_methodology.tex",
+"line": 35,
+"val": "500",
+"unit": "MB",
+"ctx": "M_ , Mem _ PSS & Mobile resident memory budget ( M_ = 500 \\,MB) and measured PSS footprint. \\\\"
+},
+{
+"file": "03_methodology.tex",
+"line": 52,
+"val": "8",
+"unit": "K",
+"ctx": "ntrast, and saturation factors of 0.2 ). Generating eight views per leaf yields | S _c| = 8K = 40 augmented views per class, producing N = 40C = 440 total support representations for"
+},
+{
+"file": "03_methodology.tex",
+"line": 77,
+"val": "1.25",
+"unit": "\\%",
+"ctx": "end: switching the three healthy classes to negated prompts raises transductive FNR from 1.25\\% to 2.57\\% on the prompt-ablation split. Omitting negations therefore keeps healthy protot"
+},
+{
+"file": "03_methodology.tex",
+"line": 77,
+"val": "2.57",
+"unit": "\\%",
+"ctx": "ching the three healthy classes to negated prompts raises transductive FNR from 1.25\\% to 2.57\\% on the prompt-ablation split. Omitting negations therefore keeps healthy prototypes out o"
+},
+{
+"file": "03_methodology.tex",
+"line": 81,
+"val": "1",
+"unit": "M",
+"ctx": "P _ text ^ (c) = Normalize ( 1 M _ m=1 ^M _ bio,txt (T_c^ (m) )) R ^ 512 ."
+},
+{
+"file": "03_methodology.tex",
+"line": 111,
+"val": "856",
+"unit": "M",
+"ctx": "l _ fisher = z W ^T + b then requires only C d multiply-accumulate (MAC) operations ( 9 , 856 MACs for C=11 ), requiring minimal on-device computation."
+},
+{
+"file": "03_methodology.tex",
+"line": 147,
+"val": "2",
+"unit": "M",
+"ctx": "Tier-2 Multimodal Consensus Escalation"
+},
+{
+"file": "03_methodology.tex",
+"line": 153,
+"val": "75",
+"unit": "\\%",
+"ctx": "and the final diagnosis is y = _c p_ blend , c . This weighting gives 75\\% of the decision to the sample-adapted visual Fisher geometry, which resolves localized le"
+},
+{
+"file": "03_methodology.tex",
+"line": 153,
+"val": "25",
+"unit": "\\%",
+"ctx": "ample-adapted visual Fisher geometry, which resolves localized lesion symptoms, and keeps 25\\% for the botanical language prior, which rules out taxonomically implausible classes. A gr"
+},
+{
+"file": "03_methodology.tex",
+"line": 157,
+"val": "2",
+"unit": "queries",
+"ctx": "between support images and field queries. To adapt without manual labels, confident Tier-2 queries ( _c p_ blend , c 0.70 ) are buffered into a first-in, first-out (FIFO) queue as referenc"
+},
+{
+"file": "03_methodology.tex",
+"line": 162,
+"val": "0.53",
+"unit": "s",
+"ctx": "update re-executes the identical closed-form algebraic solver as Phase 0 in approximately 0.53\\,s, running asynchronously in a background thread so that Tier 1 maintains real-time streami"
+},
+{
+"file": "03_methodology.tex",
+"line": 164,
+"val": "98",
+"unit": "\\%",
+"ctx": "st, the 0.70 confidence threshold on streaming queries ensures high pseudo-label purity ( 98\\%) while avoiding the coverage starvation that collapses accuracy at higher thresholds ( 0."
+},
+{
+"file": "03_methodology.tex",
+"line": 166,
+"val": "42.9",
+"unit": "\\%",
+"ctx": "p =3 paired with the 20-anchor cap preserves a stable balance where support leaves retain 42.9\\% of prototype mass ( 15/(15+20) ). Small-sample field regimes such as PlantDoc, which aver"
+},
+{
+"file": "03_methodology.tex",
+"line": 166,
+"val": "2",
+"unit": "queries",
+"ctx": "hreshold is imposed. The field protocol therefore ranks by relative top- k confidence ( k=2 queries per class) with w_ sup \\ 1, 2\\ , so verified support samples retain 71.4\\% to 83.3\\% of t"
+},
+{
+"file": "03_methodology.tex",
+"line": 166,
+"val": "71.4",
+"unit": "\\%",
+"ctx": "fidence ( k=2 queries per class) with w_ sup \\ 1, 2\\ , so verified support samples retain 71.4\\% to 83.3\\% of the prototype mass and pseudo-label contamination stays bounded. Third, the"
+},
+{
+"file": "03_methodology.tex",
+"line": 166,
+"val": "83.3",
+"unit": "\\%",
+"ctx": "k=2 queries per class) with w_ sup \\ 1, 2\\ , so verified support samples retain 71.4\\% to 83.3\\% of the prototype mass and pseudo-label contamination stays bounded. Third, the anchor cap"
+},
+{
+"file": "03_methodology.tex",
+"line": 172,
+"val": "22.0",
+"unit": "MB",
+"ctx": "Tier 1 Standalone Engine (): The quantized engine binary occupies 22.0\\,MB on disk, packaged inside a 22.8\\,MB base APK. It integrates the DINOv2 Small INT8 backbon"
+},
+{
+"file": "03_methodology.tex",
+"line": 172,
+"val": "22.8",
+"unit": "MB",
+"ctx": "alone Engine (): The quantized engine binary occupies 22.0\\,MB on disk, packaged inside a 22.8\\,MB base APK. It integrates the DINOv2 Small INT8 backbone, calibrated Phase 0 prototypes, an"
+},
+{
+"file": "03_methodology.tex",
+"line": 174,
+"val": "85.3",
+"unit": "MB",
+"ctx": "Tier 2 Companion Module (): The companion engine occupies 85.3\\,MB on disk, containing the BioCLIP ViT-B INT8 backbone and the 896-dimensional Fisher projec"
+},
+{
+"file": "03_methodology.tex",
+"line": 176,
+"val": "107.3",
+"unit": "MB",
+"ctx": "Together, both binaries occupy 107.3\\,MB of flash storage on device."
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 14,
+"val": "330",
+"unit": "images",
+"ctx": "pport images per class ( K=5 ) are drawn at random (55 in total), while the remaining 9 , 330 images serve as unseen queries. Backbones are evaluated strictly frozen without fine-tuning on e"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 19,
+"val": "5",
+"unit": "classes",
+"ctx": "rotocol of Snell et al. , we run 50 independent Monte Carlo episodes. In each episode e , 5 classes are drawn without replacement ( C _e \\ 1, , 27\\ ), and the support set S _e contains 5 la"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 19,
+"val": "5",
+"unit": "classes",
+"ctx": "25 total) from the training split. The query set Q _e contains all test images from those 5 classes (averaging 46.7 query leaves per episode)."
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 20,
+"val": "27",
+"unit": "classes",
+"ctx": "27-way all-class stress test: All 27 classes are evaluated simultaneously (random-guess accuracy 1/27 3.70\\% ). We draw 30 independent"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 20,
+"val": "3.70",
+"unit": "\\%",
+"ctx": "lass stress test: All 27 classes are evaluated simultaneously (random-guess accuracy 1/27 3.70\\% ). We draw 30 independent support selections (5 leaves per class, 135 total, expanded by"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 20,
+"val": "5",
+"unit": "leaves",
+"ctx": "aneously (random-guess accuracy 1/27 3.70\\% ). We draw 30 independent support selections (5 leaves per class, 135 total, expanded by 8-view augmentation to N = 1 , 080 feature vectors) and"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 25,
+"val": "95",
+"unit": "\\%",
+"ctx": "episodes with randomized support splits, reporting mean accuracy x , standard deviation , 95\\% confidence intervals (CI; 95\\%\\, CI = x 1.96 / 30 ), and peak single-episode accuracy. Ac"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 25,
+"val": "95",
+"unit": "\\%",
+"ctx": "t splits, reporting mean accuracy x , standard deviation , 95\\% confidence intervals (CI; 95\\%\\, CI = x 1.96 / 30 ), and peak single-episode accuracy. Accuracy differences are expresse"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 33,
+"val": "1,,",
+"unit": "M",
+"ctx": "ECE &= _ m=1 ^M |B_m| N | acc (B_m) - conf (B_m)|, MCE = _ m=1,,M | acc (B_m) - conf (B_m)|, \\\\"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 39,
+"val": "252",
+"unit": "queries",
+"ctx": "ut re-tuning. The transductive buffer is scaled to the smaller PlantDoc test volume, with 252 queries across 27 classes averaging fewer than 10 leaves per class. It ranks by relative top- k c"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 39,
+"val": "27",
+"unit": "classes",
+"ctx": "ransductive buffer is scaled to the smaller PlantDoc test volume, with 252 queries across 27 classes averaging fewer than 10 leaves per class. It ranks by relative top- k confidence ( k=2 an"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 39,
+"val": "10",
+"unit": "leaves",
+"ctx": "the smaller PlantDoc test volume, with 252 queries across 27 classes averaging fewer than 10 leaves per class. It ranks by relative top- k confidence ( k=2 anchors per class) instead of an"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 58,
+"val": "7,224.3",
+"unit": "MB",
+"ctx": "Available System RAM & 7,224.3 MB ( 7.2 GB) \\\\"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 58,
+"val": "7.2",
+"unit": "GB",
+"ctx": "Available System RAM & 7,224.3 MB ( 7.2 GB) \\\\"
+},
+{
+"file": "04_experimental_setup.tex",
+"line": 62,
+"val": "22.8",
+"unit": "MB",
+"ctx": "Application Size & Base APK: 22.8\\,MB \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 45,
+"val": "95.08",
+"unit": "\\%",
+"ctx": "etting, regularized Fisher-LDA projection suppresses common vegetative variance, reaching 95.08\\% accuracy on the 11-class benchmark. Incorporating transductive anchor recalibration furth"
+},
+{
+"file": "05_results.tex",
+"line": 45,
+"val": "97.41",
+"unit": "\\%",
+"ctx": "mark. Incorporating transductive anchor recalibration further raises 11-class accuracy to 97.41\\%, executing entirely on edge CPUs without backpropagation. In contrast, standard unregular"
+},
+{
+"file": "05_results.tex",
+"line": 49,
+"val": "98.49",
+"unit": "\\%",
+"ctx": "he entire test set visible simultaneously, our re-implementation of LaplacianShot reaches 98.49\\% on 11-class PlantVillage (1.08\\,pp above BioDINO-Edge), whereas our re-implementations of"
+},
+{
+"file": "05_results.tex",
+"line": 49,
+"val": "1.08",
+"unit": "pp",
+"ctx": "neously, our re-implementation of LaplacianShot reaches 98.49\\% on 11-class PlantVillage (1.08\\,pp above BioDINO-Edge), whereas our re-implementations of TIM and prototype rectification ac"
+},
+{
+"file": "05_results.tex",
+"line": 49,
+"val": "5.7",
+"unit": "pp",
+"ctx": "ianShot. Running Laplacian propagation in the Fisher-projected subspace drops accuracy by 5.7\\,pp (from 98.49\\% down to 92.84\\%). This drop occurs because Fisher-LDA projects the 896 dime"
+},
+{
+"file": "05_results.tex",
+"line": 49,
+"val": "98.49",
+"unit": "\\%",
+"ctx": "ng Laplacian propagation in the Fisher-projected subspace drops accuracy by 5.7\\,pp (from 98.49\\% down to 92.84\\%). This drop occurs because Fisher-LDA projects the 896 dimensions onto C-"
+},
+{
+"file": "05_results.tex",
+"line": 49,
+"val": "92.84",
+"unit": "\\%",
+"ctx": "pagation in the Fisher-projected subspace drops accuracy by 5.7\\,pp (from 98.49\\% down to 92.84\\%). This drop occurs because Fisher-LDA projects the 896 dimensions onto C-1 discriminant a"
+},
+{
+"file": "05_results.tex",
+"line": 81,
+"val": "30",
+"unit": "episodes",
+"ctx": "Notes. Evaluated across 30 episodes for 11-class and 50 episodes for 5-way tasks on identical support and query splits. Upper"
+},
+{
+"file": "05_results.tex",
+"line": 81,
+"val": "50",
+"unit": "episodes",
+"ctx": "Notes. Evaluated across 30 episodes for 11-class and 50 episodes for 5-way tasks on identical support and query splits. Upper block: inductive methods; lo"
+},
+{
+"file": "05_results.tex",
+"line": 81,
+"val": "98.60",
+"unit": "\\%",
+"ctx": "elected on a disjoint validation sweep ( \\ 0.5, 1.0, 2.0, 4.0\\ , sweeping accuracy 98.51--98.60\\%) and then applied unchanged to the reported episodes."
+},
+{
+"file": "05_results.tex",
+"line": 85,
+"val": "93.12",
+"unit": "\\%",
+"ctx": "ries arrive one leaf at a time without batch buffering, LaplacianShot's accuracy drops to 93.12\\%, whereas BioDINO-Edge maintains a constant 96.12\\% accuracy because its fixed-capacity an"
+},
+{
+"file": "05_results.tex",
+"line": 85,
+"val": "96.12",
+"unit": "\\%",
+"ctx": "ing, LaplacianShot's accuracy drops to 93.12\\%, whereas BioDINO-Edge maintains a constant 96.12\\% accuracy because its fixed-capacity anchor queue operates independently of external batch"
+},
+{
+"file": "05_results.tex",
+"line": 109,
+"val": "600",
+"unit": "queries",
+"ctx": "Notes. Evaluated across 8 paired episodes with 600 queries each. Positive indicates a gain for BioDINO-Edge ( p < 0.01 for streaming and buffered ro"
+},
+{
+"file": "05_results.tex",
+"line": 113,
+"val": "50",
+"unit": "M",
+"ctx": "strained field imagery via the PlantDoc benchmark . In 5-way 5-shot episodic testing over 50 Monte Carlo episodes, BioDINO-Edge reaches 84.94\\% accuracy. A 27-way, 30-seed stress test"
+},
+{
+"file": "05_results.tex",
+"line": 113,
+"val": "84.94",
+"unit": "\\%",
+"ctx": "ark . In 5-way 5-shot episodic testing over 50 Monte Carlo episodes, BioDINO-Edge reaches 84.94\\% accuracy. A 27-way, 30-seed stress test over all 252 field test leaves is reported separa"
+},
+{
+"file": "05_results.tex",
+"line": 132,
+"val": "50",
+"unit": "M",
+"ctx": "Notes. Values report mean std across 50 Monte Carlo episodes and use 8-view support expansion. Bold marks top performance; underlin"
+},
+{
+"file": "05_results.tex",
+"line": 136,
+"val": "44.81",
+"unit": "\\%",
+"ctx": "round clutter. Prior cross-dataset evaluations, such as the study by Zhao et al. , report 44.81\\% under direct unadapted transfer and 54.24\\% following unsupervised target calibration. In"
+},
+{
+"file": "05_results.tex",
+"line": 136,
+"val": "54.24",
+"unit": "\\%",
+"ctx": "ns, such as the study by Zhao et al. , report 44.81\\% under direct unadapted transfer and 54.24\\% following unsupervised target calibration. In the few-shot setting, BioDINO-Edge achieves"
+},
+{
+"file": "05_results.tex",
+"line": 136,
+"val": "84.94",
+"unit": "\\%",
+"ctx": "following unsupervised target calibration. In the few-shot setting, BioDINO-Edge achieves 84.94\\% accuracy in 5-way 5-shot by adapting directly to labeled support in closed form without i"
+},
+{
+"file": "05_results.tex",
+"line": 138,
+"val": "19.21",
+"unit": "pp",
+"ctx": "comparison against LaplacianShot on PlantDoc: BioDINO-Edge outperforms LaplacianShot by +19.21 \\,pp at 5-way 5-shot (84.94\\% vs.\\ 65.73\\%). In cluttered field scenes, nearest-neighbor graph"
+},
+{
+"file": "05_results.tex",
+"line": 138,
+"val": "84.94",
+"unit": "\\%",
+"ctx": "nShot on PlantDoc: BioDINO-Edge outperforms LaplacianShot by +19.21 \\,pp at 5-way 5-shot (84.94\\% vs.\\ 65.73\\%). In cluttered field scenes, nearest-neighbor graph propagation breaks down"
+},
+{
+"file": "05_results.tex",
+"line": 138,
+"val": "65.73",
+"unit": "\\%",
+"ctx": "tDoc: BioDINO-Edge outperforms LaplacianShot by +19.21 \\,pp at 5-way 5-shot (84.94\\% vs.\\ 65.73\\%). In cluttered field scenes, nearest-neighbor graph propagation breaks down under visual"
+},
+{
+"file": "05_results.tex",
+"line": 151,
+"val": "50",
+"unit": "episodes",
+"ctx": "5-way 5-shot, 50 episodes & 65.73 & 84.94 & +19.21 \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 194,
+"val": "30",
+"unit": "episodes",
+"ctx": "al interpretation. Transductive recalibration improves on inductive classification in all 30 episodes (30 wins, 0 losses; +1.76 \\,pp mean gain, p < 10^ -11 , Cohen's d_z = 2.01 )."
+},
+{
+"file": "05_results.tex",
+"line": 194,
+"val": "1.76",
+"unit": "pp",
+"ctx": "ecalibration improves on inductive classification in all 30 episodes (30 wins, 0 losses; +1.76 \\,pp mean gain, p < 10^ -11 , Cohen's d_z = 2.01 )."
+},
+{
+"file": "05_results.tex",
+"line": 196,
+"val": "99.4",
+"unit": "\\%",
+"ctx": "ary the labeled support sets S _e while evaluating against overlapping query sets Q _e ( >99.4\\% query overlap across episodes on PlantVillage). As established by Dietterich and Nadeau a"
+},
+{
+"file": "05_results.tex",
+"line": 196,
+"val": "161",
+"unit": "queries",
+"ctx": "), and (ii) an instance-level McNemar test on the canonical 9,330-query 8-view test set (161 queries corrected vs.\\ 54 regressed, 215 discordant pairs; ^2 = 53.25 , continuity-corrected ^2 ="
+},
+{
+"file": "05_results.tex",
+"line": 207,
+"val": "30",
+"unit": "episodes",
+"ctx": "t the canonical single run; the final row reports the peak statistical episode across the 30 episodes, not the 30-episode mean (see Table )."
+},
+{
+"file": "05_results.tex",
+"line": 231,
+"val": "9,330",
+"unit": "queries",
+"ctx": "Notes. Evaluated on 11-class PlantVillage (5-shot, 9,330 queries) using the canonical 8-view run. Values in rows (1)--(6) are single-run accuracies on the"
+},
+{
+"file": "05_results.tex",
+"line": 231,
+"val": "96.19",
+"unit": "\\%",
+"ctx": "es on the canonical episode, not 30-episode means; the corresponding 30-episode means are 96.19\\% (inductive, row 5) and 97.95\\% (transductive, row 6) in Table . The final row is the peak"
+},
+{
+"file": "05_results.tex",
+"line": 231,
+"val": "97.95",
+"unit": "\\%",
+"ctx": "t 30-episode means; the corresponding 30-episode means are 96.19\\% (inductive, row 5) and 97.95\\% (transductive, row 6) in Table . The final row is the peak episode over 30 stochastic sup"
+},
+{
+"file": "05_results.tex",
+"line": 237,
+"val": "87.83",
+"unit": "\\%",
+"ctx": "Dual-Backbone Synergy: DINOv2 alone reaches 87.83\\% (capturing fine lesion boundaries for fast-path inference), while BioCLIP alone achieves"
+},
+{
+"file": "05_results.tex",
+"line": 237,
+"val": "93.54",
+"unit": "\\%",
+"ctx": "(capturing fine lesion boundaries for fast-path inference), while BioCLIP alone achieves 93.54\\% (providing global taxonomic context). Combining both encoders into an 896-D Fisher repres"
+},
+{
+"file": "05_results.tex",
+"line": 237,
+"val": "97.22",
+"unit": "\\%",
+"ctx": "l taxonomic context). Combining both encoders into an 896-D Fisher representation reaches 97.22\\%, outperforming either standalone model."
+},
+{
+"file": "05_results.tex",
+"line": 238,
+"val": "2.56",
+"unit": "pp",
+"ctx": "Regularized Fisher Alignment (+2.56\\,pp Gain): Replacing the 8-view static cosine blend (94.66\\%) with regularized Fisher-LDA inc"
+},
+{
+"file": "05_results.tex",
+"line": 238,
+"val": "94.66",
+"unit": "\\%",
+"ctx": "Regularized Fisher Alignment (+2.56\\,pp Gain): Replacing the 8-view static cosine blend (94.66\\%) with regularized Fisher-LDA increases accuracy to 97.22\\%, effectively attenuating domin"
+},
+{
+"file": "05_results.tex",
+"line": 238,
+"val": "97.22",
+"unit": "\\%",
+"ctx": "he 8-view static cosine blend (94.66\\%) with regularized Fisher-LDA increases accuracy to 97.22\\%, effectively attenuating dominant vegetative variance."
+},
+{
+"file": "05_results.tex",
+"line": 239,
+"val": "1.15",
+"unit": "pp",
+"ctx": "Transductive Recalibration (+1.15\\,pp Gain): Updating prototypes and covariance estimates using high-confidence query anchors r"
+},
+{
+"file": "05_results.tex",
+"line": 239,
+"val": "97.22",
+"unit": "\\%",
+"ctx": "totypes and covariance estimates using high-confidence query anchors raises accuracy from 97.22\\% to 98.37\\% (peaking at 98.87\\%), correcting prototype drift from sparse initial support l"
+},
+{
+"file": "05_results.tex",
+"line": 239,
+"val": "98.37",
+"unit": "\\%",
+"ctx": "covariance estimates using high-confidence query anchors raises accuracy from 97.22\\% to 98.37\\% (peaking at 98.87\\%), correcting prototype drift from sparse initial support leaves."
+},
+{
+"file": "05_results.tex",
+"line": 239,
+"val": "98.87",
+"unit": "\\%",
+"ctx": "s using high-confidence query anchors raises accuracy from 97.22\\% to 98.37\\% (peaking at 98.87\\%), correcting prototype drift from sparse initial support leaves."
+},
+{
+"file": "05_results.tex",
+"line": 242,
+"val": "0.84",
+"unit": "pp",
+"ctx": "dation encoder over 30 identical episodes. Removing DINOv2 drops transductive accuracy by 0.84\\,pp (97.95\\% to 97.11\\%), and removing BioCLIP by 1.65\\,pp (to 96.30\\%). The two encoders the"
+},
+{
+"file": "05_results.tex",
+"line": 242,
+"val": "97.95",
+"unit": "\\%",
+"ctx": "oder over 30 identical episodes. Removing DINOv2 drops transductive accuracy by 0.84\\,pp (97.95\\% to 97.11\\%), and removing BioCLIP by 1.65\\,pp (to 96.30\\%). The two encoders therefore ca"
+},
+{
+"file": "05_results.tex",
+"line": 242,
+"val": "97.11",
+"unit": "\\%",
+"ctx": "0 identical episodes. Removing DINOv2 drops transductive accuracy by 0.84\\,pp (97.95\\% to 97.11\\%), and removing BioCLIP by 1.65\\,pp (to 96.30\\%). The two encoders therefore carry complem"
+},
+{
+"file": "05_results.tex",
+"line": 242,
+"val": "1.65",
+"unit": "pp",
+"ctx": "Ov2 drops transductive accuracy by 0.84\\,pp (97.95\\% to 97.11\\%), and removing BioCLIP by 1.65\\,pp (to 96.30\\%). The two encoders therefore carry complementary diagnostic signal: DINOv2 su"
+},
+{
+"file": "05_results.tex",
+"line": 242,
+"val": "96.30",
+"unit": "\\%",
+"ctx": "nsductive accuracy by 0.84\\,pp (97.95\\% to 97.11\\%), and removing BioCLIP by 1.65\\,pp (to 96.30\\%). The two encoders therefore carry complementary diagnostic signal: DINOv2 supplies local"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "430",
+"unit": "MB",
+"ctx": "foundation backbones delivers an approximate 4 reduction in model storage footprint (from 430\\,MB down to 107.3\\,MB total on-device storage) while reducing runtime memory bandwidth. On Pl"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "107.3",
+"unit": "MB",
+"ctx": "ones delivers an approximate 4 reduction in model storage footprint (from 430\\,MB down to 107.3\\,MB total on-device storage) while reducing runtime memory bandwidth. On PlantVillage, transd"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "0.24",
+"unit": "pp",
+"ctx": "ge) while reducing runtime memory bandwidth. On PlantVillage, transductive accuracy moves 0.24\\,pp (98.32\\% to 98.08\\%), while the Tier-1 and Fisher stages move in the opposite direction ("
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "98.32",
+"unit": "\\%",
+"ctx": "reducing runtime memory bandwidth. On PlantVillage, transductive accuracy moves 0.24\\,pp (98.32\\% to 98.08\\%), while the Tier-1 and Fisher stages move in the opposite direction ( +0.26 an"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "98.08",
+"unit": "\\%",
+"ctx": "ntime memory bandwidth. On PlantVillage, transductive accuracy moves 0.24\\,pp (98.32\\% to 98.08\\%), while the Tier-1 and Fisher stages move in the opposite direction ( +0.26 and +0.39 \\,p"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "0.39",
+"unit": "pp",
+"ctx": "98.08\\%), while the Tier-1 and Fisher stages move in the opposite direction ( +0.26 and +0.39 \\,pp). On PlantDoc every stage decreases: transductive accuracy falls 85.71\\% to 85.01\\% ( -0."
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "85.71",
+"unit": "\\%",
+"ctx": "n ( +0.26 and +0.39 \\,pp). On PlantDoc every stage decreases: transductive accuracy falls 85.71\\% to 85.01\\% ( -0.70 \\,pp), the Tier-1 encoder loses 0.51\\,pp, and the BioCLIP branch is es"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "85.01",
+"unit": "\\%",
+"ctx": "nd +0.39 \\,pp). On PlantDoc every stage decreases: transductive accuracy falls 85.71\\% to 85.01\\% ( -0.70 \\,pp), the Tier-1 encoder loses 0.51\\,pp, and the BioCLIP branch is essentially u"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "0.70",
+"unit": "pp",
+"ctx": "pp). On PlantDoc every stage decreases: transductive accuracy falls 85.71\\% to 85.01\\% ( -0.70 \\,pp), the Tier-1 encoder loses 0.51\\,pp, and the BioCLIP branch is essentially unaffected (0."
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "0.51",
+"unit": "pp",
+"ctx": "s: transductive accuracy falls 85.71\\% to 85.01\\% ( -0.70 \\,pp), the Tier-1 encoder loses 0.51\\,pp, and the BioCLIP branch is essentially unaffected (0.06\\,pp). The closed-form regularized"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "0.06",
+"unit": "pp",
+"ctx": "pp), the Tier-1 encoder loses 0.51\\,pp, and the BioCLIP branch is essentially unaffected (0.06\\,pp). The closed-form regularized projection and transductive recalibration therefore buffer"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "2.85",
+"unit": "pp",
+"ctx": "tion therefore buffer integer rounding rather than amplify it; the recalibration recovers 2.85\\,pp over the inductive Fisher projection under INT8, versus 3.11\\,pp under FP32. Because this"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "3.11",
+"unit": "pp",
+"ctx": "e recalibration recovers 2.85\\,pp over the inductive Fisher projection under INT8, versus 3.11\\,pp under FP32. Because this audit executes the deployed ONNX binaries directly on a fixed 13"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "0.01",
+"unit": "pp",
+"ctx": "identical to the cached-embedding run in Table : the inductive stage reproduces to within 0.01\\,pp (82.601 here versus 82.597 in Table ), while the transductive stage reads 85.71\\% here ve"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "85.71",
+"unit": "\\%",
+"ctx": "within 0.01\\,pp (82.601 here versus 82.597 in Table ), while the transductive stage reads 85.71\\% here versus 84.94\\% there. We therefore draw conclusions only from the FP32 versus INT8 d"
+},
+{
+"file": "05_results.tex",
+"line": 265,
+"val": "84.94",
+"unit": "\\%",
+"ctx": "601 here versus 82.597 in Table ), while the transductive stage reads 85.71\\% here versus 84.94\\% there. We therefore draw conclusions only from the FP32 versus INT8 delta within each tab"
+},
+{
+"file": "05_results.tex",
+"line": 294,
+"val": "50",
+"unit": "episodes",
+"ctx": "Notes. denotes INT8 relative to FP32. PlantDoc rows are means over 50 episodes (std omitted for compactness; FP32 transductive std 10.52\\,pp, INT8 10.77\\,pp)."
+},
+{
+"file": "05_results.tex",
+"line": 294,
+"val": "10.52",
+"unit": "pp",
+"ctx": "ntDoc rows are means over 50 episodes (std omitted for compactness; FP32 transductive std 10.52\\,pp, INT8 10.77\\,pp)."
+},
+{
+"file": "05_results.tex",
+"line": 294,
+"val": "10.77",
+"unit": "pp",
+"ctx": "eans over 50 episodes (std omitted for compactness; FP32 transductive std 10.52\\,pp, INT8 10.77\\,pp)."
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "59.78",
+"unit": "ms",
+"ctx": "ndividual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 59.78\\,ms, while an escalated Tier-2 query takes 164.52\\,ms. On the 11-class physical handset test"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "164.52",
+"unit": "ms",
+"ctx": "CPU. Tier-1 fast-path execution requires 59.78\\,ms, while an escalated Tier-2 query takes 164.52\\,ms. On the 11-class physical handset test set (one representative query leaf per class), cas"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "145.37",
+"unit": "ms",
+"ctx": "et test set (one representative query leaf per class), cascaded pipeline latency averages 145.37\\,ms with an 18.00\\% fast-exit acceptance ratio; this is a per-query measurement on the 11-que"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "18.00",
+"unit": "\\%",
+"ctx": "presentative query leaf per class), cascaded pipeline latency averages 145.37\\,ms with an 18.00\\% fast-exit acceptance ratio; this is a per-query measurement on the 11-query test set, not"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "9,330",
+"unit": "queries",
+"ctx": "test set, not the 9,330-query stream average (Table ). Across the full 30-episode stream (9,330 queries), 11.95\\% 2.78\\% of queries exit via Tier-1 and 88.05\\% escalate to Tier-2, giving a weig"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "11.95",
+"unit": "\\%",
+"ctx": "e 9,330-query stream average (Table ). Across the full 30-episode stream (9,330 queries), 11.95\\% 2.78\\% of queries exit via Tier-1 and 88.05\\% escalate to Tier-2, giving a weighted strea"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "2.78",
+"unit": "\\%",
+"ctx": "query stream average (Table ). Across the full 30-episode stream (9,330 queries), 11.95\\% 2.78\\% of queries exit via Tier-1 and 88.05\\% escalate to Tier-2, giving a weighted streaming la"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "88.05",
+"unit": "\\%",
+"ctx": "the full 30-episode stream (9,330 queries), 11.95\\% 2.78\\% of queries exit via Tier-1 and 88.05\\% escalate to Tier-2, giving a weighted streaming latency of 152.01\\,ms ( 6.6\\,FPS), which"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "152.01",
+"unit": "ms",
+"ctx": "es exit via Tier-1 and 88.05\\% escalate to Tier-2, giving a weighted streaming latency of 152.01\\,ms ( 6.6\\,FPS), which meets the mean-stream budget ( L _ inf 170 \\,ms); as detailed below, t"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "6.6",
+"unit": "FPS",
+"ctx": "ier-1 and 88.05\\% escalate to Tier-2, giving a weighted streaming latency of 152.01\\,ms ( 6.6\\,FPS), which meets the mean-stream budget ( L _ inf 170 \\,ms); as detailed below, the sustaine"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "170",
+"unit": "ms",
+"ctx": "streaming latency of 152.01\\,ms ( 6.6\\,FPS), which meets the mean-stream budget ( L _ inf 170 \\,ms); as detailed below, the sustained 100\\%-duty-cycle thermal envelope on passively cooled"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "100",
+"unit": "\\%",
+"ctx": "which meets the mean-stream budget ( L _ inf 170 \\,ms); as detailed below, the sustained 100\\%-duty-cycle thermal envelope on passively cooled hardware is 4.26\\,FPS. Because 88.05\\% of"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "4.26",
+"unit": "FPS",
+"ctx": "ed below, the sustained 100\\%-duty-cycle thermal envelope on passively cooled hardware is 4.26\\,FPS. Because 88.05\\% of the queries receive full Tier-2 analysis, the cascade retains 97.93\\%"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "88.05",
+"unit": "\\%",
+"ctx": "ined 100\\%-duty-cycle thermal envelope on passively cooled hardware is 4.26\\,FPS. Because 88.05\\% of the queries receive full Tier-2 analysis, the cascade retains 97.93\\% diagnostic accur"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "97.93",
+"unit": "\\%",
+"ctx": "26\\,FPS. Because 88.05\\% of the queries receive full Tier-2 analysis, the cascade retains 97.93\\% diagnostic accuracy, and the 95th-percentile tail latency reflects the upper tail of the"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "196.36",
+"unit": "ms",
+"ctx": "ntile tail latency reflects the upper tail of the Tier-2 execution distribution ( p_ 95 = 196.36 \\,ms). At row speeds of 1--2\\,m/s, this 26.36\\,ms excursion beyond L_ corresponds to an increm"
+},
+{
+"file": "05_results.tex",
+"line": 306,
+"val": "26.36",
+"unit": "ms",
+"ctx": "he Tier-2 execution distribution ( p_ 95 = 196.36 \\,ms). At row speeds of 1--2\\,m/s, this 26.36\\,ms excursion beyond L_ corresponds to an incremental travel distance of only 2.6--5.3\\,cm al"
+},
+{
+"file": "05_results.tex",
+"line": 332,
+"val": "145.37",
+"unit": "ms",
+"ctx": "Evaluated over 100 test iterations on physical mobile CPU cores under INT8 precision. The 145.37\\,ms cascaded value is a per-query measurement on this 11-query handset test set, not the 9,33"
+},
+{
+"file": "05_results.tex",
+"line": 332,
+"val": "196.36",
+"unit": "ms",
+"ctx": "m average. Here, p_ 95 denotes the 95th-percentile tail latency. ^ Both rows share p_ 95 =196.36 \\,ms because 82\\% of the handset test frames (88.05\\% across 30 episodes) escalate to Tier-2,"
+},
+{
+"file": "05_results.tex",
+"line": 332,
+"val": "82",
+"unit": "\\%",
+"ctx": "95 denotes the 95th-percentile tail latency. ^ Both rows share p_ 95 =196.36 \\,ms because 82\\% of the handset test frames (88.05\\% across 30 episodes) escalate to Tier-2, so the slowes"
+},
+{
+"file": "05_results.tex",
+"line": 332,
+"val": "88.05",
+"unit": "\\%",
+"ctx": "il latency. ^ Both rows share p_ 95 =196.36 \\,ms because 82\\% of the handset test frames (88.05\\% across 30 episodes) escalate to Tier-2, so the slowest 5\\% tail consists exclusively of T"
+},
+{
+"file": "05_results.tex",
+"line": 332,
+"val": "30",
+"unit": "episodes",
+"ctx": "oth rows share p_ 95 =196.36 \\,ms because 82\\% of the handset test frames (88.05\\% across 30 episodes) escalate to Tier-2, so the slowest 5\\% tail consists exclusively of Tier-2 executions."
+},
+{
+"file": "05_results.tex",
+"line": 332,
+"val": "5",
+"unit": "\\%",
+"ctx": "f the handset test frames (88.05\\% across 30 episodes) escalate to Tier-2, so the slowest 5\\% tail consists exclusively of Tier-2 executions."
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "497.45",
+"unit": "MB",
+"ctx": "throughput. Table details on-device resource usage and stability. Peak physical memory is 497.45\\,MB PSS, meeting the 500\\,MB operating budget ( M_ ) and enabling execution on devices with a"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "500",
+"unit": "MB",
+"ctx": "-device resource usage and stability. Peak physical memory is 497.45\\,MB PSS, meeting the 500\\,MB operating budget ( M_ ) and enabling execution on devices with as little as 2--4\\,GB of a"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "4",
+"unit": "GB",
+"ctx": "he 500\\,MB operating budget ( M_ ) and enabling execution on devices with as little as 2--4\\,GB of available RAM. Under an unthrottled cool state, interactive burst throughput reaches 1"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "16.7",
+"unit": "FPS",
+"ctx": "B of available RAM. Under an unthrottled cool state, interactive burst throughput reaches 16.7\\,FPS on the Tier-1 fast path (59.78\\,ms), while the cascaded stream meets the 170\\,ms mean-str"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "59.78",
+"unit": "ms",
+"ctx": "ttled cool state, interactive burst throughput reaches 16.7\\,FPS on the Tier-1 fast path (59.78\\,ms), while the cascaded stream meets the 170\\,ms mean-stream budget at 6.6\\,FPS under the de"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "170",
+"unit": "ms",
+"ctx": "eaches 16.7\\,FPS on the Tier-1 fast path (59.78\\,ms), while the cascaded stream meets the 170\\,ms mean-stream budget at 6.6\\,FPS under the deployed 8-view protocol (152.01\\,ms). To evalua"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "6.6",
+"unit": "FPS",
+"ctx": "fast path (59.78\\,ms), while the cascaded stream meets the 170\\,ms mean-stream budget at 6.6\\,FPS under the deployed 8-view protocol (152.01\\,ms). To evaluate worst-case physical thermal"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "152.01",
+"unit": "ms",
+"ctx": "ream meets the 170\\,ms mean-stream budget at 6.6\\,FPS under the deployed 8-view protocol (152.01\\,ms). To evaluate worst-case physical thermal limits, a continuous 600\\,s (10-minute) uninter"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "600",
+"unit": "s",
+"ctx": "-view protocol (152.01\\,ms). To evaluate worst-case physical thermal limits, a continuous 600\\,s (10-minute) uninterrupted stress benchmark at 100\\% duty cycle was executed on the passiv"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "100",
+"unit": "\\%",
+"ctx": "hysical thermal limits, a continuous 600\\,s (10-minute) uninterrupted stress benchmark at 100\\% duty cycle was executed on the passively cooled handset; under this continuous load, ther"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "100",
+"unit": "\\%",
+"ctx": "he SoC from light to moderate throttling (Android thermal status 2 3), with the sustained 100\\%-duty-cycle thermal envelope settling to 4.26\\,FPS (below the 6\\,FPS burst target; Section"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "4.26",
+"unit": "FPS",
+"ctx": "oid thermal status 2 3), with the sustained 100\\%-duty-cycle thermal envelope settling to 4.26\\,FPS (below the 6\\,FPS burst target; Section details active-cooling deployment for continuous"
+},
+{
+"file": "05_results.tex",
+"line": 336,
+"val": "6",
+"unit": "FPS",
+"ctx": "3), with the sustained 100\\%-duty-cycle thermal envelope settling to 4.26\\,FPS (below the 6\\,FPS burst target; Section details active-cooling deployment for continuous boom scanning)."
+},
+{
+"file": "05_results.tex",
+"line": 349,
+"val": "497.45",
+"unit": "MB",
+"ctx": "Peak physical memory footprint (PSS RAM) & 497.45 MB \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 350,
+"val": "323.92",
+"unit": "ms",
+"ctx": "Tier-1 cold model initialization & 323.92 ms \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 351,
+"val": "447.71",
+"unit": "ms",
+"ctx": "Tier-2 companion model initialization & 447.71 ms \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 352,
+"val": "22.8",
+"unit": "MB",
+"ctx": "Standalone application package (Base APK size) & 22.8 MB \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 353,
+"val": "18.00",
+"unit": "\\%",
+"ctx": "Fast-exit acceptance ratio (on-device test set) & 18.00\\% \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 354,
+"val": "16.7",
+"unit": "FPS",
+"ctx": "Interactive burst throughput (Tier-1 fast path) & 16.7 FPS (59.78 ms) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 354,
+"val": "59.78",
+"unit": "ms",
+"ctx": "Interactive burst throughput (Tier-1 fast path) & 16.7 FPS (59.78 ms) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 355,
+"val": "4.26",
+"unit": "FPS",
+"ctx": "Sustained continuous throughput under thermal load & 4.26 FPS (600\\,s continuous stress) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 355,
+"val": "600",
+"unit": "s",
+"ctx": "Sustained continuous throughput under thermal load & 4.26 FPS (600\\,s continuous stress) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 356,
+"val": "600",
+"unit": "s",
+"ctx": "Android thermal status during 600\\,s soak & 2 3 (light moderate) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 367,
+"val": "440",
+"unit": "views",
+"ctx": "mobile CPU. Initializing a full 11-class catalog (5 support leaves per class expanded to 440 views) requires one feature extraction pass of 88.06\\,s, or 1.6\\,s per leaf. Enrolling a single"
+},
+{
+"file": "05_results.tex",
+"line": 367,
+"val": "88.06",
+"unit": "s",
+"ctx": "5 support leaves per class expanded to 440 views) requires one feature extraction pass of 88.06\\,s, or 1.6\\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only 8.0\\,s."
+},
+{
+"file": "05_results.tex",
+"line": 367,
+"val": "1.6",
+"unit": "s",
+"ctx": "ves per class expanded to 440 views) requires one feature extraction pass of 88.06\\,s, or 1.6\\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only 8.0\\,s. Covariance"
+},
+{
+"file": "05_results.tex",
+"line": 367,
+"val": "5",
+"unit": "leaves",
+"ctx": "ne feature extraction pass of 88.06\\,s, or 1.6\\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only 8.0\\,s. Covariance estimation and discriminant solving are then clo"
+},
+{
+"file": "05_results.tex",
+"line": 367,
+"val": "40",
+"unit": "views",
+"ctx": "extraction pass of 88.06\\,s, or 1.6\\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only 8.0\\,s. Covariance estimation and discriminant solving are then closed-form,"
+},
+{
+"file": "05_results.tex",
+"line": 367,
+"val": "8.0",
+"unit": "s",
+"ctx": "8.06\\,s, or 1.6\\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only 8.0\\,s. Covariance estimation and discriminant solving are then closed-form, taking 533.99\\,ms o"
+},
+{
+"file": "05_results.tex",
+"line": 367,
+"val": "533.99",
+"unit": "ms",
+"ctx": "only 8.0\\,s. Covariance estimation and discriminant solving are then closed-form, taking 533.99\\,ms of algebra on the mobile CPU."
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "100",
+"unit": "\\%",
+"ctx": "integrates selective risk (error rate among accepted queries) over coverage levels ( 0 -- 100\\% ) and thus measures how well uncertainty scores rank queries for early exit versus escala"
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "2.99",
+"unit": "\\%",
+"ctx": "lage 8-view routing audit, the dual-metric Shannon gate score C ( x ) achieves an AURC of 2.99\\% (Fig. ), lower than raw Tier-1 maximum softmax probability (3.59\\%) and approaching Tier-"
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "3.59",
+"unit": "\\%",
+"ctx": ") achieves an AURC of 2.99\\% (Fig. ), lower than raw Tier-1 maximum softmax probability (3.59\\%) and approaching Tier-2 refined consensus (0.94\\%). At the deployed threshold = 0.35 , th"
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "0.94",
+"unit": "\\%",
+"ctx": "raw Tier-1 maximum softmax probability (3.59\\%) and approaching Tier-2 refined consensus (0.94\\%). At the deployed threshold = 0.35 , the gate routes 11.95\\% of queries (mean over 30 epi"
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "11.95",
+"unit": "\\%",
+"ctx": "ing Tier-2 refined consensus (0.94\\%). At the deployed threshold = 0.35 , the gate routes 11.95\\% of queries (mean over 30 episodes; 10.02\\% canonical) through the Tier-1 fast path with 0"
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "30",
+"unit": "episodes",
+"ctx": "0.94\\%). At the deployed threshold = 0.35 , the gate routes 11.95\\% of queries (mean over 30 episodes; 10.02\\% canonical) through the Tier-1 fast path with 0.00\\% selective risk and 0.16\\% FN"
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "10.02",
+"unit": "\\%",
+"ctx": "he deployed threshold = 0.35 , the gate routes 11.95\\% of queries (mean over 30 episodes; 10.02\\% canonical) through the Tier-1 fast path with 0.00\\% selective risk and 0.16\\% FNR, safely"
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "0.00",
+"unit": "\\%",
+"ctx": "% of queries (mean over 30 episodes; 10.02\\% canonical) through the Tier-1 fast path with 0.00\\% selective risk and 0.16\\% FNR, safely escalating the remaining 88.05\\% ambiguous queries"
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "0.16",
+"unit": "\\%",
+"ctx": "episodes; 10.02\\% canonical) through the Tier-1 fast path with 0.00\\% selective risk and 0.16\\% FNR, safely escalating the remaining 88.05\\% ambiguous queries to Tier-2. On the challeng"
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "88.05",
+"unit": "\\%",
+"ctx": "er-1 fast path with 0.00\\% selective risk and 0.16\\% FNR, safely escalating the remaining 88.05\\% ambiguous queries to Tier-2. On the challenging 8-view PlantDoc benchmark, the cascaded g"
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "7.37",
+"unit": "\\%",
+"ctx": "ueries to Tier-2. On the challenging 8-view PlantDoc benchmark, the cascaded gate attains 7.37\\% 7.35\\% AURC."
+},
+{
+"file": "05_results.tex",
+"line": 400,
+"val": "7.35",
+"unit": "\\%",
+"ctx": "to Tier-2. On the challenging 8-view PlantDoc benchmark, the cascaded gate attains 7.37\\% 7.35\\% AURC."
+},
+{
+"file": "05_results.tex",
+"line": 402,
+"val": "32.89",
+"unit": "\\%",
+"ctx": "ble reports both. On PlantVillage, raw Tier-1 cosine scores are strongly under-confident (32.89\\% ECE, 0.337 Brier), so the network is far more accurate than its probabilities suggest. A"
+},
+{
+"file": "05_results.tex",
+"line": 402,
+"val": "50",
+"unit": "\\%",
+"ctx": "rate than its probabilities suggest. A single post-hoc temperature ( T 0.26 , fitted on a 50\\% calibration split) removes most of this gap, cutting held-out ECE to 1.24\\% and Brier to"
+},
+{
+"file": "05_results.tex",
+"line": 402,
+"val": "1.24",
+"unit": "\\%",
+"ctx": "6 , fitted on a 50\\% calibration split) removes most of this gap, cutting held-out ECE to 1.24\\% and Brier to 0.181 without altering the confidence ranking. The Tier-2 Fisher projection"
+},
+{
+"file": "05_results.tex",
+"line": 402,
+"val": "18.60",
+"unit": "\\%",
+"ctx": ". The Tier-2 Fisher projection improves calibration further with no post-hoc fitting (ECE 18.60\\% inductive and 19.80\\% transductive, Brier 0.096 and 0.079), and applying T=0.50 to the re"
+},
+{
+"file": "05_results.tex",
+"line": 402,
+"val": "19.80",
+"unit": "\\%",
+"ctx": "ojection improves calibration further with no post-hoc fitting (ECE 18.60\\% inductive and 19.80\\% transductive, Brier 0.096 and 0.079), and applying T=0.50 to the refined consensus gives"
+},
+{
+"file": "05_results.tex",
+"line": 402,
+"val": "0.30",
+"unit": "\\%",
+"ctx": "ing T=0.50 to the refined consensus gives the best overall calibration on this benchmark (0.30\\% held-out ECE, 0.034 Brier). Worst-bin MCE nevertheless stays high in that configuration ("
+},
+{
+"file": "05_results.tex",
+"line": 402,
+"val": "64.97",
+"unit": "\\%",
+"ctx": "held-out ECE, 0.034 Brier). Worst-bin MCE nevertheless stays high in that configuration (64.97\\% held-out), because a handful of queries in the sparsest confidence bins dominate the maxi"
+},
+{
+"file": "05_results.tex",
+"line": 402,
+"val": "11.11",
+"unit": "\\%",
+"ctx": "50-episode PlantDoc benchmark all four configurations are closely matched in ECE (10.13--11.11\\%): the deployed cascade attains the lowest mean ECE, the transductive variant with w=2 the"
+},
+{
+"file": "05_results.tex",
+"line": 402,
+"val": "25.83",
+"unit": "\\%",
+"ctx": "ed cascade attains the lowest mean ECE, the transductive variant with w=2 the lowest MCE (25.83\\%), and the Static Blend the lowest Brier (0.229) and AURC (5.41\\%), reflecting its softer"
+},
+{
+"file": "05_results.tex",
+"line": 402,
+"val": "5.41",
+"unit": "\\%",
+"ctx": "ith w=2 the lowest MCE (25.83\\%), and the Static Blend the lowest Brier (0.229) and AURC (5.41\\%), reflecting its softer cosine logits."
+},
+{
+"file": "05_results.tex",
+"line": 414,
+"val": "9,330",
+"unit": "queries",
+"ctx": "6 @ l PlantVillage Benchmark (11-class, 9,330 queries; canonical 8-view run) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 415,
+"val": "1",
+"unit": "M",
+"ctx": "Tier-1 Mobile Engine (raw softmax) & 32.89 & 39.21 & 0.337 & 3.59 & -- \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 416,
+"val": "1",
+"unit": "M",
+"ctx": "Tier-1 Mobile Engine (temp.\\ scaled, T 0.26 ) & 1.24 ^ & 29.98 ^ & 0.181 ^ & 3.59 & -- \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 422,
+"val": "50",
+"unit": "episodes",
+"ctx": "6 @ l PlantDoc In-The-Wild Benchmark (5-way 5-shot, 50 episodes) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 432,
+"val": "50",
+"unit": "\\%",
+"ctx": "Notes. ^ Held-out 50\\% test split (4,668 queries); unparenthesized values are full-set results. ^ Selective risk"
+},
+{
+"file": "05_results.tex",
+"line": 432,
+"val": "4,668",
+"unit": "queries",
+"ctx": "Notes. ^ Held-out 50\\% test split (4,668 queries); unparenthesized values are full-set results. ^ Selective risk on accepted queries at 10"
+},
+{
+"file": "05_results.tex",
+"line": 432,
+"val": "10.02",
+"unit": "\\%",
+"ctx": "es); unparenthesized values are full-set results. ^ Selective risk on accepted queries at 10.02\\% coverage. ECE and MCE use M=10 equal-width bins. Static Multi-Backbone Blend fuses frozen"
+},
+{
+"file": "05_results.tex",
+"line": 436,
+"val": "60",
+"unit": "\\%",
+"ctx": "across [0.05, 0.70] . As increases, the fast-exit rate declines monotonically from about 60\\% to under 1\\%, while Tier-1 accepted accuracy rises from 97.4\\% at =0.10 and reaches 100\\%"
+},
+{
+"file": "05_results.tex",
+"line": 436,
+"val": "1",
+"unit": "\\%",
+"ctx": "0.70] . As increases, the fast-exit rate declines monotonically from about 60\\% to under 1\\%, while Tier-1 accepted accuracy rises from 97.4\\% at =0.10 and reaches 100\\% for 0.35 . T"
+},
+{
+"file": "05_results.tex",
+"line": 436,
+"val": "97.4",
+"unit": "\\%",
+"ctx": "nes monotonically from about 60\\% to under 1\\%, while Tier-1 accepted accuracy rises from 97.4\\% at =0.10 and reaches 100\\% for 0.35 . The canonical 8-view sweep shows that = 0.35 retain"
+},
+{
+"file": "05_results.tex",
+"line": 436,
+"val": "100",
+"unit": "\\%",
+"ctx": "60\\% to under 1\\%, while Tier-1 accepted accuracy rises from 97.4\\% at =0.10 and reaches 100\\% for 0.35 . The canonical 8-view sweep shows that = 0.35 retains a 10.02\\% fast path at fu"
+},
+{
+"file": "05_results.tex",
+"line": 436,
+"val": "10.02",
+"unit": "\\%",
+"ctx": "=0.10 and reaches 100\\% for 0.35 . The canonical 8-view sweep shows that = 0.35 retains a 10.02\\% fast path at full accepted accuracy."
+},
+{
+"file": "05_results.tex",
+"line": 443,
+"val": "10.02",
+"unit": "\\%",
+"ctx": "ce (canonical 8-view run). The black diamond marks the deployed operating point at =0.35 (10.02\\% coverage at 0.00\\% selective risk on this run)."
+},
+{
+"file": "05_results.tex",
+"line": 443,
+"val": "0.00",
+"unit": "\\%",
+"ctx": "run). The black diamond marks the deployed operating point at =0.35 (10.02\\% coverage at 0.00\\% selective risk on this run)."
+},
+{
+"file": "05_results.tex",
+"line": 454,
+"val": "59.78",
+"unit": "\\%",
+"ctx": "ing policies across . Aggressive thresholds ( 0.20 ) maximize fast-exit throughput, up to 59.78\\% coverage at 101.91\\,ms, but push Tier-1 accuracy below 99\\% and let diseased leaves escap"
+},
+{
+"file": "05_results.tex",
+"line": 454,
+"val": "101.91",
+"unit": "ms",
+"ctx": ". Aggressive thresholds ( 0.20 ) maximize fast-exit throughput, up to 59.78\\% coverage at 101.91\\,ms, but push Tier-1 accuracy below 99\\% and let diseased leaves escape. Conservative thresho"
+},
+{
+"file": "05_results.tex",
+"line": 454,
+"val": "99",
+"unit": "\\%",
+"ctx": "ast-exit throughput, up to 59.78\\% coverage at 101.91\\,ms, but push Tier-1 accuracy below 99\\% and let diseased leaves escape. Conservative thresholds ( 0.50 ) hold Tier-1 accuracy at"
+},
+{
+"file": "05_results.tex",
+"line": 454,
+"val": "99.93",
+"unit": "\\%",
+"ctx": "diseased leaves escape. Conservative thresholds ( 0.50 ) hold Tier-1 accuracy at or above 99.93\\% but shrink fast-exit coverage to 4.09\\%, which gives back most of the latency benefit. Th"
+},
+{
+"file": "05_results.tex",
+"line": 454,
+"val": "4.09",
+"unit": "\\%",
+"ctx": "sholds ( 0.50 ) hold Tier-1 accuracy at or above 99.93\\% but shrink fast-exit coverage to 4.09\\%, which gives back most of the latency benefit. The deployed = 0.35 reaches 99.73\\% Tier-1"
+},
+{
+"file": "05_results.tex",
+"line": 454,
+"val": "99.73",
+"unit": "\\%",
+"ctx": "rage to 4.09\\%, which gives back most of the latency benefit. The deployed = 0.35 reaches 99.73\\% Tier-1 accuracy at 11.95\\% fast-exit."
+},
+{
+"file": "05_results.tex",
+"line": 454,
+"val": "11.95",
+"unit": "\\%",
+"ctx": "back most of the latency benefit. The deployed = 0.35 reaches 99.73\\% Tier-1 accuracy at 11.95\\% fast-exit."
+},
+{
+"file": "05_results.tex",
+"line": 478,
+"val": "30",
+"unit": "M",
+"ctx": "Notes. Values are mean std over 30 Monte Carlo episodes under the 8-view support protocol. Bold marks the selected operating p"
+},
+{
+"file": "05_results.tex",
+"line": 478,
+"val": "97.95",
+"unit": "\\%",
+"ctx": "ream. The monolithic row is the transductive Tier-2 classifier evaluated on all queries ( 97.95\\% 0.49\\% ; Table )."
+},
+{
+"file": "05_results.tex",
+"line": 478,
+"val": "0.49",
+"unit": "\\%",
+"ctx": "e monolithic row is the transductive Tier-2 classifier evaluated on all queries ( 97.95\\% 0.49\\% ; Table )."
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "11.95",
+"unit": "\\%",
+"ctx": "lected operating point ( =0.35 ) under the 8-view support protocol. The Tier-1 fast path (11.95\\% coverage) executes in 59.78\\,ms with 99.73\\% accuracy and an FNR of 0.16\\%. The Tier-2 es"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "59.78",
+"unit": "ms",
+"ctx": ") under the 8-view support protocol. The Tier-1 fast path (11.95\\% coverage) executes in 59.78\\,ms with 99.73\\% accuracy and an FNR of 0.16\\%. The Tier-2 escalated path (88.05\\% coverage)"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "99.73",
+"unit": "\\%",
+"ctx": "view support protocol. The Tier-1 fast path (11.95\\% coverage) executes in 59.78\\,ms with 99.73\\% accuracy and an FNR of 0.16\\%. The Tier-2 escalated path (88.05\\% coverage) executes in 1"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "0.16",
+"unit": "\\%",
+"ctx": "-1 fast path (11.95\\% coverage) executes in 59.78\\,ms with 99.73\\% accuracy and an FNR of 0.16\\%. The Tier-2 escalated path (88.05\\% coverage) executes in 164.52\\,ms with 97.68\\% accurac"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "88.05",
+"unit": "\\%",
+"ctx": "cutes in 59.78\\,ms with 99.73\\% accuracy and an FNR of 0.16\\%. The Tier-2 escalated path (88.05\\% coverage) executes in 164.52\\,ms with 97.68\\% accuracy. Compared to routing all queries t"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "164.52",
+"unit": "ms",
+"ctx": "% accuracy and an FNR of 0.16\\%. The Tier-2 escalated path (88.05\\% coverage) executes in 164.52\\,ms with 97.68\\% accuracy. Compared to routing all queries through monolithic Tier-2 (which a"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "97.68",
+"unit": "\\%",
+"ctx": "n FNR of 0.16\\%. The Tier-2 escalated path (88.05\\% coverage) executes in 164.52\\,ms with 97.68\\% accuracy. Compared to routing all queries through monolithic Tier-2 (which achieves 97.95"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "97.95",
+"unit": "\\%",
+"ctx": ".68\\% accuracy. Compared to routing all queries through monolithic Tier-2 (which achieves 97.95\\% accuracy at 164.52\\,ms latency; Table ), cascaded execution reduces mean latency to 152.0"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "164.52",
+"unit": "ms",
+"ctx": "ared to routing all queries through monolithic Tier-2 (which achieves 97.95\\% accuracy at 164.52\\,ms latency; Table ), cascaded execution reduces mean latency to 152.01\\,ms (saving 12.5\\,ms"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "152.01",
+"unit": "ms",
+"ctx": ".95\\% accuracy at 164.52\\,ms latency; Table ), cascaded execution reduces mean latency to 152.01\\,ms (saving 12.5\\,ms per diagnosis) while maintaining 97.93\\% overall accuracy (0.02\\,pp lowe"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "12.5",
+"unit": "ms",
+"ctx": "64.52\\,ms latency; Table ), cascaded execution reduces mean latency to 152.01\\,ms (saving 12.5\\,ms per diagnosis) while maintaining 97.93\\% overall accuracy (0.02\\,pp lower; paired t -test"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "97.93",
+"unit": "\\%",
+"ctx": "tion reduces mean latency to 152.01\\,ms (saving 12.5\\,ms per diagnosis) while maintaining 97.93\\% overall accuracy (0.02\\,pp lower; paired t -test p=0.0039 , operationally negligible) and"
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "0.02",
+"unit": "pp",
+"ctx": "to 152.01\\,ms (saving 12.5\\,ms per diagnosis) while maintaining 97.93\\% overall accuracy (0.02\\,pp lower; paired t -test p=0.0039 , operationally negligible) and an FNR of 0.60\\%."
+},
+{
+"file": "05_results.tex",
+"line": 482,
+"val": "0.60",
+"unit": "\\%",
+"ctx": "curacy (0.02\\,pp lower; paired t -test p=0.0039 , operationally negligible) and an FNR of 0.60\\%."
+},
+{
+"file": "05_results.tex",
+"line": 504,
+"val": "30",
+"unit": "M",
+"ctx": "Notes. Values are mean std across 30 Monte Carlo episodes under the 8-view support protocol. Bold marks the best result per colu"
+},
+{
+"file": "05_results.tex",
+"line": 504,
+"val": "0.02",
+"unit": "pp",
+"ctx": "st result per column; underline marks the full-stream cascade. The full-stream cascade is 0.02\\,pp below the monolithic Tier-2 classifier (paired t -test p=0.0039 ; Wilcoxon p=0.00127 ), a"
+},
+{
+"file": "05_results.tex",
+"line": 504,
+"val": "12.5",
+"unit": "ms",
+"ctx": "difference that is statistically detectable but operationally negligible relative to the 12.5 \\,ms latency reduction."
+},
+{
+"file": "05_results.tex",
+"line": 508,
+"val": "30",
+"unit": "episodes",
+"ctx": "nsitivity. Table evaluates transductive recalibration across three design parameters over 30 episodes:"
+},
+{
+"file": "05_results.tex",
+"line": 509,
+"val": "97.97",
+"unit": "\\%",
+"ctx": "(i) Support weighting ( 1 to 10 ): Accuracy remains stable across [1, 3] ( 97.97\\% to 97.95\\% ). Although 1 and 2 are marginally higher, we retain 3 ( 97.95\\% 0.49\\% ) beca"
+},
+{
+"file": "05_results.tex",
+"line": 509,
+"val": "97.95",
+"unit": "\\%",
+"ctx": "(i) Support weighting ( 1 to 10 ): Accuracy remains stable across [1, 3] ( 97.97\\% to 97.95\\% ). Although 1 and 2 are marginally higher, we retain 3 ( 97.95\\% 0.49\\% ) because it prov"
+},
+{
+"file": "05_results.tex",
+"line": 509,
+"val": "97.95",
+"unit": "\\%",
+"ctx": "ross [1, 3] ( 97.97\\% to 97.95\\% ). Although 1 and 2 are marginally higher, we retain 3 ( 97.95\\% 0.49\\% ) because it provides a stronger inductive anchor against potential pseudo-label n"
+},
+{
+"file": "05_results.tex",
+"line": 509,
+"val": "0.49",
+"unit": "\\%",
+"ctx": "3] ( 97.97\\% to 97.95\\% ). Although 1 and 2 are marginally higher, we retain 3 ( 97.95\\% 0.49\\% ) because it provides a stronger inductive anchor against potential pseudo-label noise du"
+},
+{
+"file": "05_results.tex",
+"line": 510,
+"val": "97.95",
+"unit": "\\%",
+"ctx": "(ii) Anchor confidence threshold : Accuracy remains constant at 97.95\\% across [0.50, 0.70] . We deploy 0.70 to ensure pseudo-label purity against field clutter,"
+},
+{
+"file": "05_results.tex",
+"line": 510,
+"val": "97.12",
+"unit": "\\%",
+"ctx": "ty against field clutter, as higher thresholds ( 0.80 ) induce anchor buffer starvation ( 97.12\\% at 0.80 and 96.43\\% at 0.90 )."
+},
+{
+"file": "05_results.tex",
+"line": 510,
+"val": "96.43",
+"unit": "\\%",
+"ctx": "tter, as higher thresholds ( 0.80 ) induce anchor buffer starvation ( 97.12\\% at 0.80 and 96.43\\% at 0.90 )."
+},
+{
+"file": "05_results.tex",
+"line": 511,
+"val": "97.95",
+"unit": "\\%",
+"ctx": "(iii) Buffer capacity per class : Accuracy reaches 97.95\\% with 20 anchors per class. Larger capacities ( 40 and 80 ) offer small accuracy increases"
+},
+{
+"file": "05_results.tex",
+"line": 511,
+"val": "0.15",
+"unit": "pp",
+"ctx": "h 20 anchors per class. Larger capacities ( 40 and 80 ) offer small accuracy increases ( +0.15 \\,pp and +0.29 \\,pp), so capping at 20 captures 99.7\\% of the 80-anchor plateau while bounding"
+},
+{
+"file": "05_results.tex",
+"line": 511,
+"val": "0.29",
+"unit": "pp",
+"ctx": "r class. Larger capacities ( 40 and 80 ) offer small accuracy increases ( +0.15 \\,pp and +0.29 \\,pp), so capping at 20 captures 99.7\\% of the 80-anchor plateau while bounding buffer memory"
+},
+{
+"file": "05_results.tex",
+"line": 511,
+"val": "99.7",
+"unit": "\\%",
+"ctx": ") offer small accuracy increases ( +0.15 \\,pp and +0.29 \\,pp), so capping at 20 captures 99.7\\% of the 80-anchor plateau while bounding buffer memory and preserving sub-second ( 0.53 \\,"
+},
+{
+"file": "05_results.tex",
+"line": 511,
+"val": "0.53",
+"unit": "s",
+"ctx": "99.7\\% of the 80-anchor plateau while bounding buffer memory and preserving sub-second ( 0.53 \\,s) background matrix solving."
+},
+{
+"file": "05_results.tex",
+"line": 555,
+"val": "95.08",
+"unit": "\\%",
+"ctx": "ion number versus replication ( = 1.410^3 vs.\\ 9.610^3 ), lifting inductive accuracy from 95.08\\% to 96.09\\% and transductive accuracy from 97.40\\% to 97.98\\%. Photometric jitter contribu"
+},
+{
+"file": "05_results.tex",
+"line": 555,
+"val": "96.09",
+"unit": "\\%",
+"ctx": "versus replication ( = 1.410^3 vs.\\ 9.610^3 ), lifting inductive accuracy from 95.08\\% to 96.09\\% and transductive accuracy from 97.40\\% to 97.98\\%. Photometric jitter contributes negligi"
+},
+{
+"file": "05_results.tex",
+"line": 555,
+"val": "97.40",
+"unit": "\\%",
+"ctx": "10^3 ), lifting inductive accuracy from 95.08\\% to 96.09\\% and transductive accuracy from 97.40\\% to 97.98\\%. Photometric jitter contributes negligible directional variance ( = 5.510^3 ),"
+},
+{
+"file": "05_results.tex",
+"line": 555,
+"val": "97.98",
+"unit": "\\%",
+"ctx": "ting inductive accuracy from 95.08\\% to 96.09\\% and transductive accuracy from 97.40\\% to 97.98\\%. Photometric jitter contributes negligible directional variance ( = 5.510^3 ), confirming"
+},
+{
+"file": "05_results.tex",
+"line": 555,
+"val": "95.85",
+"unit": "\\%",
+"ctx": "numerical covariance stability. On the same first ten episodes the full pipeline reaches 95.85\\% inductive and 97.87\\% transductive, against 95.99\\% and 97.93\\% for geometric transforms"
+},
+{
+"file": "05_results.tex",
+"line": 555,
+"val": "97.87",
+"unit": "\\%",
+"ctx": "stability. On the same first ten episodes the full pipeline reaches 95.85\\% inductive and 97.87\\% transductive, against 95.99\\% and 97.93\\% for geometric transforms alone, so the gain com"
+},
+{
+"file": "05_results.tex",
+"line": 555,
+"val": "95.99",
+"unit": "\\%",
+"ctx": "en episodes the full pipeline reaches 95.85\\% inductive and 97.87\\% transductive, against 95.99\\% and 97.93\\% for geometric transforms alone, so the gain comes from geometry rather than f"
+},
+{
+"file": "05_results.tex",
+"line": 555,
+"val": "97.93",
+"unit": "\\%",
+"ctx": "the full pipeline reaches 95.85\\% inductive and 97.87\\% transductive, against 95.99\\% and 97.93\\% for geometric transforms alone, so the gain comes from geometry rather than from colour p"
+},
+{
+"file": "05_results.tex",
+"line": 568,
+"val": "30",
+"unit": "episodes",
+"ctx": "6 @ l View count sweep ( v\\ 1,2,4,8\\ , 30 episodes) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 574,
+"val": "10",
+"unit": "episodes",
+"ctx": "6 @ l Augmentation type sweep ( v=8 , first 10 episodes) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 579,
+"val": "30",
+"unit": "episodes",
+"ctx": "6 @ l Pure-replication control (30 episodes) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 587,
+"val": "97.40",
+"unit": "\\%",
+"ctx": "y row re-encodes its support views from the source images, so the v=1 transductive entry (97.40\\%) matches the cached single-view reference in Table (97.41\\%) to within 0.02\\,pp of per-ep"
+},
+{
+"file": "05_results.tex",
+"line": 587,
+"val": "97.41",
+"unit": "\\%",
+"ctx": "o the v=1 transductive entry (97.40\\%) matches the cached single-view reference in Table (97.41\\%) to within 0.02\\,pp of per-episode re-encoding noise."
+},
+{
+"file": "05_results.tex",
+"line": 587,
+"val": "0.02",
+"unit": "pp",
+"ctx": "ive entry (97.40\\%) matches the cached single-view reference in Table (97.41\\%) to within 0.02\\,pp of per-episode re-encoding noise."
+},
+{
+"file": "05_results.tex",
+"line": 625,
+"val": "98.37",
+"unit": "\\%",
+"ctx": "Single-Run Accuracy & 4 c 98.37\\% (Peak Statistical Episode: 98.87\\% ) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 625,
+"val": "98.87",
+"unit": "\\%",
+"ctx": "Single-Run Accuracy & 4 c 98.37\\% (Peak Statistical Episode: 98.87\\% ) \\\\"
+},
+{
+"file": "05_results.tex",
+"line": 635,
+"val": "11",
+"unit": "classes",
+"ctx": "er transductive inference on the canonical PlantVillage 8-view split (9,330 test queries; 11 classes across Apple, Grape, and Potato). Rows represent ground-truth annotations; columns repres"
+},
+{
+"file": "05_results.tex",
+"line": 635,
+"val": "0.011",
+"unit": "\\%",
+"ctx": "rictly among pathologies of the same host species; cross-species confusion is negligible (0.011\\%)."
+},
+{
+"file": "05_results.tex",
+"line": 639,
+"val": "9,330",
+"unit": "queries",
+"ctx": "d 0.977). Crucially for disease containment, cross-species confusion is near-zero: across 9,330 queries, only one apple scab leaf was misclassified as potato late blight (a 0.011\\% error rate)."
+},
+{
+"file": "05_results.tex",
+"line": 639,
+"val": "0.011",
+"unit": "\\%",
+"ctx": "across 9,330 queries, only one apple scab leaf was misclassified as potato late blight (a 0.011\\% error rate). Furthermore, the framework achieves a low false-negative rate of 0.42\\% on t"
+},
+{
+"file": "05_results.tex",
+"line": 639,
+"val": "0.42",
+"unit": "\\%",
+"ctx": "(a 0.011\\% error rate). Furthermore, the framework achieves a low false-negative rate of 0.42\\% on this canonical 8-view run (0.60\\% 0.29\\% across 30 episodes), misclassifying only 30 o"
+},
+{
+"file": "05_results.tex",
+"line": 639,
+"val": "0.60",
+"unit": "\\%",
+"ctx": "the framework achieves a low false-negative rate of 0.42\\% on this canonical 8-view run (0.60\\% 0.29\\% across 30 episodes), misclassifying only 30 out of 7,125 diseased leaves as health"
+},
+{
+"file": "05_results.tex",
+"line": 639,
+"val": "0.29",
+"unit": "\\%",
+"ctx": "amework achieves a low false-negative rate of 0.42\\% on this canonical 8-view run (0.60\\% 0.29\\% across 30 episodes), misclassifying only 30 out of 7,125 diseased leaves as healthy."
+},
+{
+"file": "05_results.tex",
+"line": 639,
+"val": "30",
+"unit": "episodes",
+"ctx": "es a low false-negative rate of 0.42\\% on this canonical 8-view run (0.60\\% 0.29\\% across 30 episodes), misclassifying only 30 out of 7,125 diseased leaves as healthy."
+},
+{
+"file": "08_discussion.tex",
+"line": 10,
+"val": "16.7",
+"unit": "FPS",
+"ctx": "mobile SoC avoids prolonged thermal accumulation, operating at cool burst throughputs of 16.7\\,FPS (Tier-1) and 6.6\\,FPS (8-view cascaded stream average)."
+},
+{
+"file": "08_discussion.tex",
+"line": 10,
+"val": "6.6",
+"unit": "FPS",
+"ctx": "onged thermal accumulation, operating at cool burst throughputs of 16.7\\,FPS (Tier-1) and 6.6\\,FPS (8-view cascaded stream average)."
+},
+{
+"file": "08_discussion.tex",
+"line": 12,
+"val": "100",
+"unit": "\\%",
+"ctx": "oms for continuous canopy scanning, operating fanless mobile hardware at an uninterrupted 100\\% duty cycle induces passive thermal throttling, settling steady-state throughput to 4.26\\,"
+},
+{
+"file": "08_discussion.tex",
+"line": 12,
+"val": "4.26",
+"unit": "FPS",
+"ctx": "100\\% duty cycle induces passive thermal throttling, settling steady-state throughput to 4.26\\,FPS under prolonged stress (Section ). For continuous field scanning applications requiring s"
+},
+{
+"file": "08_discussion.tex",
+"line": 12,
+"val": "6",
+"unit": "FPS",
+"ctx": "ess (Section ). For continuous field scanning applications requiring sustained throughput 6\\,FPS, field platforms utilize edge computing hardware with active thermal dissipation (such as"
+},
+{
+"file": "08_discussion.tex",
+"line": 12,
+"val": "22.8",
+"unit": "MB",
+"ctx": "tinuous duty cycles. The modular two-tier architecture keeps the base application small ( 22.8\\,MB), so companion modules download on demand when cellular bandwidth permits. Agronomists ca"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "11",
+"unit": "classes",
+"ctx": "riance singularity ( N d ), completing one-time algebraic parameter adaptation across all 11 classes in 533.99\\,ms on an ARM64 CPU without iterative training (following 8.0\\,s of one-time su"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "533.99",
+"unit": "ms",
+"ctx": "rity ( N d ), completing one-time algebraic parameter adaptation across all 11 classes in 533.99\\,ms on an ARM64 CPU without iterative training (following 8.0\\,s of one-time support feature"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "8.0",
+"unit": "s",
+"ctx": "across all 11 classes in 533.99\\,ms on an ARM64 CPU without iterative training (following 8.0\\,s of one-time support feature extraction per five-leaf novel class, or 88.06\\,s across all"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "88.06",
+"unit": "s",
+"ctx": "ng (following 8.0\\,s of one-time support feature extraction per five-leaf novel class, or 88.06\\,s across all 11 classes). At runtime, per-query diagnosis requires only 59.78\\,ms through t"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "11",
+"unit": "classes",
+"ctx": "of one-time support feature extraction per five-leaf novel class, or 88.06\\,s across all 11 classes). At runtime, per-query diagnosis requires only 59.78\\,ms through the Tier-1 fast path, w"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "59.78",
+"unit": "ms",
+"ctx": "class, or 88.06\\,s across all 11 classes). At runtime, per-query diagnosis requires only 59.78\\,ms through the Tier-1 fast path, with the dual-metric Shannon-margin uncertainty gate escala"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "152.0",
+"unit": "ms",
+"ctx": "ng ambiguous foliage to multimodal consensus to achieve a weighted mean stream latency of 152.0\\,ms. Across 30 benchmark episodes under the deployed 8-view support protocol, BioDINO-Edge ac"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "97.95",
+"unit": "\\%",
+"ctx": "s 30 benchmark episodes under the deployed 8-view support protocol, BioDINO-Edge achieved 97.95\\% 0.49\\% monolithic accuracy on PlantVillage (97.93\\% 0.48\\% full cascade with a 0.60\\% 0.2"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "0.49",
+"unit": "\\%",
+"ctx": "chmark episodes under the deployed 8-view support protocol, BioDINO-Edge achieved 97.95\\% 0.49\\% monolithic accuracy on PlantVillage (97.93\\% 0.48\\% full cascade with a 0.60\\% 0.29\\% fal"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "97.93",
+"unit": "\\%",
+"ctx": "pport protocol, BioDINO-Edge achieved 97.95\\% 0.49\\% monolithic accuracy on PlantVillage (97.93\\% 0.48\\% full cascade with a 0.60\\% 0.29\\% false-negative rate), and reached 84.94\\% 11.15\\"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "0.48",
+"unit": "\\%",
+"ctx": "otocol, BioDINO-Edge achieved 97.95\\% 0.49\\% monolithic accuracy on PlantVillage (97.93\\% 0.48\\% full cascade with a 0.60\\% 0.29\\% false-negative rate), and reached 84.94\\% 11.15\\% in 5-"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "0.60",
+"unit": "\\%",
+"ctx": "ed 97.95\\% 0.49\\% monolithic accuracy on PlantVillage (97.93\\% 0.48\\% full cascade with a 0.60\\% 0.29\\% false-negative rate), and reached 84.94\\% 11.15\\% in 5-way 5-shot field evaluation"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "0.29",
+"unit": "\\%",
+"ctx": "5\\% 0.49\\% monolithic accuracy on PlantVillage (97.93\\% 0.48\\% full cascade with a 0.60\\% 0.29\\% false-negative rate), and reached 84.94\\% 11.15\\% in 5-way 5-shot field evaluation on Pla"
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "84.94",
+"unit": "\\%",
+"ctx": "llage (97.93\\% 0.48\\% full cascade with a 0.60\\% 0.29\\% false-negative rate), and reached 84.94\\% 11.15\\% in 5-way 5-shot field evaluation on PlantDoc."
+},
+{
+"file": "09_conclusion.tex",
+"line": 7,
+"val": "11.15",
+"unit": "\\%",
+"ctx": "7.93\\% 0.48\\% full cascade with a 0.60\\% 0.29\\% false-negative rate), and reached 84.94\\% 11.15\\% in 5-way 5-shot field evaluation on PlantDoc."
+},
+{
+"file": "10_appendix.tex",
+"line": 10,
+"val": "385",
+"unit": "images",
+"ctx": "Village (controlled, Table ). We use the 11-class novel subset (Apple, Grape, Potato; 9 , 385 images) with frozen embeddings cached once. Reproducing these controlled runs requires only the"
+},
+{
+"file": "10_appendix.tex",
+"line": 10,
+"val": "30",
+"unit": "M",
+"ctx": "rolled runs requires only the cached embeddings and the provided script. 11-class regime: 30 Monte-Carlo episodes; episode e uses random.Random(42+17e) ; for each class the image indic"
+},
+{
+"file": "10_appendix.tex",
+"line": 10,
+"val": "330",
+"unit": "queries",
+"ctx": "s are shuffled, the first 5 form the support and all remaining images form the query (9 , 330 queries/episode; support query = ). 5-way K -shot regime: 50 episodes per K\\ 1,5,10,15\\ ; a singl"
+},
+{
+"file": "10_appendix.tex",
+"line": 10,
+"val": "50",
+"unit": "episodes",
+"ctx": "images form the query (9 , 330 queries/episode; support query = ). 5-way K -shot regime: 50 episodes per K\\ 1,5,10,15\\ ; a single random.Random(42) stream samples 5 of the 11 classes per epi"
+},
+{
+"file": "10_appendix.tex",
+"line": 10,
+"val": "11",
+"unit": "classes",
+"ctx": "egime: 50 episodes per K\\ 1,5,10,15\\ ; a single random.Random(42) stream samples 5 of the 11 classes per episode ( rng.sample(range(11),5) ), shuffles each class, takes the first K as suppor"
+},
+{
+"file": "10_appendix.tex",
+"line": 12,
+"val": "27",
+"unit": "classes",
+"ctx": "PlantDoc (field domain, labeled target-domain support). The 27 classes shared by both splits are used; the training-only class (Tomato two-spotted spider mites,"
+},
+{
+"file": "10_appendix.tex",
+"line": 12,
+"val": "2",
+"unit": "images",
+"ctx": "shared by both splits are used; the training-only class (Tomato two-spotted spider mites, 2 images) is dropped, leaving 2 , 668 training and 252 test images. 5-way 5-shot: 50 episodes, ran"
+},
+{
+"file": "10_appendix.tex",
+"line": 12,
+"val": "50",
+"unit": "episodes",
+"ctx": "mites, 2 images) is dropped, leaving 2 , 668 training and 252 test images. 5-way 5-shot: 50 episodes, random.Random(42) , rng.sample(range(27),5) ; 5 support leaves/class drawn from the trai"
+},
+{
+"file": "10_appendix.tex",
+"line": 16,
+"val": "50",
+"unit": "episodes",
+"ctx": "Table reports diagnostic accuracy across 1-shot, 5-shot, 10-shot, and 15-shot regimes (50 episodes/setting; ). Zero-shot BioCLIP requires no support labels; minor variation reflects query"
+},
+{
+"file": "10_appendix.tex",
+"line": 16,
+"val": "95",
+"unit": "\\%",
+"ctx": "baselines provide literature context under their original protocols (e.g., SC-FSL reports 95\\% confidence intervals rather than standard deviations, and class pools differ); studies wi"
+},
+{
+"file": "10_appendix.tex",
+"line": 45,
+"val": "50",
+"unit": "episodes",
+"ctx": "Notes. Controlled results are mean std over 50 episodes per setting. Published baselines are quoted as reported for context under their original"
+},
+{
+"file": "10_appendix.tex",
+"line": 51,
+"val": "84.94",
+"unit": "\\%",
+"ctx": "n, and shrinkage parameters. As reported in Table , the 5-way 5-shot episodic accuracy is 84.94\\% (working) vs.\\ 82.17\\% (official) (Welch t=1.15, p=0.25 ), so the difference is not stati"
+},
+{
+"file": "10_appendix.tex",
+"line": 51,
+"val": "82.17",
+"unit": "\\%",
+"ctx": "ters. As reported in Table , the 5-way 5-shot episodic accuracy is 84.94\\% (working) vs.\\ 82.17\\% (official) (Welch t=1.15, p=0.25 ), so the difference is not statistically significant."
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "58.40",
+"unit": "\\%",
+"ctx": "g the six duplicates shifts mean accuracy on BioDINO-Edge (transductive, w_ sup =1 ) from 58.40\\% 3.47\\% on 252 queries to 59.19\\% 3.49\\% on 246 queries ( +0.79 \\,pp), and on Static Multi"
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "3.47",
+"unit": "\\%",
+"ctx": "x duplicates shifts mean accuracy on BioDINO-Edge (transductive, w_ sup =1 ) from 58.40\\% 3.47\\% on 252 queries to 59.19\\% 3.49\\% on 246 queries ( +0.79 \\,pp), and on Static Multi-Backbo"
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "252",
+"unit": "queries",
+"ctx": "es shifts mean accuracy on BioDINO-Edge (transductive, w_ sup =1 ) from 58.40\\% 3.47\\% on 252 queries to 59.19\\% 3.49\\% on 246 queries ( +0.79 \\,pp), and on Static Multi-Backbone Blend from 5"
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "59.19",
+"unit": "\\%",
+"ctx": "accuracy on BioDINO-Edge (transductive, w_ sup =1 ) from 58.40\\% 3.47\\% on 252 queries to 59.19\\% 3.49\\% on 246 queries ( +0.79 \\,pp), and on Static Multi-Backbone Blend from 57.45\\% 3.12"
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "3.49",
+"unit": "\\%",
+"ctx": "on BioDINO-Edge (transductive, w_ sup =1 ) from 58.40\\% 3.47\\% on 252 queries to 59.19\\% 3.49\\% on 246 queries ( +0.79 \\,pp), and on Static Multi-Backbone Blend from 57.45\\% 3.12\\% to 5"
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "246",
+"unit": "queries",
+"ctx": "O-Edge (transductive, w_ sup =1 ) from 58.40\\% 3.47\\% on 252 queries to 59.19\\% 3.49\\% on 246 queries ( +0.79 \\,pp), and on Static Multi-Backbone Blend from 57.45\\% 3.12\\% to 58.14\\% 3.00\\% ("
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "0.79",
+"unit": "pp",
+"ctx": "ctive, w_ sup =1 ) from 58.40\\% 3.47\\% on 252 queries to 59.19\\% 3.49\\% on 246 queries ( +0.79 \\,pp), and on Static Multi-Backbone Blend from 57.45\\% 3.12\\% to 58.14\\% 3.00\\% ( +0.70 \\,pp)."
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "57.45",
+"unit": "\\%",
+"ctx": "s to 59.19\\% 3.49\\% on 246 queries ( +0.79 \\,pp), and on Static Multi-Backbone Blend from 57.45\\% 3.12\\% to 58.14\\% 3.00\\% ( +0.70 \\,pp). Because five of the six duplicate pairs carry con"
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "3.12",
+"unit": "\\%",
+"ctx": "19\\% 3.49\\% on 246 queries ( +0.79 \\,pp), and on Static Multi-Backbone Blend from 57.45\\% 3.12\\% to 58.14\\% 3.00\\% ( +0.70 \\,pp). Because five of the six duplicate pairs carry conflictin"
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "58.14",
+"unit": "\\%",
+"ctx": "% on 246 queries ( +0.79 \\,pp), and on Static Multi-Backbone Blend from 57.45\\% 3.12\\% to 58.14\\% 3.00\\% ( +0.70 \\,pp). Because five of the six duplicate pairs carry conflicting benchmark"
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "3.00",
+"unit": "\\%",
+"ctx": "queries ( +0.79 \\,pp), and on Static Multi-Backbone Blend from 57.45\\% 3.12\\% to 58.14\\% 3.00\\% ( +0.70 \\,pp). Because five of the six duplicate pairs carry conflicting benchmark labels"
+},
+{
+"file": "10_appendix.tex",
+"line": 53,
+"val": "0.70",
+"unit": "pp",
+"ctx": "+0.79 \\,pp), and on Static Multi-Backbone Blend from 57.45\\% 3.12\\% to 58.14\\% 3.00\\% ( +0.70 \\,pp). Because five of the six duplicate pairs carry conflicting benchmark labels, retaining t"
+},
+{
+"file": "10_appendix.tex",
+"line": 81,
+"val": "58.40",
+"unit": "\\%",
+"ctx": "e reports the mean std over the 30 draws. BioDINO-Edge (transductive, w_ sup =1 ) reaches 58.40\\% 3.47\\% top-1 accuracy and 58.50\\% 3.68\\% macro F1, improving macro F1 and clinical FNR ov"
+},
+{
+"file": "10_appendix.tex",
+"line": 81,
+"val": "3.47",
+"unit": "\\%",
+"ctx": "s the mean std over the 30 draws. BioDINO-Edge (transductive, w_ sup =1 ) reaches 58.40\\% 3.47\\% top-1 accuracy and 58.50\\% 3.68\\% macro F1, improving macro F1 and clinical FNR over Stat"
+},
+{
+"file": "10_appendix.tex",
+"line": 81,
+"val": "58.50",
+"unit": "\\%",
+"ctx": "draws. BioDINO-Edge (transductive, w_ sup =1 ) reaches 58.40\\% 3.47\\% top-1 accuracy and 58.50\\% 3.68\\% macro F1, improving macro F1 and clinical FNR over Static Blend (56.43\\% and 3.44\\"
+},
+{
+"file": "10_appendix.tex",
+"line": 81,
+"val": "3.68",
+"unit": "\\%",
+"ctx": "BioDINO-Edge (transductive, w_ sup =1 ) reaches 58.40\\% 3.47\\% top-1 accuracy and 58.50\\% 3.68\\% macro F1, improving macro F1 and clinical FNR over Static Blend (56.43\\% and 3.44\\%), whi"
+},
+{
+"file": "10_appendix.tex",
+"line": 81,
+"val": "56.43",
+"unit": "\\%",
+"ctx": "uracy and 58.50\\% 3.68\\% macro F1, improving macro F1 and clinical FNR over Static Blend (56.43\\% and 3.44\\%), while Static Blend retains lower raw ECE (9.58\\% vs.\\ 23.30\\%) because Fishe"
+},
+{
+"file": "10_appendix.tex",
+"line": 81,
+"val": "3.44",
+"unit": "\\%",
+"ctx": ".50\\% 3.68\\% macro F1, improving macro F1 and clinical FNR over Static Blend (56.43\\% and 3.44\\%), while Static Blend retains lower raw ECE (9.58\\% vs.\\ 23.30\\%) because Fisher shrinkage"
+},
+{
+"file": "10_appendix.tex",
+"line": 81,
+"val": "9.58",
+"unit": "\\%",
+"ctx": "cal FNR over Static Blend (56.43\\% and 3.44\\%), while Static Blend retains lower raw ECE (9.58\\% vs.\\ 23.30\\%) because Fisher shrinkage produces sharper logits before temperature scaling"
+},
+{
+"file": "10_appendix.tex",
+"line": 81,
+"val": "23.30",
+"unit": "\\%",
+"ctx": "Static Blend (56.43\\% and 3.44\\%), while Static Blend retains lower raw ECE (9.58\\% vs.\\ 23.30\\%) because Fisher shrinkage produces sharper logits before temperature scaling. This 30-see"
+},
+{
+"file": "10_appendix.tex",
+"line": 106,
+"val": "24.03",
+"unit": "\\%",
+"ctx": "ranking at a matched operating point, we fix coverage at the level of the deployed gate (24.03\\% 3.05\\% across 30 seeds) and rank queries by Shannon confidence. Transductive Fisher-LDA a"
+},
+{
+"file": "10_appendix.tex",
+"line": 106,
+"val": "3.05",
+"unit": "\\%",
+"ctx": "at a matched operating point, we fix coverage at the level of the deployed gate (24.03\\% 3.05\\% across 30 seeds) and rank queries by Shannon confidence. Transductive Fisher-LDA accepts"
+},
+{
+"file": "10_appendix.tex",
+"line": 106,
+"val": "30",
+"unit": "seeds",
+"ctx": "operating point, we fix coverage at the level of the deployed gate (24.03\\% 3.05\\% across 30 seeds) and rank queries by Shannon confidence. Transductive Fisher-LDA accepts 91.48\\% 3.67\\% o"
+},
+{
+"file": "10_appendix.tex",
+"line": 106,
+"val": "91.48",
+"unit": "\\%",
+"ctx": "across 30 seeds) and rank queries by Shannon confidence. Transductive Fisher-LDA accepts 91.48\\% 3.67\\% of them correctly, marginally ahead of Static Blend (90.25\\% 4.26\\%), whereas the"
+},
+{
+"file": "10_appendix.tex",
+"line": 106,
+"val": "3.67",
+"unit": "\\%",
+"ctx": "30 seeds) and rank queries by Shannon confidence. Transductive Fisher-LDA accepts 91.48\\% 3.67\\% of them correctly, marginally ahead of Static Blend (90.25\\% 4.26\\%), whereas the DINOv2-"
+},
+{
+"file": "10_appendix.tex",
+"line": 106,
+"val": "90.25",
+"unit": "\\%",
+"ctx": "ve Fisher-LDA accepts 91.48\\% 3.67\\% of them correctly, marginally ahead of Static Blend (90.25\\% 4.26\\%), whereas the DINOv2-only Tier-1 gate reaches only 76.74\\% 5.92\\% before escalatio"
+},
+{
+"file": "10_appendix.tex",
+"line": 106,
+"val": "4.26",
+"unit": "\\%",
+"ctx": "r-LDA accepts 91.48\\% 3.67\\% of them correctly, marginally ahead of Static Blend (90.25\\% 4.26\\%), whereas the DINOv2-only Tier-1 gate reaches only 76.74\\% 5.92\\% before escalation. The"
+},
+{
+"file": "10_appendix.tex",
+"line": 106,
+"val": "76.74",
+"unit": "\\%",
+"ctx": "ahead of Static Blend (90.25\\% 4.26\\%), whereas the DINOv2-only Tier-1 gate reaches only 76.74\\% 5.92\\% before escalation. The gain therefore comes from the Fisher and BioCLIP stages, no"
+},
+{
+"file": "10_appendix.tex",
+"line": 106,
+"val": "5.92",
+"unit": "\\%",
+"ctx": "f Static Blend (90.25\\% 4.26\\%), whereas the DINOv2-only Tier-1 gate reaches only 76.74\\% 5.92\\% before escalation. The gain therefore comes from the Fisher and BioCLIP stages, not from"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "50.79",
+"unit": "\\%",
+"ctx": "ecies is the single largest lever on 27-way accuracy: it raises INT8/8-view accuracy from 50.79\\% to 65.48\\% (macro F1 65.37\\%, FNR 1.85\\%) and reaches 69.85\\% 2.16\\% across 30 FP32 seeds"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "65.48",
+"unit": "\\%",
+"ctx": "e single largest lever on 27-way accuracy: it raises INT8/8-view accuracy from 50.79\\% to 65.48\\% (macro F1 65.37\\%, FNR 1.85\\%) and reaches 69.85\\% 2.16\\% across 30 FP32 seeds. Automated"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "65.37",
+"unit": "\\%",
+"ctx": "ever on 27-way accuracy: it raises INT8/8-view accuracy from 50.79\\% to 65.48\\% (macro F1 65.37\\%, FNR 1.85\\%) and reaches 69.85\\% 2.16\\% across 30 FP32 seeds. Automated routing is a weak"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "1.85",
+"unit": "\\%",
+"ctx": "y accuracy: it raises INT8/8-view accuracy from 50.79\\% to 65.48\\% (macro F1 65.37\\%, FNR 1.85\\%) and reaches 69.85\\% 2.16\\% across 30 FP32 seeds. Automated routing is a weaker substitut"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "69.85",
+"unit": "\\%",
+"ctx": "s INT8/8-view accuracy from 50.79\\% to 65.48\\% (macro F1 65.37\\%, FNR 1.85\\%) and reaches 69.85\\% 2.16\\% across 30 FP32 seeds. Automated routing is a weaker substitute. The router identif"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "2.16",
+"unit": "\\%",
+"ctx": "-view accuracy from 50.79\\% to 65.48\\% (macro F1 65.37\\%, FNR 1.85\\%) and reaches 69.85\\% 2.16\\% across 30 FP32 seeds. Automated routing is a weaker substitute. The router identifies the"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "32",
+"unit": "seeds",
+"ctx": "50.79\\% to 65.48\\% (macro F1 65.37\\%, FNR 1.85\\%) and reaches 69.85\\% 2.16\\% across 30 FP32 seeds. Automated routing is a weaker substitute. The router identifies the host with 77.78\\% to"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "77.78",
+"unit": "\\%",
+"ctx": "FP32 seeds. Automated routing is a weaker substitute. The router identifies the host with 77.78\\% top-1 accuracy (89.29\\% top-2, 94.05\\% top-3; 82.28\\% 2.49\\% across 30 FP32 seeds), yet c"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "89.29",
+"unit": "\\%",
+"ctx": "uting is a weaker substitute. The router identifies the host with 77.78\\% top-1 accuracy (89.29\\% top-2, 94.05\\% top-3; 82.28\\% 2.49\\% across 30 FP32 seeds), yet committing to that single"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "94.05",
+"unit": "\\%",
+"ctx": "er substitute. The router identifies the host with 77.78\\% top-1 accuracy (89.29\\% top-2, 94.05\\% top-3; 82.28\\% 2.49\\% across 30 FP32 seeds), yet committing to that single guess returns"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "82.28",
+"unit": "\\%",
+"ctx": "The router identifies the host with 77.78\\% top-1 accuracy (89.29\\% top-2, 94.05\\% top-3; 82.28\\% 2.49\\% across 30 FP32 seeds), yet committing to that single guess returns 46.83\\% end-to-"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "2.49",
+"unit": "\\%",
+"ctx": "er identifies the host with 77.78\\% top-1 accuracy (89.29\\% top-2, 94.05\\% top-3; 82.28\\% 2.49\\% across 30 FP32 seeds), yet committing to that single guess returns 46.83\\% end-to-end (56"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "32",
+"unit": "seeds",
+"ctx": "ost with 77.78\\% top-1 accuracy (89.29\\% top-2, 94.05\\% top-3; 82.28\\% 2.49\\% across 30 FP32 seeds), yet committing to that single guess returns 46.83\\% end-to-end (56.57\\% 3.24\\% across 3"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "46.83",
+"unit": "\\%",
+"ctx": "top-3; 82.28\\% 2.49\\% across 30 FP32 seeds), yet committing to that single guess returns 46.83\\% end-to-end (56.57\\% 3.24\\% across 30 seeds), below the 50.79\\% of the flat classifier. So"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "56.57",
+"unit": "\\%",
+"ctx": "\\% across 30 FP32 seeds), yet committing to that single guess returns 46.83\\% end-to-end (56.57\\% 3.24\\% across 30 seeds), below the 50.79\\% of the flat classifier. Soft crop priors there"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "3.24",
+"unit": "\\%",
+"ctx": "s 30 FP32 seeds), yet committing to that single guess returns 46.83\\% end-to-end (56.57\\% 3.24\\% across 30 seeds), below the 50.79\\% of the flat classifier. Soft crop priors therefore be"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "30",
+"unit": "seeds",
+"ctx": "s), yet committing to that single guess returns 46.83\\% end-to-end (56.57\\% 3.24\\% across 30 seeds), below the 50.79\\% of the flat classifier. Soft crop priors therefore beat a hard router"
+},
+{
+"file": "10_appendix.tex",
+"line": 108,
+"val": "50.79",
+"unit": "\\%",
+"ctx": "that single guess returns 46.83\\% end-to-end (56.57\\% 3.24\\% across 30 seeds), below the 50.79\\% of the flat classifier. Soft crop priors therefore beat a hard router when the host assig"
+},
+{
+"file": "10_appendix.tex",
+"line": 111,
+"val": "71.4",
+"unit": "\\%",
+"ctx": "w_ sup \\ 1, 2\\ ) to prevent buffer starvation while ensuring verified support dominance ( 71.4\\% of prototype mass). The Python implementation uses scikit-learn ( solver=lsqr ) and mobil"
+},
+{
+"file": "10_appendix.tex",
+"line": 111,
+"val": "0.70",
+"unit": "pp",
+"ctx": "precision. Quantization audits (Table ) confirm transductive accuracy changes by at most 0.70\\,pp on PlantDoc and 0.24\\,pp on PlantVillage under INT8 ONNX execution."
+},
+{
+"file": "10_appendix.tex",
+"line": 111,
+"val": "0.24",
+"unit": "pp",
+"ctx": "audits (Table ) confirm transductive accuracy changes by at most 0.70\\,pp on PlantDoc and 0.24\\,pp on PlantVillage under INT8 ONNX execution."
+},
+{
+"file": "10_appendix.tex",
+"line": 142,
+"val": "71.4",
+"unit": "\\%",
+"ctx": "w_ sup \\ 1,2\\ ) prevents buffer starvation while maintaining verified support dominance ( 71.4\\% of prototype mass)."
+},
+{
+"file": "10_appendix.tex",
+"line": 150,
+"val": "97.22",
+"unit": "\\%",
+"ctx": "erature). The 8-view headline values are computed by and : the canonical 8-view run gives 97.22\\% inductive and 98.37\\% transductive ablation accuracies, while the 30-episode means are 96"
+},
+{
+"file": "10_appendix.tex",
+"line": 150,
+"val": "98.37",
+"unit": "\\%",
+"ctx": "eadline values are computed by and : the canonical 8-view run gives 97.22\\% inductive and 98.37\\% transductive ablation accuracies, while the 30-episode means are 96.19\\% and 97.95\\%. The"
+},
+{
+"file": "10_appendix.tex",
+"line": 150,
+"val": "96.19",
+"unit": "\\%",
+"ctx": "\\% inductive and 98.37\\% transductive ablation accuracies, while the 30-episode means are 96.19\\% and 97.95\\%. The single-view values are retained only for the baseline-comparison tables"
+},
+{
+"file": "10_appendix.tex",
+"line": 150,
+"val": "97.95",
+"unit": "\\%",
+"ctx": "and 98.37\\% transductive ablation accuracies, while the 30-episode means are 96.19\\% and 97.95\\%. The single-view values are retained only for the baseline-comparison tables and are repr"
+},
+{
+"file": "10_appendix.tex",
+"line": 150,
+"val": "0.04",
+"unit": "pp",
+"ctx": "iew values are retained only for the baseline-comparison tables and are reproduced within 0.04\\,pp by the canonical reference run."
+},
+{
+"file": "10_appendix.tex",
+"line": 163,
+"val": "95.08",
+"unit": "\\%",
+"ctx": "Table BioDINO rows & Single-view canonical reference (95.08\\% inductive / 97.41\\% transductive) \\\\"
+},
+{
+"file": "10_appendix.tex",
+"line": 163,
+"val": "97.41",
+"unit": "\\%",
+"ctx": "Table BioDINO rows & Single-view canonical reference (95.08\\% inductive / 97.41\\% transductive) \\\\"
+}
+]

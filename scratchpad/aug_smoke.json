@@ -1,0 +1,209 @@
+{
+  "protocol": {
+    "seed": 42,
+    "seed_rule": "42 + ep*17",
+    "k_shot": 5,
+    "scale": 20.0,
+    "w_lda": 0.75,
+    "transductive": {
+      "support_weight": 3,
+      "max_anchors": 20,
+      "conf_threshold": 0.7
+    },
+    "episodes_requested": 1,
+    "episodes_completed": 1,
+    "type_episodes": 1,
+    "views": [
+      1,
+      8
+    ],
+    "device": "cuda",
+    "cache": "E:\\work\\research-few-shot\\cache_artifacts\\pv_novel_embeddings.pt",
+    "augmentation_rng": "random/numpy/torch re-seeded per (episode, pass)"
+  },
+  "conditions": {
+    "views1": {
+      "per_episode": [
+        {
+          "ep": 0,
+          "n_support": 55,
+          "lw_alpha": 0.5621528652581301,
+          "lw_alpha_min": 0.4728277623653412,
+          "lw_alpha_max": 0.591750979423523,
+          "cov_cond": 692.3676108584332,
+          "ind_acc_pct": 95.88424437299035,
+          "ind_f1_pct": 94.70342793307395,
+          "tr_acc_pct": 97.72775991425509,
+          "tr_f1_pct": 97.03558128380615
+        }
+      ],
+      "aggregate": {
+        "n_episodes": 1,
+        "lw_alpha_mean": 0.5621528652581301,
+        "lw_alpha_std": 0.0,
+        "lw_alpha_min_mean": 0.4728277623653412,
+        "lw_alpha_min_std": 0.0,
+        "lw_alpha_max_mean": 0.591750979423523,
+        "lw_alpha_max_std": 0.0,
+        "cov_cond_mean": 692.3676108584332,
+        "cov_cond_std": 0.0,
+        "ind_acc_pct_mean": 95.88424437299035,
+        "ind_acc_pct_std": 0.0,
+        "ind_f1_pct_mean": 94.70342793307395,
+        "ind_f1_pct_std": 0.0,
+        "tr_acc_pct_mean": 97.72775991425509,
+        "tr_acc_pct_std": 0.0,
+        "tr_f1_pct_mean": 97.03558128380615,
+        "tr_f1_pct_std": 0.0
+      }
+    },
+    "views8": {
+      "per_episode": [
+        {
+          "ep": 0,
+          "n_support": 440,
+          "lw_alpha": 0.24701199341904034,
+          "lw_alpha_min": 0.19503441452980042,
+          "lw_alpha_max": 0.3273234963417053,
+          "cov_cond": 1612.6590422499028,
+          "ind_acc_pct": 96.2165058949625,
+          "ind_f1_pct": 94.89605827712306,
+          "tr_acc_pct": 97.98499464094319,
+          "tr_f1_pct": 97.23818610008396
+        }
+      ],
+      "aggregate": {
+        "n_episodes": 1,
+        "lw_alpha_mean": 0.24701199341904034,
+        "lw_alpha_std": 0.0,
+        "lw_alpha_min_mean": 0.19503441452980042,
+        "lw_alpha_min_std": 0.0,
+        "lw_alpha_max_mean": 0.3273234963417053,
+        "lw_alpha_max_std": 0.0,
+        "cov_cond_mean": 1612.6590422499028,
+        "cov_cond_std": 0.0,
+        "ind_acc_pct_mean": 96.2165058949625,
+        "ind_acc_pct_std": 0.0,
+        "ind_f1_pct_mean": 94.89605827712306,
+        "ind_f1_pct_std": 0.0,
+        "tr_acc_pct_mean": 97.98499464094319,
+        "tr_acc_pct_std": 0.0,
+        "tr_f1_pct_mean": 97.23818610008396,
+        "tr_f1_pct_std": 0.0
+      }
+    },
+    "replicate8": {
+      "per_episode": [
+        {
+          "ep": 0,
+          "n_support": 440,
+          "lw_alpha": 0.0702671550891616,
+          "lw_alpha_min": 0.05909314751625061,
+          "lw_alpha_max": 0.07396721839904785,
+          "cov_cond": 11388.84958259743,
+          "ind_acc_pct": 95.88424437299035,
+          "ind_f1_pct": 94.59364987286854,
+          "tr_acc_pct": 97.29903536977493,
+          "tr_f1_pct": 96.67214468463908
+        }
+      ],
+      "aggregate": {
+        "n_episodes": 1,
+        "lw_alpha_mean": 0.0702671550891616,
+        "lw_alpha_std": 0.0,
+        "lw_alpha_min_mean": 0.05909314751625061,
+        "lw_alpha_min_std": 0.0,
+        "lw_alpha_max_mean": 0.07396721839904785,
+        "lw_alpha_max_std": 0.0,
+        "cov_cond_mean": 11388.84958259743,
+        "cov_cond_std": 0.0,
+        "ind_acc_pct_mean": 95.88424437299035,
+        "ind_acc_pct_std": 0.0,
+        "ind_f1_pct_mean": 94.59364987286854,
+        "ind_f1_pct_std": 0.0,
+        "tr_acc_pct_mean": 97.29903536977493,
+        "tr_acc_pct_std": 0.0,
+        "tr_f1_pct_mean": 96.67214468463908,
+        "tr_f1_pct_std": 0.0
+      }
+    },
+    "geo8": {
+      "per_episode": [
+        {
+          "ep": 0,
+          "n_support": 440,
+          "lw_alpha": 0.21607452089136298,
+          "lw_alpha_min": 0.16338986158370972,
+          "lw_alpha_max": 0.25281739234924316,
+          "cov_cond": 2023.1309916454568,
+          "ind_acc_pct": 95.87352625937835,
+          "ind_f1_pct": 95.16641439165016,
+          "tr_acc_pct": 98.14576634512325,
+          "tr_f1_pct": 97.54057626161452
+        }
+      ],
+      "aggregate": {
+        "n_episodes": 1,
+        "lw_alpha_mean": 0.21607452089136298,
+        "lw_alpha_std": 0.0,
+        "lw_alpha_min_mean": 0.16338986158370972,
+        "lw_alpha_min_std": 0.0,
+        "lw_alpha_max_mean": 0.25281739234924316,
+        "lw_alpha_max_std": 0.0,
+        "cov_cond_mean": 2023.1309916454568,
+        "cov_cond_std": 0.0,
+        "ind_acc_pct_mean": 95.87352625937835,
+        "ind_acc_pct_std": 0.0,
+        "ind_f1_pct_mean": 95.16641439165016,
+        "ind_f1_pct_std": 0.0,
+        "tr_acc_pct_mean": 98.14576634512325,
+        "tr_acc_pct_std": 0.0,
+        "tr_f1_pct_mean": 97.54057626161452,
+        "tr_f1_pct_std": 0.0
+      }
+    },
+    "photo8": {
+      "per_episode": [
+        {
+          "ep": 0,
+          "n_support": 440,
+          "lw_alpha": 0.10078435323455116,
+          "lw_alpha_min": 0.08845360577106476,
+          "lw_alpha_max": 0.11022265255451202,
+          "cov_cond": 6767.519742559879,
+          "ind_acc_pct": 95.61629153269024,
+          "ind_f1_pct": 94.34250806082503,
+          "tr_acc_pct": 97.71704180064309,
+          "tr_f1_pct": 97.18059815083862
+        }
+      ],
+      "aggregate": {
+        "n_episodes": 1,
+        "lw_alpha_mean": 0.10078435323455116,
+        "lw_alpha_std": 0.0,
+        "lw_alpha_min_mean": 0.08845360577106476,
+        "lw_alpha_min_std": 0.0,
+        "lw_alpha_max_mean": 0.11022265255451202,
+        "lw_alpha_max_std": 0.0,
+        "cov_cond_mean": 6767.519742559879,
+        "cov_cond_std": 0.0,
+        "ind_acc_pct_mean": 95.61629153269024,
+        "ind_acc_pct_std": 0.0,
+        "ind_f1_pct_mean": 94.34250806082503,
+        "ind_f1_pct_std": 0.0,
+        "tr_acc_pct_mean": 97.71704180064309,
+        "tr_acc_pct_std": 0.0,
+        "tr_f1_pct_mean": 97.18059815083862,
+        "tr_f1_pct_std": 0.0
+      }
+    }
+  },
+  "episode_meta": [
+    {
+      "ep": 0,
+      "canonical_view_max_abs_diff": 0.0012585818767547607,
+      "episode_seconds": 18.6
+    }
+  ],
+  "total_seconds": 23.2
+}
