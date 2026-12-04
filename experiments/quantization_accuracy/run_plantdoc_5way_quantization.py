@@ -108,6 +108,8 @@ def extract_features(sessions, sup, qry, dino_tf, bioclip_tf, dino_aug, bio_aug)
 
     s_dino, s_bio, s_y = [], [], []
     for i, (p, y) in enumerate(sup):
+        if i % 15 == 0:
+            print(f"  [views] {i}/{len(sup)} support images", flush=True)
         img = Image.open(p).convert("RGB")
         d_views = [np.asarray(dino_tf(img), dtype=np.float32)]
         b_views = [np.asarray(bioclip_tf(img), dtype=np.float32)]
@@ -131,6 +133,8 @@ def extract_features(sessions, sup, qry, dino_tf, bioclip_tf, dino_aug, bio_aug)
         bn = bio_x.reshape(-1, *bio_x.shape[-3:])
         dino_out, bio_out = [], []
         for i in range(0, len(dn), 64):
+            if i % 256 == 0:
+                print(f"  [onnx] {i}/{len(dn)} views", flush=True)
             _, _, f = R.run_onnx_tier1(t1, dn[i:i + 64])
             _, fb = R.run_onnx_companion(t2, bn[i:i + 64], f)
             dino_out.append(f)
@@ -193,7 +197,7 @@ def run_5way(sd, sb, s_y, qd, qb, q_y, text_protos, n_classes):
             bioclip_features=q_bio_t, text_prototypes=sub_text,
             scale=SCALE, w_lda=W_LDA, device="cpu")
         pred_ind = ind_prob.argmax(dim=-1).numpy()
-        pred_tr, _, _ = refine_transductive(
+        pred_tr, tr_prob, _ = refine_transductive(
             support_features=sj, support_labels=sy.numpy(), query_features=qj,
             initial_preds=pred_ind, confidences=ind_prob.max(dim=-1).values,
             text_prob=text_prob, n_classes=N_WAY, support_weight=SUPPORT_WEIGHT,
