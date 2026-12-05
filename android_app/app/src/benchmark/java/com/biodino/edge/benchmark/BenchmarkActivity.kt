@@ -51,7 +51,9 @@ class BenchmarkActivity : Activity() {
         val nIters = intent.getIntExtra("n_iters", 100)
         val warmup = intent.getIntExtra("warmup", 10)
         val sustainedSeconds = intent.getIntExtra("sustained_seconds", 120)
-        val tau = intent.getFloatExtra("tau", 0.35f)
+        val tau = intent.getFloatExtra("tau", 0.90f)
+        val betaH = intent.getFloatExtra("beta_h", 0.70f)
+        val nohf = intent.getBooleanExtra("nohf", true)
         val adaptationViews = intent.getIntExtra("adaptation_views", 440)
         val adaptationRepeats = intent.getIntExtra("adaptation_repeats", 5)
         val runAdaptation = intent.getIntExtra("run_adaptation", 1) == 1
@@ -61,11 +63,11 @@ class BenchmarkActivity : Activity() {
             val report = JSONObject()
             try {
                 log("Device: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
-                log("Config: iters=$nIters warmup=$warmup sustained=${sustainedSeconds}s tau=$tau cooldown=${cooldownSeconds}s")
+                log("Config: iters=$nIters warmup=$warmup sustained=${sustainedSeconds}s tau=$tau beta_h=$betaH nohf=$nohf cooldown=${cooldownSeconds}s")
                 // Adaptation runs between the latency loop and the sustained heat soak (see
                 // DeviceBenchmark), on a cool device, with a cool-down before algebra timing.
                 val deviceResult = DeviceBenchmark(this).run(
-                    nIters, warmup, sustainedSeconds, tau, { log(it) },
+                    nIters, warmup, sustainedSeconds, tau, betaH, nohf, { log(it) },
                     if (runAdaptation) { sess, imgs ->
                         if (sess.tier2Available) {
                             AdaptationBenchmark(this, sess, imgs)
@@ -78,11 +80,12 @@ class BenchmarkActivity : Activity() {
                 )
                 for (key in deviceResult.keys()) report.put(key, deviceResult.get(key))
 
-                report.put("schema", "biodino_edge_device_benchmark_v1")
+                report.put("schema", "biodino_edge_device_benchmark_v2")
                 report.put("timestamp_utc", utcNow())
                 report.put("config", JSONObject()
                     .put("n_iters", nIters).put("warmup", warmup)
                     .put("sustained_seconds", sustainedSeconds).put("tau", tau.toDouble())
+                    .put("beta_h", betaH.toDouble()).put("nohf", nohf)
                     .put("adaptation_views", adaptationViews).put("adaptation_repeats", adaptationRepeats)
                     .put("cooldown_seconds", cooldownSeconds))
                 report.put("status", "complete")

@@ -216,7 +216,43 @@ class AdaptationBenchmark(
         val thermalAfterAlgebra = thermalStatus()
         val algebraTotal = DoubleArray(repeats) { cov[it] + lw[it] + chol[it] + solve[it] }
         val algebraMean = BenchmarkStats.mean(algebraTotal)
-        log("Algebra total ${BenchmarkStats.round(algebraMean)} ms (alpha=${BenchmarkStats.round(alpha)}, thermal=$thermalAfterAlgebra)")
+        log("Algebra 896-D total ${BenchmarkStats.round(algebraMean)} ms (alpha=${BenchmarkStats.round(alpha)}, thermal=$thermalAfterAlgebra)")
+
+        // Split-Backbone Fisher (512-D BioCLIP + 384-D DINOv2) on identical views.
+        val xBio = Array(nViews) { i -> ex.x[i].copyOfRange(0, 512) }
+        val xDino = Array(nViews) { i -> ex.x[i].copyOfRange(512, 896) }
+        val splitBio = DoubleArray(repeats); val splitDino = DoubleArray(repeats)
+        val splitChol = DoubleArray(repeats); val splitTotal = DoubleArray(repeats)
+        var alphaBio = 0.0; var alphaDino = 0.0
+        algebraOnce(xBio, ex.labels, nClasses)
+        algebraOnce(xDino, ex.labels, nClasses)
+        for (r in 0 until repeats) {
+            val ab = algebraOnce(xBio, ex.labels, nClasses)
+            val ad = algebraOnce(xDino, ex.labels, nClasses)
+            val tb = ab.cov + ab.lw + ab.chol + ab.solve
+            val td = ad.cov + ad.lw + ad.chol + ad.solve
+            splitBio[r] = tb
+            splitDino[r] = td
+            splitChol[r] = ab.chol + ad.chol
+            splitTotal[r] = tb + td
+            alphaBio = ab.alpha
+            alphaDino = ad.alpha
+        }
+        val splitMean = BenchmarkStats.mean(splitTotal)
+        val speedup = if (splitMean > 0.0) algebraMean / splitMean else 0.0
+        log("Split-Fisher (512+384) algebra ${BenchmarkStats.round(splitMean)} ms (${BenchmarkStats.round(speedup, 2)}x faster than 896-D)")
+
+        val splitJson = JSONObject()
+            .put("bio_d", 512)
+            .put("dino_d", 384)
+            .put("shrinkage_alpha_bio", BenchmarkStats.round(alphaBio))
+            .put("shrinkage_alpha_dino", BenchmarkStats.round(alphaDino))
+            .put("bio_algebra_total_ms", BenchmarkStats.latencyJson(splitBio))
+            .put("dino_algebra_total_ms", BenchmarkStats.latencyJson(splitDino))
+            .put("split_cholesky_ms", BenchmarkStats.latencyJson(splitChol))
+            .put("split_algebra_total_ms", BenchmarkStats.latencyJson(splitTotal))
+            .put("speedup_vs_896x", BenchmarkStats.round(speedup, 2))
+            .put("full_adaptation_ms", BenchmarkStats.round(ex.totalMs + splitMean))
 
         return JSONObject()
             .put("n_views", nViews)
@@ -239,6 +275,7 @@ class AdaptationBenchmark(
             .put("solve_W_ms", BenchmarkStats.latencyJson(solve))
             .put("algebra_total_ms", BenchmarkStats.latencyJson(algebraTotal))
             .put("full_adaptation_ms", BenchmarkStats.round(ex.totalMs + algebraMean))
-            .put("claim_scope", "algebra_total_ms (stages 2-5) is the measured closed-form recalibration cost (sub-second, gradient-free); feature_extraction is reported separately")
+            .put("split_adaptation", splitJson)
+            .put("claim_scope", "algebra_total_ms (stages 2-5) and split_adaptation are measured closed-form recalibration costs (sub-second, gradient-free); feature_extraction is reported separately")
     }
 }

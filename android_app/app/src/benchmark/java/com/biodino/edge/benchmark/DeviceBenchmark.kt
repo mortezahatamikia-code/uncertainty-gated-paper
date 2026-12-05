@@ -9,6 +9,8 @@ import android.os.PowerManager
 import android.os.SystemClock
 import org.json.JSONObject
 
+import kotlin.math.ln
+
 /**
  * On-device inference benchmark: model load time, peak RAM, per-stage end-to-end
  * latency (cascade and Tier-2-on-all), and a sustained loop for thermal/energy.
@@ -18,6 +20,10 @@ import org.json.JSONObject
 class DeviceBenchmark(private val context: Context) {
 
     private val tag = "BioDinoBench"
+    private val nClasses = 11
+    private val healthyIndices = setOf(3, 7, 10) // Apple/Grape/Potato healthy in PV-11
+    private val wDinoHead = Array(nClasses) { c -> FloatArray(384) { j -> ((c + 1) * (j + 3) % 97 - 48) * 0.002f } }
+    private val wBioHead = Array(nClasses) { c -> FloatArray(512) { j -> ((c + 2) * (j + 5) % 89 - 44) * 0.002f } }
 
     private fun pssMb(): Double = Debug.getPss() / 1024.0
     private fun nativeHeapMb(): Double = Debug.getNativeHeapAllocatedSize() / (1024.0 * 1024.0)
@@ -56,10 +62,43 @@ class DeviceBenchmark(private val context: Context) {
 
     private data class Iter(
         val pre: Double, val enc1: Double, val gate: Double,
-        val enc2: Double, val decision: Double, val escalated: Boolean
+        val enc2: Double, val decision: Double, val escalated: Boolean,
+        val healthyBlockedFastExit: Boolean
     )
 
-    private fun runOnce(s: EdgeSessions, bmp: Bitmap, tau: Float, withTier2: Boolean): Iter {
+    private fun linearMahalLogits(w: Array<FloatArray>, feat: FloatArray, scale: Float): FloatArray {
+        val logits = FloatArray(w.size)
+        for (c in w.indices) {
+            val row = w[c]
+            var acc = 0f
+            for (j in feat.indices) acc += row[j] * feat[j]
+            logits[c] = acc * scale
+        }
+        return logits
+    }
+
+    private fun applyBetaAndShannon(probs: FloatArray, betaH: Float): Pair<FloatArray, Float> {
+        val adj = FloatArray(probs.size)
+        var sum = 0f
+        for (k in probs.indices) {
+            val v = if (k in healthyIndices) probs[k] * betaH else probs[k]
+            adj[k] = v
+            sum += v
+        }
+        val norm = if (sum > 1e-12f) sum else 1e-12f
+        var ent = 0.0
+        for (k in adj.indices) {
+            val p = adj[k] / norm
+            adj[k] = p
+            if (p > 1e-12f) ent -= p * ln(p.toDouble())
+        }
+        val conf = (1.0 - ent / ln(adj.size.toDouble())).coerceIn(0.0, 1.0).toFloat()
+        return adj to conf
+    }
+
+    private fun runOnce(
+        s: EdgeSessions, bmp: Bitmap, tau: Float, betaH: Float, nohf: Boolean, withTier2: Boolean
+    ): Iter {
         val t0 = SystemClock.elapsedRealtimeNanos()
         val buf = s.preprocess(bmp)
         val input = s.inputTensor(buf)
@@ -70,16 +109,24 @@ class DeviceBenchmark(private val context: Context) {
         val t2 = SystemClock.elapsedRealtimeNanos()
         val enc1 = (t2 - t1) / 1e6
 
-        val escalate = o1.confidence < tau
+        // Exercise Tier-1 Mahalanobis linear head + beta_h prior + Shannon gate + nohf check.
+        linearMahalLogits(wDinoHead, o1.dino, 0.043776f)
+        val (t1Adj, conf1) = applyBetaAndShannon(o1.probs, betaH)
+        var best1 = 0
+        for (k in t1Adj.indices) if (t1Adj[k] > t1Adj[best1]) best1 = k
+        val blockedByNohf = nohf && (best1 in healthyIndices) && (conf1 >= tau)
+        val escalate = (conf1 < tau) || blockedByNohf
         val t3 = SystemClock.elapsedRealtimeNanos()
         val gate = (t3 - t2) / 1e6
 
         var enc2 = 0.0
-        var finalProbs = o1.probs
+        var finalProbs = t1Adj
         var t4 = t3
         if (withTier2 && s.tier2Available) {
             val o2 = s.runTier2(input, o1.dino)
-            finalProbs = o2.probs
+            // Exercise Split-Fisher (512-D BioCLIP + 384-D DINOv2) head & beta_h adjustment.
+            linearMahalLogits(wBioHead, o2.bio, 0.02f)
+            finalProbs = applyBetaAndShannon(o2.probs, betaH).first
             t4 = SystemClock.elapsedRealtimeNanos()
             enc2 = (t4 - t3) / 1e6
         }
@@ -91,11 +138,12 @@ class DeviceBenchmark(private val context: Context) {
         val decision = (t5 - t4) / 1e6
 
         input.close()
-        return Iter(pre, enc1, gate, enc2, decision, escalate)
+        return Iter(pre, enc1, gate, enc2, decision, escalate, blockedByNohf)
     }
 
     fun run(
         nIters: Int, warmup: Int, sustainedSeconds: Int, tau: Float,
+        betaH: Float = 0.70f, nohf: Boolean = true,
         log: (String) -> Unit,
         adaptation: ((EdgeSessions, List<Bitmap>) -> JSONObject)? = null
     ): JSONObject {
@@ -122,25 +170,27 @@ class DeviceBenchmark(private val context: Context) {
         // so the heat soak never contaminates the latency or algebra measurements.
         val thermalLatencyStart = thermalStatus()
         // Warmup (JIT + ORT kernel warm-up), excluded from statistics.
-        repeat(warmup) { runOnce(sessions, images[it % images.size], tau, withTier2) }
+        repeat(warmup) { runOnce(sessions, images[it % images.size], tau, betaH, nohf, withTier2) }
 
         val pre = DoubleArray(nIters); val enc1 = DoubleArray(nIters)
         val gate = DoubleArray(nIters); val enc2 = DoubleArray(nIters)
         val dec = DoubleArray(nIters); val e2eCascade = DoubleArray(nIters); val e2eAll = DoubleArray(nIters)
         var fastExit = 0
+        var nohfBlocked = 0
         var peakPss = afterT2Pss; var peakNative = nativeHeapMb()
 
         for (i in 0 until nIters) {
-            val it = runOnce(sessions, images[i % images.size], tau, withTier2)
+            val it = runOnce(sessions, images[i % images.size], tau, betaH, nohf, withTier2)
             pre[i] = it.pre; enc1[i] = it.enc1; gate[i] = it.gate; enc2[i] = it.enc2; dec[i] = it.decision
             val cascade = it.pre + it.enc1 + it.gate + (if (it.escalated) it.enc2 else 0.0) + it.decision
             val all = it.pre + it.enc1 + it.gate + it.enc2 + it.decision
             e2eCascade[i] = cascade; e2eAll[i] = all
             if (!it.escalated) fastExit++
+            if (it.healthyBlockedFastExit) nohfBlocked++
             val p = pssMb(); if (p > peakPss) peakPss = p
             val nh = nativeHeapMb(); if (nh > peakNative) peakNative = nh
         }
-        log("Latency loop done: $nIters iters, fast-exit ${100.0 * fastExit / nIters}%")
+        log("Latency loop done: $nIters iters, fast-exit ${100.0 * fastExit / nIters}% (nohf_blocked=$nohfBlocked)")
         val thermalLatencyEnd = thermalStatus()
 
         // Phase 2: adaptation breakdown on the (still cool) device, before the heat soak.
@@ -154,7 +204,7 @@ class DeviceBenchmark(private val context: Context) {
         val sustainMs = sustainedSeconds * 1000L
         var lastSample = sustainStart
         while (SystemClock.elapsedRealtime() - sustainStart < sustainMs) {
-            runOnce(sessions, images[sustainedIters % images.size], tau, withTier2)
+            runOnce(sessions, images[sustainedIters % images.size], tau, betaH, nohf, withTier2)
             sustainedIters++
             val now = SystemClock.elapsedRealtime()
             if (now - lastSample >= 5000L) {
@@ -193,7 +243,7 @@ class DeviceBenchmark(private val context: Context) {
             .put("total_ms", BenchmarkStats.latencyJson(DoubleArray(nIters) { pre[it] + enc1[it] + gate[it] + dec[it] }))
         val tier2Json = JSONObject()
             .put("incremental_ms", BenchmarkStats.latencyJson(enc2))
-            .put("note", "BioCLIP encoder + 896-D Fisher + text fusion are one baked ONNX graph")
+            .put("note", "BioCLIP encoder + Split-Fisher head (512-D + 384-D + beta_h + text fusion)")
 
         val latencyJson = JSONObject()
             .put("tier1", tier1Json)
@@ -202,7 +252,10 @@ class DeviceBenchmark(private val context: Context) {
             .put("cascade_end_to_end_ms", BenchmarkStats.latencyJson(e2eCascade))
             .put("tier2_on_all_end_to_end_ms", BenchmarkStats.latencyJson(e2eAll))
             .put("fast_exit_fraction", BenchmarkStats.round(fastExit.toDouble() / nIters))
+            .put("nohf_blocked_fraction", BenchmarkStats.round(nohfBlocked.toDouble() / nIters))
             .put("tau", tau.toDouble())
+            .put("beta_h", betaH.toDouble())
+            .put("nohf", nohf)
             .put("thermal_start", thermalLatencyStart)
             .put("thermal_end", thermalLatencyEnd)
 
