@@ -11,6 +11,7 @@ Centralized mathematical foundations:
 ================================================================================
 """
 
+from dataclasses import dataclass
 from typing import Dict, List, Literal, Optional, Tuple, Union, overload
 import numpy as np
 import torch
@@ -263,3 +264,148 @@ def refine_transductive(
     )
     refined_preds = refined_prob.argmax(dim=-1).cpu().numpy()
     return refined_preds, refined_prob, (refined_weights, refined_biases)
+
+
+@dataclass
+class MahalanobisModel:
+    """Class-conditional Gaussian model with a shared regularized covariance."""
+
+    means: np.ndarray
+    precision: np.ndarray
+    A: np.ndarray
+    b: np.ndarray
+    priors: np.ndarray
+    covariance: np.ndarray
+    shrinkage: float
+    nu: float
+    covariance_type: str
+    n_samples: int
+    feature_dim: int
+    n_classes: int
+
+
+def ledoit_wolf_shrinkage(
+    residuals: np.ndarray,
+    assume_centered: bool = True,
+) -> float:
+    """Analytical Ledoit-Wolf shrinkage intensity for centered residuals."""
+    X = np.asarray(residuals, dtype=np.float64)
+    n, d = X.shape
+    if n < 2 or d == 0:
+        return 1.0
+    if not assume_centered:
+        X = X - X.mean(axis=0, keepdims=True)
+    S = (X.T @ X) / float(n)
+    tr_S = float(np.trace(S))
+    tr_S2 = float(np.sum(S * S))
+    denom = float(n * n) * (tr_S2 - (tr_S * tr_S) / float(d))
+    if denom <= 1e-18:
+        return 1.0
+    num = float(np.sum(np.sum(X * X, axis=1) ** 2) - float(n) * tr_S2)
+    return float(np.clip(num / denom, 0.0, 1.0))
+
+
+def fit_mahalanobis(
+    features: np.ndarray,
+    labels: np.ndarray,
+    n_classes: int,
+    covariance: str = "full",
+    shrinkage: Optional[float] = None,
+    priors: Optional[np.ndarray] = None,
+) -> MahalanobisModel:
+    """Fit a shared-covariance Mahalanobis classifier on support embeddings.
+
+    Args:
+        features: Support embeddings of shape (N, d).
+        labels: Integer class labels in [0, n_classes).
+        n_classes: Number of classes.
+        covariance: "full" or "diag".
+        shrinkage: Optional fixed Ledoit-Wolf rho; estimated analytically when None.
+        priors: Optional class priors; empirical priors are used when None.
+
+    Returns:
+        MahalanobisModel with precomputed A = Sigma^{-1} M^T and b.
+    """
+    X = np.asarray(features, dtype=np.float64)
+    y = np.asarray(labels, dtype=np.int64).reshape(-1)
+    if X.ndim != 2:
+        raise ValueError("features must be a 2D array")
+    if X.shape[0] != y.shape[0]:
+        raise ValueError("features and labels must have the same length")
+    if covariance not in ("full", "diag"):
+        raise ValueError("covariance must be 'full' or 'diag'")
+    n_samples, d = X.shape
+    counts = np.bincount(y, minlength=n_classes).astype(np.float64)
+    if np.any(counts == 0):
+        raise ValueError("every class must have at least one support sample")
+    if n_samples <= n_classes:
+        raise ValueError("need more support samples than classes")
+
+    means = np.zeros((n_classes, d), dtype=np.float64)
+    for c in range(n_classes):
+        means[c] = X[y == c].mean(axis=0)
+    residuals = X - means[y]
+    df = n_samples - n_classes
+    S = (residuals.T @ residuals) / float(df)
+    rho = ledoit_wolf_shrinkage(residuals) if shrinkage is None else float(shrinkage)
+    rho = float(np.clip(rho, 0.0, 1.0))
+    nu = float(np.trace(S) / d)
+
+    if covariance == "diag":
+        var = np.diag(S).copy()
+        var = np.maximum(var, 0.0)
+        var_hat = (1.0 - rho) * var + rho * nu
+        var_hat = np.maximum(var_hat, 1e-12)
+        precision = np.diag(1.0 / var_hat)
+        cov_hat = np.diag(var_hat)
+    else:
+        cov_hat = (1.0 - rho) * S + rho * nu * np.eye(d, dtype=np.float64)
+        L = np.linalg.cholesky(cov_hat)
+        L_inv = np.linalg.solve(L, np.eye(d, dtype=np.float64))
+        precision = L_inv.T @ L_inv
+
+    A = precision @ means.T
+    b = -0.5 * np.sum(means * A.T, axis=1)
+    if priors is None:
+        pi = counts / counts.sum()
+    else:
+        pi = np.asarray(priors, dtype=np.float64).reshape(-1)
+        if pi.shape[0] != n_classes:
+            raise ValueError("priors must have length n_classes")
+        pi = pi / pi.sum()
+    b = b + np.log(np.maximum(pi, 1e-300))
+
+    return MahalanobisModel(
+        means=means,
+        precision=precision,
+        A=A,
+        b=b,
+        priors=pi,
+        covariance=cov_hat,
+        shrinkage=rho,
+        nu=nu,
+        covariance_type=covariance,
+        n_samples=int(n_samples),
+        feature_dim=int(d),
+        n_classes=int(n_classes),
+    )
+
+
+def score_mahalanobis(
+    model: MahalanobisModel,
+    features: np.ndarray,
+    logit_scale: float = 1.0,
+    return_details: bool = False,
+) -> Union[np.ndarray, Tuple[np.ndarray, np.ndarray]]:
+    """Score queries with the precomputed Mahalanobis logits.
+
+    The raw logits are -0.5 * d_c(z) + log pi_c. The shared z^T Sigma^{-1} z
+    term is omitted because it cancels under softmax.
+    """
+    Z = np.asarray(features, dtype=np.float64)
+    raw = Z @ model.A + model.b
+    logits = raw * float(logit_scale)
+    if return_details:
+        distances = -2.0 * (raw - np.log(np.maximum(model.priors, 1e-300))[None, :])
+        return logits, distances
+    return logits
