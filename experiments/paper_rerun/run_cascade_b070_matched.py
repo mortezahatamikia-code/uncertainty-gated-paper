@@ -45,10 +45,9 @@ from pipeline.core_math import (  # noqa: E402
     refine_transductive,
     score_mahalanobis,
 )
-from pipeline.data_engine import build_augmentation_pipeline, extract_norm_stats  # noqa: E402
+from pipeline.data_engine import build_augmentation_pipeline, compute_clean_test_mask, extract_norm_stats  # noqa: E402
 from run_plantdoc_27way_30seed_and_cropguided import (  # noqa: E402
     K_SHOT,
-    MANIFEST_CSV,
     N_SEEDS,
     N_VIEWS,
     PD_CACHE,
@@ -56,7 +55,6 @@ from run_plantdoc_27way_30seed_and_cropguided import (  # noqa: E402
     PV_CACHE,
     SCALE,
     SEED,
-    TAU,
     W_BASE,
     W_LDA,
     W_TEXT,
@@ -66,10 +64,11 @@ from run_plantdoc_27way_30seed_and_cropguided import (  # noqa: E402
 )
 from run_plantdoc_5way_11way import summarize_episodes  # noqa: E402
 
-OUT_PATH = HERE / "results" / "cascade_b070_matched_2026-12-05.json"
+OUT_PATH = HERE / "results" / "cascade_b070_matched_2026-12-06.json"
 S_CAL = 1.0 / 22.843758816231386  # ~0.043776 fitted on PV ep0 50% cal split
 S_SPLIT = 0.02
 T1_MS, T2_MS = 59.78, 164.52
+TAU_COS_PREV = 0.35
 
 
 def apply_beta(probs: np.ndarray, h_idx: List[int], beta_h: float) -> np.ndarray:
@@ -189,15 +188,22 @@ def eval_episode(
     split_b080 = apply_beta(split_tr_p, healthy_idx, 0.80)
     split_b070 = apply_beta(split_tr_p, healthy_idx, 0.70)
 
-    c_cos_fast = t1_cos_c >= TAU
+    c_cos_fast = t1_cos_c >= TAU_COS_PREV
     c_cos_p = tr896_p.copy(); c_cos_p[c_cos_fast] = t1_cos_p[c_cos_fast]
     c_cos_fe = float(100.0 * c_cos_fast.mean())
     c_cos_lat = float((c_cos_fe / 100.0) * T1_MS + (1.0 - c_cos_fe / 100.0) * T2_MS)
 
+    sb_b070_p = apply_beta(sb_p, healthy_idx, 0.70)
+    t1_m_b070 = apply_beta(t1_m_p, healthy_idx, 0.70)
+    split_ind_b070 = apply_beta(split_ind_p, healthy_idx, 0.70)
+
     configs = {
         "static_blend": (sb_p, 0.0, T2_MS),
+        "static_blend_b070": (sb_b070_p, 0.0, T2_MS),
         "fisher896_tr": (tr896_p, 0.0, T2_MS),
         "casc_cos_to_896": (c_cos_p, c_cos_fe, c_cos_lat),
+        "tier1_mahal_cal_b070": (t1_m_b070, 100.0, T1_MS),
+        "split_ind_b070": (split_ind_b070, 0.0, T2_MS),
         "split_tr_b100": (split_b100, 0.0, T2_MS),
         "split_tr_b080": (split_b080, 0.0, T2_MS),
         "split_tr_b070": (split_b070, 0.0, T2_MS),
@@ -210,9 +216,12 @@ def eval_episode(
         "casc_b080_t090_nohf": make_casc(t1_m_p, split_tr_p, 0.80, 0.90, True),
     }
 
+    h_mask = np.isin(q_y, healthy_idx)
     out = {}
     for name, (pb, fe, lat) in configs.items():
-        m = eval_metrics(pb.argmax(axis=-1), pb, q_y, healthy_idx, species_arr, n_classes)
+        pr = pb.argmax(axis=-1)
+        m = eval_metrics(pr, pb, q_y, healthy_idx, species_arr, n_classes)
+        m["healthy_recall"] = float(100.0 * np.mean(np.isin(pr[h_mask], healthy_idx))) if h_mask.any() else None
         m["fast_exit_pct"] = fe
         m["latency_ms"] = lat
         out[name] = m
@@ -221,7 +230,11 @@ def eval_episode(
 
 def paired_block(ep_list: List[Dict]) -> Dict:
     pairs = [
+        ("static_blend", "split_ind_b070"),
         ("static_blend", "split_tr_b070"),
+        ("static_blend_b070", "split_ind_b070"),
+        ("static_blend_b070", "split_tr_b070"),
+        ("static_blend_b070", "casc_b070_t090_nohf"),
         ("static_blend", "casc_b070_t090"),
         ("static_blend", "casc_b070_t085_nohf"),
         ("static_blend", "casc_b070_t090_nohf"),
@@ -229,6 +242,7 @@ def paired_block(ep_list: List[Dict]) -> Dict:
         ("casc_cos_to_896", "casc_b070_t090_nohf"),
         ("casc_cos_to_896", "casc_b080_t090_nohf"),
         ("fisher896_tr", "casc_b070_t090_nohf"),
+        ("split_ind_b070", "split_tr_b070"),
     ]
     res = {}
     for a, b in pairs:
@@ -286,16 +300,18 @@ def run_plantdoc() -> Dict:
             te_bio[qi], te_dino[qi], qy, tp[samp], 5, sub_h, sub_sp, 1, 2, None,
         ))
 
-    # 27-way 30-seed (252 & 246)
-    rows = list(csv.DictReader(open(MANIFEST_CSV, encoding="utf-8")))
-    tr_md5s = {r["md5"] for r in rows if r["split"] == "train"}
-    dup_rels = {r["relative_path"] for r in rows if r["split"] == "test" and r["md5"] in tr_md5s}
-    te_rels = [str(Path(p).relative_to(ROOT / "plantdoc")) for p in pd_cache["test_paths"]]
-    clean_mask = np.array([r not in dup_rels for r in te_rels], dtype=bool)
+    # 27-way 30-seed (Official test set + MD5 deduplicated subset if duplicates exist)
+    if "clean_test_mask" in pd_cache:
+        clean_mask = pd_cache["clean_test_mask"].numpy().astype(bool)
+    else:
+        cm_list, _ = compute_clean_test_mask(pd_cache["train_paths"], pd_cache["test_paths"])
+        clean_mask = np.array(cm_list, dtype=bool)
+    n_official = int(len(te_y))
+    n_clean = int(clean_mask.sum())
     h_27 = [i for i, c in enumerate(classes) if c in PD_HEALTHY_NAMES]
     sp_27 = np.array([species_of(c) for c in classes])
 
-    rec_252, rec_246 = [], []
+    rec_all, rec_clean = [], []
     for ep in range(N_SEEDS):
         rng = random.Random(SEED + ep * 17)
         si = []
@@ -304,31 +320,54 @@ def run_plantdoc() -> Dict:
         si_np = np.array(si)
         sb, sd = tr_bio8[si_np].reshape(-1, 512), tr_dino8[si_np].reshape(-1, 384)
         sy = torch.repeat_interleave(torch.tensor(tr_y[si_np], dtype=torch.long), N_VIEWS)
-        rec_252.append(eval_episode(sb, sd, sy, te_bio, te_dino, te_y, tp, C, h_27, sp_27, 1, 2, None))
-        rec_246.append(eval_episode(
-            sb, sd, sy, te_bio[clean_mask], te_dino[clean_mask], te_y[clean_mask], tp, C, h_27, sp_27, 1, 2, None
-        ))
+        rec_all.append(eval_episode(sb, sd, sy, te_bio, te_dino, te_y, tp, C, h_27, sp_27, 1, 2, None))
+        if n_clean < n_official:
+            rec_clean.append(eval_episode(
+                sb, sd, sy, te_bio[clean_mask], te_dino[clean_mask], te_y[clean_mask], tp, C, h_27, sp_27, 1, 2, None
+            ))
 
-    return {
+    pd_out = {
+        "n_test_official": n_official,
+        "n_test_clean_dedup": n_clean,
         "pd_5way_fresh": {**summarize_episodes(rec_fr), "paired": paired_block(rec_fr)},
         "pd_5way_fixed": {**summarize_episodes(rec_fix), "paired": paired_block(rec_fix)},
-        "pd_27way_252": {**summarize_episodes(rec_252), "paired": paired_block(rec_252)},
-        "pd_27way_246": {**summarize_episodes(rec_246), "paired": paired_block(rec_246)},
+        "pd_27way_official": {**summarize_episodes(rec_all), "paired": paired_block(rec_all)},
     }
+    if rec_clean:
+        pd_out["pd_27way_clean_dedup"] = {**summarize_episodes(rec_clean), "paired": paired_block(rec_clean)}
+    return pd_out
 
 
 def run_pv_8view() -> Dict:
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    models = load_backbones(device)
-    aug_bio = build_augmentation_pipeline(*extract_norm_stats(models.bioclip_transforms))
-    aug_dino = build_augmentation_pipeline(models.dino_config["mean"], models.dino_config["std"])
-
     pv = torch.load(PV_CACHE, map_location="cpu", weights_only=False)
     classes = pv["novel_classes"]; C = len(classes)
     tp = pv["bio_text_protos"]
     all_bio, all_dino, all_y, paths = pv["bio_feats"], pv["dino_feats"], pv["labels"].numpy(), pv["paths"]
     h_idx = [i for i, c in enumerate(classes) if "healthy" in c.lower()]
     sp_arr = np.array([c.split("___")[0].lower() for c in classes])
+
+    pv_8v_cache = ROOT / "cache_artifacts" / "pv_30ep_8view_support.pt"
+    if pv_8v_cache.exists():
+        ep_cache = torch.load(pv_8v_cache, map_location="cpu", weights_only=False)["episodes"]
+        rec_pv = []
+        for ep, c_ep in enumerate(ep_cache):
+            qi = c_ep["qry_idx"]
+            res = eval_episode(c_ep["s_bio"], c_ep["s_dino"], torch.as_tensor(c_ep["s_y"], dtype=torch.long),
+                               all_bio[qi], all_dino[qi], all_y[qi], tp, C, h_idx, sp_arr, 3, 20, 0.70)
+            rec_pv.append(res)
+            if (ep + 1) % 10 == 0 or ep == 0:
+                r1 = res["casc_b070_t090_nohf"]
+                print(
+                    f"  [PV ep {ep+1:02d}/30] Split_b070={res['split_tr_b070']['acc']:.2f}% (FNR {res['split_tr_b070']['fnr']:.2f}%) | "
+                    f"Casc_b070_t090_nohf={r1['acc']:.2f}% (FNR {r1['fnr']:.2f}%, exit {r1['fast_exit_pct']:.1f}%, lat {r1['latency_ms']:.1f}ms)",
+                    flush=True,
+                )
+        return {**summarize_episodes(rec_pv), "paired": paired_block(rec_pv)}
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    models = load_backbones(device)
+    aug_bio = build_augmentation_pipeline(*extract_norm_stats(models.bioclip_transforms))
+    aug_dino = build_augmentation_pipeline(models.dino_config["mean"], models.dino_config["std"])
 
     def extract_8v(sup_paths: List[str]) -> Tuple[torch.Tensor, torch.Tensor]:
         b_all, d_all = [], []
@@ -379,7 +418,7 @@ def main():
     pv_res = run_pv_8view()
     print(f"  [PlantVillage done in {time.time() - t_pv:.1f}s]", flush=True)
 
-    payload = {"date": "2026-12-05", "plantdoc": pd_res, "plantvillage_8view": pv_res, "runtime_s": round(time.time() - t0, 1)}
+    payload = {"date": "2026-12-06", "dataset": "plantdoc-official + plantvillage", "plantdoc": pd_res, "plantvillage_8view": pv_res, "runtime_s": round(time.time() - t0, 1)}
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"[OK] Saved {OUT_PATH} (total {time.time() - t0:.1f}s)", flush=True)

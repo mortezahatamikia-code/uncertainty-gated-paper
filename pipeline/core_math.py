@@ -12,11 +12,14 @@ Centralized mathematical foundations:
 """
 
 from dataclasses import dataclass
-from typing import Dict, List, Literal, Optional, Tuple, Union, overload
+from typing import Any, Dict, List, Literal, Optional, Sequence, Tuple, Union, overload
 import numpy as np
 import torch
 import torch.nn.functional as F
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+
+S_CAL_DEFAULT = 1.0 / 22.843758816231386  # ~0.043776 fitted on PV ep=0 50% cal split
+S_SPLIT_DEFAULT = 0.02
 
 
 @overload
@@ -338,18 +341,24 @@ def fit_mahalanobis(
     counts = np.bincount(y, minlength=n_classes).astype(np.float64)
     if np.any(counts == 0):
         raise ValueError("every class must have at least one support sample")
-    if n_samples <= n_classes:
-        raise ValueError("need more support samples than classes")
+    if n_samples < n_classes:
+        raise ValueError("need at least as many support samples as classes")
 
     means = np.zeros((n_classes, d), dtype=np.float64)
     for c in range(n_classes):
         means[c] = X[y == c].mean(axis=0)
     residuals = X - means[y]
-    df = n_samples - n_classes
-    S = (residuals.T @ residuals) / float(df)
-    rho = ledoit_wolf_shrinkage(residuals) if shrinkage is None else float(shrinkage)
-    rho = float(np.clip(rho, 0.0, 1.0))
-    nu = float(np.trace(S) / d)
+    if n_samples == n_classes:
+        # 1-shot single-view regime (N == C): zero within-class df; use data-driven ridge floor.
+        S = np.zeros((d, d), dtype=np.float64)
+        rho = 1.0
+        nu = max(float(np.var(X, axis=0).mean()), 1e-6)
+    else:
+        df = n_samples - n_classes
+        S = (residuals.T @ residuals) / float(df)
+        rho = ledoit_wolf_shrinkage(residuals) if shrinkage is None else float(shrinkage)
+        rho = float(np.clip(rho, 0.0, 1.0))
+        nu = max(float(np.trace(S) / d), 1e-12)
 
     if covariance == "diag":
         var = np.diag(S).copy()
@@ -409,3 +418,145 @@ def score_mahalanobis(
         distances = -2.0 * (raw - np.log(np.maximum(model.priors, 1e-300))[None, :])
         return logits, distances
     return logits
+
+
+def apply_healthy_cost(
+    probs: np.ndarray,
+    healthy_idx: Sequence[int],
+    beta_h: float = 0.70,
+) -> np.ndarray:
+    """Multiply healthy-class posteriors by Bayesian prior factor beta_h and renormalize."""
+    p = np.asarray(probs, dtype=np.float64)
+    if len(healthy_idx) == 0 or beta_h == 1.0:
+        return p.copy()
+    adj = p.copy()
+    adj[:, list(healthy_idx)] *= float(beta_h)
+    adj /= np.maximum(adj.sum(axis=-1, keepdims=True), 1e-12)
+    return adj
+
+
+def fit_split_mahalanobis(
+    s_bio: Union[np.ndarray, torch.Tensor],
+    s_dino: Union[np.ndarray, torch.Tensor],
+    s_y: Union[np.ndarray, torch.Tensor],
+    q_bio: Union[np.ndarray, torch.Tensor],
+    q_dino: Union[np.ndarray, torch.Tensor],
+    text_protos: Union[np.ndarray, torch.Tensor],
+    n_classes: int,
+    support_weight: int = 3,
+    max_anchors: int = 20,
+    conf_threshold: Optional[float] = 0.70,
+    s_cal: float = S_CAL_DEFAULT,
+    s_split: float = S_SPLIT_DEFAULT,
+    w_bio: float = 0.65,
+    w_lda: float = 0.75,
+    scale: float = 20.0,
+) -> Dict[str, Any]:
+    """Fit Tier-1 Calibrated Mahalanobis and Tier-2 Split-Backbone Fisher (Ind & Trans)."""
+    sb_np = np.asarray(s_bio.detach().cpu() if isinstance(s_bio, torch.Tensor) else s_bio, dtype=np.float64)
+    sd_np = np.asarray(s_dino.detach().cpu() if isinstance(s_dino, torch.Tensor) else s_dino, dtype=np.float64)
+    sy_np = np.asarray(s_y.detach().cpu() if isinstance(s_y, torch.Tensor) else s_y, dtype=np.int64).reshape(-1)
+    qb_t = q_bio.detach().cpu().float() if isinstance(q_bio, torch.Tensor) else torch.as_tensor(q_bio, dtype=torch.float32)
+    qd_t = q_dino.detach().cpu().float() if isinstance(q_dino, torch.Tensor) else torch.as_tensor(q_dino, dtype=torch.float32)
+    tp_t = text_protos.detach().cpu().float() if isinstance(text_protos, torch.Tensor) else torch.as_tensor(text_protos, dtype=torch.float32)
+    qb_np, qd_np = qb_t.numpy(), qd_t.numpy()
+
+    priors = np.full(n_classes, 1.0 / float(n_classes), dtype=np.float64)
+    txt_p = F.softmax(float(scale) * (qb_t @ tp_t.t()), dim=-1).numpy()
+
+    # Tier-1 & Inductive Split-Backbone Mahalanobis
+    md_ind = fit_mahalanobis(sd_np, sy_np, n_classes, covariance="full", priors=priors)
+    mb_ind = fit_mahalanobis(sb_np, sy_np, n_classes, covariance="full", priors=priors)
+    ld_raw = score_mahalanobis(md_ind, qd_np, logit_scale=1.0)
+    lb_raw = score_mahalanobis(mb_ind, qb_np, logit_scale=1.0)
+
+    t1_logits = ld_raw * float(s_cal)
+    t1_prob_raw = F.softmax(torch.from_numpy(t1_logits).float(), dim=-1).numpy()
+    pd_ind = F.softmax(torch.from_numpy(ld_raw * float(s_split)).float(), dim=-1).numpy()
+    pb_ind = F.softmax(torch.from_numpy(lb_raw * float(s_split)).float(), dim=-1).numpy()
+    split_ind_raw = float(w_lda) * (float(w_bio) * pb_ind + (1.0 - float(w_bio)) * pd_ind) + (1.0 - float(w_lda)) * txt_p
+
+    # Transductive soft-anchored split refinement
+    init_pr = split_ind_raw.argmax(axis=-1)
+    init_cf = torch.from_numpy(split_ind_raw.max(axis=-1))
+    sb_l, sd_l, sy_l = [sb_np] * support_weight, [sd_np] * support_weight, [sy_np] * support_weight
+    for c in range(n_classes):
+        idx_c = np.where(init_pr == c)[0]
+        if len(idx_c) == 0:
+            continue
+        cf_c = init_cf[idx_c]
+        if conf_threshold is not None:
+            hm = cf_c >= float(conf_threshold)
+            if hm.sum() == 0:
+                continue
+            idx_c = idx_c[hm.numpy()]
+            cf_c = cf_c[hm]
+        k_a = min(int(max_anchors), len(idx_c))
+        if k_a > 0:
+            best = idx_c[torch.topk(cf_c, k_a).indices.numpy()]
+            sb_l.append(qb_np[best])
+            sd_l.append(qd_np[best])
+            sy_l.append(np.full(k_a, c, dtype=np.int64))
+
+    sb_c, sd_c, sy_c = np.concatenate(sb_l), np.concatenate(sd_l), np.concatenate(sy_l)
+    md_tr = fit_mahalanobis(sd_c, sy_c, n_classes, covariance="full", priors=priors)
+    mb_tr = fit_mahalanobis(sb_c, sy_c, n_classes, covariance="full", priors=priors)
+    ld_tr_raw = score_mahalanobis(md_tr, qd_np, logit_scale=1.0)
+    lb_tr_raw = score_mahalanobis(mb_tr, qb_np, logit_scale=1.0)
+    pd_tr = F.softmax(torch.from_numpy(ld_tr_raw * float(s_split)).float(), dim=-1).numpy()
+    pb_tr = F.softmax(torch.from_numpy(lb_tr_raw * float(s_split)).float(), dim=-1).numpy()
+    split_tr_raw = float(w_lda) * (float(w_bio) * pb_tr + (1.0 - float(w_bio)) * pd_tr) + (1.0 - float(w_lda)) * txt_p
+
+    return {
+        "t1_logits": t1_logits,
+        "t1_prob_raw": t1_prob_raw,
+        "text_prob": txt_p,
+        "dino_ind_prob": pd_ind,
+        "bio_ind_prob": pb_ind,
+        "split_ind_prob": split_ind_raw,
+        "dino_tr_prob": pd_tr,
+        "bio_tr_prob": pb_tr,
+        "split_tr_prob": split_tr_raw,
+        "ld_ind_raw": ld_raw,
+        "lb_ind_raw": lb_raw,
+        "ld_tr_raw": ld_tr_raw,
+        "lb_tr_raw": lb_tr_raw,
+        "md_ind": md_ind,
+        "mb_ind": mb_ind,
+        "md_tr": md_tr,
+        "mb_tr": mb_tr,
+    }
+
+
+def cascade_route(
+    t1_prob_raw: np.ndarray,
+    t2_prob_raw: np.ndarray,
+    healthy_idx: Sequence[int],
+    n_classes: int,
+    beta_h: float = 0.70,
+    tau_conf: float = 0.90,
+    nohf: bool = True,
+) -> Dict[str, Any]:
+    """Apply Bayesian healthy prior and asymmetric Shannon confidence routing."""
+    t1_adj = apply_healthy_cost(t1_prob_raw, healthy_idx, beta_h)
+    t2_adj = apply_healthy_cost(t2_prob_raw, healthy_idx, beta_h)
+    conf1 = calculate_shannon_confidence(torch.from_numpy(t1_adj).float(), n_classes).numpy()
+    conf_pass = conf1 >= float(tau_conf)
+    if nohf and len(healthy_idx) > 0:
+        is_h = np.isin(t1_adj.argmax(axis=-1), list(healthy_idx))
+        nohf_blocked = conf_pass & is_h
+        fast_mask = conf_pass & (~is_h)
+    else:
+        nohf_blocked = np.zeros(len(t1_adj), dtype=bool)
+        fast_mask = conf_pass
+    casc_prob = t2_adj.copy()
+    casc_prob[fast_mask] = t1_adj[fast_mask]
+    return {
+        "casc_prob": casc_prob,
+        "fast_mask": fast_mask,
+        "conf_pass_mask": conf_pass,
+        "nohf_blocked_mask": nohf_blocked,
+        "t1_adj": t1_adj,
+        "t2_adj": t2_adj,
+        "conf1": conf1,
+    }

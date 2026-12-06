@@ -221,20 +221,20 @@ def create_architecture_diagram():
               title="Dual Foundation Extraction",
               items=[
                   (r"DINOv2 (384-D) + BioCLIP ViT-B (512-D)", "#0F172A", 6.7, False),
-                  (r"Joint Foliar Space: $\mathbf{Z} \in \mathbb{R}^{440 \times 896}$", "#9A3412", 6.9, True),
-                  (r"Prototypes: $\mathbf{P}_{\mathrm{dino}}$ (384-D) + $\mathbf{P}_{\mathrm{text}}$ (512-D)", "#334155", 6.4, False)
+                  (r"Split Spaces: $\mathbf{f}_{\mathrm{dino}} \in \mathbb{R}^{384}, \; \mathbf{f}_{\mathrm{bio}} \in \mathbb{R}^{512}$", "#9A3412", 6.7, True),
+                  (r"Text Prototypes: $\mathbf{P}_{\mathrm{text}} \in \mathbb{R}^{C \times 512}$", "#334155", 6.4, False)
               ], title_color="#C2410C")
 
-    # Arrow 2: Extraction -> Fisher-LDA
+    # Arrow 2: Extraction -> Split Mahalanobis
     draw_arrow(11.6, 9.0, 11.6, 7.6, color="#D97706", lw=1.3)
 
-    # Card 2.4: Ledoit-Wolf & Fisher-LDA
+    # Card 2.4: Ledoit-Wolf & Split Mahalanobis
     draw_card(2.4, 2.4, 18.4, 5.2, "#FEF3C7", "#D97706",
-              title="Ledoit--Wolf & Fisher-LDA",
+              title="Ledoit--Wolf & Split Mahalanobis",
               items=[
-                  (r"Analytical Shrinkage: $\hat{\mathbf{\Sigma}}^{-1}$ (Resolves $N \ll d$)", "#0F172A", 6.7, False),
-                  (r"Exact Projection: $(\mathbf{W}, \mathbf{b})$ in $\approx$0.53 s (Zero Grads)", "#B45309", 6.9, True),
-                  (r"Whitening Spread: $\kappa(\hat{\mathbf{\Sigma}}) \approx 1.4\times10^{3}$", "#334155", 6.4, False)
+                  (r"Per-Backbone Shrinkage: $\hat{\mathbf{\Sigma}}_m^{-1}$ ($m \in \{\mathrm{dino}, \mathrm{bio}\}$)", "#0F172A", 6.5, False),
+                  (r"Exact Heads: $(\mathbf{A}_m, \mathbf{b}_m)$ (Zero Grads)", "#B45309", 6.8, True),
+                  (r"Scales: $s_{\mathrm{cal}} = 0.0438$, $s_{\mathrm{split}} = 0.02$", "#334155", 6.4, False)
               ], title_color="#92400E")
 
     # =========================================================================
@@ -260,25 +260,25 @@ def create_architecture_diagram():
                   ("Captures Fine Lesion Edges", "#334155", 6.4, False)
               ], title_color="#047857")
 
-    # Card 3.2: Fast Prototype Matching (Cosine Similarity)
+    # Card 3.2: Calibrated Mahalanobis & Cost Weighting
     draw_card(42.4, 32.2, 14.4, 9.0, "#FFFFFF", "#059669",
-              title="Fast Prototype Matching",
+              title="Calibrated Mahalanobis",
               items=[
-                  (r"$\mathbf{p}_{\mathrm{dino}} = \mathrm{softmax}(\gamma \cdot \mathbf{f}_{\mathrm{dino}}\mathbf{P}_{\mathrm{dino}}^T)$", "#065F46", 6.8, True),
-                  ("Cosine Similarity to Prototypes", "#334155", 6.6, False),
-                  (r"Zero-Covariance Fast Match ($\gamma = 20$)", "#334155", 6.4, False)
-              ], title_color="#065F46", title_fs=7.2)
+                  (r"$\mathbf{l}_1 = s_{\mathrm{cal}}(\mathbf{f}_{\mathrm{dino}}\mathbf{A}_{\mathrm{dino}} + \mathbf{b}_{\mathrm{dino}})$", "#065F46", 6.5, True),
+                  (r"Healthy Prior Cost ($\beta_h = 0.70$)", "#334155", 6.5, False),
+                  (r"Temperature-Calibrated ($s_{\mathrm{cal}} = 0.0438$)", "#334155", 6.3, False)
+              ], title_color="#065F46", title_fs=7.1)
 
     draw_arrow(41.2, 36.7, 42.4, 36.7, color="#059669", lw=1.4)
 
-    # Card 3.3: Shannon Margin Gate C(x)
+    # Card 3.3: Asymmetric Shannon Gate C(x)
     draw_card(58.0, 32.2, 13.6, 9.0, "#FEFCE8", "#CA8A04",
-              title=r"Shannon-Margin Gate $\mathcal{C}(\mathbf{x})$",
+              title=r"Asymmetric Gate $\mathcal{C}(\mathbf{x})$",
               items=[
-                  (r"$\mathcal{C} = \Delta p \cdot (1 - \mathcal{H}_{\mathrm{norm}})_+$", "#A16207", 6.9, True),
-                  (r"Fast-Exit Cutoff: $\tau_{\mathrm{conf}} = 0.35$", "#C2410C", 6.8, True),
-                  ("Routes Ambiguous Queries to Tier-2", "#334155", 6.4, False)
-              ], title_color="#A16207", title_fs=7.1)
+                  (r"$\mathcal{C} = \Delta p \cdot (1 - \mathcal{H}_{\mathrm{norm}})_+$", "#A16207", 6.8, True),
+                  (r"$\tau_{\mathrm{conf}} = 0.90$ & $\hat{y}_1 \notin \mathcal{Y}_{\mathrm{healthy}}$", "#C2410C", 6.6, True),
+                  ("Healthy Flags Always Escalate (nohf)", "#334155", 6.1, False)
+              ], title_color="#A16207", title_fs=7.0)
 
     draw_arrow(56.8, 36.7, 58.0, 36.7, color="#CA8A04", lw=1.4)
 
@@ -304,35 +304,33 @@ def create_architecture_diagram():
                   ("Taxonomy Priors (TreeOfLife-10M)", "#334155", 6.5, False)
               ], title_color="#6D28D9")
 
-    # Card 4.2: 896-D Feature Fusion
+    # Card 4.2: Split-Backbone Mahalanobis Heads
     draw_card(42.4, 16.8, 14.4, 7.5, "#FFFFFF", "#7C3AED",
-              title="896-D Feature Fusion",
+              title="Split-Backbone Heads",
               items=[
-                  (r"$\mathbf{z}_q = [\mathbf{f}_{\mathrm{bio}} \,\|\, \mathbf{f}_{\mathrm{dino}}]$", "#5B21B6", 6.9, True),
-                  (r"Concatenates Cached $\mathbf{f}_{\mathrm{dino}}$ (Tier-1)", "#334155", 6.5, False)
+                  (r"$\mathbf{p}_{\mathrm{split}} = 0.65\mathbf{p}_{\mathrm{bio}} + 0.35\mathbf{p}_{\mathrm{dino}}$", "#5B21B6", 6.5, True),
+                  (r"Separate 512-D & 384-D ($s_{\mathrm{split}}=0.02$)", "#334155", 6.3, False)
               ], title_color="#5B21B6")
 
     draw_arrow(41.2, 20.5, 42.4, 20.5, color="#7C3AED", lw=1.4)
 
-    # Card 4.3: Fisher Projection & Multimodal Blend
+    # Card 4.3: Split-Fisher & Cached Text Blend
     draw_card(58.0, 16.8, 13.6, 7.5, "#F0F9FF", "#0284C7",
-              title="Fisher & Cached Text Blend",
+              title="Split & Text Consensus",
               items=[
-                  (r"$\mathbf{p}_{\mathrm{blend}} = 0.75 \mathbf{p}_{\mathrm{fisher}} + 0.25 \mathbf{p}_{\mathrm{text}}$", "#0284C7", 6.6, True),
-                  (r"$\mathbf{p}_{\mathrm{text}} = \mathrm{softmax}(\gamma \mathbf{f}_{\mathrm{bio}} \mathbf{P}_{\mathrm{text}}^T)$", "#0369A1", 6.4, True),
-                  ("Tier-2 Total: 164.52 ms (6.1 FPS)", "#0F172A", 6.5, False)
+                  (r"$\mathbf{p}_{\mathrm{blend}} = 0.75\mathbf{p}_{\mathrm{split}} + 0.25\mathbf{p}_{\mathrm{text}}$", "#0284C7", 6.5, True),
+                  (r"Applies $\beta_h = 0.70$ Healthy Cost", "#0369A1", 6.4, True),
+                  ("Tier-2 Total: 164.52 ms (6.1 FPS)", "#0F172A", 6.4, False)
               ], title_color="#0369A1", title_fs=7.1)
 
     draw_arrow(56.8, 20.5, 58.0, 20.5, color="#0284C7", lw=1.4)
 
-    # Wire 2: Ambiguous Fallback cleanly routes from Gate Card 3.3 to BioCLIP Card 4.1!
-    # Path: from Card 3.3 bottom (64.8, 32.2) -> down to y=29.25 (in open horizontal corridor)
-    #       -> left along y=29.25 to x=34.4 (to left of Tier-2 banner!) -> down to Card 4.1 top (34.4, 24.45)
+    # Wire 2: Uncertain / Healthy Fallback
     draw_orthogonal_arrow([(64.8, 32.05), (64.8, 29.25), (34.4, 29.25), (34.4, 24.45)],
                           color="#7C3AED", lw=1.5, ls="--",
-                          label=r"Ambiguous (88.05%): $\mathcal{C}(\mathbf{x}) < 0.35$" + "\n" + r"$\to$ Triggers BioCLIP Escalation",
+                          label=r"Uncertain or Healthy: $\mathcal{C}(\mathbf{x}) < 0.90$ or $\mathrm{nohf}$" + "\n" + r"$\to$ Triggers BioCLIP Escalation",
                           label_seg=1, label_pos=0.5,
-                          label_color="#6D28D9", label_bg="#FAF5FF", label_fs=6.2)
+                          label_color="#6D28D9", label_bg="#FAF5FF", label_fs=6.0)
 
     # Wire 3a: Cached text prototypes feed the Tier-2 blend stage.
     draw_orthogonal_arrow([(20.8, 25.15), (24.1, 25.15), (24.1, 21.5), (26.6, 21.5)],
@@ -341,21 +339,21 @@ def create_architecture_diagram():
                           label_seg=1, label_pos=0.5,
                           label_color="#0369A1", label_bg="#F0F9FF", label_fs=6.2)
 
-    # Wire 3b: Fisher weights feed the Tier-2 blend stage.
+    # Wire 3b: Split Mahalanobis weights feed the Tier-2 stage.
     draw_orthogonal_arrow([(20.8, 5.0), (24.1, 5.0), (24.1, 19.5), (26.6, 19.5)],
                           color="#EA580C", lw=1.4, ls=":",
-                          label=r"Fisher $(\mathbf{W}, \mathbf{b})$ (to Blend)",
+                          label=r"Heads $(\mathbf{A}_m, \mathbf{b}_m)$",
                           label_seg=1, label_pos=0.5,
                           label_color="#C2410C", label_bg="#FFF7ED", label_fs=6.2)
 
-    # Wire 3c: DINOv2 prototypes from Phase 0 feed Tier-1 fast matching.
+    # Wire 3c: DINOv2 Mahalanobis head from Phase 0 feeds Tier-1 matching.
     draw_orthogonal_arrow([(20.8, 11.6), (22.4, 11.6), (22.4, 31.6), (49.6, 31.6), (49.6, 32.2)],
                           color="#EA580C", lw=1.4, ls=":",
-                          label=r"$\mathbf{P}_{\mathrm{dino}}$ (Offline)",
+                          label=r"$(\mathbf{A}_{\mathrm{dino}}, \mathbf{b}_{\mathrm{dino}})$",
                           label_seg=2, label_pos=0.5,
                           label_color="#C2410C", label_bg="#FFF7ED", label_fs=6.2)
 
-    # Wire 3d: Cached Tier-1 DINOv2 features feed the 896-D fusion stage.
+    # Wire 3d: Cached Tier-1 DINOv2 features feed the Split-Backbone stage.
     draw_orthogonal_arrow([(34.4, 32.2), (34.4, 28.0), (23.0, 28.0), (23.0, 15.6), (49.6, 15.6), (49.6, 16.8)],
                           color="#059669", lw=1.3, ls=":",
                           label=r"Cached $\mathbf{f}_{\mathrm{dino}}$",
@@ -433,16 +431,15 @@ def create_architecture_diagram():
                   ("Real-Time Foliar Pathology Output", "#334155", 6.6, False)
               ], title_color="#047857")
 
-    # Wire 6: Fast-Exit straight horizontal arrow from Routing Gate right edge (71.6) to Live Classification left edge (79.4)
+    # Wire 6: Fast-Exit
     draw_arrow(71.6, 36.7, 79.4, 36.7, color="#059669", lw=1.6,
-               label="Fast-Exit (11.95%)\n" + r"$\mathcal{C}(\mathbf{x}) \geq 0.35$",
-               label_pos=0.5, label_color="#047857", label_bg="#ECFDF5", label_fs=6.3)
+               label="Fast-Exit (Diseased)\n" + r"$\mathcal{C}(\mathbf{x}) \geq 0.90$ & $\mathrm{nohf}$",
+               label_pos=0.5, label_color="#047857", label_bg="#ECFDF5", label_fs=6.2)
 
-    # Wire 7: Deep Consensus cleanly routed orthogonally (90-degree) into Immediate Classification
-    # Starts at Card 4.3 right edge (71.6, 20.5), enters Card 6.1 left edge at (79.4, 34.0)
+    # Wire 7: Deep Consensus
     draw_orthogonal_arrow([(71.6, 20.5), (74.8, 20.5), (74.8, 34.0), (79.4, 34.0)],
                           color="#0284C7", lw=1.5,
-                          label="Deep Consensus (88.05%)\n" + r"$0.75\,\mathbf{p}_{\mathrm{fish}} + 0.25\,\mathbf{p}_{\mathrm{text}}$",
+                          label="Deep Consensus\n" + r"$0.75\,\mathbf{p}_{\mathrm{split}} + 0.25\,\mathbf{p}_{\mathrm{text}}$",
                           label_seg=1, label_pos=0.5,
                           label_color="#0369A1", label_bg="#F0F9FF", label_fs=6.2)
 
@@ -466,10 +463,10 @@ def create_architecture_diagram():
     draw_card(79.4, 2.2, 18.0, 14.0, "#064E3B", "#047857",
               title="Validated Benchmark Specs",
               items=[
-                  ("Peak Accuracy: 98.87% | Macro F1: 98.26%", "#A7F3D0", 6.8, True),
-                  ("PlantVillage Mean: 97.95% (30-Episodes)", "#FFFFFF", 6.8, True),
-                  ("PlantDoc In-the-Wild (5-Way): 84.94%", "#A7F3D0", 6.8, True),
-                  ("Routing Reliability: 99.73% acc, 0.16% FNR (Tier-1)", "#E2E8F0", 6.6, False),
+                  ("PV 30-Ep Mean: 96.78% (Split) | 96.72% (Casc)", "#A7F3D0", 6.7, True),
+                  ("Official PlantDoc (5-Way): 84.91% | 84.13%", "#FFFFFF", 6.7, True),
+                  ("Safety (b=0.70, nohf): FNR 0.65% PV | 0.92% PD", "#A7F3D0", 6.7, True),
+                  ("Tier-1 Routing: 99.15% acc (49.07% exit, INT8 -0.14pp)", "#E2E8F0", 6.4, False),
                   (r"Storage: $\approx$107.3 MB total (APK $\approx$22.8 MB) $\leq$ 110 MB", "#6EE7B7", 6.8, True),
                   ("100% Offline Edge CPU (Tier-1: 16.7 FPS)", "#A7F3D0", 6.7, True)
               ], title_color="#A7F3D0", title_fs=7.5)

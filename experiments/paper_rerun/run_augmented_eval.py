@@ -223,7 +223,7 @@ def main():
         print(f"[PV] 5way K={K}: ind={np.mean(a_ind):.2f} tr={np.mean(a_tr):.2f}", flush=True)
 
     # ---------- PlantDoc ----------
-    psup, pqry, pclasses, pprompts = load_plantdoc(ROOT / "plantdoc", k_shot=5, seed=SEED)
+    psup, pqry, pclasses, pprompts = load_plantdoc(ROOT / "plantdoc_extracted" / "PlantDoc-Dataset-master", k_shot=5, seed=SEED)
     pn = len(pclasses)
     ptext = build_text_prototypes(pclasses, pprompts, models.bioclip_model,
                                   models.tokenizer, device)

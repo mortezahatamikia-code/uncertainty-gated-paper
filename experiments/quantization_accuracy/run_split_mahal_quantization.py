@@ -34,7 +34,13 @@ for _p in (str(ROOT), str(HERE), str(RERUN), str(ROOT / "pipeline")):
 
 import run_quantization_accuracy as R  # noqa: E402
 import run_plantdoc_5way_quantization as Q5  # noqa: E402
-from pipeline.data_engine import load_plantvillage  # noqa: E402
+from pipeline.data_engine import (  # noqa: E402
+    _list_images,
+    compute_clean_test_mask,
+    load_plantdoc,
+    load_plantvillage,
+    resolve_plantdoc_paths,
+)
 from pipeline.taxonomic_prompts import (  # noqa: E402
     PLANTDOC_TAXONOMIC_PROMPTS as PD_PROMPTS,
     PLANTVILLAGE_TAXONOMIC_PROMPTS as PV_PROMPTS,
@@ -44,7 +50,12 @@ from run_plantdoc_5way_11way import summarize_episodes  # noqa: E402
 
 OUT_DIR = HERE / "results"
 CACHE_DIR = OUT_DIR / "onnx_feature_cache"
-CONFIGS = ("static_blend", "fisher896_tr", "casc_cos_to_896", "split_tr_b070", "casc_b070_t090_nohf")
+PD_OFFICIAL_ROOT = ROOT / "plantdoc_extracted" / "PlantDoc-Dataset-master"
+CONFIGS = (
+    "static_blend", "static_blend_b070", "tier1_mahal_cal_b070",
+    "split_ind_b070", "split_tr_b070", "casc_b070_t090_nohf",
+    "fisher896_tr", "casc_cos_to_896",
+)
 
 
 def build_text_protos(classes, prompts):
@@ -93,39 +104,53 @@ def summarize_delta(fp_dict, i8_dict):
 
 
 def eval_plantdoc(dino_tf, bioclip_tf, dino_aug, bio_aug, no_cache=False):
-    sup, qry, classes = Q5.load_from_manifest(Q5.MANIFEST, Q5.PD_ROOT, Q5.K_SHOT, Q5.SEED)
+    train_dir, test_dir = resolve_plantdoc_paths(PD_OFFICIAL_ROOT)
+    if not train_dir or not test_dir:
+        raise FileNotFoundError(f"Official PlantDoc train/test not found under {PD_OFFICIAL_ROOT}")
+    tr_map = {d.name.replace(" ", "_"): d for d in train_dir.iterdir() if d.is_dir()}
+    te_map = {d.name.replace(" ", "_"): d for d in test_dir.iterdir() if d.is_dir()}
+    classes = sorted(set(tr_map) & set(te_map))
+    sup, qry, tr_paths_all, te_paths_all = [], [], [], []
+    rng = random.Random(Q5.SEED)
+    for idx, cname in enumerate(classes):
+        tr_imgs = _list_images(tr_map[cname])
+        tr_paths_all.extend([str(p) for p in tr_imgs])
+        sh = tr_imgs.copy(); rng.shuffle(sh)
+        sup.extend([(str(p), idx) for p in sh[:Q5.K_SHOT]])
+        te_imgs = _list_images(te_map[cname])
+        te_paths_all.extend([str(p) for p in te_imgs])
+        qry.extend([(str(p), idx) for p in te_imgs])
+
     C = len(classes)
     text_protos = build_text_protos(classes, PD_PROMPTS)
-
-    rows = list(csv.DictReader(open(Q5.MANIFEST, encoding="utf-8")))
-    tr_md5s = {r["md5"] for r in rows if r["split"] == "train"}
-    dup_rels = {r["relative_path"].replace("\\", "/") for r in rows if r["split"] == "test" and r["md5"] in tr_md5s}
-    clean_mask = np.array(
-        [str(Path(p).relative_to(Q5.PD_ROOT)).replace("\\", "/") not in dup_rels for p, _ in qry], dtype=bool
-    )
+    cm_list, _ = compute_clean_test_mask(tr_paths_all, [p for p, _ in qry])
+    clean_mask = np.array(cm_list, dtype=bool)
     h_27 = [i for i, c in enumerate(classes) if c in PD_HEALTHY_NAMES]
     sp_27 = np.array([species_of(c) for c in classes])
 
-    out = {"pd_5way_fixed": {}, "pd_27way_252": {}, "pd_27way_246": {}}
+    out = {"pd_official_5way_fixed": {}, "pd_official_27way": {}}
+    if not clean_mask.all():
+        out["pd_official_27way_clean_dedup"] = {}
     for prec in ("fp32", "int8"):
-        print(f"[PD] precision={prec}", flush=True)
+        print(f"[PD Official] precision={prec}", flush=True)
         sd, sb, s_y, qd, qb, q_y = extract_or_load_onnx(
-            "plantdoc_seed42", prec, sup, qry, dino_tf, bioclip_tf, dino_aug, bio_aug, no_cache
+            "pd_official_seed42", prec, sup, qry, dino_tf, bioclip_tf, dino_aug, bio_aug, no_cache
         )
-        # 1) 27-way (252 & 246 deduplicated)
+        # 1) 27-way (all 236 official queries + deduplicated if present)
         sb_27 = torch.tensor(sb.reshape(-1, 512), dtype=torch.float32)
         sd_27 = torch.tensor(sd.reshape(-1, 384), dtype=torch.float32)
         sy_27 = torch.repeat_interleave(torch.tensor(s_y, dtype=torch.long), Q5.N_VIEWS)
         qb_t, qd_t = torch.tensor(qb, dtype=torch.float32), torch.tensor(qd, dtype=torch.float32)
-        r252 = eval_episode(sb_27, sd_27, sy_27, qb_t, qd_t, q_y, text_protos, C, h_27, sp_27, 1, 2, None)
-        r246 = eval_episode(
-            sb_27, sd_27, sy_27, qb_t[clean_mask], qd_t[clean_mask], q_y[clean_mask],
-            text_protos, C, h_27, sp_27, 1, 2, None,
-        )
-        out["pd_27way_252"][prec] = {k: r252[k] for k in CONFIGS}
-        out["pd_27way_246"][prec] = {k: r246[k] for k in CONFIGS}
+        r_all = eval_episode(sb_27, sd_27, sy_27, qb_t, qd_t, q_y, text_protos, C, h_27, sp_27, 1, 2, None)
+        out["pd_official_27way"][prec] = {k: r_all[k] for k in CONFIGS}
+        if "pd_official_27way_clean_dedup" in out:
+            r_cln = eval_episode(
+                sb_27, sd_27, sy_27, qb_t[clean_mask], qd_t[clean_mask], q_y[clean_mask],
+                text_protos, C, h_27, sp_27, 1, 2, None,
+            )
+            out["pd_official_27way_clean_dedup"][prec] = {k: r_cln[k] for k in CONFIGS}
 
-        # 2) 5-way 5-shot (50 fixed-pool episodes matching run_plantdoc_5way_quantization.py)
+        # 2) 5-way 5-shot (50 fixed-pool episodes)
         tr_idx_c = [np.where(s_y == c)[0].tolist() for c in range(C)]
         rng_pool = random.Random(Q5.SEED)
         si_fixed = []
@@ -154,9 +179,9 @@ def eval_plantdoc(dino_tf, bioclip_tf, dino_aug, bio_aug, no_cache=False):
                 text_protos[samp], Q5.N_WAY, sub_h, sub_sp, 1, 2, None,
             )
             recs.append({k: ep_res[k] for k in CONFIGS})
-        out["pd_5way_fixed"][prec] = summarize_episodes(recs)
+        out["pd_official_5way_fixed"][prec] = summarize_episodes(recs)
 
-    for split_k in ("pd_5way_fixed", "pd_27way_252", "pd_27way_246"):
+    for split_k in tuple(out.keys()):
         out[split_k]["delta_int8_minus_fp32_pp"] = summarize_delta(out[split_k]["fp32"], out[split_k]["int8"])
     return out
 
@@ -221,9 +246,10 @@ def main():
     bio_aug = R.aug_pipeline(*R.norm_stats(bioclip_tf))
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = OUT_DIR / "quantization_split_mahal_b070_2026-12-05.json"
+    out_path = OUT_DIR / "quantization_split_mahal_b070_2026-12-06.json"
     payload = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
-    payload["date"] = "2026-12-05"
+    payload["date"] = "2026-12-06"
+    payload["dataset"] = "plantdoc-official + plantvillage"
     payload["method"] = "Mahal_cal T1 + Split-Fisher T2 + beta_h=0.70 + tau=0.90 + nohf"
 
     if "pd" in want:

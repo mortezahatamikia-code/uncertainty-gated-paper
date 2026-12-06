@@ -1002,105 +1002,17 @@
       ]
     ],
     "calibration": {
-      "uncalibrated_baseline": {
-        "ece_pct": 37.97,
-        "mce_pct": 56.01
+      "uncalibrated_tier1_mahal": {
+        "ece_pct": 5.89,
+        "mce_pct": 35.36
       },
-      "biodino_edge_calibrated": {
-        "ece_pct": 0.79,
-        "mce_pct": 7.22,
-        "bin_data": [
-          {
-            "bin_idx": 0,
-            "bin_lower": 0.0,
-            "bin_upper": 0.1,
-            "count": 0,
-            "accuracy": 0.0,
-            "confidence": 0.05,
-            "gap": 0.0
-          },
-          {
-            "bin_idx": 1,
-            "bin_lower": 0.1,
-            "bin_upper": 0.2,
-            "count": 0,
-            "accuracy": 0.0,
-            "confidence": 0.15000000000000002,
-            "gap": 0.0
-          },
-          {
-            "bin_idx": 2,
-            "bin_lower": 0.2,
-            "bin_upper": 0.30000000000000004,
-            "count": 0,
-            "accuracy": 0.0,
-            "confidence": 0.25,
-            "gap": 0.0
-          },
-          {
-            "bin_idx": 3,
-            "bin_lower": 0.30000000000000004,
-            "bin_upper": 0.4,
-            "count": 0,
-            "accuracy": 0.0,
-            "confidence": 0.35000000000000003,
-            "gap": 0.0
-          },
-          {
-            "bin_idx": 4,
-            "bin_lower": 0.4,
-            "bin_upper": 0.5,
-            "count": 0,
-            "accuracy": 0.0,
-            "confidence": 0.45,
-            "gap": 0.0
-          },
-          {
-            "bin_idx": 5,
-            "bin_lower": 0.5,
-            "bin_upper": 0.6000000000000001,
-            "count": 2,
-            "accuracy": 0.5,
-            "confidence": 0.5610529184341431,
-            "gap": 0.061052918434143066
-          },
-          {
-            "bin_idx": 6,
-            "bin_lower": 0.6000000000000001,
-            "bin_upper": 0.7000000000000001,
-            "count": 6,
-            "accuracy": 0.6666666666666666,
-            "confidence": 0.6506016850471497,
-            "gap": 0.01606498161951697
-          },
-          {
-            "bin_idx": 7,
-            "bin_lower": 0.7000000000000001,
-            "bin_upper": 0.8,
-            "count": 0,
-            "accuracy": 0.0,
-            "confidence": 0.75,
-            "gap": 0.0
-          },
-          {
-            "bin_idx": 8,
-            "bin_lower": 0.8,
-            "bin_upper": 0.9,
-            "count": 5,
-            "accuracy": 0.8,
-            "confidence": 0.8722322583198547,
-            "gap": 0.07223225831985469
-          },
-          {
-            "bin_idx": 9,
-            "bin_lower": 0.9,
-            "bin_upper": 1.0,
-            "count": 9317,
-            "accuracy": 0.9777825480304819,
-            "confidence": 0.9856377840042114,
-            "gap": 0.007855235973729502
-          }
-        ]
+      "calibrated_tier1_mahal": {
+        "ece_pct": 0.35,
+        "mce_pct": 61.58
+      },
+      "cascaded_b070_t090_nohf": {
+        "ece_pct": 14.28,
+        "mce_pct": 31.61
       }
     }
   },

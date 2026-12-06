@@ -60,7 +60,8 @@ from run_plantdoc_27way_30seed_and_cropguided import (  # noqa: E402
 )
 from run_plantdoc_5way_11way import summarize_episodes  # noqa: E402
 
-OUT_PATH = HERE / "results" / "mahal_split_b070_supplement_2026-12-05.json"
+OUT_PATH = HERE / "results" / "mahal_split_b070_supplement_2026-12-06.json"
+PV_8V_CACHE = ROOT / "cache_artifacts" / "pv_30ep_8view_support.pt"
 
 
 def healthy_recall(pred: np.ndarray, y: np.ndarray, h_idx: List[int]):
@@ -177,9 +178,9 @@ def run_pv_1view_tables(pv: Dict) -> Dict:
             si.extend(ci[:5]); qi.extend(ci[5:])
         ep11.append(eval_episode(ab[si], ad[si], torch.tensor(ay[si], dtype=torch.long), ab[qi], ad[qi], ay[qi], tpv, C, h_idx, sp_arr, 3, 20, 0.70))
 
-    # 5-way shot ladder K in {5, 10, 15} (50 ep)
+    # 5-way shot ladder K in {1, 5, 10, 15} (50 ep)
     ladder = {}
-    for K in (5, 10, 15):
+    for K in (1, 5, 10, 15):
         rng = random.Random(SEED)
         ep5 = []
         for _ in range(50):
@@ -275,6 +276,7 @@ def run_pv_8view_canonical_ep0(pv: Dict) -> Dict:
 
 
 def run_pd_matched_b070_control() -> Dict:
+    from run_plantdoc_27way_30seed_and_cropguided import paired_stats
     pd_cache = torch.load(PD_CACHE, map_location="cpu", weights_only=False)
     classes = pd_cache["classes"]; C = len(classes)
     tr_y, tr_bio8, tr_dino8 = pd_cache["train_labels"].numpy(), pd_cache["train_bio_8view"], pd_cache["train_dino_8view"]
@@ -282,8 +284,14 @@ def run_pd_matched_b070_control() -> Dict:
     tr_idx_c = [np.where(tr_y == c)[0].tolist() for c in range(C)]
     te_idx_c = [np.where(te_y == c)[0].tolist() for c in range(C)]
 
-    rng_f = random.Random(SEED); rng_s = random.Random(SEED)
-    recs = []
+    rng_pool = random.Random(SEED)
+    si_fixed = []
+    for c in range(C):
+        sh = tr_idx_c[c].copy(); rng_pool.shuffle(sh); si_fixed.extend(sh[:K_SHOT])
+    si_fixed_np = np.array(si_fixed)
+
+    rng_f = random.Random(SEED); rng_s = random.Random(SEED); rng_fix = random.Random(SEED)
+    recs_fresh, recs_fixed = [], []
     for _ in range(50):
         samp = rng_f.sample(range(C), 5); cmap = {o: l for l, o in enumerate(samp)}
         sub_c = [classes[o] for o in samp]
@@ -291,15 +299,36 @@ def run_pd_matched_b070_control() -> Dict:
         sub_sp = np.array([species_of(c) for c in sub_c])
         qi = np.concatenate([te_idx_c[o] for o in samp])
         qy = np.array([cmap[v] for v in te_y[qi]], dtype=np.int64)
+        # Fresh support draw
         si_ep, sy_ep = [], []
         for o in samp:
             sh = tr_idx_c[o].copy(); rng_s.shuffle(sh); si_ep.extend(sh[:K_SHOT]); sy_ep.extend([cmap[o]] * K_SHOT)
         si_np = np.array(si_ep)
         sb, sd = tr_bio8[si_np].reshape(-1, 512), tr_dino8[si_np].reshape(-1, 384)
         sy = torch.repeat_interleave(torch.tensor(sy_ep, dtype=torch.long), N_VIEWS)
-        recs.append(run_split_b070_single(sb, sd, sy, te_bio[qi], te_dino[qi], qy, tp[samp], 5, sub_h, sub_sp, 1, 2, None)["metrics"])
+        recs_fresh.append(run_split_b070_single(sb, sd, sy, te_bio[qi], te_dino[qi], qy, tp[samp], 5, sub_h, sub_sp, 1, 2, None)["metrics"])
+        # Fixed seed-42 pool
+        _ = rng_fix.sample(range(C), 5)
+        idx_f = si_fixed_np[np.isin(tr_y[si_fixed_np], samp)]
+        sy_f = torch.repeat_interleave(torch.tensor([cmap[int(v)] for v in tr_y[idx_f]], dtype=torch.long), N_VIEWS)
+        recs_fixed.append(run_split_b070_single(
+            tr_bio8[idx_f].reshape(-1, 512), tr_dino8[idx_f].reshape(-1, 384), sy_f,
+            te_bio[qi], te_dino[qi], qy, tp[samp], 5, sub_h, sub_sp, 1, 2, None,
+        )["metrics"])
 
-    return summarize_episodes(recs)["summary"]
+    def pblock(recs):
+        out_p = {}
+        for a, b in (("static_blend", "casc_b070_t090_nohf"), ("static_blend_b070", "casc_b070_t090_nohf"), ("split_ind_b070", "split_tr_b070")):
+            out_p[f"{b}_vs_{a}"] = {
+                m: paired_stats(np.array([r[a][m] for r in recs]), np.array([r[b][m] for r in recs]), f"{b} minus {a} ({m})")
+                for m in ("acc", "f1", "fnr")
+            }
+        return out_p
+
+    return {
+        "fresh": {**summarize_episodes(recs_fresh), "paired": pblock(recs_fresh)},
+        "fixed": {**summarize_episodes(recs_fixed), "paired": pblock(recs_fixed)},
+    }
 
 
 def main():
@@ -311,20 +340,21 @@ def main():
     rho_ours = ledoit_wolf_shrinkage(X - means[y], assume_centered=True)
     rho_sk = float(sk_lw_shrinkage(X - means[y], assume_centered=True))
 
-    print("[1/3] Running PV 1-view baselines...", flush=True)
+    print("[1/3] Running PV 1-view baselines (incl. K=1)...", flush=True)
     pv1 = run_pv_1view_tables(pv)
     print("[2/3] Running PV 8-view canonical ep=0...", flush=True)
     ep0 = run_pv_8view_canonical_ep0(pv)
-    print("[3/3] Running PD 5-way Fresh matched beta_h=0.70 control...", flush=True)
+    print("[3/3] Running Official PD 5-way Fresh & Fixed matched beta_h=0.70 controls...", flush=True)
     pd5_ctrl = run_pd_matched_b070_control()
 
     payload = {
-        "date": "2026-12-05",
+        "date": "2026-12-06",
+        "dataset": "plantdoc-official + plantvillage",
         "config": {"beta_h": 0.70, "tau_conf": 0.90, "nohf": True, "s_cal": S_CAL, "s_split": S_SPLIT},
         "core_math_lw_parity_abs_diff": float(abs(rho_ours - rho_sk)),
         "pv_1view": pv1,
         "pv_8view_canonical_ep0": ep0,
-        "pd_5way_fresh_matched_b070_control": pd5_ctrl,
+        "pd_5way_matched_b070_control": pd5_ctrl,
         "runtime_s": round(time.time() - t0, 1),
     }
     OUT_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
