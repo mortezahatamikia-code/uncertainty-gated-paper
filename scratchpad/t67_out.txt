@@ -1,0 +1,24 @@
+
+===== Table 6 (PDF page 17) =====
+Table 6: In-the-wild field evaluation of BioDINO-Edge on PlantDoc (8-view support expansion).
+Evaluation Regime                       Classes Shots Transductive (%) (↑) Cascaded (%) (↑)
+5-way 5-shot (fresh support)                5        5         84.91±10.21             84.13±10.45
+Notes. Values report mean ± std across 50 Monte Carlo episodes on PlantDoc using 8-view support
+expansion, with a fresh support draw per episode.
+
+
+                                                   16
+
+
+===== Table 7 (PDF page 18) =====
+Table 7: Transductive comparison against LaplacianShot on PlantDoc (identical 8-view support features).
+Regime (5-way 5-shot, 50 ep.)           LaplacianShot (%)           BioDINO-Edge (%)            ∆ (pp)
+Fresh support sampling                       60.93±15.84                  84.91±10.21            +23.98
+Notes. Values report mean ± std across 50 paired episodes on PlantDoc with a fresh support draw per
+episode. p = 1.44 × 10−18 (48 wins, 2 losses, 0 ties); cascaded: 84.13%, ∆ = +23.21 pp, p = 1.48 × 10−17 .
+Bold denotes best performance.
+
+
+6.2. Statistical Significance and Hypothesis Testing
+    To assess the statistical significance of transductive recalibration over the inductive
+base

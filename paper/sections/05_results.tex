@@ -112,7 +112,7 @@ Whole query set (full batch) & \textbf{98.49$\pm$0.59} & 96.52$\pm$0.98 & $-1.96
 \end{minipage}
 \end{table}
 
-Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field imagery via the official PlantDoc benchmark~\cite{singh2020plantdoc}. In 5-way 5-shot episodic testing over 50 Monte Carlo episodes, BioDINO-Edge reaches 84.91\% (transductive) and 84.13\% (cascaded) under fresh support sampling, and 82.59\% (transductive) and 81.27\% (cascaded) under fixed support.
+Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field imagery via the official PlantDoc benchmark~\cite{singh2020plantdoc}. In 5-way 5-shot episodic testing over 50 Monte Carlo episodes with support resampled per episode, BioDINO-Edge reaches 84.91\% (transductive) and 84.13\% (cascaded).
 
 \begin{table}[htbp]
 \caption{In-the-wild field evaluation of BioDINO-Edge on PlantDoc (8-view support expansion).}
@@ -125,20 +125,19 @@ Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field 
 \textbf{Evaluation Regime} & \textbf{Classes} & \textbf{Shots} & \textbf{Transductive (\%) ($\uparrow$)} & \textbf{Cascaded (\%) ($\uparrow$)} \\
 \midrule
 5-way 5-shot (fresh support) & 5 & 5 & \textbf{84.91$\pm$10.21} & 84.13$\pm$10.45 \\
-5-way 5-shot (fixed support) & 5 & 5 & \textbf{82.59$\pm$12.49} & 81.27$\pm$12.51 \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} Values report mean $\pm$ std across 50 Monte Carlo episodes on PlantDoc using 8-view support expansion.
+\textit{Notes.} Values report mean $\pm$ std across 50 Monte Carlo episodes on PlantDoc using 8-view support expansion, with a fresh support draw per episode.
 \end{minipage}
 \end{table}
 
 PlantDoc presents severe environmental challenges: uneven lighting, overlapping foliage, and complex background clutter. Prior cross-dataset evaluations, such as the study by Zhao et al.~\cite{zhao2026lightweight}, report 44.81\% under direct unadapted transfer and 54.24\% following unsupervised target calibration. These all-class transfer numbers are not protocol-matched to our 5-way episodic evaluation; under the harder 27-way, 30-seed stress test on all 236 test leaves, BioDINO-Edge reaches 57.25\% $\pm$ 2.98\% (58.46\% $\pm$ 2.93\% on the 225 deduplicated leaves; Appendix~\ref{app:plantdoc_stress}). In the few-shot setting, BioDINO-Edge achieves 84.91\% accuracy in 5-way 5-shot by adapting directly to labeled support in closed form without iterative retraining. Combining cached botanical text prototypes with analytical Fisher projections provides a stable diagnostic anchor in challenging in-the-wild scenes.
 
-Table~\ref{tab:plantdoc_laplacian} reports the corresponding transductive comparison against LaplacianShot on PlantDoc: BioDINO-Edge outperforms LaplacianShot by $+23.98$\,pp under fresh support (84.91\% vs.\ 60.93\%) and $+20.57$\,pp under fixed support (82.59\% vs.\ 62.02\%). In cluttered field scenes, nearest-neighbor graph propagation breaks down under visual domain shift, whereas BioDINO-Edge maintains high accuracy through regularized covariance projection.
+Table~\ref{tab:plantdoc_laplacian} reports the corresponding transductive comparison against LaplacianShot on PlantDoc: BioDINO-Edge outperforms LaplacianShot by $+23.98$\,pp (84.91\% vs.\ 60.93\%). In cluttered field scenes, nearest-neighbor graph propagation breaks down under visual domain shift, whereas BioDINO-Edge maintains high accuracy through regularized covariance projection.
 
 \begin{table}[htbp]
 \caption{Transductive comparison against LaplacianShot on PlantDoc (identical 8-view support features).}
@@ -152,14 +151,13 @@ Table~\ref{tab:plantdoc_laplacian} reports the corresponding transductive compar
 \textbf{Regime (5-way 5-shot, 50 ep.)} & \textbf{LaplacianShot (\%)} & \textbf{BioDINO-Edge (\%)} & \textbf{$\Delta$ (pp)} \\
 \midrule
 Fresh support sampling & 60.93$\pm$15.84 & \textbf{84.91$\pm$10.21} & $+23.98$ \\
-Fixed support pool & 62.02$\pm$16.43 & \textbf{82.59$\pm$12.49} & $+20.57$ \\
 \bottomrule
 \end{tabular*}
 
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} Values report mean $\pm$ std across 50 paired episodes on PlantDoc. Fresh support: $p = 1.44 \times 10^{-18}$ (48 wins, 2 losses, 0 ties; cascaded: 84.13\%, $\Delta = +23.21$\,pp, $p = 1.48 \times 10^{-17}$). Fixed support: $p = 1.56 \times 10^{-13}$ (45 wins, 3 losses, 2 ties; cascaded: 81.27\%, $\Delta = +19.24$\,pp, $p = 8.38 \times 10^{-13}$). Bold denotes best performance.
+\textit{Notes.} Values report mean $\pm$ std across 50 paired episodes on PlantDoc with a fresh support draw per episode. $p = 1.44 \times 10^{-18}$ (48 wins, 2 losses, 0 ties); cascaded: 84.13\%, $\Delta = +23.21$\,pp, $p = 1.48 \times 10^{-17}$. Bold denotes best performance.
 \end{minipage}
 \end{table}
 
@@ -266,10 +264,10 @@ DINOv2 alone & 384 & 93.46$\pm$1.32 & 94.73$\pm$1.09 \\
 % The PlantDoc 27-way 30-seed stress test and equal-coverage/crop-guided analysis
 % are reported in Appendix~\ref{app:plantdoc_stress}.
 
-\textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-point (FP32) against INT8-quantized ONNX binaries. Quantizing the foundation backbones delivers an approximate $4\times$ reduction in model storage footprint (from $\approx$430\,MB down to 107.3\,MB total on-device storage) while reducing runtime memory bandwidth. On PlantVillage, the deployed cascade moves by only $-0.14$\,pp (96.71\% to 96.57\%) and the transductive stage by $-0.16$\,pp (96.67\% to 96.51\%), while calibrated Tier-1 ($+0.41$\,pp) and split-inductive ($+0.08$\,pp) increase slightly. On official PlantDoc (fixed 5-way support), individual stages lose 0.35--0.90\,pp under INT8, whereas the deployed cascade gains $+0.32$\,pp (81.20\% to 81.52\%) and transductive recalibration improves over inductive Fisher by $+2.11$\,pp under INT8 (82.15\% vs.\ 80.04\%). Thus, INT8 quantization introduces negligible degradation on either benchmark.
+\textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-point (FP32) against INT8-quantized ONNX binaries. Quantizing the foundation backbones delivers an approximate $4\times$ reduction in model storage footprint (from $\approx$430\,MB down to 107.3\,MB total on-device storage) while reducing runtime memory bandwidth. On PlantVillage, the deployed cascade moves by only $-0.14$\,pp (96.71\% to 96.57\%) and the transductive stage by $-0.16$\,pp (96.67\% to 96.51\%), while calibrated Tier-1 ($+0.41$\,pp) and split-inductive ($+0.08$\,pp) increase slightly. On official PlantDoc under the same fresh-support protocol, the individual stages move between $+0.09$ and $-1.09$\,pp under INT8, and the deployed cascade changes by $-0.60$\,pp (83.55\% to 82.95\%); transductive recalibration improves over the inductive Fisher head by $+2.48$\,pp under FP32 and $+1.30$\,pp under INT8. Because these rows execute the deployed ONNX binaries on an independently drawn support pool rather than the cached embeddings of Table~\ref{tab:plantdoc_context}, their absolute PlantDoc values differ slightly from that table; we therefore interpret only the FP32-to-INT8 delta within Table~\ref{tab:quantization}, which is measured on identical inputs. Thus, INT8 quantization introduces at most a 1.1\,pp change on PlantDoc and 0.16\,pp on PlantVillage.
 
 \begin{table}[htbp]
-\caption{Full-pipeline diagnostic accuracy under FP32 versus INT8 ONNX execution (8-view support expansion). PlantVillage: canonical single split; PlantDoc: 50-episode 5-way 5-shot fixed-support mean.}
+\caption{Full-pipeline diagnostic accuracy under FP32 versus INT8 ONNX execution (8-view support expansion). PlantVillage: canonical single split; PlantDoc: 50-episode 5-way 5-shot fresh-support mean.}
 \label{tab:quantization}
 \centering
 
@@ -284,10 +282,10 @@ PlantVillage (11) & Tier-1 calibrated & 93.34 & 93.75 & $+0.41$ \\
  & Split-transductive & 96.67 & 96.51 & $-0.16$ \\
  & Cascaded edge & 96.71 & 96.57 & $-0.14$ \\
 \midrule
-PlantDoc (5-way) & Tier-1 calibrated & 75.34 & 74.98 & $-0.35$ \\
- & Split-inductive Fisher & 80.94 & 80.04 & $-0.90$ \\
- & Split-transductive & 82.95 & 82.15 & $-0.80$ \\
- & Cascaded edge & 81.20 & 81.52 & $+0.32$ \\
+PlantDoc (5-way) & Tier-1 calibrated & 78.04 & 77.70 & $-0.34$ \\
+ & Split-inductive Fisher & 81.88 & 81.98 & $+0.09$ \\
+ & Split-transductive & 84.36 & 83.27 & $-1.09$ \\
+ & Cascaded edge & 83.55 & 82.95 & $-0.60$ \\
 \bottomrule
 \end{tabular*}
 

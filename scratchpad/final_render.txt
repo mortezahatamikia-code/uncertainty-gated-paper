@@ -1,0 +1,39 @@
+
+===== Table 6 (PDF page 17) =====
+Table 6: In-the-wild field evaluation of BioDINO-Edge on PlantDoc (8-view support expansion).
+Evaluation Regime                       Classes Shots Transductive (%) (↑) Cascaded (%) (↑)
+5-way 5-shot (fresh support)                5        5         84.91±10.21             84.13±10.45
+Notes. Values report mean ± std across 50 Monte Carlo episodes on PlantDoc using 8-view support
+expansion, with a fresh support draw per episode.
+
+
+                                                   16
+
+
+===== Table 7 (PDF page 18) =====
+Table 7: Transductive comparison against LaplacianShot on PlantDoc (identical 8-view support features).
+Regime (5-way 5-shot, 50 ep.)           LaplacianShot (%)           BioDINO-Edge (%)            ∆ (pp)
+Fresh support sampling                       60.93±15.84                  84.91±10.21            +23.98
+Notes. Values report mean ± std across 50 paired episodes on PlantDoc with a fresh support draw per
+episode. p = 1.44 × 10−18 (48 wins, 2 losses, 0 ties); cascaded: 84.13%, ∆ = +23.21 pp, p = 1.48 × 10−17 .
+Bold denotes best performance.
+
+
+6.2. Statistical Significance and Hypothesis Testing
+    To assess the statistical significance of transductive recalibration over the inductive
+baseline, Table 8 reports paired hypothesis testing across 30 independent Monte Carlo
+episodes on PlantV
+
+===== Table 11 (PDF page 20) =====
+Table 11: Full-pipeline diagnostic accuracy under FP32 versus INT8 ONNX execution (8-view support
+expansion). PlantVillage: canonical single split; PlantDoc: 50-episode 5-way 5-shot fresh-support mean.
+Dataset                Stage                       FP32 (%) (↑)          INT8 (%) (↑)         ∆ (pp)
+PlantVillage (11)      Tier-1 calibrated                93.34                 93.75            +0.41
+                       Split-inductive Fisher           96.91                 96.99            +0.08
+                       Split-transductive               96.67                 96.51            −0.16
+                       Cascaded edge                    96.71                 96.57            −0.14
+PlantDoc (5-way)       Tier-1 calibrated                78.04                 77.70          
+
+
+=== any 'fixed support' left? ===
+NO
