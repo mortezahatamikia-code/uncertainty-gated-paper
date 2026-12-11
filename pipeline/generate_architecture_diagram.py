@@ -175,7 +175,7 @@ def create_architecture_diagram():
     # Container y: 32.5 to 44.4 (h = 11.9). Banner: Deep Slate Navy
     draw_container(x=1.6, y=32.5, w=20.0, h=11.9,
                    bg="#F8FAFC", border="#334155",
-                   title="LIVE QUERY STREAM (ONLINE)",
+                   title="LIVE QUERY STREAM",
                    banner_bg="#1E293B", banner_txt_color="#FFFFFF")
 
     # Card 1.1: Live Field Query Stream (Aligned with Tier-1 center y=36.7)
@@ -247,7 +247,7 @@ def create_architecture_diagram():
     # Container y: 31.0 to 44.4 (h = 13.4). Banner: Deep Emerald
     draw_container(x=26.6, y=31.0, w=46.0, h=13.4,
                    bg="#F0FDF4", border="#059669",
-                   title="TIER-1 EDGE FAST PATH (REAL-TIME SYSTEM 1)",
+                   title="TIER-1 EDGE FAST PATH",
                    banner_bg="#047857", banner_txt_color="#FFFFFF",
                    banner_w=28.0)
 
@@ -256,7 +256,7 @@ def create_architecture_diagram():
               title="DINOv2 Small (INT8)",
               items=[
                   (r"$\mathbf{f}_{\mathrm{dino}} \in \mathbb{R}^{384}$ (Patch 14)", "#047857", 6.9, True),
-                  ("Latency: 59.78 ms on CPU", "#334155", 6.7, False),
+                  ("Latency: 45.95 ms on CPU", "#334155", 6.7, False),
                   ("Captures Fine Lesion Edges", "#334155", 6.4, False)
               ], title_color="#047857")
 
@@ -277,7 +277,7 @@ def create_architecture_diagram():
               items=[
                   (r"$\mathcal{C} = \Delta p \cdot (1 - \mathcal{H}_{\mathrm{norm}})_+$", "#A16207", 6.8, True),
                   (r"$\tau_{\mathrm{conf}} = 0.90$ & $\hat{y}_1 \notin \mathcal{Y}_{\mathrm{healthy}}$", "#C2410C", 6.6, True),
-                  ("Healthy Flags Always Escalate (nohf)", "#334155", 6.1, False)
+                  ("Healthy Flags Always Escalate", "#334155", 6.1, False)
               ], title_color="#A16207", title_fs=7.0)
 
     draw_arrow(56.8, 36.7, 58.0, 36.7, color="#CA8A04", lw=1.4)
@@ -291,7 +291,7 @@ def create_architecture_diagram():
     # Container y: 16.0 to 27.5 (h = 11.5). Banner: Royal Violet
     draw_container(x=26.6, y=16.0, w=46.0, h=11.5,
                    bg="#FAF5FF", border="#7C3AED",
-                   title="TIER-2 DEEP ESCALATION (MULTIMODAL SYSTEM 2)",
+                   title="TIER-2 DEEP ESCALATION",
                    banner_bg="#6D28D9", banner_txt_color="#FFFFFF",
                    banner_w=28.0)
 
@@ -300,7 +300,7 @@ def create_architecture_diagram():
               title="BioCLIP ViT-B (INT8)",
               items=[
                   (r"$\mathbf{f}_{\mathrm{bio}} \in \mathbb{R}^{512}$ (ViT-B/16)", "#6D28D9", 6.9, True),
-                  ("Add-On Latency: +104.74 ms", "#334155", 6.5, False),
+                  ("Add-On Latency: +82.80 ms", "#334155", 6.5, False),
                   ("Taxonomy Priors (TreeOfLife-10M)", "#334155", 6.5, False)
               ], title_color="#6D28D9")
 
@@ -320,7 +320,7 @@ def create_architecture_diagram():
               items=[
                   (r"$\mathbf{p}_{\mathrm{blend}} = 0.75\mathbf{p}_{\mathrm{split}} + 0.25\mathbf{p}_{\mathrm{text}}$", "#0284C7", 6.5, True),
                   (r"Applies $\beta_h = 0.70$ Healthy Cost", "#0369A1", 6.4, True),
-                  ("Tier-2 Total: 164.52 ms (6.1 FPS)", "#0F172A", 6.4, False)
+                  ("Tier-2 Total: 128.75 ms (7.8 FPS)", "#0F172A", 6.4, False)
               ], title_color="#0369A1", title_fs=7.1)
 
     draw_arrow(56.8, 20.5, 58.0, 20.5, color="#0284C7", lw=1.4)
@@ -328,7 +328,7 @@ def create_architecture_diagram():
     # Wire 2: Uncertain / Healthy Fallback
     draw_orthogonal_arrow([(64.8, 32.05), (64.8, 29.25), (34.4, 29.25), (34.4, 24.45)],
                           color="#7C3AED", lw=1.5, ls="--",
-                          label=r"Uncertain or Healthy: $\mathcal{C}(\mathbf{x}) < 0.90$ or $\mathrm{nohf}$" + "\n" + r"$\to$ Triggers BioCLIP Escalation",
+                          label=r"Uncertain or Healthy Leaf" + "\n" + r"$\to$ Triggers BioCLIP Escalation",
                           label_seg=1, label_pos=0.5,
                           label_color="#6D28D9", label_bg="#FAF5FF", label_fs=6.0)
 
@@ -364,16 +364,16 @@ def create_architecture_diagram():
     # Container y: 1.6 to 12.5 (h = 10.9). Banner: Deep Ocean Cyan
     draw_container(x=26.6, y=1.6, w=46.0, h=10.9,
                    bg="#F0F9FF", border="#0284C7",
-                   title="ONLINE LOOP: SOFT-ANCHORED RECALIBRATION",
+                   title="TRANSDUCTIVE LOOP: SOFT-ANCHORED RECALIBRATION",
                    banner_bg="#0369A1", banner_txt_color="#FFFFFF",
                    banner_w=28.0)
 
-    # Card 5.1: On-Device FIFO Buffer (Center y = 5.2)
+    # Card 5.1: Anchor Buffer (Center y = 5.2)
     draw_card(27.6, 2.2, 13.6, 6.8, "#E0F2FE", "#0284C7",
-              title="On-Device FIFO Buffer",
+              title="Anchor Buffer",
               items=[
                   (r"Anchor Gate: $p_{\mathrm{max}} \geq 0.70$", "#0369A1", 6.8, True),
-                  ("20 Confident Pseudo-Anchors / Class", "#334155", 6.5, False)
+                  ("Up to 20 Anchors / Class", "#334155", 6.5, False)
               ], title_color="#0369A1", title_fs=7.1)
 
     # Card 5.2: Soft-Anchoring (3x Weight)
@@ -388,9 +388,9 @@ def create_architecture_diagram():
 
     # Card 5.3: Closed-Form Update
     draw_card(58.0, 2.2, 13.6, 6.8, "#FFFFFF", "#10B981",
-              title=r"Closed-Form Update ($\approx$0.53 s)",
+              title=r"Closed-Form Update ($\approx$0.34 s)",
               items=[
-                  (r"Re-estimates $\mathbf{W}^{\mathrm{trans}}$ & $\hat{\mathbf{\Sigma}}^{\mathrm{trans}}$", "#047857", 6.8, True),
+                  (r"Re-solves $(\mathbf{A}_m^{\mathrm{trans}}, \mathbf{b}_m^{\mathrm{trans}})$", "#047857", 6.8, True),
                   ("Zero Gradient Retraining on CPU", "#334155", 6.5, False)
               ], title_color="#047857")
 
@@ -408,7 +408,7 @@ def create_architecture_diagram():
     # Runs at x=66.8 with zero collision with Wire 4 (x=59.2) and clearly separated vertically from Wire 4's line
     # Starts at Card 5.3 top (66.8, 9.15), ends at Card 4.3 bottom (66.8, 16.65).
     draw_arrow(66.8, 9.15, 66.8, 16.65, color="#059669", lw=1.5, ls=":",
-               label=r"Updates Tier-2" + "\n" + r"Boundaries $\mathbf{W}^{\mathrm{trans}}$", label_pos=0.38,
+               label=r"Updates Tier-2" + "\n" + r"Heads $(\mathbf{A}_m^{\mathrm{trans}}, \mathbf{b}_m^{\mathrm{trans}})$", label_pos=0.38,
                label_color="#047857", label_bg="#ECFDF5", label_fs=6.2)
 
     # =========================================================================
@@ -425,15 +425,14 @@ def create_architecture_diagram():
     draw_card(79.4, 32.2, 18.0, 9.0, "#FFFFFF", "#059669",
               title="Immediate Live Diagnosis",
               items=[
-                  ("Fast-Exit (Tier-1): 59.78 ms (16.7 FPS)", "#047857", 6.8, True),
-                  ("Deep-Path (Tier-2): 164.52 ms (6.1 FPS)", "#0284C7", 6.8, True),
-                  ("Blended Stream: 152.01 ms (6.6 FPS)", "#334155", 6.6, True),
-                  ("Real-Time Foliar Pathology Output", "#334155", 6.6, False)
+                  ("Fast-Exit (Tier-1): 45.95 ms (21.8 FPS)", "#047857", 6.8, True),
+                  ("Deep-Path (Tier-2): 128.75 ms (7.8 FPS)", "#0284C7", 6.8, True),
+                  ("Blended Stream: 88.12 ms (11.3 FPS)", "#334155", 6.6, True)
               ], title_color="#047857")
 
     # Wire 6: Fast-Exit
     draw_arrow(71.6, 36.7, 79.4, 36.7, color="#059669", lw=1.6,
-               label="Fast-Exit (Diseased)\n" + r"$\mathcal{C}(\mathbf{x}) \geq 0.90$ & $\mathrm{nohf}$",
+               label="Fast-Exit (Non-Healthy Leaf)\n" + r"$\mathcal{C}(\mathbf{x}) \geq 0.90$",
                label_pos=0.5, label_color="#047857", label_bg="#ECFDF5", label_fs=6.2)
 
     # Wire 7: Deep Consensus
@@ -448,14 +447,14 @@ def create_architecture_diagram():
               title="Session Adaptation Log",
               items=[
                   ("Dynamic Hyperplane Recalibration", "#0369A1", 6.8, True),
-                  (r"Applies $\mathbf{W}^{\mathrm{trans}}$ to Next Video Frames", "#334155", 6.6, False),
+                  (r"Applies $(\mathbf{A}_m^{\mathrm{trans}}, \mathbf{b}_m^{\mathrm{trans}})$ to Next Frames", "#334155", 6.4, False),
                   ("Autonomous Background Recalibration", "#047857", 6.5, True)
               ], title_color="#0369A1")
 
     # Wire 8: Updated Hyperplanes from Recalibration cleanly routed orthogonally (90-degree) into Session Log
     draw_orthogonal_arrow([(71.6, 5.6), (77.0, 5.6), (77.0, 23.6), (79.4, 23.6)],
                           color="#059669", lw=1.5,
-                          label="Updated " + r"$\mathbf{W}^{\mathrm{trans}}$" + "\n" + r"($\approx$0.53 s)",
+                          label="Updated " + r"$(\mathbf{A}_m^{\mathrm{trans}}, \mathbf{b}_m^{\mathrm{trans}})$" + "\n" + r"($\approx$0.34 s)",
                           label_seg=1, label_pos=0.5,
                           label_color="#047857", label_bg="#ECFDF5", label_fs=6.3)
 
@@ -463,12 +462,10 @@ def create_architecture_diagram():
     draw_card(79.4, 2.2, 18.0, 14.0, "#064E3B", "#047857",
               title="Validated Benchmark Specs",
               items=[
-                  ("PV 30-Ep Mean: 96.78% (Split) | 96.72% (Casc)", "#A7F3D0", 6.7, True),
-                  ("Official PlantDoc (5-Way): 84.91% | 84.13%", "#FFFFFF", 6.7, True),
-                  ("Safety (b=0.70, nohf): FNR 0.65% PV | 0.92% PD", "#A7F3D0", 6.7, True),
-                  ("Tier-1 Routing: 99.15% acc (49.07% exit, INT8 -0.14pp)", "#E2E8F0", 6.4, False),
-                  (r"Storage: $\approx$107.3 MB total (APK $\approx$22.8 MB) $\leq$ 110 MB", "#6EE7B7", 6.8, True),
-                  ("100% Offline Edge CPU (Tier-1: 16.7 FPS)", "#A7F3D0", 6.7, True)
+                  ("PlantVillage (30-Ep): 96.72% (FNR 0.65%)", "#A7F3D0", 6.5, True),
+                  ("PlantDoc (5-Way): 84.13% (FNR 0.92%)", "#FFFFFF", 6.5, True),
+                  ("Fast-Exit Rate: 49.1% (PlantVillage)", "#E2E8F0", 6.4, False),
+                  (r"APK: $\approx$22.8 MB | 100% Offline ARM64", "#6EE7B7", 6.7, True)
               ], title_color="#A7F3D0", title_fs=7.5)
 
     # Save vector PDF and high-res raster PNG (paper/ and paper/sections/ where LaTeX compiles)

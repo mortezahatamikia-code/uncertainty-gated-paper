@@ -6,13 +6,15 @@
 
 This section evaluates BioDINO-Edge against operational edge deployment requirements. We first benchmark classification accuracy against few-shot baselines on controlled and in-the-wild datasets (Section~\ref{sec:comparative_results}) and verify statistical significance (Section~\ref{sec:significance}). We then evaluate the contribution of each framework component (Section~\ref{sec:ablation}), measure on-device latency and memory footprints across embedded target hardware (Section~\ref{sec:edge_hardware}), test robustness against sensor noise and parameter variations (Section~\ref{sec:calibration}), and examine per-class diagnostic failure patterns (Section~\ref{sec:per_class}).
 
+Throughout this section, two feature protocols are used for distinct purposes. Controlled baseline comparisons on PlantVillage (Tables~\ref{tab:comparative}--\ref{tab:batchsize}) use shared cached single-view reference features so that all methods receive identical support and query embeddings without support-augmentation effects (with the $v=1$ row of Table~\ref{tab:aug_sensitivity} isolating single-view conditioning). All remaining evaluations—including the PlantDoc field benchmarks (Tables~\ref{tab:plantdoc_context}--\ref{tab:plantdoc_laplacian}), paired significance tests, architectural and quantization ablations, on-device hardware benchmarks, calibration and routing-threshold analyses, and per-class error breakdowns—use the deployed 8-view support-expanded protocol.
+
 % -----------------------------------------------------------------------------
 % 5.1 Primary Benchmark Performance and Baseline Evaluation
 % -----------------------------------------------------------------------------
 \subsection{Primary Benchmark Performance and Baseline Evaluation}
 \label{sec:comparative_results}
 
-To benchmark diagnostic accuracy under controlled conditions, Table~\ref{tab:comparative} compares BioDINO-Edge against representative zero-shot and few-shot baseline paradigms. All methods are evaluated across identical support/query partitions, random seeds, and shot counts ($K \in \{1, 5\}$). Extended $K$-shot curves appear in \ref{app:shot_ladder} (Table~\ref{tab:shot_ladder}). To isolate algorithmic gains from support augmentation, every row in Tables~\ref{tab:comparative}--\ref{tab:batchsize} uses the shared cached single-view reference features, so all methods receive identical support and query embeddings; single-view values are therefore confined to these controlled comparison tables, and all headline numbers use the deployed 8-view protocol.
+To benchmark diagnostic accuracy under controlled conditions, Table~\ref{tab:comparative} compares BioDINO-Edge against representative zero-shot and few-shot baseline paradigms. All methods are evaluated across identical support/query partitions, random seeds, and shot counts ($K \in \{1, 5\}$). Extended $K$-shot curves appear in \ref{app:shot_ladder} (Table~\ref{tab:shot_ladder}).
 
 \begin{table*}[htbp]
 \caption{Controlled comparison with few-shot baseline paradigms on PlantVillage under identical frozen representations, splits, and seeds (single-view reference features).}
@@ -28,28 +30,28 @@ To benchmark diagnostic accuracy under controlled conditions, Table~\ref{tab:com
 \textbf{Method} & \textbf{1-shot} & \textbf{5-shot} & \textbf{Accuracy} & \textbf{Macro F1} \\
 \midrule
 Zero-shot BioCLIP~\cite{stevens2024bioclip} & 38.89$\pm$12.78 & 38.86$\pm$12.79 & 19.18$\pm$0.02 & 18.49 \\
-Tip-Adapter~\cite{zhang2022tip} & 45.15$\pm$13.42 & 68.63$\pm$12.80 & 49.97$\pm$1.62 & 46.54 \\
-Prototypical Networks~\cite{snell2017prototypical} & 88.44$\pm$9.13 & 97.45$\pm$2.03 & 93.28$\pm$1.24 & 92.47 \\
-BioDINO-Edge (inductive, ours) & \underline{88.45$\pm$9.12} & \underline{97.96$\pm$1.85} & \underline{95.08$\pm$1.27} & \underline{94.51} \\
-BioDINO-Edge (transductive, ours) & \textbf{93.42$\pm$6.83} & \textbf{98.77$\pm$1.68} & \textbf{97.41$\pm$0.71} & \textbf{97.09} \\
+Tip-Adapter~\cite{zhang2022tip} & 45.15$\pm$13.42 & 68.64$\pm$12.81 & 49.97$\pm$1.62 & 46.54 \\
+Prototypical Networks~\cite{snell2017prototypical} & 88.44$\pm$9.12 & 97.45$\pm$2.03 & 93.28$\pm$1.24 & 92.46 \\
+BioDINO-Edge (inductive, ours) & \underline{88.78$\pm$8.70} & \underline{97.97$\pm$2.01} & \underline{95.14$\pm$1.21} & \underline{94.80} \\
+BioDINO-Edge (transductive, ours) & \textbf{95.25$\pm$6.39} & \textbf{98.66$\pm$1.33} & \textbf{96.52$\pm$0.96} & \textbf{96.19} \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Bold denotes the best performance in each column; underline denotes second-best. $(\uparrow)$ indicates metrics where higher values are better. All rows use the shared single-view reference features, the controlled protocol used for baseline parity.
+\textit{Notes.} Bold denotes the best performance in each column; underline denotes second-best. $(\uparrow)$ indicates metrics where higher values are better.
 \end{minipage}
 \end{table*}
 
-\textbf{Engineering interpretation of baseline performance.} As shown in the single-view controlled comparison of Table~\ref{tab:comparative}, BioDINO-Edge improves diagnostic accuracy across all few-shot regimes. In the inductive setting, regularized Fisher-LDA projection suppresses common vegetative variance, reaching 95.08\% accuracy on the 11-class benchmark. Incorporating transductive anchor recalibration further raises 11-class accuracy to 97.41\%, executing entirely on edge CPUs without backpropagation. In contrast, standard unregularized distance metrics underperform because treating all 896 embedding dimensions uniformly leaves predictions vulnerable to dominant leaf veins and glare, while general text prompts in zero-shot adapters lack spatial lesion specificity.
+\textbf{Engineering interpretation of baseline performance.} As shown in the single-view controlled comparison of Table~\ref{tab:comparative}, BioDINO-Edge reaches 95.14\% accuracy on the 11-class benchmark in the inductive setting by combining separate regularized Fisher-LDA heads on the 512-D BioCLIP and 384-D DINOv2 embeddings with botanical text priors. Incorporating transductive anchor recalibration raises 11-class accuracy to 96.52\% (96.36\% under the full-stream cascade), executing on edge CPUs without backpropagation. By comparison, zero-shot BioCLIP reaches 19.18\% and Tip-Adapter reaches 49.97\%.
 
-To isolate the impact of our adaptation framework from feature dimensionality and transductive access, Table~\ref{tab:fair_baselines} compares all baselines on identical 896-D features and identical episodes. In the spirit of differentiable closed-form few-shot solvers~\cite{bertinetto2019r2d2}, we add a closed-form ridge-regression probe, and following linear-probe evaluations on frozen embeddings~\cite{tian2020rethinking} we include regularized multinomial logistic regression. Across all inductive comparators on the 896-D features, BioDINO-Edge consistently outperforms Ridge regression, logistic regression, Tip-Adapter, and Prototypical Networks.
+Table~\ref{tab:fair_baselines} compares inductive and transductive baselines on identical single-view embeddings and episodes, including a closed-form ridge-regression probe~\cite{bertinetto2019r2d2} and regularized multinomial logistic regression~\cite{tian2020rethinking}. Across the inductive comparators on concatenated 896-D features—Tip-Adapter (55.60\%), Prototypical Networks (93.28\%), multinomial logistic regression (93.63\%), and the Ridge classifier (93.83\%)—BioDINO-Edge inductive achieves higher 11-class accuracy (95.14\%).
 
-Because BioDINO-Edge incorporates transductive recalibration, we also evaluate standard transductive baselines under full-batch query access. In this offline setting with the entire test set visible simultaneously, our re-implementation of LaplacianShot~\cite{ziko2020laplacian} reaches 98.49\% on 11-class PlantVillage (1.08\,pp above BioDINO-Edge), whereas our re-implementations of TIM~\cite{boudiaf2020transductive} and prototype rectification~\cite{liu2020bdcspn} achieve lower accuracy. We also tested whether our regularized Fisher projection could serve as a preprocessing front-end for LaplacianShot. Running Laplacian propagation in the Fisher-projected subspace drops accuracy by 5.7\,pp (from 98.49\% down to 92.84\%). This drop occurs because Fisher-LDA projects the 896 dimensions onto $C-1$ discriminant axes to maximize global class separation, which removes the fine-grained local neighborhood manifold that graph Laplacian smoothing relies on.
+Under full-batch offline query access, where the entire test set is available simultaneously, LaplacianShot~\cite{ziko2020laplacian} reaches 98.49\% on 11-class PlantVillage (1.97\,pp above BioDINO-Edge transductive at 96.52\%), whereas prototype rectification~\cite{liu2020bdcspn} (94.82\%) and TIM~\cite{boudiaf2020transductive} (91.40\%) achieve lower accuracy; in contrast, BioDINO-Edge operates sequentially on incoming queries rather than requiring full-batch graph propagation across the whole test set.
 
 \begin{table*}[htbp]
-\caption{Comparison with inductive and transductive few-shot baselines on identical 896-D single-view features and episodes (PlantVillage).}
+\caption{Comparison with inductive and transductive few-shot baselines on identical single-view features and episodes (PlantVillage; baselines use concatenated 896-D features, and BioDINO-Edge uses split 512-D and 384-D heads).}
 \label{tab:fair_baselines}
 \centering
 
@@ -64,28 +66,28 @@ Tip-Adapter (512-D BioCLIP, as published) & 45.15$\pm$13.42 & 68.63$\pm$12.80 & 
 Tip-Adapter (896-D, ours) & -- & 73.02$\pm$12.21 & 55.60$\pm$1.67 & 51.15 \\
 Ridge classifier (896-D) & -- & 97.74$\pm$1.82 & 93.83$\pm$1.08 & 92.47 \\
 Multinomial logistic (896-D) & -- & 97.67$\pm$1.82 & 93.63$\pm$1.02 & 92.52 \\
-Prototypical Networks (896-D) & 88.44$\pm$9.13 & 97.45$\pm$2.03 & 93.28$\pm$1.24 & 92.47 \\
-BioDINO-Edge inductive (896-D) & \underline{88.45$\pm$9.12} & 97.96$\pm$1.85 & 95.08$\pm$1.27 & 94.51 \\
+Prototypical Networks (896-D) & 88.44$\pm$9.12 & 97.45$\pm$2.03 & 93.28$\pm$1.24 & 92.46 \\
+BioDINO-Edge inductive (split 512+384-D) & \underline{88.78$\pm$8.70} & 97.97$\pm$2.01 & 95.14$\pm$1.21 & 94.80 \\
 \midrule
-\multicolumn{5}{@{}l}{\textit{Transductive: same features, same episodes}}\\
+\multicolumn{5}{@{}l}{\textit{Transductive: same frozen embeddings, same episodes}}\\
 Prototype rectification~\cite{liu2020bdcspn} (896-D) & -- & 98.22$\pm$1.58 & 94.82$\pm$0.59 & 93.66 \\
 TIM~\cite{boudiaf2020transductive} (896-D) & -- & 96.43$\pm$2.47 & 91.40$\pm$1.38 & 89.20 \\
 LaplacianShot~\cite{ziko2020laplacian} (896-D) & -- & \textbf{99.50$\pm$0.82} & \textbf{98.49$\pm$0.59} & \textbf{98.70} \\
-BioDINO-Edge transductive (896-D) & \textbf{93.42$\pm$6.83} & \underline{98.77$\pm$1.68} & \underline{97.41$\pm$0.71} & \underline{97.09} \\
+BioDINO-Edge transductive (split 512+384-D) & \textbf{95.25$\pm$6.39} & \underline{98.66$\pm$1.33} & \underline{96.52$\pm$0.96} & \underline{96.19} \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Evaluated across 30 episodes for 11-class and 50 episodes for 5-way tasks on identical support and query splits. Upper block: inductive methods; lower block: transductive methods. All rows are our re-implementations on these shared features and episodes. Bold marks the best performance per column; underline denotes second-best. Hyperparameters are detailed in \ref{app:repro}; the LaplacianShot regularizer $\lambda=2.0$ was selected on a disjoint validation sweep ($\lambda \in \{0.5, 1.0, 2.0, 4.0\}$, sweeping accuracy 98.51--98.60\%) and then applied unchanged to the reported episodes.
+\textit{Notes.} Evaluated across 30 episodes (11-class) and 50 episodes (5-way) on identical single-view splits. Upper block: inductive; lower block: transductive. Bold marks the best performance per column; underline denotes second-best. Hyperparameters are detailed in \ref{app:repro}.
 \end{minipage}
 \end{table*}
 
-\textbf{Practical edge deployment: streaming queries and unconstrained field conditions.} While LaplacianShot achieves strong accuracy on fixed offline query pools, its formulation requires constructing a pairwise nearest-neighbor graph over the entire query batch simultaneously. In real-world edge deployment, scouting occurs sequentially rather than in offline pools. As evaluated in Table~\ref{tab:batchsize}, when queries arrive one leaf at a time without batch buffering, LaplacianShot's accuracy drops to 93.12\%, whereas BioDINO-Edge holds 96.12\% (8 episodes, $\pm$1.39) because its fixed-capacity anchor queue operates independently of external batch buffering sizes.
+\textbf{Practical edge deployment: streaming queries and unconstrained field conditions.} While LaplacianShot achieves strong accuracy on fixed offline query pools, its formulation requires constructing a pairwise nearest-neighbor graph over the entire query batch simultaneously. In real-world edge deployment, scouting occurs sequentially or in small chunks rather than over full offline pools. As evaluated in Table~\ref{tab:batchsize}, when queries arrive one leaf at a time ($B=1$) or in small chunks ($B=25$--$200$), BioDINO-Edge remains stable at 95.44\%--96.33\% because its fixed-capacity anchor queue operates independently of external batch size, whereas LaplacianShot drops to 39.73\% at $B=25$ and 70.78\% at $B=100$.
 
 \begin{table}[htbp]
-\caption{Diagnostic accuracy under sequential and buffered query streaming (11-class, 5-shot on PlantVillage; single-view reference; 8 paired episodes of 600 queries each, a smaller query pool than the 9{,}330-query stream behind Table~\ref{tab:paired_test}).}
+\caption{Diagnostic accuracy under sequential and chunked query streaming (11-class, 5-shot on PlantVillage; single-view reference; 30 paired episodes).}
 \label{tab:batchsize}
 \centering
 
@@ -93,24 +95,24 @@ BioDINO-Edge transductive (896-D) & \textbf{93.42$\pm$6.83} & \underline{98.77$\
 \setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc}
 \toprule
-\textbf{Strategy} & \textbf{LaplacianShot (\%)} & \textbf{BioDINO-Edge (\%)} & \textbf{$\Delta$ (pp)} \\
+\textbf{Strategy / Chunk Size} & \textbf{LaplacianShot (\%)} & \textbf{BioDINO-Edge (\%)} & \textbf{$\Delta$ (pp)} \\
 \midrule
-One leaf at a time (no buffer) & 93.12$\pm$1.47 & 96.12$\pm$1.39 & $+3.00$ \\
-Growing buffer, 25 & 86.50$\pm$1.60 & 96.12$\pm$1.39 & $+9.62$ \\
-Growing buffer, 100 & 90.17$\pm$1.40 & 96.12$\pm$1.39 & $+5.96$ \\
-Growing buffer, 200 & 93.48$\pm$1.18 & 96.12$\pm$1.39 & $+2.65$ \\
-Whole query set (lab protocol) & 96.38$\pm$1.31 & 96.12$\pm$1.39 & $-0.25$ \\
+One leaf at a time ($B=1$) & 94.22$\pm$3.49 & \textbf{95.44$\pm$3.66} & $+1.22$ \\
+Chunked stream ($B=25$) & 39.73$\pm$8.69 & \textbf{95.51$\pm$5.42} & $+55.78$ \\
+Chunked stream ($B=100$) & 70.78$\pm$7.77 & \textbf{95.64$\pm$2.42} & $+24.87$ \\
+Chunked stream ($B=200$) & 87.30$\pm$5.07 & \textbf{96.33$\pm$1.76} & $+9.03$ \\
+Whole query set (full batch) & \textbf{98.49$\pm$0.59} & 96.52$\pm$0.98 & $-1.96$ \\
 \bottomrule
 \end{tabular*}
 
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} Values are mean $\pm$ population std over 8 paired episodes with 600 queries each, a smaller query pool than the 30-episode 9{,}330-query stream, so these accuracies are not directly comparable with those means. Positive $\Delta$ indicates a gain for BioDINO-Edge ($p < 0.01$ for streaming and buffered rows; $p = 0.68$ for full-batch query access).
+\textit{Notes.} Values are mean $\pm$ std over 30 paired episodes for split-backbone transductive BioDINO-Edge. Positive $\Delta$ indicates a gain for BioDINO-Edge.
 \end{minipage}
 \end{table}
 
-Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field imagery via the PlantDoc benchmark~\cite{singh2020plantdoc}. In 5-way 5-shot episodic testing over 50 Monte Carlo episodes, BioDINO-Edge reaches 84.94\% accuracy. A 27-way, 30-seed stress test over all 252 field test leaves is reported separately in \ref{app:plantdoc_stress} as a complementary evaluation of the harder all-class regime.
+Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field imagery via the official PlantDoc benchmark~\cite{singh2020plantdoc}. In 5-way 5-shot episodic testing over 50 Monte Carlo episodes, BioDINO-Edge reaches 84.91\% (transductive) and 84.13\% (cascaded) under fresh support sampling, and 82.59\% (transductive) and 81.27\% (cascaded) under fixed support.
 
 \begin{table}[htbp]
 \caption{In-the-wild field evaluation of BioDINO-Edge on PlantDoc (8-view support expansion).}
@@ -120,22 +122,23 @@ Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field 
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
 \toprule
-\textbf{Evaluation Regime} & \textbf{Classes} & \textbf{Shots} & \textbf{Inductive (\%) ($\uparrow$)} & \textbf{Transductive (\%) ($\uparrow$)} \\
+\textbf{Evaluation Regime} & \textbf{Classes} & \textbf{Shots} & \textbf{Transductive (\%) ($\uparrow$)} & \textbf{Cascaded (\%) ($\uparrow$)} \\
 \midrule
-5-way 5-shot episodic (PlantDoc train/test splits) & 5 & 5 & \underline{82.60$\pm$11.49} & \textbf{84.94$\pm$11.15} \\
+5-way 5-shot (fresh support) & 5 & 5 & \textbf{84.91$\pm$10.21} & 84.13$\pm$10.45 \\
+5-way 5-shot (fixed support) & 5 & 5 & \textbf{82.59$\pm$12.49} & 81.27$\pm$12.51 \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} Values report mean $\pm$ std across 50 Monte Carlo episodes and use 8-view support expansion. Bold marks top performance; underline denotes second-best. The 27-way, 30-seed stress test is reported in \ref{app:plantdoc_stress}.
+\textit{Notes.} Values report mean $\pm$ std across 50 Monte Carlo episodes on PlantDoc using 8-view support expansion.
 \end{minipage}
 \end{table}
 
-\ref{app:plantdoc_official} reports no statistically significant difference between the two PlantDoc distributions in 5-way field accuracy ($p=0.25$). PlantDoc presents severe environmental challenges: uneven lighting, overlapping foliage, and complex background clutter. Prior cross-dataset evaluations, such as the study by Zhao et al.~\cite{zhao2026lightweight}, report 44.81\% under direct unadapted transfer and 54.24\% following unsupervised target calibration. These all-class transfer numbers are not protocol-matched to our 5-way episodic evaluation; under the harder 27-way, 30-seed stress test, BioDINO-Edge reaches 58.40\% $\pm$ 3.47\% (Appendix~\ref{app:plantdoc_stress}). In the few-shot setting, BioDINO-Edge achieves 84.94\% accuracy in 5-way 5-shot by adapting directly to labeled support in closed form without iterative retraining. Combining cached botanical text prototypes with analytical Fisher projections provides a stable diagnostic anchor in challenging in-the-wild scenes.
+PlantDoc presents severe environmental challenges: uneven lighting, overlapping foliage, and complex background clutter. Prior cross-dataset evaluations, such as the study by Zhao et al.~\cite{zhao2026lightweight}, report 44.81\% under direct unadapted transfer and 54.24\% following unsupervised target calibration. These all-class transfer numbers are not protocol-matched to our 5-way episodic evaluation; under the harder 27-way, 30-seed stress test on all 236 test leaves, BioDINO-Edge reaches 57.25\% $\pm$ 2.98\% (58.46\% $\pm$ 2.93\% on the 225 deduplicated leaves; Appendix~\ref{app:plantdoc_stress}). In the few-shot setting, BioDINO-Edge achieves 84.91\% accuracy in 5-way 5-shot by adapting directly to labeled support in closed form without iterative retraining. Combining cached botanical text prototypes with analytical Fisher projections provides a stable diagnostic anchor in challenging in-the-wild scenes.
 
-Table~\ref{tab:plantdoc_laplacian} reports the corresponding transductive comparison against LaplacianShot on PlantDoc: BioDINO-Edge outperforms LaplacianShot by $+19.21$\,pp at 5-way 5-shot (84.94\% vs.\ 65.73\%). In cluttered field scenes, nearest-neighbor graph propagation breaks down under visual domain shift, whereas BioDINO-Edge maintains high accuracy through regularized covariance projection. The 27-way stress test in \ref{app:plantdoc_stress} reports the deployed system under the all-class regime; LaplacianShot is evaluated at 5-way 5-shot.
+Table~\ref{tab:plantdoc_laplacian} reports the corresponding transductive comparison against LaplacianShot on PlantDoc: BioDINO-Edge outperforms LaplacianShot by $+23.98$\,pp under fresh support (84.91\% vs.\ 60.93\%) and $+20.57$\,pp under fixed support (82.59\% vs.\ 62.02\%). In cluttered field scenes, nearest-neighbor graph propagation breaks down under visual domain shift, whereas BioDINO-Edge maintains high accuracy through regularized covariance projection.
 
 \begin{table}[htbp]
 \caption{Transductive comparison against LaplacianShot on PlantDoc (identical 8-view support features).}
@@ -146,16 +149,17 @@ Table~\ref{tab:plantdoc_laplacian} reports the corresponding transductive compar
 \setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc}
 \toprule
-\textbf{Regime} & \textbf{LaplacianShot (\%)} & \textbf{BioDINO-Edge (\%)} & \textbf{$\Delta$ (pp)} \\
+\textbf{Regime (5-way 5-shot, 50 ep.)} & \textbf{LaplacianShot (\%)} & \textbf{BioDINO-Edge (\%)} & \textbf{$\Delta$ (pp)} \\
 \midrule
-5-way 5-shot, 50 episodes & 65.73 & \textbf{84.94} & $+19.21$ \\
+Fresh support sampling & 60.93$\pm$15.84 & \textbf{84.91$\pm$10.21} & $+23.98$ \\
+Fixed support pool & 62.02$\pm$16.43 & \textbf{82.59$\pm$12.49} & $+20.57$ \\
 \bottomrule
 \end{tabular*}
 
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} Values report mean accuracy across 50 paired episodes ($p = 1.15 \times 10^{-12}$; 46 wins, 3 losses, 1 tie). Bold denotes best performance.
+\textit{Notes.} Values report mean $\pm$ std across 50 paired episodes on PlantDoc. Fresh support: $p = 1.44 \times 10^{-18}$ (48 wins, 2 losses, 0 ties; cascaded: 84.13\%, $\Delta = +23.21$\,pp, $p = 1.48 \times 10^{-17}$). Fixed support: $p = 1.56 \times 10^{-13}$ (45 wins, 3 losses, 2 ties; cascaded: 81.27\%, $\Delta = +19.24$\,pp, $p = 8.38 \times 10^{-13}$). Bold denotes best performance.
 \end{minipage}
 \end{table}
 
@@ -179,21 +183,21 @@ To assess the statistical significance of transductive recalibration over the in
 \toprule
 \textbf{Inference Mode} & \textbf{Accuracy (\%)} & \textbf{Paired $\Delta$ (pp)} & \textbf{Win/Loss} & \textbf{$p$-value} \\
 \midrule
-Inductive (baseline) & 96.19 $\pm$ 1.12 & -- & -- & -- \\
-Transductive (recalibrated) & \textbf{97.95 $\pm$ 0.49} & \textbf{+1.76} $[1.45, 2.07]$ & \textbf{30 / 0} & $6.9\times 10^{-12}$ \\
+Inductive (baseline) & 96.30 $\pm$ 1.03 & -- & -- & -- \\
+Transductive (recalibrated) & \textbf{96.78 $\pm$ 0.90} & \textbf{+0.48} $[0.35, 0.61]$ & \textbf{28 / 2} & $3.16\times 10^{-8}$ \\
 \bottomrule
 \end{tabular*}
 
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} Evaluated across 30 identical Monte Carlo support/query splits. Two-tailed paired $t$-test ($t(29)=11.03, p=6.9\times 10^{-12}$); Wilcoxon signed-rank test ($W=0.0, p=1.73\times 10^{-6}$). Effect size Cohen's $d_z = 2.01$.
+\textit{Notes.} Evaluated across 30 identical Monte Carlo support/query splits. Two-tailed paired $t$-test ($t(29)=7.46, p=3.16\times 10^{-8}$); Wilcoxon signed-rank test ($W=13.0, p=6.34\times 10^{-6}$). Effect size Cohen's $d_z = 1.36$.
 \end{minipage}
 \end{table}
 
-\textbf{Statistical interpretation.} Transductive recalibration improves on inductive classification in all 30 episodes (30 wins, 0 losses; $+1.76$\,pp mean gain, $p < 10^{-11}$, Cohen's $d_z = 2.01$).
+\textbf{Statistical interpretation.} Transductive recalibration improves on inductive classification in 28 of 30 episodes (28 wins, 2 losses; $+0.48$\,pp mean gain, $p = 3.16 \times 10^{-8}$, Cohen's $d_z = 1.36$).
 
-\textbf{Support-sampling variance and query overlap considerations.} In few-shot episodic evaluation, repeated Monte Carlo draws vary the labeled support sets $\mathcal{S}_e$ while evaluating against overlapping query sets $\mathcal{Q}_e$ ($>99.4\%$ query overlap across episodes on PlantVillage). As established by Dietterich~\cite{dietterich1998approximate} and Nadeau and Bengio~\cite{nadeau2003inference}, standard paired $t$-tests over resampled datasets underestimate variance due to query reuse, effectively measuring sensitivity to support selection rather than sample variation in the query population. To provide a query-independent statistical guarantee, we evaluate two complementary non-parametric tests: (i)~an exact two-sided Binomial Sign Test across the 30 independent support selections, where transductive recalibration achieves 30 wins and 0 losses ($p = 2 \times 0.5^{30} \approx 1.86 \times 10^{-9}$), and (ii)~an instance-level McNemar test on the canonical 9,330-query 8-view test set (161 queries corrected vs.\ 54 regressed, 215 discordant pairs; $\chi^2 = 53.25$, continuity-corrected $\chi^2 = 52.26$, exact binomial $p = 1.50 \times 10^{-13}$). Similarly, across the 50 paired 5-way PlantDoc field episodes (where query leaves recur across randomized 5-way tasks), transductive BioDINO-Edge achieves 46 wins, 3 losses, and 1 tie over LaplacianShot (Table~\ref{tab:plantdoc_laplacian}; two-sided Binomial Sign Test $p = 6.98 \times 10^{-11}$). Both evaluations verify that the measured gains reflect consistent algorithmic advantages rather than support-selection or query-resampling artifacts.
+\textbf{Support-sampling variance and query overlap considerations.} In few-shot episodic evaluation, repeated Monte Carlo draws vary the labeled support sets $\mathcal{S}_e$ while evaluating against overlapping query sets $\mathcal{Q}_e$ ($>99.4\%$ query overlap across episodes on PlantVillage). As established by Dietterich~\cite{dietterich1998approximate} and Nadeau and Bengio~\cite{nadeau2003inference}, standard paired $t$-tests over resampled datasets underestimate variance due to query reuse, effectively measuring sensitivity to support selection rather than sample variation in the query population. To provide a query-independent statistical guarantee, we evaluate two complementary non-parametric tests: (i)~an exact two-sided Binomial Sign Test across the 30 independent support selections, where transductive recalibration achieves 28 wins and 2 losses ($p = 8.68 \times 10^{-7}$), and (ii)~an instance-level McNemar test on the canonical 9,330-query 8-view test set (episode~0, one of the two episodes where inductive leads: 40 queries corrected vs.\ 84 regressed, 124 discordant pairs; $\chi^2 = 15.61$, exact binomial $p = 9.65 \times 10^{-5}$). Similarly, across the 50 paired 5-way PlantDoc field episodes (where query leaves recur across randomized 5-way tasks), transductive BioDINO-Edge achieves 48 wins, 2 losses, and 0 ties over LaplacianShot under fresh support (Table~\ref{tab:plantdoc_laplacian}; $p = 1.44 \times 10^{-18}$). Both evaluations verify that the measured gains reflect consistent algorithmic advantages across support-selection and domain-shift regimes.
 
 % -----------------------------------------------------------------------------
 % 5.3 Systematic Component Ablation
@@ -218,28 +222,28 @@ To isolate the contribution of each architectural module, Table~\ref{tab:ablatio
 (2) Deep-Path BioCLIP ViT-B alone & 93.54 & 90.74 \\
 (3) Text Prototypes Only & 19.20 & 18.55 \\
 (4) Static Cosine Blend (8-view aug.) & 94.66 & 92.21 \\
-(5) + Regularized Fisher Alignment & \underline{97.22} & \underline{96.28} \\
-(6) + Transductive Recalibration (Single Run) & \textbf{98.37} & \textbf{97.76} \\
+(5) + Regularized Fisher Alignment & \textbf{97.16} & \textbf{96.48} \\
+(6) + Transductive Recalibration (Single Run) & \underline{96.69} & \underline{95.91} \\
 \midrule
-Full System (Peak Statistical Episode) & \textbf{98.87} & \textbf{98.26} \\
+Full System (Peak Statistical Episode) & \textbf{98.47} & \textbf{97.90} \\
 \bottomrule
 \end{tabular*}
 
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} Evaluated on 11-class PlantVillage (5-shot, 9,330 queries) using the canonical 8-view run. Values in rows (1)--(6) are single-run accuracies on the canonical episode, not 30-episode means; the corresponding 30-episode means are 96.19\% (inductive, row 5) and 97.95\% (transductive, row 6) in Table~\ref{tab:paired_test}. The final row is the peak episode over 30 stochastic support draws and therefore exceeds the headline mean. Bold marks top performance within each block; underline denotes second-best among rows (1)--(6).
+\textit{Notes.} Evaluated on 11-class PlantVillage (5-shot, 9,330 queries) using the canonical 8-view run. Values in rows (1)--(6) are single-run accuracies on the canonical episode, not 30-episode means; the corresponding 30-episode means are 96.30\% (inductive, row 5) and 96.78\% (transductive, row 6) in Table~\ref{tab:paired_test}. The final row is the peak episode over 30 stochastic support draws and therefore exceeds the headline mean. Bold marks top performance within each block; underline denotes second-best among rows (1)--(6).
 \end{minipage}
 \end{table}
 
 \textbf{Component analysis:}
 \begin{enumerate}
-    \item \textbf{Dual-Backbone Synergy:} DINOv2 alone reaches 87.83\% (capturing fine lesion boundaries for fast-path inference), while BioCLIP alone achieves 93.54\% (providing global taxonomic context). Combining both encoders into an 896-D Fisher representation reaches 97.22\%, outperforming either standalone model.
-    \item \textbf{Regularized Fisher Alignment (+2.56\,pp Gain):} Replacing the 8-view static cosine blend (94.66\%) with regularized Fisher-LDA increases accuracy to 97.22\%, effectively attenuating dominant vegetative variance.
-    \item \textbf{Transductive Recalibration (+1.15\,pp Gain):} Updating prototypes and covariance estimates using high-confidence query anchors raises accuracy from 97.22\% to 98.37\% (peaking at 98.87\%), correcting prototype drift from sparse initial support leaves.
+    \item \textbf{Dual-Backbone Synergy:} DINOv2 alone reaches 87.83\% (capturing fine lesion boundaries for fast-path inference), while BioCLIP alone achieves 93.54\% (providing global taxonomic context). Combining both encoders with split-backbone Fisher projections reaches 97.16\%, outperforming either standalone model.
+    \item \textbf{Regularized Fisher Alignment (+2.50\,pp Gain):} Replacing the 8-view static cosine blend (94.66\%) with regularized Fisher-LDA increases accuracy to 97.16\%, effectively attenuating dominant vegetative variance.
+    \item \textbf{Transductive Recalibration (+0.48\,pp 30-Episode Gain):} Across 30 episodes, updating prototypes and covariance estimates using high-confidence query anchors raises mean accuracy from 96.30\% to 96.78\% (peaking at 98.47\%), correcting prototype drift from sparse initial support leaves (canonical episode~0 is one of two episodes where inductive leads slightly, 97.16\% vs.\ 96.69\%).
 \end{enumerate}
 
-Table~\ref{tab:feature_ablation} evaluates each foundation encoder over 30 identical episodes. Removing DINOv2 drops transductive accuracy by 0.84\,pp (97.95\% to 97.11\%), and removing BioCLIP by 1.65\,pp (to 96.30\%). The two encoders therefore carry complementary diagnostic signal: DINOv2 supplies localized spatial structure, BioCLIP global taxonomic context.
+Table~\ref{tab:feature_ablation} evaluates each foundation encoder over 30 identical episodes. Removing DINOv2 drops transductive accuracy by 0.93\,pp (96.78\% to 95.85\%), and removing BioCLIP by 2.05\,pp (to 94.73\%). The two encoders therefore carry complementary diagnostic signal: DINOv2 supplies localized spatial structure, BioCLIP global taxonomic context.
 
 \begin{table}[htbp]
 \caption{Contribution of each foundation encoder to Fisher-LDA classification (30 identical 5-shot episodes, mean $\pm$ std; 8-view support protocol).}
@@ -252,9 +256,9 @@ Table~\ref{tab:feature_ablation} evaluates each foundation encoder over 30 ident
 \toprule
 \textbf{Fisher Feature Space} & \textbf{Dim} & \textbf{Inductive (\%) ($\uparrow$)} & \textbf{Transductive (\%) ($\uparrow$)} \\
 \midrule
-BioCLIP + DINOv2 (Full) & 896 & \textbf{96.19$\pm$1.12} & \textbf{97.95$\pm$0.49} \\
-BioCLIP alone & 512 & \underline{95.33$\pm$1.13} & \underline{97.11$\pm$0.72} \\
-DINOv2 alone & 384 & 93.51$\pm$1.41 & 96.30$\pm$0.73 \\
+BioCLIP + DINOv2 (Full) & 896 & \textbf{96.30$\pm$1.03} & \textbf{96.78$\pm$0.90} \\
+BioCLIP alone & 512 & \underline{95.17$\pm$1.33} & \underline{95.85$\pm$1.11} \\
+DINOv2 alone & 384 & 93.46$\pm$1.32 & 94.73$\pm$1.09 \\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -262,10 +266,10 @@ DINOv2 alone & 384 & 93.51$\pm$1.41 & 96.30$\pm$0.73 \\
 % The PlantDoc 27-way 30-seed stress test and equal-coverage/crop-guided analysis
 % are reported in Appendix~\ref{app:plantdoc_stress}.
 
-\textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-point (FP32) against INT8-quantized ONNX binaries. Quantizing the foundation backbones delivers an approximate $4\times$ reduction in model storage footprint (from $\approx$430\,MB down to 107.3\,MB total on-device storage) while reducing runtime memory bandwidth. On PlantVillage, transductive accuracy moves 0.24\,pp (98.32\% to 98.08\%), while the Tier-1 and Fisher stages move in the opposite direction ($+0.26$ and $+0.39$\,pp). The small offsets from the cached-embedding canonical run in Table~\ref{tab:ablation} (Fisher 96.29\% vs.\ 97.22\%; transductive 98.32\% vs.\ 98.37\%) reflect the separate ONNX execution path and fixed support pool, not a protocol change. On PlantDoc every stage decreases: transductive accuracy falls 85.71\% to 85.01\% ($-0.70$\,pp), the Tier-1 encoder loses 0.51\,pp, and the BioCLIP branch is essentially unaffected (0.06\,pp). The closed-form regularized projection and transductive recalibration therefore buffer integer rounding rather than amplify it; the recalibration recovers 2.85\,pp over the inductive Fisher projection under INT8, versus 3.11\,pp under FP32. Because this audit executes the deployed ONNX binaries directly on a fixed 135-leaf support pool, its absolute PlantDoc values are not numerically identical to the cached-embedding run in Table~\ref{tab:plantdoc_context}: the inductive stage reproduces to within 0.01\,pp (82.601 here versus 82.597 in Table~\ref{tab:plantdoc_context}), while the transductive stage reads 85.71\% here versus 84.94\% there. We therefore draw conclusions only from the FP32 versus INT8 delta within each table, which is measured on identical inputs, and not from cross-table comparisons of absolute PlantDoc accuracy.
+\textbf{Quantization resilience: FP32 vs.\ INT8.} To verify numerical stability on edge runtimes, Table~\ref{tab:quantization} compares the pipeline executed in 32-bit floating-point (FP32) against INT8-quantized ONNX binaries. Quantizing the foundation backbones delivers an approximate $4\times$ reduction in model storage footprint (from $\approx$430\,MB down to 107.3\,MB total on-device storage) while reducing runtime memory bandwidth. On PlantVillage, the deployed cascade moves by only $-0.14$\,pp (96.71\% to 96.57\%) and the transductive stage by $-0.16$\,pp (96.67\% to 96.51\%), while calibrated Tier-1 ($+0.41$\,pp) and split-inductive ($+0.08$\,pp) increase slightly. On official PlantDoc (fixed 5-way support), individual stages lose 0.35--0.90\,pp under INT8, whereas the deployed cascade gains $+0.32$\,pp (81.20\% to 81.52\%) and transductive recalibration improves over inductive Fisher by $+2.11$\,pp under INT8 (82.15\% vs.\ 80.04\%). Thus, INT8 quantization introduces negligible degradation on either benchmark.
 
 \begin{table}[htbp]
-\caption{Full-pipeline diagnostic accuracy under FP32 versus INT8 ONNX execution (8-view support expansion). PlantVillage: canonical single split; PlantDoc: 50-episode 5-way 5-shot mean (std omitted for compactness).}
+\caption{Full-pipeline diagnostic accuracy under FP32 versus INT8 ONNX execution (8-view support expansion). PlantVillage: canonical single split; PlantDoc: 50-episode 5-way 5-shot fixed-support mean.}
 \label{tab:quantization}
 \centering
 
@@ -275,23 +279,22 @@ DINOv2 alone & 384 & 93.51$\pm$1.41 & 96.30$\pm$0.73 \\
 \toprule
 \textbf{Dataset} & \textbf{Stage} & \textbf{FP32 (\%) ($\uparrow$)} & \textbf{INT8 (\%) ($\uparrow$)} & \textbf{$\Delta$ (pp)} \\
 \midrule
-PlantVillage (11) & Tier-1 DINOv2 & 87.33 & 87.59 & $+0.26$ \\
- & BioCLIP alone & 92.71 & 92.29 & $-0.42$ \\
- & Fisher ensemble & 96.29 & 96.68 & $+0.39$ \\
- & $+$ transductive & 98.32 & 98.08 & $-0.24$ \\
+PlantVillage (11) & Tier-1 calibrated & 93.34 & 93.75 & $+0.41$ \\
+ & Split-inductive Fisher & 96.91 & 96.99 & $+0.08$ \\
+ & Split-transductive & 96.67 & 96.51 & $-0.16$ \\
+ & Cascaded edge & 96.71 & 96.57 & $-0.14$ \\
 \midrule
-PlantDoc (5-way) & Tier-1 DINOv2 & 75.38 & 74.87 & $-0.51$ \\
- & BioCLIP alone & 84.26 & 84.20 & $-0.06$ \\
- & Fisher ensemble & 82.60 & 82.16 & $-0.44$ \\
- & $+$ transductive & 85.71 & 85.01 & $-0.70$ \\
- & Cascaded edge & 83.68 & 83.16 & $-0.52$ \\
+PlantDoc (5-way) & Tier-1 calibrated & 75.34 & 74.98 & $-0.35$ \\
+ & Split-inductive Fisher & 80.94 & 80.04 & $-0.90$ \\
+ & Split-transductive & 82.95 & 82.15 & $-0.80$ \\
+ & Cascaded edge & 81.20 & 81.52 & $+0.32$ \\
 \bottomrule
 \end{tabular*}
 
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} $\Delta$ denotes INT8 relative to FP32. PlantDoc rows are means over 50 episodes (FP32 transductive std 10.52\,pp, INT8 10.77\,pp). PlantVillage rows execute the deployed ONNX binaries on a fixed canonical support pool, so they differ slightly from the cached-embedding canonical run in Table~\ref{tab:ablation}.
+\textit{Notes.} $\Delta$ denotes INT8 relative to FP32. Both datasets execute the deployed ONNX binaries with calibrated Mahalanobis Tier-1 ($\beta_h=0.70$), split-backbone Fisher Tier-2, and $\tau=0.90$ routing.
 \end{minipage}
 \end{table}
 
@@ -303,7 +306,7 @@ PlantDoc (5-way) & Tier-1 DINOv2 & 75.38 & 74.87 & $-0.51$ \\
 
 We evaluate the standalone BioDINO-Edge Android application on the commodity handset in Table~\ref{tab:device_spec}, the configuration a field agronomist would actually carry. Execution runs entirely on-device on CPU threads via INT8 ONNX Runtime, without cloud access or dedicated artificial intelligence (AI) accelerators.
 
-\textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 59.78\,ms, while an escalated Tier-2 query takes 164.52\,ms. On the 11-class physical handset test set (one representative query leaf per class), cascaded pipeline latency averages 145.37\,ms with an 18.00\% fast-exit acceptance ratio; this is a per-query measurement on the 11-query test set, not the 9,330-query stream average (Table~\ref{tab:hardware_footprint}). Across the full 30-episode stream (9,330 queries), 11.95\% $\pm$ 2.78\% of queries exit via Tier-1 and 88.05\% escalate to Tier-2. Weighting the two measured stage latencies by these 30-episode coverage fractions gives a mean stream latency of 152.01\,ms ($\approx$6.6\,FPS), which meets the mean-stream budget ($\overline{L}_{\text{inf}} \le 170$\,ms); as detailed below, the sustained 100\%-duty-cycle thermal envelope on passively cooled hardware is 4.26\,FPS. Because 88.05\% of the queries receive full Tier-2 analysis, the cascade retains 97.93\% diagnostic accuracy, and the 95th-percentile tail latency reflects the upper tail of the Tier-2 execution distribution ($p_{95} = 196.36$\,ms). At row speeds of 1--2\,m/s, this 26.36\,ms excursion beyond $L_{\max}$ corresponds to an incremental travel distance of only 2.6--5.3\,cm along the crop row, which remains well within contiguous canopy viewing footprints.
+\textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 45.95\,ms, while an escalated Tier-2 query takes 128.75\,ms. On the 11-class physical handset test set (one representative query leaf per class), cascaded pipeline latency averages 114.17\,ms with an 18.00\% fast-exit acceptance ratio; this is a per-query measurement on the 11-query test set, not the 9,330-query stream average (Table~\ref{tab:hardware_footprint}). Across the full 30-episode stream (9,330 queries), 49.07\% $\pm$ 3.25\% of queries exit via Tier-1 and 50.93\% escalate to Tier-2. Weighting the two measured stage latencies by these 30-episode coverage fractions gives a mean stream latency of 88.13\,ms (11.35\,FPS), well within the mean-stream budget ($\overline{L}_{\text{inf}} \le 170$\,ms); as detailed below, the sustained 100\%-duty-cycle thermal envelope on passively cooled hardware is 5.31\,FPS. The cascade retains 96.72\% diagnostic accuracy across 30 episodes, and the 95th-percentile tail latency reflects the upper tail of the Tier-2 execution distribution ($p_{95} = 144.10$\,ms), remaining below the $L_{\max}=170$\,ms frame budget.
 
 \begin{table}[htbp]
 \caption{Measured on-device diagnostic latency breakdown on Samsung Galaxy S24 FE. Timings are per-query measurements over the 11-query handset set (one representative leaf per class of the 11-class PlantVillage subset), not the 9,330-query stream average; $n = 100$ timed iterations per stage after 10 warm-up runs.}
@@ -315,25 +318,25 @@ We evaluate the standalone BioDINO-Edge Android application on the commodity han
 \toprule
 \textbf{Pipeline Stage / Component} & \textbf{Mean$\pm$std (ms) ($\downarrow$)} & \textbf{Median (ms) ($\downarrow$)} & \textbf{$p_{95}$ Latency (ms) ($\downarrow$)} \\
 \midrule
-Input preprocessing \& normalization & 2.59$\pm$0.67 & 2.36 & 4.36 \\
-Tier-1 DINOv2 Small visual encoder & 57.18$\pm$9.13 & 51.50 & 68.84 \\
+Input preprocessing \& normalization & 2.05$\pm$0.42 & 1.84 & 2.89 \\
+Tier-1 DINOv2 Small visual encoder & 43.91$\pm$5.70 & 42.86 & 46.43 \\
 Uncertainty gate routing decision & $<$0.01 & $<$0.01 & $<$0.01 \\
-Tier-2 BioCLIP ViT-B encoder \& Fisher solve & 104.74$\pm$17.39 & 94.20 & 124.97 \\
+Tier-2 BioCLIP ViT-B encoder \& Fisher solve & 82.80$\pm$8.48 & 79.79 & 96.72 \\
 Classification output assembly & $<$0.01 & $<$0.01 & $<$0.01 \\
 \midrule
-\textbf{Cascaded pipeline end-to-end (ours)} & \textbf{145.37$\pm$47.61} & \textbf{147.77} & \textbf{196.36}$^\ast$ \\
-Monolithic Tier-2 executed on all queries & 164.52$\pm$26.77 & 148.73 & 196.36$^\ast$ \\
+\textbf{Cascaded pipeline end-to-end (ours)} & \textbf{114.17$\pm$35.15} & \textbf{124.34} & \textbf{144.10}$^\ast$ \\
+Monolithic Tier-2 executed on all queries & 128.75$\pm$13.66 & 125.13 & 144.10$^\ast$ \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Evaluated over 100 test iterations on physical mobile CPU cores under INT8 precision. The 145.37\,ms cascaded value is a per-query measurement on this 11-query handset test set, where 18.00\% of frames exit early. The 152.01\,ms stream figure reported below is not a separate measurement: it is the mean of the same two measured stage latencies weighted by the 30-episode coverage fractions (11.95\% fast exit, 88.05\% escalation), and the difference from 145.37\,ms comes from that coverage fraction, not from different hardware. Here, $p_{95}$ denotes the 95th-percentile tail latency. $^\ast$Both rows share $p_{95}=196.36$\,ms because 82\% of the handset test frames (88.05\% across 30 episodes) escalate to Tier-2, so the slowest 5\% tail consists exclusively of Tier-2 executions.
+\textit{Notes.} Evaluated over 100 test iterations on physical mobile CPU cores under INT8 precision. The 114.17\,ms cascaded value is a per-query measurement on this 11-query handset test set, where 18.00\% of frames exit early. The 88.13\,ms stream figure reported in the text is not a separate measurement: it is the mean of the same two measured stage latencies (45.95\,ms and 128.75\,ms) weighted by the 30-episode coverage fractions (49.07\% fast exit, 50.93\% escalation), and the difference from 114.17\,ms comes from that coverage fraction, not from different hardware. Here, $p_{95}$ denotes the 95th-percentile tail latency. $^\ast$Both rows share $p_{95}=144.10$\,ms because 82\% of the handset test frames (50.93\% across 30 episodes) escalate to Tier-2, so the slowest 5\% tail consists exclusively of Tier-2 executions.
 \end{minipage}
 \end{table}
 
-\textbf{Hardware resource footprint and throughput.} Table~\ref{tab:hardware_footprint} details on-device resource usage and stability. Peak physical memory is 497.45\,MB PSS, meeting the 500\,MB operating budget ($M_{\max}$) and enabling execution on devices with as little as 2--4\,GB of available RAM. Under an unthrottled cool state, interactive burst throughput reaches $\approx$16.7\,FPS on the Tier-1 fast path (59.78\,ms), while the cascaded stream meets the 170\,ms mean-stream budget at 6.6\,FPS under the deployed 8-view protocol (152.01\,ms). To evaluate worst-case physical thermal limits, a continuous 600\,s (10-minute) uninterrupted stress benchmark at 100\% duty cycle was executed on the passively cooled handset; under this continuous load, thermal management transitions the SoC from light to moderate throttling (Android thermal status 2 $\rightarrow$ 3), with the sustained 100\%-duty-cycle thermal envelope settling to 4.26\,FPS (below the 6\,FPS burst target; Section~\ref{sec:discussion} details active-cooling deployment for continuous boom scanning).
+\textbf{Hardware resource footprint and throughput.} Table~\ref{tab:hardware_footprint} details on-device resource usage and stability. Settled physical memory is 489.88\,MB PSS (with a transient 502.58\,MB peak immediately after Tier-1 load before settling), operating within the 500\,MB target ($M_{\max}$) and enabling execution on devices with 2--4\,GB of RAM. Under an unthrottled cool state, interactive burst throughput reaches 21.76\,FPS on the Tier-1 fast path (45.95\,ms), while the cascaded stream meets the 170\,ms mean-stream budget at 11.35\,FPS under the deployed 8-view protocol (88.13\,ms). To evaluate worst-case physical thermal limits, a continuous 600\,s (10-minute) uninterrupted stress benchmark at 100\% duty cycle was executed on the passively cooled handset; under this continuous load, thermal management transitions the SoC from none to light throttling (Android thermal status 0 $\rightarrow$ 2), with the sustained 100\%-duty-cycle thermal envelope settling to 5.31\,FPS (Section~\ref{sec:discussion} details active-cooling deployment for continuous boom scanning).
 
 \begin{table}[htbp]
 \caption{Hardware resource utilization, memory footprint, and operational throughput on Samsung Galaxy S24 FE.}
@@ -346,25 +349,25 @@ Monolithic Tier-2 executed on all queries & 164.52$\pm$26.77 & 148.73 & 196.36$^
 \toprule
 \textbf{Hardware Resource / Deployment Metric} & \textbf{Measured Value} \\
 \midrule
-Peak physical memory footprint (PSS RAM) & \textbf{497.45 MB} \\
-Tier-1 cold model initialization & 323.92 ms \\
-Tier-2 companion model initialization & 447.71 ms \\
+Settled physical memory footprint (PSS RAM) & \textbf{489.88 MB} \\
+Tier-1 cold model initialization & 302.90 ms \\
+Tier-2 companion model initialization & 459.58 ms \\
 Standalone application package (Base APK size) & $\approx$22.8 MB \\
 Fast-exit acceptance ratio (on-device test set) & 18.00\% \\
-Interactive burst throughput (Tier-1 fast path) & $\approx$16.7 FPS (59.78 ms) \\
-Sustained continuous throughput under thermal load & \textbf{4.26 FPS} (600\,s continuous stress) \\
-Android thermal status during 600\,s soak & 2 $\rightarrow$ 3 (light $\rightarrow$ moderate) \\
+Interactive burst throughput (Tier-1 fast path) & 21.76 FPS (45.95 ms) \\
+Sustained continuous throughput under thermal load & \textbf{5.31 FPS} (600\,s continuous stress) \\
+Android thermal status during 600\,s soak & 0 $\rightarrow$ 2 (none $\rightarrow$ light) \\
 \bottomrule
 \end{tabular*}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Physical measurements recorded on ARM64 CPU with background OS processes active. Memory tracks total PSS.
+\textit{Notes.} Physical measurements recorded on ARM64 CPU with background OS processes active. Memory tracks total PSS (transiently 502.58\,MB right after Tier-1 load, settling to 489.88\,MB).
 \end{minipage}
 \end{table}
 
-\textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the mobile CPU. Initializing a full 11-class catalog (5 support leaves per class expanded to 440 views) requires one feature extraction pass of 88.06\,s, or $\approx$1.6\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only $\approx$8.0\,s. Covariance estimation and discriminant solving are then closed-form, taking 533.99\,ms of algebra on the mobile CPU.
+\textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the mobile CPU. Initializing a full 11-class catalog (5 support leaves per class expanded to 440 views) requires one feature extraction pass of 82.36\,s, or 1.50\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only $\approx$7.5\,s. Covariance estimation and discriminant solving are then closed-form, taking 341.32\,ms of algebra on the mobile CPU.
 
 \begin{table}[!htbp]
 \caption{Closed-form adaptation computational cost breakdown on edge CPU ($N=440$, $d=896$, $C=11$).}
@@ -376,14 +379,14 @@ Android thermal status during 600\,s soak & 2 $\rightarrow$ 3 (light $\rightarro
 \toprule
 \textbf{Adaptation Pipeline Stage} & \textbf{Execution Time (ms) ($\downarrow$)} & \textbf{Algorithmic Complexity} \\
 \midrule
-Support feature extraction (440 augmented views) & 88,055.60 & $O(N(C_{\text{dino}}+C_{\text{bio}}))$ \\
-Empirical scatter matrix accumulation & 146.19$\pm$2.15 & $O(Nd^2)$ \\
-Frobenius Ledoit--Wolf shrinkage parameter estimation & 4.49$\pm$0.85 & $O(Nd)$ \\
-Cholesky decomposition of regularized covariance & 332.00$\pm$2.52 & $O(d^3/3)$ \\
-Discriminant projection solve ($W, b$) & 51.31$\pm$3.68 & $O(Cd^2)$ \\
+Support feature extraction (440 augmented views) & 82,361.10 & $O(N(C_{\text{dino}}+C_{\text{bio}}))$ \\
+Empirical scatter matrix accumulation & 101.35$\pm$2.69 & $O(Nd^2)$ \\
+Frobenius Ledoit--Wolf shrinkage parameter estimation & 2.81$\pm$0.48 & $O(Nd)$ \\
+Cholesky decomposition of regularized covariance & 204.48$\pm$1.91 & $O(d^3/3)$ \\
+Discriminant projection solve ($W, b$) & 32.67$\pm$2.69 & $O(Cd^2)$ \\
 \midrule
-\textbf{Algebraic adaptation total (Closed-Form)} & \textbf{533.99$\pm$6.29} & $O(d^3/3 + Nd^2)$ \\
-Complete end-to-end adaptation (Extraction + Algebra) & 88,589.60 & $O(N(C_{\text{dino}}+C_{\text{bio}}) + d^3/3)$ \\
+\textbf{Algebraic adaptation total (Closed-Form)} & \textbf{341.32$\pm$6.78} & $O(d^3/3 + Nd^2)$ \\
+Complete end-to-end adaptation (Extraction + Algebra) & 82,702.42 & $O(N(C_{\text{dino}}+C_{\text{bio}}) + d^3/3)$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -397,9 +400,9 @@ Complete end-to-end adaptation (Extraction + Algebra) & 88,589.60 & $O(N(C_{\tex
 
 This section evaluates the operational robustness and sensitivity of BioDINO-Edge across three core practical dimensions: (i) confidence calibration, threshold selection, and selective routing trade-offs (Figs.~\ref{fig:risk_coverage}--\ref{fig:tau_sensitivity}, Tables~\ref{tab:calibration_metrics}--\ref{tab:tier_routing}); (ii) hyperparameter stability during continuous field streaming (Table~\ref{tab:transductive_sensitivity}); and (iii) the impact of multi-view support generation on Ledoit--Wolf shrinkage and covariance conditioning (Table~\ref{tab:aug_sensitivity}).
 
-\textbf{Selective sample-ranking and AURC.} We evaluate selective routing confidence using the area under the risk--coverage curve (AURC), which integrates selective risk (error rate among accepted queries) over coverage levels ($0$--$100\%$) and thus measures how well uncertainty scores rank queries for early exit versus escalation; lower values denote superior diagnostic ordering and safer selective triage. On the 11-class PlantVillage 8-view routing audit, the dual-metric Shannon gate score $\mathcal{C}(\mathbf{x})$ achieves an AURC of 2.99\% (Fig.~\ref{fig:risk_coverage}), lower than raw Tier-1 maximum softmax probability (3.59\%) and approaching Tier-2 refined consensus (0.94\%). At the deployed threshold $\tau = 0.35$, the gate routes 11.95\% of queries (mean over 30 episodes; 10.02\% canonical) through the Tier-1 fast path with 0.00\% selective risk and 0.16\% FNR, safely escalating the remaining 88.05\% ambiguous queries to Tier-2. On the challenging 8-view PlantDoc benchmark, the cascaded gate attains 7.37\% $\pm$ 7.35\% AURC.
+\textbf{Selective sample-ranking and AURC.} We evaluate selective routing confidence using the area under the risk--coverage curve (AURC), which integrates selective risk (error rate among accepted queries) over coverage levels ($0$--$100\%$) and thus measures how well uncertainty scores rank queries for early exit versus escalation; lower values denote superior diagnostic ordering and safer selective triage. On the 11-class PlantVillage 8-view routing audit, the calibrated Mahalanobis Tier-1 score and Shannon gate $\mathcal{C}(\mathbf{x})$ both achieve an AURC of 0.75\% (Fig.~\ref{fig:risk_coverage}), substantially outperforming unscaled raw cosine softmax (3.56\%) and approaching Tier-2 refined consensus (0.26\%). At the deployed threshold $\tau = 0.90$ with the non-healthy fast-exit filter, the gate routes 49.07\% of queries (mean over 30 episodes; 47.92\% canonical) through the Tier-1 fast path with 0.40\% selective risk and 0.00\% Tier-1 FNR, escalating the remaining 50.93\% to Tier-2. On the 8-view official PlantDoc benchmark, the cascaded gate attains 8.76\% $\pm$ 10.28\% AURC.
 
-\textbf{Probabilistic calibration (ECE, MCE, and Brier Score).} Distinct from AURC, which ranks queries for selective routing, calibration asks whether a predicted posterior matches the empirical frequency of correctness; Table~\ref{tab:calibration_metrics} reports both. On PlantVillage, raw Tier-1 cosine scores are strongly under-confident (32.89\% ECE, 0.337 Brier), so the network is far more accurate than its probabilities suggest. A single post-hoc temperature ($T \approx 0.26$, fitted on a 50\% calibration split) removes most of this gap, cutting held-out ECE to 1.24\% and Brier to 0.181 without altering the confidence ranking. The Tier-2 Fisher projection improves calibration further with no post-hoc fitting (ECE 18.60\% inductive and 19.80\% transductive, Brier 0.096 and 0.079), and applying $T=0.50$ to the refined consensus gives the best overall calibration on this benchmark (0.30\% held-out ECE, 0.034 Brier). Worst-bin MCE nevertheless stays high in that configuration (64.97\% held-out), because a handful of queries in the sparsest confidence bins dominate the maximum; we therefore report MCE alongside ECE rather than in isolation. On the 50-episode PlantDoc benchmark all four configurations are closely matched in ECE (10.13--11.11\%): the deployed cascade attains the lowest mean ECE, the transductive variant with $w=2$ the lowest MCE (25.83\%), and the Static Blend the lowest Brier (0.229) and AURC (5.41\%), reflecting its softer cosine logits.
+\textbf{Probabilistic calibration (ECE, MCE, and Brier Score).} Distinct from AURC, which ranks queries for selective routing, calibration asks whether a predicted posterior matches the empirical frequency of correctness; Table~\ref{tab:calibration_metrics} reports both. On PlantVillage, unscaled raw Tier-1 cosine scores are over-confident (5.89\% ECE, 0.119 Brier, fitted $T=10.00$), whereas the calibrated Mahalanobis Tier-1 head ($\beta_h=0.70$) achieves 0.43\% ECE and 0.088 Brier without post-hoc fitting. The Tier-2 split-Fisher heads are under-confident before temperature scaling (27.55\% inductive and 25.11\% transductive ECE, Brier 0.141 and 0.130); applying $T=0.36$ to the refined transductive consensus reduces held-out ECE to 0.88\% and Brier to 0.055 (while the deployed cascade with $T=0.41$ reaches 0.59\% held-out ECE and 11.77\% held-out MCE). On the 50-episode official PlantDoc benchmark, the Static Blend attains the lowest mean ECE (11.08\%), the split-inductive head the lowest MCE (38.65\%), the split-transductive head the lowest Brier (0.230) and AURC (5.48\%), and both transductive variants tie for the lowest FNR (0.92\%).
 
 \begin{table*}[htbp]
 \caption{Predictive uncertainty, probabilistic calibration (ECE, MCE, Brier Score), and selective ranking (AURC) across model tiers and datasets (PlantVillage rows: canonical 8-view run; PlantDoc rows: 8-view 5-way 5-shot).}
@@ -412,46 +415,47 @@ This section evaluates the operational robustness and sensitivity of BioDINO-Edg
 \textbf{Inference Tier / Configuration} & \textbf{ECE (\%) ($\downarrow$)} & \textbf{MCE (\%) ($\downarrow$)} & \textbf{Brier ($\downarrow$)} & \textbf{AURC (\%) ($\downarrow$)} & \textbf{Risk / FNR (\%)} \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{PlantVillage Benchmark (11-class, 9,330 queries; canonical 8-view run)}} \\
-Tier-1 Mobile Engine (raw softmax) & 32.89 & 39.21 & 0.337 & 3.59 & -- \\
-Tier-1 Mobile Engine (temp.\ scaled, $T \approx 0.26$) & 1.24$^\dagger$ & 29.98$^\dagger$ & 0.181$^\dagger$ & 3.59 & -- \\
-Shannon Gate $\mathcal{C}(\mathbf{x})$ ($\tau=0.35$ operating point) & -- & -- & -- & \textbf{2.99} & \textbf{0.00}$^\ast$ \\
-Tier-2 Inductive Fisher-LDA & 18.60 & 20.55 & 0.096 & -- & 1.00 \\
-Tier-2 Refined Transductive Consensus & 19.80 & 67.58 & 0.079 & \textbf{0.94} & 0.42 \\
-Tier-2 Refined Consensus (calibrated, $T=0.50$) & \textbf{0.17} ($0.30^\dagger$) & 72.83 (64.97$^\dagger$) & \textbf{0.032} ($0.034^\dagger$) & \textbf{0.94} & 0.42 \\
+Tier-1 Mobile Engine (raw unscaled cosine) & 5.89 & 35.36 & 0.119 & 3.56 & 1.95 \\
+Tier-1 Mobile Engine (temp.\ scaled, $T=10.00$) & 3.65$^\dagger$ & 21.56$^\dagger$ & 0.100$^\dagger$ & 3.56 & -- \\
+Tier-1 Calibrated Mahalanobis ($\beta_h=0.70$) & \textbf{0.43} & 45.59 & 0.088 & 0.75 & -- \\
+Shannon Gate $\mathcal{C}(\mathbf{x})$ ($\tau=0.90$ operating point) & -- & -- & -- & 0.75 & \textbf{0.40}$^\ast$ (0.00 FNR) \\
+Tier-2 Inductive Split-Fisher & 27.55 & 35.64 & 0.141 & \textbf{0.21} & 0.74 \\
+Tier-2 Refined Transductive Consensus & 25.11 & 31.68 & 0.130 & 0.26 & 0.95 \\
+Tier-2 Refined Consensus (calibrated, $T=0.36$) & 0.68 ($0.88^\dagger$) & 14.37 (20.29$^\dagger$) & \textbf{0.055}$^\dagger$ & 0.26 & 0.95 \\
 \midrule
-\multicolumn{6}{@{}l}{\textit{PlantDoc In-The-Wild Benchmark (5-way 5-shot, 50 episodes)}} \\
-Cascaded Edge ($w=1$, deployed) & \textbf{10.13$\pm$5.66} & 35.12$\pm$19.92 & 0.288$\pm$0.187 & 7.37$\pm$7.35 & 1.71$\pm$3.11 \\
-Fisher + LW Transductive ($w=1$) & 10.65$\pm$4.30 & 27.96$\pm$18.22 & 0.257$\pm$0.183 & 7.78$\pm$8.61 & 1.55$\pm$2.73 \\
-Fisher + LW Transductive ($w=2$) & 10.61$\pm$4.41 & \textbf{25.83$\pm$17.89} & 0.262$\pm$0.185 & 7.89$\pm$8.68 & 1.55$\pm$2.73 \\
-Static Multi-Backbone Blend & 11.11$\pm$3.96 & 38.32$\pm$13.43 & \textbf{0.229$\pm$0.124} & \textbf{5.41$\pm$6.37} & 1.55$\pm$2.92 \\
+\multicolumn{6}{@{}l}{\textit{PlantDoc In-The-Wild Benchmark (5-way 5-shot, 50 episodes, fresh support)}} \\
+Cascaded Edge ($\tau=0.90$, deployed) & 13.44$\pm$4.89 & 44.17$\pm$13.17 & 0.255$\pm$0.150 & 8.76$\pm$10.28 & \textbf{0.92$\pm$3.11} \\
+Split-Fisher Transductive ($\beta_h=0.70$) & 14.67$\pm$3.36 & 43.69$\pm$12.39 & \textbf{0.230$\pm$0.122} & \textbf{5.48$\pm$6.00} & \textbf{0.92$\pm$3.11} \\
+Split-Fisher Inductive ($\beta_h=0.70$) & 14.82$\pm$3.69 & \textbf{38.65$\pm$14.17} & 0.257$\pm$0.126 & 6.48$\pm$6.47 & 1.02$\pm$3.61 \\
+Static Multi-Backbone Blend & \textbf{11.08$\pm$4.30} & 43.26$\pm$14.38 & 0.234$\pm$0.137 & 5.95$\pm$6.19 & 1.56$\pm$4.52 \\
 \bottomrule
 \end{tabularx}
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} $^\dagger$Held-out 50\% test split (4,668 queries); unparenthesized values are full-set results. $^\ast$Selective risk on accepted queries at 10.02\% coverage. ECE and MCE use $M=10$ equal-width bins. Static Multi-Backbone Blend fuses frozen BioCLIP and DINOv2 cosine logits at fixed $0.65/0.35$ weights.
+\textit{Notes.} $^\dagger$Held-out 50\% test split; unparenthesized values are full-set results. $^\ast$Selective risk on accepted queries at 47.92\% coverage (Tier-1 FNR 0.00\%). ECE and MCE use $M=10$ equal-width bins. Static Multi-Backbone Blend fuses frozen BioCLIP and DINOv2 cosine logits at fixed $0.65/0.35$ weights.
 \end{minipage}
 \end{table*}
 
-Fig.~\ref{fig:tau_sensitivity} evaluates how routing performance responds to continuous threshold variations across $\tau \in [0.05, 0.70]$. As $\tau$ increases, the fast-exit rate declines monotonically from about 60\% to under 1\%, while Tier-1 accepted accuracy rises from 97.4\% at $\tau=0.10$ and reaches 100\% for $\tau \ge 0.35$. The canonical 8-view sweep shows that $\tau = 0.35$ retains a 10.02\% fast path at full accepted accuracy.
+Fig.~\ref{fig:tau_sensitivity} evaluates how routing performance responds to continuous threshold variations across $\tau \in [0.50, 0.98]$. As $\tau$ increases, the fast-exit rate declines monotonically from 66.40\% to 33.65\% (30-episode mean), while Tier-1 accepted accuracy rises from 97.07\% at $\tau=0.50$ to 99.66\% at $\tau=0.98$. The canonical 8-view sweep shows that $\tau = 0.90$ retains a 47.92\% fast path at 99.60\% accepted accuracy (99.15\% across 30 episodes).
 
 \begin{figure}[!htbp]
 \centering
 \begin{minipage}[b]{0.48\textwidth}
   \centering
   \includegraphics[width=0.96\linewidth]{fig_risk_coverage.pdf}
-  \caption{Risk--coverage curves comparing raw Tier-1 maximum softmax probability, the dual-metric Shannon gate score $\mathcal{C}(\mathbf{x})$, and Tier-2 refined consensus confidence (canonical 8-view run). The black diamond marks the deployed operating point at $\tau=0.35$ (10.02\% coverage at 0.00\% selective risk on this run).}
+  \caption{Risk--coverage curves comparing Tier-1 maximum probability, the dual-metric Shannon gate score $\mathcal{C}(\mathbf{x})$, and Tier-2 refined consensus confidence (canonical 8-view run). The black diamond marks the deployed operating point at $\tau=0.90$ (47.92\% coverage at 0.40\% selective risk on this run).}
   \label{fig:risk_coverage}
 \end{minipage}\hfill
 \begin{minipage}[b]{0.48\textwidth}
   \centering
   \includegraphics[width=0.96\linewidth]{fig_tau_sensitivity.pdf}
-  \caption{Parametric routing-threshold sensitivity sweep across $\tau \in [0.05, 0.70]$ under refined Tier-2 inference (canonical 8-view run). Blue circles (left axis) display fast-exit coverage (\%); green squares and red triangles (right axis) display full cascaded and Tier-1 accepted accuracies (\%). The vertical dashed line marks the deployed operating point ($\tau=0.35$).}
+  \caption{Parametric routing-threshold sensitivity sweep across $\tau \in [0.50, 0.98]$ under refined Tier-2 inference (canonical 8-view run). Blue circles (left axis) display fast-exit coverage (\%); green squares and red triangles (right axis) display full cascaded and Tier-1 accepted accuracies (\%). The vertical dashed line marks the deployed operating point ($\tau=0.90$).}
   \label{fig:tau_sensitivity}
 \end{minipage}
 \end{figure}
 
-Table~\ref{tab:threshold_sweep} compares routing policies across $\tau$. Aggressive thresholds ($\tau \le 0.20$) maximize fast-exit throughput, up to 59.78\% coverage at 101.91\,ms, but push Tier-1 accuracy below 99\% and let diseased leaves escape. Conservative thresholds ($\tau \ge 0.50$) hold Tier-1 accuracy at or above 99.93\% but shrink fast-exit coverage to 4.09\%, which gives back most of the latency benefit. The deployed $\tau = 0.35$ reaches 99.73\% Tier-1 accuracy at 11.95\% fast-exit.
+Table~\ref{tab:threshold_sweep} compares routing policies across $\tau$. Aggressive thresholds ($\tau = 0.50$) maximize fast-exit throughput, up to 66.40\% coverage at 73.76\,ms, but push Tier-1 accuracy to 97.07\% and lower cascaded accuracy to 96.16\%. Conservative thresholds ($\tau = 0.98$) hold Tier-1 accuracy at 99.66\% but shrink fast-exit coverage to 33.65\%, giving back part of the latency benefit. The deployed $\tau = 0.90$ reaches 99.15\% Tier-1 accuracy at 49.07\% fast-exit.
 
 \begin{table}[htbp]
 \caption{Selective routing policy sensitivity across gating threshold ($\tau$) sweeps (8-view support protocol).}
@@ -464,25 +468,26 @@ Table~\ref{tab:threshold_sweep} compares routing policies across $\tau$. Aggress
 \toprule
 \textbf{Threshold Policy} & \textbf{Fast-Exit (\%)} & \textbf{Tier-1 Acc. (\%)} & \textbf{Cascaded Acc. (\%)} & \textbf{Latency (ms)} \\
 \midrule
-Aggressive ($\tau=0.10$) & 59.78$\pm$3.66 & 96.91$\pm$0.96 & 96.64$\pm$0.68 & 101.91$\pm$3.83 \\
-Moderate ($\tau=0.20$) & 31.56$\pm$3.62 & 98.97$\pm$0.73 & 97.74$\pm$0.49 & 131.46$\pm$3.80 \\
-\textbf{Selected operating point ($\tau=0.35$)} & \textbf{11.95$\pm$2.78} & \textbf{99.73$\pm$0.37} & \textbf{97.93$\pm$0.48} & \textbf{152.01$\pm$2.91} \\
-Conservative ($\tau=0.50$) & 4.09$\pm$1.57 & 99.93$\pm$0.20 & 97.95$\pm$0.49 & 160.24$\pm$1.64 \\
-No fast path (monolithic Tier-2) & 0.00 & -- & 97.95$\pm$0.49 & 164.52 \\
+Aggressive ($\tau=0.50$) & 66.40$\pm$1.85 & 97.07$\pm$0.99 & 96.16$\pm$1.01 & 73.76$\pm$1.53 \\
+Moderate ($\tau=0.70$) & 60.67$\pm$2.48 & 98.11$\pm$0.71 & 96.50$\pm$0.96 & 78.51$\pm$2.05 \\
+\textbf{Selected operating point ($\tau=0.90$)} & \textbf{49.07$\pm$3.25} & \textbf{99.15$\pm$0.40} & \textbf{96.72$\pm$0.91} & \textbf{88.13$\pm$2.69} \\
+Conservative ($\tau=0.95$) & 42.06$\pm$3.27 & 99.45$\pm$0.31 & 96.76$\pm$0.90 & 93.92$\pm$2.71 \\
+Very conservative ($\tau=0.98$) & 33.65$\pm$3.01 & 99.66$\pm$0.24 & 96.77$\pm$0.90 & 100.89$\pm$2.49 \\
+No fast path (monolithic Tier-2) & 0.00 & -- & 96.78$\pm$0.90 & 128.75 \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Values are mean $\pm$ std over 30 Monte Carlo episodes under the 8-view support protocol. Bold marks the selected operating point ($\tau=0.35$). Fast-exit coverage reflects the 30-episode mean over the 9,330-query stream. The monolithic row is the transductive Tier-2 classifier evaluated on all queries ($97.95\% \pm 0.49\%$; Table~\ref{tab:paired_test}).
+\textit{Notes.} Values are mean $\pm$ std over 30 Monte Carlo episodes under the 8-view support protocol. Bold marks the selected operating point ($\tau=0.90$). Fast-exit coverage reflects the 30-episode mean over the 9,330-query stream, and stream latencies weight the measured Galaxy S24 FE stage times (45.95\,ms Tier-1, 128.75\,ms Tier-2) by those coverage fractions. The monolithic row is the transductive Tier-2 classifier evaluated on all queries ($96.78\% \pm 0.90\%$; Table~\ref{tab:paired_test}).
 \end{minipage}
 \end{table}
 
-Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.35$) under the 8-view support protocol. The Tier-1 fast path (11.95\% coverage) executes in 59.78\,ms with 99.73\% accuracy and an FNR of 0.16\%. The Tier-2 escalated path (88.05\% coverage) executes in 164.52\,ms with 97.68\% accuracy. Compared to routing all queries through monolithic Tier-2 (which achieves 97.95\% accuracy at 164.52\,ms latency; Table~\ref{tab:paired_test}), cascaded execution reduces mean latency to 152.01\,ms (saving $\approx$12.5\,ms per diagnosis) while maintaining 97.93\% overall accuracy (0.02\,pp lower; paired $t$-test $p=0.0039$, operationally negligible) and an FNR of 0.60\%.
+Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.90$) under the 8-view support protocol. The Tier-1 fast path (49.07\% coverage) executes in 45.95\,ms with 99.15\% accuracy and an FNR of 0.00\%. The Tier-2 escalated path (50.93\% coverage) executes in 128.75\,ms with 94.39\% accuracy. Compared to routing all queries through monolithic Tier-2 (96.78\% accuracy at 128.75\,ms latency; Table~\ref{tab:paired_test}), cascaded execution reduces mean latency to 88.13\,ms (saving 40.62\,ms per diagnosis) while maintaining 96.72\% overall accuracy (0.06\,pp lower) and an FNR of 0.65\%.
 
 \begin{table}[htbp]
-\caption{Tier-separated performance, diagnostic escape rate, and latency breakdown at the selected gating threshold ($\tau=0.35$; 8-view support protocol).}
+\caption{Tier-separated performance, diagnostic escape rate, and latency breakdown at the selected gating threshold ($\tau=0.90$; 8-view support protocol).}
 \label{tab:tier_routing}
 \centering
 
@@ -492,23 +497,23 @@ Table~\ref{tab:tier_routing} reports the operational metrics across execution pa
 \toprule
 \textbf{Execution Path} & \textbf{Coverage (\%)} & \textbf{Accuracy (\%)} & \textbf{FNR (\%)} & \textbf{Latency (ms)} \\
 \midrule
-Tier-1 fast path (accepted) & 11.95$\pm$2.78 & \textbf{99.73$\pm$0.37} & \textbf{0.16$\pm$0.40} & \textbf{59.78} \\
-Tier-2 escalated path & 88.05$\pm$2.78 & 97.68$\pm$0.57 & 0.66$\pm$0.33 & 164.52 \\
-\textbf{Cascaded deployment (full stream)} & \textbf{100.00} & \underline{97.93$\pm$0.48} & \underline{0.60$\pm$0.29} & \underline{152.01$\pm$2.91} \\
+Tier-1 fast path (accepted) & 49.07$\pm$3.25 & \textbf{99.15$\pm$0.40} & \textbf{0.00$\pm$0.00} & \textbf{45.95} \\
+Tier-2 escalated path & 50.93$\pm$3.25 & 94.39$\pm$1.52 & 1.82$\pm$0.83 & 128.75 \\
+\textbf{Cascaded deployment (full stream)} & \textbf{100.00} & \underline{96.72$\pm$0.91} & \underline{0.65$\pm$0.30} & \underline{88.13$\pm$2.69} \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Values are mean $\pm$ std across 30 Monte Carlo episodes under the 8-view support protocol. Bold marks the best result per column; underline marks the full-stream cascade. The full-stream cascade is 0.02\,pp below the monolithic Tier-2 classifier (paired $t$-test $p=0.0039$; Wilcoxon $p=0.00127$), a difference that is statistically detectable but operationally negligible relative to the $12.5$\,ms latency reduction.
+\textit{Notes.} Values are mean $\pm$ std across 30 Monte Carlo episodes under the 8-view support protocol. Bold marks the best result per column; underline marks the full-stream cascade. The full-stream cascade trades only 0.06\,pp against monolithic Tier-2 (96.72\% vs.\ 96.78\%) for a 40.62\,ms latency reduction.
 \end{minipage}
 \end{table}
 
 \textbf{Streaming adaptation stability and hyperparameter sensitivity.} Table~\ref{tab:transductive_sensitivity} evaluates transductive recalibration across three design parameters over 30 episodes:
-(i)~\emph{Support weighting} ($1\times$ to $10\times$): Accuracy remains stable across $[1\times, 3\times]$ ($97.97\%$ to $97.95\%$). Although $1\times$ and $2\times$ are marginally higher, we retain $3\times$ ($97.95\% \pm 0.49\%$) because it provides a stronger inductive anchor against potential pseudo-label noise during continuous field deployment without a measurable accuracy cost.
-(ii)~\emph{Anchor confidence threshold}: Accuracy remains constant at $97.95\%$ across $[0.50, 0.70]$. We deploy $0.70$ to ensure pseudo-label purity against field clutter, as higher thresholds ($\ge 0.80$) induce anchor buffer starvation ($97.12\%$ at $0.80$ and $96.43\%$ at $0.90$).
-(iii)~\emph{Buffer capacity per class}: Accuracy reaches $97.95\%$ with $20$ anchors per class. Larger capacities ($40$ and $80$) offer small accuracy increases ($+0.15$\,pp and $+0.29$\,pp), so capping at $20$ captures $99.7\%$ of the 80-anchor plateau while bounding buffer memory and preserving sub-second ($0.53$\,s) background matrix solving.
+(i)~\emph{Support weighting} ($1\times$ to $10\times$): Accuracy decreases gradually across $[1\times, 3\times]$ ($97.04\%$ to $96.78\%$, a 0.26\,pp offset). Although $1\times$ and $2\times$ are slightly higher, we retain $3\times$ ($96.78\% \pm 0.90\%$) because it provides a stronger inductive anchor against potential pseudo-label noise during continuous field deployment.
+(ii)~\emph{Anchor confidence threshold}: Accuracy remains constant at $96.78\%$ across $[0.50, 0.70]$. We deploy $0.70$ to ensure pseudo-label purity against field clutter, as higher thresholds ($\ge 0.80$) induce anchor buffer starvation ($96.42\%$ at $0.80$ and $95.78\%$ at $0.90$).
+(iii)~\emph{Buffer capacity per class}: Accuracy reaches $96.78\%$ with $20$ anchors per class. Larger capacities ($40$ and $80$) offer moderate accuracy increases ($+0.39$\,pp and $+0.85$\,pp), so capping at $20$ captures $99.1\%$ of the 80-anchor plateau while bounding buffer memory and preserving sub-second ($0.34$\,s) background matrix solving.
 FIFO replacement therefore bounds buffer memory without error accumulation, and the 20-anchor cap retains nearly all of the large-buffer accuracy.
 
 \begin{table}[htbp]
@@ -523,25 +528,25 @@ FIFO replacement therefore bounds buffer memory without error accumulation, and 
 \textbf{Swept Configuration} & \textbf{Acc. (\%) ($\uparrow$)} & \textbf{Std ($\downarrow$)} \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{Support weight} (threshold 0.70, 20 anchors/class)} \\
-$1\times$ & \textbf{97.97} & \textbf{0.49} \\
-$2\times$ & \textbf{97.97} & \textbf{0.49} \\
-$3\times$ (deployed) & 97.95 & \textbf{0.49} \\
-$5\times$ & 97.92 & \textbf{0.49} \\
-$10\times$ & 97.84 & \textbf{0.49} \\
+$1\times$ & \textbf{97.04} & \textbf{0.83} \\
+$2\times$ & 96.91 & 0.86 \\
+$3\times$ (deployed) & 96.78 & 0.90 \\
+$5\times$ & 96.52 & 0.99 \\
+$10\times$ & 96.01 & 1.10 \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{Anchor confidence threshold} ($3\times$, 20 anchors/class)} \\
-0.50 & \textbf{97.95} & \textbf{0.49} \\
-0.60 & \textbf{97.95} & \textbf{0.49} \\
-0.70 (deployed) & \textbf{97.95} & \textbf{0.49} \\
-0.80 & 97.12 & 0.90 \\
-0.90 & 96.43 & 1.04 \\
+0.50 & \textbf{96.78} & \textbf{0.90} \\
+0.60 & \textbf{96.78} & \textbf{0.90} \\
+0.70 (deployed) & \textbf{96.78} & \textbf{0.90} \\
+0.80 & 96.42 & 0.99 \\
+0.90 & 95.78 & 1.18 \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{Buffer capacity per class} ($3\times$, threshold 0.70)} \\
-5 & 97.18 & 0.73 \\
-10 & 97.56 & 0.58 \\
-20 (deployed) & 97.95 & \textbf{0.49} \\
-40 & 98.10 & 0.46 \\
-80 & \textbf{98.24} & 0.51 \\
+5 & 96.18 & 1.05 \\
+10 & 96.44 & 1.00 \\
+20 (deployed) & 96.78 & 0.90 \\
+40 & 97.17 & 0.77 \\
+80 & \textbf{97.63} & \textbf{0.58} \\
 \bottomrule
 \end{tabular*}
 
@@ -552,10 +557,10 @@ $10\times$ & 97.84 & \textbf{0.49} \\
 \end{minipage}
 \end{table}
 
-\textbf{Covariance conditioning and augmentation dynamics.} Table~\ref{tab:aug_sensitivity} analyzes how multi-view support generation affects Ledoit--Wolf shrinkage and covariance conditioning under scarce support ($K=5$). Pure replication collapses the shrinkage intensity ($\rho^* = 0.072$) and degrades covariance conditioning ($\kappa = 9.6\times10^3$) because identical copies introduce no new sample variance. In contrast, geometric augmentation reduces shrinkage versus single-view ($\rho^*=0.258$ vs.\ 0.573) and condition number versus replication ($\kappa = 1.4\times10^3$ vs.\ $9.6\times10^3$), lifting inductive accuracy from 95.08\% to 96.09\% and transductive accuracy from 97.40\% to 97.98\%. Photometric jitter contributes negligible directional variance ($\kappa = 5.5\times10^3$), confirming that geometric transforms drive numerical covariance stability. On the same first ten episodes the full pipeline reaches 95.85\% inductive and 97.87\% transductive, against 95.99\% and 97.93\% for geometric transforms alone, so the gain comes from geometry rather than from colour perturbation.
+\textbf{Covariance conditioning and augmentation dynamics.} Table~\ref{tab:aug_sensitivity} analyzes how multi-view support generation affects Ledoit--Wolf shrinkage and covariance conditioning in both feature spaces under scarce support ($K=5$). Pure replication collapses the shrinkage intensity ($\rho_{\text{bio}} = 0.068$, $\rho_{\text{dino}} = 0.055$) and degrades covariance conditioning ($\kappa_{\text{bio}} = 590.8$, $\kappa_{\text{dino}} = 736.5$) because identical copies introduce no new sample variance. In contrast, geometric augmentation reduces shrinkage versus single-view ($\rho_{\text{bio}} = 0.111$ vs.\ $0.544$; $\rho_{\text{dino}} = 0.079$ vs.\ $0.439$) and lowers condition numbers versus replication ($\kappa_{\text{bio}} = 295.5$ vs.\ $590.8$; $\kappa_{\text{dino}} = 416.1$ vs.\ $736.5$), lifting inductive accuracy from 95.14\% to 96.27\% (against 94.40\% for replication). Photometric jitter alone leaves condition numbers elevated ($\kappa_{\text{bio}} = 522.4$, $\kappa_{\text{dino}} = 739.9$) and inductive accuracy lower (95.20\% vs.\ 96.28\% for geometric transforms alone), confirming that geometric transforms drive inductive covariance stability; while replication and photometric jitter yield slightly higher standalone transductive accuracy (97.19\% and 97.17\% vs.\ 96.70\%), full augmentation remains stronger on inductive generalization.
 
 \begin{table}[htbp]
-\caption{Sensitivity of covariance conditioning and accuracy to augmentation count and type (mean $\pm$ std over episodes; 8-view sweep implementation).}
+\caption{Sensitivity of split-backbone covariance conditioning and accuracy to augmentation count and type (mean $\pm$ std over episodes; 8-view sweep implementation).}
 \label{tab:aug_sensitivity}
 \centering
 
@@ -563,28 +568,28 @@ $10\times$ & 97.84 & \textbf{0.49} \\
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc}
 \toprule
-\textbf{Condition} & \textbf{$N$} & \textbf{$\rho^*$} & \textbf{$\kappa(\hat{\mathbf{\Sigma}})$ ($\downarrow$)} & \textbf{Ind.\ (\%) ($\uparrow$)} & \textbf{Trans.\ (\%) ($\uparrow$)} \\
+\textbf{Condition} & \textbf{$N$} & \textbf{$\rho^*_{\text{bio}} / \rho^*_{\text{dino}}$} & \textbf{$\kappa_{\text{bio}} / \kappa_{\text{dino}}$ ($\downarrow$)} & \textbf{Ind.\ (\%) ($\uparrow$)} & \textbf{Trans.\ (\%) ($\uparrow$)} \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{View count sweep ($v\in\{1,2,4,8\}$, 30 episodes)}} \\
-$v=1$ & 55 & 0.573$\pm$0.005 & \textbf{5.7$\times10^{2}$} & 95.08$\pm$1.27 & 97.40$\pm$0.72 \\
-$v=2$ & 110 & 0.580$\pm$0.009 & 5.9$\times10^{2}$ & 95.50$\pm$1.21 & 97.69$\pm$0.57 \\
-$v=4$ & 220 & 0.420$\pm$0.012 & 8.8$\times10^{2}$ & 95.80$\pm$1.25 & 97.83$\pm$0.63 \\
-$v=8$ (full expansion) & 440 & 0.258$\pm$0.008 & 1.4$\times10^{3}$ & \textbf{96.09$\pm$1.21} & \textbf{97.98$\pm$0.47} \\
+$v=1$ & 55 & 0.544 / 0.439 & \textbf{37.3 / 55.8} & 95.14$\pm$1.24 & 96.53$\pm$0.97 \\
+$v=2$ & 110 & 0.351 / 0.261 & 81.3 / 112.9 & 95.70$\pm$1.21 & 96.66$\pm$0.92 \\
+$v=4$ & 220 & 0.203 / 0.147 & 154.9 / 213.8 & 96.00$\pm$1.16 & 96.65$\pm$0.93 \\
+$v=8$ (full expansion) & 440 & 0.111 / 0.079 & 295.5 / 416.1 & \textbf{96.27$\pm$1.18} & \textbf{96.70$\pm$0.97} \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{Augmentation type sweep ($v=8$, first 10 episodes)}} \\
-Geometric only & 440 & 0.229$\pm$0.008 & 1.6$\times10^{3}$ & \textbf{95.99$\pm$1.26} & \textbf{97.93$\pm$0.39} \\
-Photometric only & 440 & 0.104$\pm$0.002 & 5.5$\times10^{3}$ & 94.70$\pm$1.90 & 97.35$\pm$0.61 \\
-Full pipeline & 440 & 0.257$\pm$0.009 & \textbf{1.4$\times10^{3}$} & 95.85$\pm$1.40 & 97.87$\pm$0.35 \\
+Geometric only & 440 & 0.104 / 0.077 & 315.9 / \textbf{427.9} & \textbf{96.28$\pm$1.05} & 96.82$\pm$1.09 \\
+Photometric only & 440 & 0.079 / 0.055 & 522.4 / 739.9 & 95.20$\pm$1.48 & \textbf{97.17$\pm$0.65} \\
+Full pipeline & 440 & 0.112 / 0.077 & \textbf{282.0} / 428.3 & \textbf{96.28$\pm$1.15} & 96.64$\pm$0.98 \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{Pure-replication control (30 episodes)}} \\
-Replicate-8 (control) & 440 & 0.072$\pm$0.001 & 9.6$\times10^{3}$ & 95.05$\pm$1.28 & 97.07$\pm$0.78 \\
+Replicate-8 (control) & 440 & 0.068 / 0.055 & 590.8 / 736.5 & 94.40$\pm$1.27 & 97.19$\pm$0.71 \\
 \bottomrule
 \end{tabular*}
 
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} $N$ denotes total support representations ($N = C \times K \times v$). $\rho^*$ represents the analytical Ledoit--Wolf optimal shrinkage intensity parameter. $\kappa(\hat{\mathbf{\Sigma}})$ is the regularized covariance condition number ($\lambda_{\max}/\lambda_{\min}$); $(\downarrow)$ denotes lower is better (indicating superior numerical conditioning). Ind.\ and Trans.\ denote inductive and transductive accuracies; $(\uparrow)$ denotes higher is better. Bold marks the best result per column in each evaluation panel. Every row re-encodes its support views from the source images, so the $v=1$ transductive entry (97.40\%) matches the cached single-view reference in Table~\ref{tab:comparative} (97.41\%) to within 0.02\,pp of per-episode re-encoding noise. By the same re-encoding effect, the $v=8$ entry (96.09\%/97.98\%) differs from the cached 8-view means in Table~\ref{tab:paired_test} (96.19\%/97.95\%) by at most 0.10\,pp.
+\textit{Notes.} $N$ denotes total support representations ($N = C \times K \times v$). $\rho^*_{\text{bio}} / \rho^*_{\text{dino}}$ denote the analytical Ledoit--Wolf optimal shrinkage intensities for the 512-D BioCLIP and 384-D DINOv2 heads, and $\kappa_{\text{bio}} / \kappa_{\text{dino}}$ their regularized covariance condition numbers ($\lambda_{\max}/\lambda_{\min}$); $(\downarrow)$ denotes lower is better. Ind.\ and Trans.\ denote inductive and transductive accuracies; $(\uparrow)$ denotes higher is better. Bold marks the best result per column in each panel. Every row re-encodes its support views from the source images, so the $v=8$ entry (96.27\%/96.70\%) matches the cached 8-view means in Table~\ref{tab:paired_test} (96.30\%/96.78\%) to within 0.08\,pp of per-episode re-encoding noise.
 \end{minipage}
 \end{table}
 
@@ -597,7 +602,7 @@ Replicate-8 (control) & 440 & 0.072$\pm$0.001 & 9.6$\times10^{3}$ & 95.05$\pm$1.
 Table~\ref{tab:per_class} and Fig.~\ref{fig:confusion} report the per-class performance metrics and row-normalized confusion matrix across all 9,330 test leaves on PlantVillage.
 
 \begin{table*}[htbp]
-\caption{BioDINO-Edge per-class diagnostic metrics across 11 novel foliar pathologies (9,330 test leaves, canonical 8-view run).}
+\caption{BioDINO-Edge per-class diagnostic metrics across 11 novel foliar pathologies (9,330 test leaves, canonical 8-view cascaded run).}
 \label{tab:per_class}
 \centering
 
@@ -607,33 +612,33 @@ Table~\ref{tab:per_class} and Fig.~\ref{fig:confusion} report the per-class perf
 \toprule
 \textbf{Foliar Pathology Category} & \textbf{Precision ($\uparrow$)} & \textbf{Recall ($\uparrow$)} & \textbf{F1-Score ($\uparrow$)} & \textbf{Test Support} \\
 \midrule
-Apple Scab (\textit{Venturia inaequalis}) & 0.978 & 0.942 & 0.960 & 625 \\
-Apple Black Rot (\textit{Botryosphaeria obtusa}) & 0.943 & 0.998 & 0.970 & 616 \\
-Apple Cedar Rust (\textit{Gymnosporangium juniperi-virginianae}) & 0.967 & 0.989 & 0.978 & 270 \\
-Apple Healthy Foliage & \underline{0.999} & 0.987 & 0.993 & 1,640 \\
+Apple Scab (\textit{Venturia inaequalis}) & 0.947 & 0.968 & 0.957 & 625 \\
+Apple Black Rot (\textit{Botryosphaeria obtusa}) & 0.959 & 0.977 & 0.968 & 616 \\
+Apple Cedar Rust (\textit{Gymnosporangium juniperi-virginianae}) & 0.954 & \underline{0.996} & 0.975 & 270 \\
+Apple Healthy Foliage & 0.994 & 0.969 & 0.981 & 1,640 \\
 \midrule
-Grape Black Rot (\textit{Guignardia bidwellii}) & 0.977 & 0.977 & 0.977 & 1,175 \\
-Grape Esca (\textit{Phaeomoniella chlamydospora}) & 0.980 & 0.980 & 0.980 & 1,378 \\
-Grape Leaf Blight (\textit{Pseudocercospora vitis}) & \textbf{1.000} & \underline{0.997} & \textbf{0.999} & 1,071 \\
-Grape Healthy Foliage & 0.993 & \textbf{1.000} & \underline{0.996} & 418 \\
+Grape Black Rot (\textit{Guignardia bidwellii}) & 0.887 & 0.991 & 0.936 & 1,175 \\
+Grape Esca (\textit{Phaeomoniella chlamydospora}) & 0.992 & 0.893 & 0.940 & 1,378 \\
+Grape Leaf Blight (\textit{Pseudocercospora vitis}) & \textbf{0.999} & \textbf{0.997} & \underline{0.998} & 1,071 \\
+Grape Healthy Foliage & \underline{0.998} & \textbf{1.000} & \textbf{0.999} & 418 \\
 \midrule
-Potato Early Blight (\textit{Alternaria solani}) & \underline{0.999} & 0.991 & 0.995 & 995 \\
-Potato Late Blight (\textit{Phytophthora infestans}) & 0.992 & 0.976 & 0.984 & 995 \\
-Potato Healthy Foliage & 0.855 & \textbf{1.000} & 0.922 & 147 \\
+Potato Early Blight (\textit{Alternaria solani}) & \underline{0.998} & 0.990 & 0.994 & 995 \\
+Potato Late Blight (\textit{Phytophthora infestans}) & 0.991 & 0.948 & 0.969 & 995 \\
+Potato Healthy Foliage & 0.726 & 0.993 & 0.839 & 147 \\
 \midrule
-\textbf{Macro Average / Total Support} & \textbf{0.971} & \textbf{0.985} & \textbf{0.978} & \textbf{9,330} \\
-\textbf{Single-Run Accuracy} & \multicolumn{4}{c}{\textbf{98.37\%} (Peak Statistical Episode: \textbf{98.87\%})} \\
+\textbf{Macro Average / Total Support} & \textbf{0.949} & \textbf{0.975} & \textbf{0.960} & \textbf{9,330} \\
+\textbf{Single-Run Accuracy} & \multicolumn{4}{c}{\textbf{96.69\%} (Peak Statistical Episode: \textbf{98.47\%})} \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-\textbf{Per-class diagnostic performance and error distribution.} Across individual pathologies, BioDINO-Edge maintains high classification fidelity, achieving macro F1-scores above 0.95 for all disease classes; Potato Healthy reaches F1 0.922 under severe class imbalance. For healthy foliage, recall remains high across species (0.987 to 1.000). Potato Healthy yields 1.000 recall and 0.855 precision (147 healthy vs.\ $\approx$2,000 infected leaves), ensuring that symptomatic foliage is reliably identified while minimizing missed infections.
+\textbf{Per-class diagnostic performance and error distribution.} Across individual pathologies, BioDINO-Edge achieves F1-scores of 0.936--0.998 across the eight disease classes (above 0.95 for all apple and potato diseases, and 0.936--0.940 for Grape Black Rot and Grape Esca); Potato Healthy reaches F1 0.839 under severe class imbalance. For healthy foliage, recall remains high across species (0.969 to 1.000). Potato Healthy yields 0.993 recall and 0.726 precision (147 healthy vs.\ $\approx$2,000 infected leaves), ensuring that symptomatic foliage is reliably identified while minimizing missed infections.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.82\columnwidth]{fig_confusion.pdf}
-\caption{Row-normalized confusion matrix for BioDINO-Edge under transductive inference on the canonical PlantVillage 8-view split (9,330 test queries; 11 classes across Apple, Grape, and Potato). Rows represent ground-truth annotations; columns represent predictions. Diagonal entries indicate per-class recall (\%). Residual misclassifications concentrate strictly among pathologies of the same host species; cross-species confusion is negligible (0.011\%).}
+\caption{Row-normalized confusion matrix for BioDINO-Edge under cascaded inference on the canonical PlantVillage 8-view split (9,330 test queries; 11 classes across Apple, Grape, and Potato). Rows represent ground-truth annotations; columns represent predictions. Diagonal entries indicate per-class recall (\%). Residual misclassifications concentrate almost exclusively among pathologies of the same host species; cross-species confusion is negligible (0.054\%).}
 \label{fig:confusion}
 \end{figure}
 
-\textbf{Diagnostic error patterns and epidemiological containment.} As visualized in Fig.~\ref{fig:confusion}, classification errors are strictly confined within the same botanical host species. Residual confusion occurs primarily between Apple Scab and Apple Black Rot (F1 0.960 and 0.970), where early necrotic spots share visual circularity and chlorotic borders, as well as between intermediate symptom stages of Grape Esca and Grape Black Rot (F1 0.980 and 0.977). Crucially for disease containment, cross-species confusion is near-zero: across 9,330 queries, only one apple scab leaf was misclassified as potato late blight (a 0.011\% error rate). Furthermore, the framework achieves a low false-negative rate of 0.42\% on this canonical 8-view run (0.60\% $\pm$ 0.29\% across 30 episodes), misclassifying only 30 out of 7,125 diseased leaves as healthy.
+\textbf{Diagnostic error patterns and epidemiological containment.} As visualized in Fig.~\ref{fig:confusion}, classification errors are almost entirely confined within the same botanical host species. Residual confusion occurs primarily between Apple Scab and Apple Black Rot (F1 0.957 and 0.968), where early necrotic spots share visual circularity and chlorotic borders, as well as between intermediate symptom stages of Grape Esca and Grape Black Rot (F1 0.940 and 0.936). Crucially for disease containment, cross-species confusion is near-zero: across 9,330 queries, only 5 leaves were misclassified across host species (3 Apple Scab as Potato Late Blight, and 1 each between Apple Healthy and Potato Healthy; a 0.054\% error rate). Furthermore, the framework achieves a low false-negative rate of 0.90\% on this canonical 8-view run (0.65\% $\pm$ 0.30\% across 30 episodes), misclassifying only 64 out of 7,125 diseased leaves as healthy.

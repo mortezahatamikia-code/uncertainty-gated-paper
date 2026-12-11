@@ -139,29 +139,28 @@ $$\mathcal{Y}_{\text{base}} \cap \mathcal{Y}_{\text{novel}} = \emptyset$$
                                           ▼
                       ┌───────────────────────────────────────┐
                       │    مسیر سریع Fast-Path (سیستم ۱)      │
-                      │ DINOv2 Small (۲۲.۱ میلیون پارامتر)    │
-                      │  تاخیر روی دستگاه: ۵۹.۷۸ میلی‌ثانیه   │
+                      │ DINOv2 Small (384-D) + سر ماهالانوبیس │
+                      │ کالیبره‌شده (s_cal=0.0438, beta_h=0.70)│
                       └───────────────────┬───────────────────┘
                                           │
                                           ▼
                       ┌───────────────────────────────────────┐
-                      │ گیت عدم‌قطعیت مارجین-آنتروپی شانون    │
+                      │ گیت نامتقارن مارجین-آنتروپی شانون    │
                       │  C(x) = (p_(1) - p_(2)) * (1 - H(x))  │
                       └───────────────────┬───────────────────┘
                                           │
                         ┌─────────────────┴─────────────────┐
                         │                                   │
-              [C(x) >= 0.35 (واضح)]               [C(x) < 0.35 (مبهم)]
+       [C(x) >= 0.90 و پیش‌بینی ≠ سالم]     [مبهم یا پیش‌بینی Tier-1 = سالم]
                         │                                   │
                         ▼                                   ▼
           ┌───────────────────────────┐       ┌───────────────────────────┐
           │     خروج سریع Fast-Exit   │       │   مسیر عمیق Deep-Path     │
-          │  پاسخ فوری در ۵۹.۷۸ms     │       │     (سیستم ۲ تحلیلی)      │
-          │   (۱۴.۰٪ کل فریم‌های مزرعه)│       │  BioCLIP ViT-B (۵۱۲ بعد)  │
-          │   توان: ~۱۶.۷ فریم بر ثانیه │       │  الحاق در منیفولد ۸۹۶ بعدی│
-          └───────────────────────────┘       │  تفکیک منظم خطی فیشر      │
-                                              │  کالیبراسیون فراالقایی    │
-                                              │    دقت بیشینه: ۹۸.۶۷٪     │
+          │  فقط برای بیماری‌های واضح │       │     (سیستم ۲ تحلیلی)      │
+          │  (۴,۲۲۴ MACs روی سر تیئر۱)│       │  BioCLIP ViT-B (512-D)    │
+          └───────────────────────────┘       │  ماهالانوبیس مجزا (384+512)│
+                                              │  ترکیب با متن (0.75/0.25) │
+                                              │  بازکالیبراسیون فراالقایی │
                                               └───────────────────────────┘
 ```
 
@@ -189,10 +188,10 @@ $$\mathcal{Y}_{\text{base}} \cap \mathcal{Y}_{\text{novel}} = \emptyset$$
 
 ---
 
-### ۲.۴. ادغام در منیفولد مشترک ۸۹۶ بعدی ($384 + 512$)
-با اتصال این دو بردار در کنار یکدیگر:
-$$\mathbf{z} = [\mathbf{f}_{\text{bio}}, \mathbf{f}_{\text{dino}}] \in \mathbb{R}^{896}$$
-فضای برداری حاصل، هم از **درک عمیق زیست‌شناختی BioCLIP** (۵۱۲ بعد) و هم از **دقت موضعی هندسی DINOv2** (۳۸۴ بعد) بهره‌مند می‌گردد.
+### ۲.۴. مدل‌سازی مجزا در دو فضای مکمل (Split-Backbone: 384-D + 512-D)
+در نسخه جدید پایپلاین (`fit_split_mahalanobis`)، به‌جای الحاق خام دو بردار در یک فضای مشترک ۸۹۶ بعدی و وارون‌سازی یک ماتریس بزرگ $896 \times 896$، هر انکودر **به‌صورت جداگانه** با ماتریس کوواریانس منظم‌شده لدویت-ولف و سر ماهالانوبیس اختصاصی خود مدل‌سازی می‌شود:
+$$\mathbf{f}_{\text{dino}} \in \mathbb{R}^{384} \;\longrightarrow\; (\mathbf{A}_{\text{dino}}, \mathbf{b}_{\text{dino}}), \qquad \mathbf{f}_{\text{bio}} \in \mathbb{R}^{512} \;\longrightarrow\; (\mathbf{A}_{\text{bio}}, \mathbf{b}_{\text{bio}})$$
+سپس احتمال‌های پسین این دو سر در Tier-2 (با وزن $w_{\text{bio}} = 0.65$ برای BioCLIP و $0.35$ برای DINOv2) با هم و با پیشین متنی BioCLIP ادغام می‌شوند. این تغییر عملی، رتبه آماری تخمین کوواریانس را بهبود می‌دهد، تجزیه چولسکی و بازکالیبراسیون فراالقایی را سریع‌تر و پایدارتر می‌کند، و امکان استفاده از سر ماهالانوبیس کالیبره‌شده را مستقیماً در Tier-1 فراهم می‌سازد.
 
 ---
 
@@ -236,22 +235,27 @@ $$\mathbf{P}_{\text{bio}}^{(c)} = \text{Normalize}\left(0.80 \cdot \mathbf{P}_{\
 > ۱. **تفاوت ماهوی انکودرها (Pure Vision در برابر Vision-Language):**  
 > مدل DINOv2 یک مدل صرفاً بصری خودنظارتی (Self-Supervised) است و اصلاً برج متنی (Text Tower) ندارد. بنابراین هیچ بردار ۳۸۴ بعدی متنی برای پرامپت‌های پاتولوژی وجود ندارد که بتواند با DINOv2 همگام شود. در مقابل، انکودر متنی و تصویری BioCLIP هر دو روی یک ابرکره واحد ۵۱۲ بعدی مشترک پیش‌آموزش دیده‌اند.
 > 
-> ۲. **تفکیک فضای فیشر از فضای معنایی متنی:**  
-> - **فضای ۸۹۶ بعدی ($\mathbb{R}^{896}$):** یک فضای فیوژن صرفاً بصری است که برای سرکوب نویز رویشی برگ توسط ماتریس کوواریانس Fisher-LDA به کار می‌رود ($\boldsymbol{\mu}_c \in \mathbb{R}^{896}$).  
-> - **فضای ۵۱۲ بعدی ($\mathbb{R}^{512}$):** فضای چندوجهی BioCLIP است که پروتوتایپ زبانی $\mathbf{P}_{\text{text}}^{(c)}$ را با پروتوتایپ بصری $\mathbf{P}_{\text{bio, vis}}^{(c)}$ ترکیب می‌کند تا ابهامات رده‌بندی حل شوند.
+> ۲. **تفکیک فضای ماهالانوبیس مجزا از فضای معنایی متنی:**  
+> - **فضای بصری مجزا ($\mathbb{R}^{384}$ و $\mathbb{R}^{512}$):** برای سرکوب نویز رویشی برگ توسط ماتریس کوواریانس منظم‌شده لدویت-ولف در هر بک‌بون به کار می‌روند ($\mathbf{A}_{\text{dino}}, \mathbf{A}_{\text{bio}}$) و در Tier-2 با وزن $w_{\text{bio}} = 0.65$ ترکیب می‌شوند ($\mathbf{p}_{\text{split}}$).  
+> - **فضای ۵۱۲ بعدی ($\mathbb{R}^{512}$):** فضای چندوجهی BioCLIP است که پروتوتایپ زبانی $\mathbf{P}_{\text{text}}^{(c)}$ را در اختیار می‌گذارد تا ابهامات رده‌بندی حل شوند.
 > 
 > ۳. **چرایی ۱ بار نرمالایزیشن برای DINOv2 در برابر ۳ بار برای BioCLIP:**  
-> - برای **DINOv2**، بردار فقط یک‌بار نرمالایز می‌شود ($\|\mathbf{f}_{\text{dino}}\|_2 = 1$) تا هم در شباهت کسینوسی Tier-1 استفاده شود و هم در الحاق ۸۹۶ بعدی با BioCLIP تعادل مقیاسی برقرار باشد.  
+> - برای **DINOv2**، بردار فقط یک‌بار نرمالایز می‌شود ($\|\mathbf{f}_{\text{dino}}\|_2 = 1$) تا هم در سر ماهالانوبیس Tier-1 استفاده شود و هم در سر مجزای Tier-2 تعادل مقیاسی برقرار باشد.  
 > - برای **BioCLIP**، بار اول برای ویژگی تک‌تصویر، بار دوم پس از میانگین‌گیری نمونه‌های ساپورت (برای جبران افت طول میانگین به درون ابرکره)، و بار سوم پس از ترکیب محدب با متن انجام می‌شود تا پروتوتایپ نهایی مجدداً روی سطح ابرکره واحد $\mathbb{S}^{511}$ مستقر گردد.
 > 
-> ۴. **تلفیق نهایی در Tier-2 بدون نیاز به یکسان‌سازی ابعاد:**  
+> ۴. **تلفیق نهایی در Tier-2 و هزینه‌دهی بیزی کلاس سالم ($\beta_h = 0.70$):**  
 > این دو فضا در سطح احتمالات پیش‌بینی با هم ادغام می‌شوند:
-> $$\mathbf{p}_{\text{blend}} = 0.75 \cdot \mathbf{p}_{\text{fish}}^{(896\text{-D})} + 0.25 \cdot \mathbf{p}_{\text{text}}^{(512\text{-D})}$$
-> بدین ترتیب دقت فوق‌العاده تفکیک مکانی فیشر با پیشین‌های تصحیح‌کننده متنی ترکیب می‌شود.
+> $$\mathbf{p}_{\text{blend}} = 0.75 \cdot \left(0.65\,\mathbf{p}_{\text{bio}}^{(512\text{-D})} + 0.35\,\mathbf{p}_{\text{dino}}^{(384\text{-D})}\right) + 0.25 \cdot \mathbf{p}_{\text{text}}^{(512\text{-D})}$$
+> و سپس با ضرب احتمال کلاس‌های سالم در ضریب هزینه بیزی $\beta_h = 0.70$ و نرمال‌سازی مجدد، احتمال از دست رفتن برگ بیمار (False Negative) به حداقل می‌رسد.
 
 ---
 
 # ۴. مبانی ریاضی تحلیل تفکیک خطی منظم فیشر (Regularized Fisher-LDA)
+
+> [!NOTE]
+> **رابطه دقیق فیشر (Fisher-LDA) و ماهالانوبیس در کد جدید (`core_math.py`):**  
+> در کد جدید، توابع `fit_mahalanobis` و `score_mahalanobis` دقیقاً همان معادله خطی Fisher-LDA را پیاده‌سازی می‌کنند:  
+> وقتی همه‌ی کلاس‌ها یک ماتریس کوواریانس منظم‌شده‌ی مشترک $\hat{\mathbf{\Sigma}}_m$ داشته باشند، در فاصله ماهالانوبیس $(z - \mu_c)^T \hat{\mathbf{\Sigma}}_m^{-1} (z - \mu_c)$، جمله درجه‌دوم $z^T \hat{\mathbf{\Sigma}}_m^{-1} z$ برای همه کلاس‌ها مشترک است و زیر `softmax` حذف می‌شود؛ در نتیجه **نزدیک‌ترین کلاس از نظر فاصله ماهالانوبیس دقیقاً معادل امتیازدهی خطی فیشر (`Z @ A + b`)** با $\mathbf{A}_m = \hat{\mathbf{\Sigma}}_m^{-1}\mathbf{M}_m^T$ و $b_{m,c} = -\frac{1}{2}\boldsymbol{\mu}_{m,c}^T \hat{\mathbf{\Sigma}}_m^{-1}\boldsymbol{\mu}_{m,c} + \log \pi_c$ است.
 
 ### ۴.۰. رفع یک سوءتفاهم رایج: آیا LDA برای حل تکینگی است یا خود گرفتار تکینگی می‌شود؟
 
@@ -285,26 +289,22 @@ $$s_c = \langle \mathbf{z}, \boldsymbol{\mu}_c \rangle$$
 
 ---
 
-### ۴.۲. کالبدشکافی ساختاری منیفولد ۸۹۶ بعدی ($512 + 384$) و اثبات تکینگی
-بردار منیفولد مشترک $\mathbf{z} \in \mathbb{R}^{896}$ حاصل الحاق مستقیم دو نمایش بنیادین است:
-$$\mathbf{z} = \Big[ \underbrace{z_1, \dots, z_{512}}_{\mathbf{f}_{\text{bio}} \in \mathbb{R}^{512} \text{ (کانال‌های معنایی زیستی BioCLIP)}}, \quad \underbrace{z_{513}, \dots, z_{896}}_{\mathbf{f}_{\text{dino}} \in \mathbb{R}^{384} \text{ (کانال‌های هندسی و پچ‌های لزیون DINOv2)}} \Big]^T$$
+### ۴.۲. کالبدشکافی ساختاری منیفولدهای مجزا ($384 + 512$) و اثبات تکینگی
+در نسخه اولیه، دو نمایش به هم الحاق می‌شدند تا بردار مشترک $\mathbf{z} \in \mathbb{R}^{896}$ بسازند؛ اما در نسخه به‌روزشده (`fit_split_mahalanobis`)، هر بک‌بون **به‌صورت جداگانه** مدل‌سازی می‌شود:
+- **فضای ۵۱۲ بعدی BioCLIP ($\mathbf{f}_{\text{bio}} \in \mathbb{R}^{512}$):** روابط فیلوژنتیک ارگانیسم‌ها، دیواره سلولی قارچ‌ها و توصیفات پاتولوژی را در مقیاس ماکرو کدگذاری می‌کند.
+- **فضای ۳۸۴ بعدی DINOv2 ($\mathbf{f}_{\text{dino}} \in \mathbb{R}^{384}$):** گرادیان‌های رنگی، مرزهای نکروز و بافت موضعی برگ را در مقیاس میکرو پچ‌های ۱۴×۱۴ ثبت می‌نماید.
 
-- **۵۱۲ بعد اول:** روابط فیلوژنتیک ارگانیسم‌ها، دیواره سلولی قارچ‌ها و توصیفات پاتولوژی را در مقیاس ماکرو کدگذاری می‌کند.
-- **۳۸۴ بعد دوم:** گرادیان‌های رنگی، مرزهای نکروز و بافت موضعی برگ را در مقیاس میکرو پچ‌های ۱۴×۱۴ ثبت می‌نماید.
+ماتریس پراکندگی درون‌کلاسی فیشر (Within-Class Scatter Matrix) برای هر بک‌بون $m \in \{\text{dino}, \text{bio}\}$ روی نمونه‌های ساپورت به صورت زیر تعریف می‌شود:
+$$\mathbf{S}_{W,m} = \sum_{c=1}^C \sum_{\mathbf{f} \in \mathcal{S}_{m,c}} (\mathbf{f} - \boldsymbol{\mu}_{m,c})(\mathbf{f} - \boldsymbol{\mu}_{m,c})^T \in \mathbb{R}^{d_m \times d_m}$$
 
-ماتریس پراکندگی درون‌کلاسی فیشر (Within-Class Scatter Matrix) روی نمونه‌های ساپورت به صورت زیر تعریف می‌شود:
-$$\mathbf{S}_W = \sum_{c=1}^C \sum_{\mathbf{x} \in \mathcal{S}_c} (\mathbf{x} - \boldsymbol{\mu}_c)(\mathbf{x} - \boldsymbol{\mu}_c)^T \in \mathbb{R}^{896 \times 896}$$
-
-#### اثبات ریاضی تکینگی قطعی ماتریس ۸۹۶×۸۹۶:
-در رژیم ۵-شات روی ۱۱ کلاس با ۸ نمای آگمنتیشن، تعداد کل بردارها $N = 11 \times 5 \times 8 = 440$ نمونه است. طبق قضایای پایه جبر خطی:
-$$\text{rank}(\mathbf{S}_W) \le \min(d, N - C) = \min(896, 440 - 11) = 429$$
-از آنجا که رتبه ماتریس حداکثر ۴۲۹ است:
-$$\text{nullity}(\mathbf{S}_W) = 896 - \text{rank}(\mathbf{S}_W) \ge 896 - 429 = 467$$
+#### اثبات ریاضی تکینگی ماتریس پراکندگی در ابعاد بالا:
+در رژیم ۵-شات روی ۱۱ کلاس با ۸ نمای آگمنتیشن، تعداد کل بردارها $N = 11 \times 5 \times 8 = 440$ نمونه است (و در کلان‌فضای ۸۹۶ بعدی مشترک سابق یا در رژیم‌های با ساپورت کمتر مثل ۴-کلاسه/۱-شات، رتبه ماتریس به‌شدت محدود است). طبق قضایای پایه جبر خطی:
+$$\text{rank}(\mathbf{S}_{W,m}) \le \min(d_m, N - C)$$
+برای BioCLIP ($d_{\text{bio}} = 512$) با $N=440$ و $C=11$:
+$$\text{rank}(\mathbf{S}_{W,\text{bio}}) \le \min(512, 440 - 11) = 429 \implies \text{nullity}(\mathbf{S}_{W,\text{bio}}) \ge 512 - 429 = 83$$
 > [!IMPORTANT]
 > **نتیجه قطعی جبر خطی:**  
-> حداقل **۴۶۷ مقدار ویژه (Eigenvalue)** ماتریس $\mathbf{S}_W$ دقیقاً برابر **صفر مطلق** هستند:
-> $$\lambda_{430} = \lambda_{431} = \dots = \lambda_{896} = 0 \implies \det(\mathbf{S}_W) = \prod_{i=1}^{896} \lambda_i = 0$$
-> بنابراین، ماتریس پراکندگی درون‌کلاسی در منیفولد ۸۹۶ بعدی به صورت قطعی منفرد (Singular) و غیرقابل معکوس‌سازی است و روش‌های تفکیک سنتی فیشر روی آن کاملاً قفل می‌شوند!
+> در فضای BioCLIP حداقل **۸۳ مقدار ویژه** دقیقاً برابر صفر مطلق هستند (و در نسخه مشترک ۸۹۶ بعدی سابق، این عدد ۴۶۷ مقدار ویژه صفر بود). علاوه بر این، اگر از ساپورت بدون آگمنتیشن ($N=55$) استفاده شود، هر دو ماتریس $384\times 384$ و $512\times 512$ با رتبه حداکثر $44$ کاملاً منفرد (Singular) می‌شوند؛ به همین دلیل انقباض تحلیلی لدویت-ولف در هر دو بک‌بون حیاتی است.
 
 ---
 
@@ -357,18 +357,12 @@ $$\kappa(\hat{\mathbf{\Sigma}}) = \lambda_{\max}(\hat{\mathbf{\Sigma}}) / \lambd
 
 یکی از سوالات بنیادین داوران و پژوهشگران این است که: **عدد ۹,۸۵۶ عملیات ضرب‌وجمع (MAC) دقیقاً از کجا می‌آید، روی چه سخت‌افزاری بنچ‌مارک شده و چه بخشی از محاسبات را پوشش می‌دهد؟**
 
-#### ۱. منشأ ریاضی عدد ۹,۸۵۶ MAC
-پس از اتمام مرحله کالیبراسیون و انقباض لدویت-ولف، ماتریس تبدیل فیشر $\mathbf{W} \in \mathbb{R}^{C \times d}$ و بردار بایاس $\mathbf{b} \in \mathbb{R}^C$ یک‌بار برای همیشه به‌صورت فرم‌بسته محاسبه و در حافظه کش می‌شوند:
-$$\mathbf{W} = \hat{\mathbf{\Sigma}}^{-1} [\boldsymbol{\mu}_1, \dots, \boldsymbol{\mu}_C]^T$$
+#### ۱. منشأ ریاضی عدد ۴,۲۲۴ MAC (در Tier-1) و ۹,۸۵۶ MAC (در مجموع دو سر)
+پس از اتمام مرحله کالیبراسیون و انقباض لدویت-ولف، ماتریس‌های تبدیل ماهالانوبیس $\mathbf{A}_m = \hat{\mathbf{\Sigma}}_m^{-1}[\boldsymbol{\mu}_{m,1}, \dots, \boldsymbol{\mu}_{m,C}] \in \mathbb{R}^{d_m \times C}$ و بردارهای بایاس $\mathbf{b}_m \in \mathbb{R}^C$ برای هر بک‌بون $m \in \{\text{dino}, \text{bio}\}$ یک‌بار برای همیشه به‌صورت فرم‌بسته محاسبه و در حافظه کش می‌شوند.
 
-در زمان استنتاج برای هر تصویر ورودی جدید، بردار ویژگی ۸۹۶ بعدی مشترک ($\mathbf{z} \in \mathbb{R}^{896}$) وارد طبقه‌بند فیشر می‌شود. امتیازدهی به تمام کلاس‌ها از طریق ضرب ماتریس در بردار زیر انجام می‌گیرد:
-$$\mathbf{l}_{\text{fisher}} = \mathbf{z} \mathbf{W}^T + \mathbf{b}$$
-
-این معادله شامل ضرب یک بردار سطری $1 \times 896$ در ترانهاده ماتریس وزن‌ها با ابعاد $896 \times 11$ است:
-- به ازای هر یک از $C = 11$ کلاس بیماری، یک ضرب داخلی $896$ عنصری انجام می‌شود.
-- در نتیجه، تعداد کل عملیات ضرب و جمع (MAC) برابر است با:
-$$\text{MACs} = C \times d = 11 \times 896 = \mathbf{9{,}856 \text{ عملیات}}$$
-با قرارداد ۱ MAC = یک ضرب + یک جمع = ۲ FLOPs، این برابر ≈ ۱۹٬۷۱۲ FLOPs (≈۱۹٫۷ kFLOPs) است.
+در زمان استنتاج برای هر تصویر ورودی جدید:
+- **در Tier-1 (فقط DINOv2):** ضرب بردار $\mathbf{f}_{\text{dino}} \in \mathbb{R}^{384}$ در $\mathbf{A}_{\text{dino}} \in \mathbb{R}^{384 \times 11}$ تنها نیازمند $11 \times 384 = \mathbf{4{,}224}$ عملیات MAC است!
+- **در Tier-2 (تکمیل با BioCLIP):** ضرب بردار $\mathbf{f}_{\text{bio}} \in \mathbb{R}^{512}$ در $\mathbf{A}_{\text{bio}} \in \mathbb{R}^{512 \times 11}$ نیازمند $11 \times 512 = 5{,}632$ عملیات MAC است که در مجموع با Tier-1 برابر همان $\text{MACs} = 11 \times (384 + 512) = \mathbf{9{,}856 \text{ عملیات}}$ (≈۱۹٫۷ kFLOPs) می‌شود.
 
 > [!NOTE]
 > در استانداردهای یادگیری عمیق که مدل‌های بینایی معمولاً به چندین میلیارد عملیات نیاز دارند، ۹,۸۵۶ عملیات عملاً سربار محاسباتی صفر به حساب می‌آید.
@@ -484,64 +478,71 @@ $$\mathbf{p}_{\text{final}}^{\text{trans}} = 0.75 \, \text{softmax}\left(\mathbf
 
 ```text
 ====================================================================================================
-Algorithm 1: BioDINO-Edge Cascaded Dual-Tier Inference with Closed-Form Transductive Recalibration
+Algorithm 1: BioDINO-Edge Split-Backbone Mahalanobis Cascade with Soft-Anchored Recalibration
 ====================================================================================================
 Input:
-  • Few-Shot Support Set: S = {(x_i, y_i)}_{i=1}^{N_s} (K-shot per class, C classes)
+  • Few-Shot Support Set: S = {(x_i, y_i)}_{i=1}^{N_s} (K-shot per class, C classes; 8-view -> 40/class)
   • Query Target Images : Q = {x_j}_{j=1}^{N_q}
   • Vision Models       : Fast-Path Phi_dino (384-d), Deep-Path Phi_bio (512-d)
   • Taxonomic Prompts   : T = {T_c^{(m)}} for c in {1..C}, m in {1..M}
-  • Hyperparameters     : tau_conf = 0.35, lambda_fisher = 0.75, T_temp = 0.50, K_anchors = 20
+  • Hyperparameters     : s_cal = 0.0438, s_split = 0.02, beta_h = 0.70, tau_conf = 0.90,
+                          w_bio = 0.65, w_lda = 0.75, w_sup = 3, K_anchors = 20, conf_tr = 0.70
 
 Output:
   • Predicted Class Labels: Y_hat = {y_hat_j}_{j=1}^{N_q}
   • Calibrated Probabilities: P_cal in [0, 1]^{N_q x C}
 
 ----------------------------------------------------------------------------------------------------
-Stage 1: Multi-View Support Extraction & Joint Manifold Construction (Offline One-Time: ~88 s extraction + ~0.53 s algebra, measured on-device)
+Stage 1: Multi-View Support Extraction & Split-Backbone Calibration (Offline One-Time)
 ----------------------------------------------------------------------------------------------------
  1: For each (x_i, y_i) in S do:
  2:    Generate 8 multi-view augmentations {x_{i, v}}_{v=1}^8
  3:    f_{bio, i}  <- L2_Normalize(Phi_bio(x_{i, v})) in R^{512}
  4:    f_{dino, i} <- L2_Normalize(Phi_dino(x_{i, v})) in R^{384}
- 5:    z_i         <- [f_{bio, i}, f_{dino, i}] in R^{896}
- 6: End For
- 7: Synthesize text prototypes: P_text^{(c)} <- L2_Normalize(Mean_m(TextEncoder(T_c^{(m)})))
- 8: Compute Ledoit-Wolf shrunk covariance Sigma_hat in R^{896 x 896} and Fisher weights (W, b)
+ 5: End For
+ 6: Synthesize text prototypes: P_text^{(c)} <- L2_Normalize(Mean_m(TextEncoder(T_c^{(m)})))
+ 7: Fit per-backbone Ledoit-Wolf Mahalanobis heads: (A_dino, b_dino) in R^{384xC}, (A_bio, b_bio) in R^{512xC}
 
 ----------------------------------------------------------------------------------------------------
-Stage 2: Cascaded Dual-Tier Query Routing via Shannon Margin-Entropy Gate (Per-Query: 21-42 ms)
+Stage 2: Asymmetric Uncertainty-Gated Cascade (Tier-1 Calibrated Mahalanobis -> Tier-2 Split-Backbone)
 ----------------------------------------------------------------------------------------------------
- 9: For each query x_j in Q do:
-10:    Extract Fast-Path features: f_{dino, j} <- L2_Normalize(Phi_dino(x_j)) in R^{384}
-11:    Compute Fast logits: z_{dino, j} <- 20.0 * (f_{dino, j} @ P_{dino}^T)
-12:    p_{dino, j} <- Softmax(z_{dino, j})
-13:    Compute confidence: C(x_j) <- (p_{(1)} - p_{(2)}) * (1.0 - H_{norm}(p_{dino, j}))
-14:    If C(x_j) >= tau_conf then:
-15:       Fast-Exit: y_hat_j <- argmax(p_{dino, j})  [Latency: ~59.78 ms on-device | FPS: ~16.7]
-16:    Else:
-17:       Deep-Path: Extract f_{bio, j} <- L2_Normalize(Phi_bio(x_j)) in R^{512}
-18:       Concatenate joint query: z_j <- [f_{bio, j}, f_{dino, j}] in R^{896}
-19:       p_{fisher, j} <- Softmax(z_j @ W^T + b)
-20:       p_{text, j}   <- Softmax(20.0 * (f_{bio, j} @ P_text^T))
-21:       p_j           <- lambda_fisher * p_{fisher, j} + (1.0 - lambda_fisher) * p_{text, j}
-22:       y_hat_j       <- argmax(p_j)
-23:    End If
-24: End For
+ 8: For each query x_j in Q do:
+ 9:    Extract Fast-Path features: f_{dino, j} <- L2_Normalize(Phi_dino(x_j)) in R^{384}
+10:    Compute calibrated Tier-1 logits: l_{1, j} <- s_cal * (f_{dino, j} @ A_dino + b_dino)
+11:    p_{1, j} <- ApplyHealthyCost(Softmax(l_{1, j}), beta_h = 0.70)
+12:    Compute confidence: C(x_j) <- (p_{(1)} - p_{(2)}) * (1.0 - H_{norm}(p_{1, j}))
+13:    If C(x_j) >= tau_conf AND argmax(p_{1, j}) not in Y_healthy then:
+14:       Fast-Exit (Diseased-Only): y_hat_j <- argmax(p_{1, j})
+15:    Else (Uncertain OR Tier-1 Predicted Healthy):
+16:       Deep-Path: Extract f_{bio, j} <- L2_Normalize(Phi_bio(x_j)) in R^{512}
+17:       p_{dino, j} <- Softmax(s_split * (f_{dino, j} @ A_dino + b_dino))
+18:       p_{bio, j}  <- Softmax(s_split * (f_{bio, j} @ A_bio + b_bio))
+19:       p_{split, j} <- w_bio * p_{bio, j} + (1 - w_bio) * p_{dino, j}
+20:       p_{text, j}  <- Softmax(20.0 * (f_{bio, j} @ P_text^T))
+21:       p_{blend, j} <- w_lda * p_{split, j} + (1 - w_lda) * p_{text, j}
+22:       p_{2, j}     <- ApplyHealthyCost(p_{blend, j}, beta_h = 0.70)
+23:       y_hat_j      <- argmax(p_{2, j})
+24:    End If
+25: End For
 
 ----------------------------------------------------------------------------------------------------
-Stage 3: Closed-Form Transductive Recalibration (Post-Inference Batch Refinement: ~22 ms)
+Stage 3: Closed-Form Split-Backbone Transductive Recalibration
 ----------------------------------------------------------------------------------------------------
-25: For each class c in {1..C} do:
-26:    Select Top-K anchors Q_{anchor}^{(c)} <- TopK_{K_anchors}({x_j | y_hat_j == c}, C(x_j))
-27: End For
-28: Augment support set: S_trans <- {S, S, S} U Q_{anchor} (3x support weighting)
-29: Re-estimate Sigma_trans and Fisher weights (W_trans, b_trans) via Ledoit-Wolf
-30: Final probabilities: P_final <- 0.75 * Softmax(Z @ W_trans^T + b_trans) + 0.25 * P_text
-31: Temperature calibration: P_cal <- Softmax(log(P_final + 1e-12) / T_temp)
-32: Return Y_hat <- argmax(P_cal, dim=-1) and P_cal
+26: For each class c in {1..C} do:
+27:    Select anchors Q_{anchor}^{(c)} <- TopK_{K_anchors}({x_j | y_hat_j == c AND max(p_{blend, j}) >= 0.70})
+28: End For
+29: Weight 8-view support set w_sup = 3 times + Q_{anchor} (per backbone)
+30: Re-fit (A_dino^{trans}, b_dino^{trans}) and (A_bio^{trans}, b_bio^{trans}) via Ledoit-Wolf + Cholesky
+31: Recompute p_{blend}^{trans} and ApplyHealthyCost(beta_h = 0.70) -> Return Y_hat, P_cal
 ====================================================================================================
 ```
+
+> [!NOTE]
+> **مقیاس‌های دمایی امتیازدهی (Score Temperatures) در کد جدید:**  
+> خروجی خام `score_mahalanobis` برابر $-\frac{1}{2} d_c(z) + \log \pi_c$ است که دامنه‌ی عددی بزرگی دارد و بدون مقیاس‌دهی باعث خروجی `softmax` بیش‌ازحد تیز (Overconfident) می‌شود. بنابراین در `core_math.py` سه مقیاس به کار می‌روند:
+> 1. **`s_cal` در Tier-1 (`1 / 22.8438 ≈ 0.0438`):** دمای کالیبراسیون فیت‌شده روی داده‌های اعتبارسنجی تا احتمال‌های Tier-1 کالیبره شوند و آستانه گیت شانون (`tau_conf = 0.90`) معنادار بماند.
+> 2. **`s_split` در Tier-2 (`0.02` معادل `T = 50`):** مقیاس نرم‌کننده ثابت تا احتمال‌های دو سرِ `DINOv2` و `BioCLIP` بیش‌ازحد تیز نشوند و ترکیب وزنی با پیشین متنی (`0.75 / 0.25`) متعادل عمل کند.
+> 3. **`scale = 20.0` برای پیشین متنی (`txt_p`):** چون ضرب داخلی بردارهای نرمال‌شده در `[-1, 1]` است، در `20.0` ضرب می‌شود تا اختلاف‌های کسینوسی در `softmax` برجسته شوند.
 
 #### جدول تحلیل پیچیدگی محاسباتی (Computational Complexity):
 | مرحله | عملیات محوری | پیچیدگی زمانی (Time) | پیچیدگی فضایی (Memory) | تاخیر روی پردازنده لبه |

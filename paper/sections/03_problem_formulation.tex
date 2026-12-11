@@ -18,14 +18,14 @@ During active scouting, leaves are observed sequentially as an online stream:
 \end{equation}
 The system must output an immediate diagnosis $\hat{y}_t \in \{1, \dots, C\}$ for each incoming frame $\mathbf{x}_t$, without buffering queries or waiting for future images.
 
-Performing this diagnosis on edge hardware faces strict computational limits. Fine-tuning deep backbones on device requires substantial memory overhead for activation caching and optimizer state, causing severe processor latency~\cite{lin2022device}. Our model therefore relies on frozen foundation encoders ($\nabla_\theta = \emptyset$). We extract complementary visual and biological features using DINOv2-Small ($d_1 = 384$)~\cite{oquab2023dinov2} and BioCLIP ($d_2 = 512$)~\cite{stevens2024bioclip} (combined dimension $d = d_1 + d_2 = 896$), without gradient calculations during field adaptation.
+Performing this diagnosis on edge hardware faces strict computational limits. Fine-tuning deep backbones on device requires substantial memory overhead for activation caching and optimizer state, causing severe processor latency~\cite{lin2022device}. Our model therefore relies on frozen foundation encoders ($\nabla_\theta = \emptyset$). We extract complementary visual and biological features using DINOv2-Small ($d_1 = 384$)~\cite{oquab2023dinov2} and BioCLIP ($d_2 = 512$)~\cite{stevens2024bioclip}, modeling each backbone dimension $d_m \in \{384, 512\}$ ($m \in \{\text{dino}, \text{bio}\}$) without gradient calculations during field adaptation.
 
 \subsection{Engineering and Operational Constraints}
 \label{sec:engineering_constraints}
 Because agricultural sites often have limited or unreliable connectivity, foliar diagnosis should run on edge devices rather than depend on cloud servers~\cite{sharif2026real}. We define the on-device diagnostic objective as a constrained optimization problem that maximizes accuracy while bounding the disease escape rate (false-negative rate, FNR) and satisfying operational engineering boundaries:
 \begin{equation}
 \begin{aligned}
-    \max_{\mathbf{W}, \mathbf{b}, \, \tau_{\text{conf}}} \quad & \mathbb{E}_{(\mathbf{x}_t, y_t)}\big[\mathbb{I}(\hat{y}_t = y_t)\big] \\
+    \max_{\{\mathbf{A}_m, \mathbf{b}_m\}_m, \, \tau_{\text{conf}}} \quad & \mathbb{E}_{(\mathbf{x}_t, y_t)}\big[\mathbb{I}(\hat{y}_t = y_t)\big] \\
     \text{subject to} \quad & \begin{cases}
         \text{FNR}(\hat{y}) \le \epsilon_{\text{esc}} & \text{(agronomic safety)} \\
         \overline{L}_{\text{inf}}(\tau_{\text{conf}}) \le L_{\max} & \text{(real-time stream latency)} \\
@@ -35,7 +35,7 @@ Because agricultural sites often have limited or unreliable connectivity, foliar
 \end{aligned}
 \label{eq:constrained_objective}
 \end{equation}
-where $\mathbf{W} \in \mathbb{R}^{C \times d}$ and $\mathbf{b} \in \mathbb{R}^C$ denote the analytical projection parameters, and $\tau_{\text{conf}}$ governs the two-tier escalation gate.
+where $\mathbf{A}_m \in \mathbb{R}^{d_m \times C}$ and $\mathbf{b}_m \in \mathbb{R}^C$ denote the per-backbone analytical projection parameters ($m \in \{\text{dino}, \text{bio}\}$), and $\tau_{\text{conf}}$ governs the two-tier escalation gate.
 
 While the exact operational parameters $(\epsilon_{\text{esc}}, L_{\max}, T_{\max}, M_{\max})$ depend on the scouting platform and target crop pathology, we establish representative target boundaries for our edge deployment:
 \begin{enumerate}
@@ -49,20 +49,20 @@ While the exact operational parameters $(\epsilon_{\text{esc}}, L_{\max}, T_{\ma
 \label{sec:covariance_degeneracy}
 Foliar representations exhibit non-uniform feature variance across latent dimensions. Unrelated background patterns such as green pigmentation, leaf veins, and surface glare span the highest-variance directions in the feature space. When classification relies on isotropic metrics such as unweighted Euclidean distance or cosine similarity:
 \begin{equation}
-    \hat{y}_t = \arg\max_{c \in \{1, \dots, C\}} \frac{\mathbf{z}_t^T \boldsymbol{\mu}_c}{\|\mathbf{z}_t\|_2 \|\boldsymbol{\mu}_c\|_2}, \qquad \boldsymbol{\mu}_c = \frac{1}{|\mathcal{S}_c|}\sum_{\mathbf{x} \in \mathcal{S}_c} \mathbf{z}(\mathbf{x}),
+    \hat{y}_t = \arg\max_{c \in \{1, \dots, C\}} \frac{\mathbf{f}_{m,t}^T \boldsymbol{\mu}_{m,c}}{\|\mathbf{f}_{m,t}\|_2 \|\boldsymbol{\mu}_{m,c}\|_2}, \qquad \boldsymbol{\mu}_{m,c} = \frac{1}{|\mathcal{S}_c|}\sum_{\mathbf{x} \in \mathcal{S}_c} \mathbf{f}_m(\mathbf{x}),
     \label{eq:isotropic_cosine}
 \end{equation}
-all feature coordinates are weighted equally ($\mathbf{\Sigma} = \sigma^2 \mathbf{I}$). As a result, distance metrics are dominated by healthy leaf background rather than subtle lesion symptoms.
+all feature coordinates are weighted equally ($\mathbf{\Sigma}_m = \sigma^2 \mathbf{I}_{d_m}$). As a result, distance metrics are dominated by healthy leaf background rather than subtle lesion symptoms.
 
-Fisher Linear Discriminant Analysis resolves this issue by projecting features through the inverse within-class covariance $\hat{\mathbf{\Sigma}}^{-1}$, which suppresses high-variance shared background directions and amplifies discriminative lesion signals. Computing this projection requires the empirical pooled within-class scatter matrix:
+Fisher Linear Discriminant Analysis resolves this issue by projecting features through the inverse within-class covariance $\hat{\mathbf{\Sigma}}_m^{-1}$, which suppresses high-variance shared background directions and amplifies discriminative lesion signals. Computing this projection requires the empirical pooled within-class scatter matrix for each backbone $m \in \{\text{dino}, \text{bio}\}$:
 \begin{equation}
-    \mathbf{S}_W = \frac{1}{N - C} \sum_{c=1}^C \sum_{\mathbf{z} \in \mathcal{S}_c} (\mathbf{z} - \boldsymbol{\mu}_c)(\mathbf{z} - \boldsymbol{\mu}_c)^T \in \mathbb{R}^{d \times d}.
+    \mathbf{S}_{W,m} = \frac{1}{N - C} \sum_{c=1}^C \sum_{\mathbf{x} \in \mathcal{S}_c} (\mathbf{f}_m(\mathbf{x}) - \boldsymbol{\mu}_{m,c})(\mathbf{f}_m(\mathbf{x}) - \boldsymbol{\mu}_{m,c})^T \in \mathbb{R}^{d_m \times d_m}.
     \label{eq:empirical_scatter}
 \end{equation}
-Under our few-shot design paradigm, however, the target reference budget $N$ is intentionally constrained to a few exemplar leaves ($K=5$) to minimize on-site labeling friction, making $N$ far smaller than the joint representation dimension $d$ ($N \ll d$). Across our target evaluation settings:
+Under our few-shot design paradigm, however, the target reference budget $N$ is intentionally constrained to a few exemplar leaves ($K=5$) to minimize on-site labeling friction, making $N$ smaller than the backbone dimension $d_m$ ($N < d_m$) or leaving the scatter matrix rank-deficient. Across our target evaluation settings:
 \begin{itemize}
-    \item In 5-way 5-shot field diagnosis, $N = 25$ versus $d = 896$, yielding $\text{rank}(\mathbf{S}_W) \le 20$.
-    \item On the 11-class PlantVillage benchmark without augmentation, $N = 55$ versus $d = 896$, yielding $\text{rank}(\mathbf{S}_W) \le 44$.
-    \item Even after multi-view support augmentation ($N = 440$), $\text{rank}(\mathbf{S}_W) \le 429 < 896$.
+    \item In 5-way 5-shot field diagnosis, $N = 25$ versus $d_m \in \{384, 512\}$, yielding $\text{rank}(\mathbf{S}_{W,m}) \le 20$.
+    \item On the 11-class PlantVillage benchmark without augmentation, $N = 55$ versus $d_m \in \{384, 512\}$, yielding $\text{rank}(\mathbf{S}_{W,m}) \le 44$.
+    \item Even after 8-view multi-view support augmentation ($N = 440$), $\text{rank}(\mathbf{S}_{W,\text{bio}}) \le 429 < 512$ for BioCLIP.
 \end{itemize}
-Because $\text{rank}(\mathbf{S}_W) \le N - C \ll d$, the empirical scatter matrix $\mathbf{S}_W$ has nullity $d - (N - C) > 0$. This makes $\mathbf{S}_W$ strictly singular ($\det(\mathbf{S}_W) = 0$) and numerically unstable under simple diagonal loading. This fundamental singularity motivates the analytical shrinkage and uncertainty-gated architecture detailed in Section~\ref{sec:methodology}.
+Because $\text{rank}(\mathbf{S}_{W,m}) \le N - C < d_m$, the empirical scatter matrix $\mathbf{S}_{W,m}$ has nullity $d_m - (N - C) > 0$ (strictly singular, $\det(\mathbf{S}_{W,m}) = 0$) and is ill-conditioned even when $N - C$ approaches $d_m$. This fundamental degeneracy motivates the analytical shrinkage and uncertainty-gated architecture detailed in Section~\ref{sec:methodology}.
