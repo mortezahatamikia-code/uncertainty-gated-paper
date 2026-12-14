@@ -18,31 +18,31 @@ During active scouting, leaves are observed sequentially as an online stream:
 \end{equation}
 The system must output an immediate diagnosis $\hat{y}_t \in \{1, \dots, C\}$ for each incoming frame $\mathbf{x}_t$, without buffering queries or waiting for future images.
 
-Performing this diagnosis on edge hardware faces strict computational limits. Fine-tuning deep backbones on device requires substantial memory overhead for activation caching and optimizer state, causing severe processor latency~\cite{lin2022device}. Our model therefore relies on frozen foundation encoders ($\nabla_\theta = \emptyset$). We extract complementary visual and biological features using DINOv2-Small ($d_1 = 384$)~\cite{oquab2023dinov2} and BioCLIP ($d_2 = 512$)~\cite{stevens2024bioclip}, modeling each backbone dimension $d_m \in \{384, 512\}$ ($m \in \{\text{dino}, \text{bio}\}$) without gradient calculations during field adaptation.
+Performing this diagnosis on edge hardware faces strict computational limits. Fine-tuning deep backbones on device requires substantial memory overhead for activation caching and optimizer state, exceeding embedded memory and power budgets~\cite{lin2022device,sharif2026real}. Our model therefore relies on frozen foundation encoders ($\nabla_\theta = \emptyset$). We extract complementary visual and biological features using DINOv2-Small ($d_1 = 384$)~\cite{oquab2023dinov2} and BioCLIP ($d_2 = 512$)~\cite{stevens2024bioclip}, modeling each backbone dimension $d_m \in \{384, 512\}$ ($m \in \{\text{dino}, \text{bio}\}$) without gradient calculations during field adaptation.
 
 \subsection{Engineering and Operational Constraints}
 \label{sec:engineering_constraints}
-Because agricultural sites often have limited or unreliable connectivity, foliar diagnosis should run on edge devices rather than depend on cloud servers~\cite{sharif2026real}. We define the on-device diagnostic objective as a constrained optimization problem that maximizes accuracy while bounding the disease escape rate (false-negative rate, FNR) and satisfying operational engineering boundaries:
+Because agricultural sites often have limited or unreliable connectivity, foliar diagnosis should run on edge devices rather than depend on cloud servers~\cite{sharif2026real}. In field scouting, bounding missed infections (false-negative rate, FNR) and keeping inference within a real-time stream latency budget take operational priority over marginal unconstrained accuracy gains. We therefore formalize on-device diagnosis as maximizing accuracy subject to strict agronomic escape and hardware resource constraints:
 \begin{equation}
 \begin{aligned}
-    \max_{\{\mathbf{A}_m, \mathbf{b}_m\}_m, \, \tau_{\text{conf}}} \quad & \mathbb{E}_{(\mathbf{x}_t, y_t)}\big[\mathbb{I}(\hat{y}_t = y_t)\big] \\
+    \max_{\{\mathbf{A}_m, \mathbf{b}_m\}_m, \, \tau} \quad & \mathbb{E}_{(\mathbf{x}_t, y_t)}\big[\mathbb{I}(\hat{y}_t = y_t)\big] \\
     \text{subject to} \quad & \begin{cases}
         \text{FNR}(\hat{y}) \le \epsilon_{\text{esc}} & \text{(agronomic safety)} \\
-        \overline{L}_{\text{inf}}(\tau_{\text{conf}}) \le L_{\max} & \text{(real-time stream latency)} \\
+        \overline{L}_{\text{inf}}(\tau) \le L_{\max} & \text{(real-time stream latency)} \\
         T_{\text{adapt}}(\mathcal{S}) \le T_{\max}, \; \nabla_\theta = \emptyset & \text{(gradient-free calibration)} \\
         \text{Mem}_{\text{PSS}} \le M_{\max} & \text{(mobile thermal and memory budget)},
     \end{cases}
 \end{aligned}
 \label{eq:constrained_objective}
 \end{equation}
-where $\mathbf{A}_m \in \mathbb{R}^{d_m \times C}$ and $\mathbf{b}_m \in \mathbb{R}^C$ denote the per-backbone analytical projection parameters ($m \in \{\text{dino}, \text{bio}\}$), and $\tau_{\text{conf}}$ governs the two-tier escalation gate.
+where $\mathbf{A}_m \in \mathbb{R}^{d_m \times C}$ and $\mathbf{b}_m \in \mathbb{R}^C$ denote the per-backbone analytical projection parameters ($m \in \{\text{dino}, \text{bio}\}$), and $\tau$ governs the two-tier escalation gate.
 
 While the exact operational parameters $(\epsilon_{\text{esc}}, L_{\max}, T_{\max}, M_{\max})$ depend on the scouting platform and target crop pathology, we establish representative target boundaries for our edge deployment:
 \begin{enumerate}
     \item \textbf{Agronomic Disease Escape Limit ($\text{FNR} \le \epsilon_{\text{esc}}$):} In plant protection, misclassifying an infected leaf as healthy lets pathogens spread unnoticed. Integrated pest management treats missed infections as the costliest error, so we set our own target at an FNR below $\epsilon_{\text{esc}} = 1.0\%$.
-    \item \textbf{Real-Time Stream Latency ($\overline{L}_{\text{inf}} \le L_{\max}$):} Field platforms traverse crop rows at 1--2\,m/s. At $\approx$6\,frames per second (FPS) the inspection stride is 0.17--0.33\,m, the span of one foliar cluster. We therefore set a stream-level mean-latency budget of $L_{\max} = 170$\,ms ($1/6$\,s $\approx 167$\,ms, rounded up) over the diagnostic sequence. Bounding the mean keeps scouting moving on device without queue divergence or off-board transmission.
+    \item \textbf{Real-Time Stream Latency ($\overline{L}_{\text{inf}} \le L_{\max}$):} Field platforms traverse crop rows at 1--2\,m/s. At $\approx$6\,frames per second (FPS) the inspection stride is 0.17--0.33\,m, the span of one foliar cluster. We therefore set a stream-level mean-latency budget of $L_{\max} = 170$\,ms ($1/6$\,s $\approx 167$\,ms, rounded up) for intermittent scouting streams; sustained 100\%-duty-cycle passive throttling is profiled separately in Section~\ref{sec:edge_hardware}.
     \item \textbf{Sub-Second On-Device Calibration ($T_{\text{adapt}} \le T_{\max}$):} When encountering a new regional pathogen variant in the field, following one-time support feature extraction, the closed-form algebraic parameter solve for calibrating the model with a few reference leaves ($K=5$) must finish within sub-second time ($T_{\max} \le 1.0$\,s) so scouting can resume immediately. In addition, backpropagation and optimizer tracking are disallowed on device ($\nabla_\theta = \emptyset$) to prevent memory bloat and processor slowdown.
-    \item \textbf{Memory Footprint ($\text{Mem}_{\text{PSS}} \le M_{\max}$):} Mobile edge terminals share limited random-access memory (RAM) across the operating system (OS) and camera drivers. Setting a budget of $M_{\max} = 500$\,MB peak PSS ensures the diagnostic engine avoids memory-pressure termination and operates safely on fanless embedded hardware.
+    \item \textbf{Memory Footprint ($\text{Mem}_{\text{PSS}} \le M_{\max}$):} Mobile edge terminals share limited random-access memory (RAM) across the operating system (OS) and camera drivers. Setting a budget of $M_{\max} = 500$\,MB steady-state PSS ensures the diagnostic engine avoids memory-pressure termination and operates safely on fanless embedded hardware.
 \end{enumerate}
 
 \subsection{Small-Sample Covariance Degeneracy}
@@ -65,4 +65,4 @@ Under our few-shot design paradigm, however, the target reference budget $N$ is 
     \item On the 11-class PlantVillage benchmark without augmentation, $N = 55$ versus $d_m \in \{384, 512\}$, yielding $\text{rank}(\mathbf{S}_{W,m}) \le 44$.
     \item Even after 8-view multi-view support augmentation ($N = 440$), $\text{rank}(\mathbf{S}_{W,\text{bio}}) \le 429 < 512$ for BioCLIP.
 \end{itemize}
-Because $\text{rank}(\mathbf{S}_{W,m}) \le N - C < d_m$, the empirical scatter matrix $\mathbf{S}_{W,m}$ has nullity $d_m - (N - C) > 0$ (strictly singular, $\det(\mathbf{S}_{W,m}) = 0$) and is ill-conditioned even when $N - C$ approaches $d_m$. This fundamental degeneracy motivates the analytical shrinkage and uncertainty-gated architecture detailed in Section~\ref{sec:methodology}.
+Because $\text{rank}(\mathbf{S}_{W,m}) \le N - C < d_m$, the empirical scatter matrix $\mathbf{S}_{W,m}$ has nullity $d_m - (N - C) > 0$ (strictly singular, $\det(\mathbf{S}_{W,m}) = 0$) and is ill-conditioned even when $N - C$ approaches $d_m$. This small-sample degeneracy motivates the analytical shrinkage and uncertainty-gated architecture detailed in Section~\ref{sec:methodology}.

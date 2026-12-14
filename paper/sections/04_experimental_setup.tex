@@ -17,7 +17,7 @@ For few-shot calibration, five support images per class ($K=5$) are drawn at ran
 To evaluate diagnostic robustness under challenging field conditions (such as sunlight glare, canopy shadows, soil clutter, and overlapping foliage), we use the official in-the-wild PlantDoc benchmark~\cite{singh2020plantdoc}, spanning 27 shared pathology classes across 2{,}342 training images and 236 field test images. Support and query splits are strictly disjoint ($\mathcal{S} \cap \mathcal{Q} = \emptyset$). We test under two evaluation settings:
 \begin{itemize}
     \item \textbf{5-way 5-shot episodic:} In each episode $e$, 5 classes are drawn without replacement ($\mathcal{C}_e \subset \{1, \dots, 27\}$), and the support set $\mathcal{S}_e$ contains 5 labeled leaves per class (25 total) from the training split. The query set $\mathcal{Q}_e$ contains all test images from those 5 classes (averaging 43.7 query leaves per episode).
-    \item \textbf{27-way all-class stress test:} All 27 classes are evaluated simultaneously (random-guess accuracy $1/27 \approx 3.70\%$). We draw 30 independent support selections (5 leaves per class, 135 total, expanded by 8-view augmentation to $N = 1{,}080$ feature vectors) and score all 236 field queries in closed form; results are reported in \ref{app:plantdoc_stress}.
+    \item \textbf{27-way all-class stress test:} All 27 classes are evaluated simultaneously (random-guess accuracy $1/27 \approx 3.70\%$). We draw 30 independent support selections (5 leaves per class, 135 total, expanded by 8-view augmentation to $N = 1{,}080$ feature vectors) and score all 236 field queries under the transductive and cascaded protocols; results are reported in \ref{app:plantdoc_stress}.
 \end{itemize}
 
 \subsection{Evaluation Protocols and Safety Metrics}
@@ -36,7 +36,7 @@ Experiments on PlantVillage are evaluated over 30 independent Monte Carlo episod
     \end{equation}
 \end{itemize}
 
-To ensure unbiased cross-domain evaluation, shared parameters ($\gamma = 20.0$, $w_{\text{lda}} = 0.75$, and $\tau_{\text{conf}} = 0.35$) were calibrated strictly on independent PlantVillage validation episodes and applied to PlantDoc without re-tuning. We report both static inductive and transductive results across all benchmarks to separate baseline feature discrimination from dynamic adaptation gains.
+To ensure unbiased cross-domain evaluation, shared hyperparameters ($s_{\text{cal}} = 0.0438$, $s_{\text{split}} = 0.02$, $\gamma = 20.0$, $w_{\text{lda}} = 0.75$, $w_{\text{bio}} = 0.65$, $\beta_h = 0.70$, $\tau = 0.90$, and $\tau_{\text{anchor}} = 0.70$) were calibrated or fixed on PlantVillage and applied to PlantDoc without domain re-tuning. We report both static inductive and transductive results across all benchmarks to separate baseline feature discrimination from dynamic adaptation gains.
 
 \subsection{Edge Hardware Testbed}
 \label{sec:edge_hardware_testbed}
