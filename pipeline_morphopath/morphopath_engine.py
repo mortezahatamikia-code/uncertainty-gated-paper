@@ -53,7 +53,8 @@ class MorphoPathEngine:
         self.penalized_classes = penalized_classes or ["Potato_leaf_late_blight"]
         self.enable_rectification, self.enable_router = enable_rectification, enable_router
         self.enable_hard_argmax, self.enable_clutter_suppression = enable_hard_argmax, enable_clutter_suppression
-        self.gamma_glare, self.threshold_glare, self.suppressor = gamma_glare, threshold_glare, None
+        self.gamma_glare, self.threshold_glare = gamma_glare, threshold_glare
+        self.suppressor: Any = None
 
         if enable_clutter_suppression or negative_prototypes is not None:
             try:
@@ -67,8 +68,14 @@ class MorphoPathEngine:
         self.micro_prototypes = l2_normalize(micro_prototypes) if micro_prototypes is not None else None
         self.class_names, self.archetype_map = class_names or [], archetype_map or DEFAULT_ARCHETYPE_MAP
         self.is_fitted = False
-        self.class_to_arch = self.arch_protos_dino = self.mu_s = self.protos_rect = None
-        self.protos_bio_rect = self.protos_dino_rect = self.mu_s_bio = self.mu_s_dino = None
+        self.class_to_arch: Any = None
+        self.arch_protos_dino: Any = None
+        self.mu_s: Any = None
+        self.protos_rect: Any = None
+        self.protos_bio_rect: Any = None
+        self.protos_dino_rect: Any = None
+        self.mu_s_bio: Any = None
+        self.mu_s_dino: Any = None
         self.lda_clfs: Dict[int, Tuple[LinearDiscriminantAnalysis, np.ndarray]] = {}
         self.n_classes, self.penalized_indices = 0, []
 

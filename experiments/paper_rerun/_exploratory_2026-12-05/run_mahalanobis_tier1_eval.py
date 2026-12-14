@@ -73,7 +73,7 @@ from run_plantdoc_27way_30seed_and_cropguided import (  # noqa: E402
     paired_stats,
     species_of,
 )
-from run_plantdoc_5way_11way import summarize_episodes  # noqa: E402
+from run_plantdoc_5way_50ep_comparison import summarize_episodes  # noqa: E402
 
 OUT_PATH = HERE / "results" / "mahalanobis_tier1_eval_2026-12-05.json"
 PV_T1_MS = 59.78

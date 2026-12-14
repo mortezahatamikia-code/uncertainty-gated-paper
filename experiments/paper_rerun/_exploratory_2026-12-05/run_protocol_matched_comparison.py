@@ -64,7 +64,7 @@ from run_plantdoc_27way_30seed_and_cropguided import (  # noqa: E402
     paired_stats,
     species_of,
 )
-from run_plantdoc_5way_11way import summarize_episodes  # noqa: E402
+from run_plantdoc_5way_50ep_comparison import summarize_episodes  # noqa: E402
 
 OUT_PATH = HERE / "results" / "protocol_matched_mahal_split_2026-12-05.json"
 PV_T_CAL = 22.843758816231386  # NLL-fitted on PV ep0 50% cal split in earlier audit
