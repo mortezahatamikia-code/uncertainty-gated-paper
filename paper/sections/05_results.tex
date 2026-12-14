@@ -62,7 +62,7 @@ Under full-batch offline query access, where the entire test set is available si
 \textbf{Method (features)} & \textbf{5-way 1-shot} & \textbf{5-way 5-shot} & \textbf{11-class, 5-shot} & \textbf{11-class F1} \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{Inductive: training-free and closed-form linear probes}}\\
-Tip-Adapter (512-D BioCLIP, as published) & 45.15$\pm$13.42 & 68.63$\pm$12.80 & 49.97$\pm$1.62 & 46.54 \\
+Tip-Adapter (512-D BioCLIP, as published) & 45.15$\pm$13.42 & 68.64$\pm$12.81 & 49.97$\pm$1.62 & 46.54 \\
 Tip-Adapter (896-D, ours) & -- & 73.02$\pm$12.21 & 55.60$\pm$1.67 & 51.15 \\
 Ridge classifier (896-D) & -- & 97.74$\pm$1.82 & 93.83$\pm$1.08 & 92.47 \\
 Multinomial logistic (896-D) & -- & 97.67$\pm$1.82 & 93.63$\pm$1.02 & 92.52 \\
@@ -99,9 +99,9 @@ BioDINO-Edge transductive (split 512+384-D) & \textbf{95.25$\pm$6.39} & \underli
 \midrule
 One leaf at a time ($B=1$) & 94.22$\pm$3.49 & 1.56 & \textbf{95.44$\pm$3.66} & \textbf{0.58} & $+1.22$ \\
 Chunked stream ($B=25$) & 39.73$\pm$8.69 & 27.56 & \textbf{95.51$\pm$5.42} & \textbf{1.20} & $+55.78$ \\
-Chunked stream ($B=100$) & 70.78$\pm$7.77 & 13.26 & \textbf{95.64$\pm$2.42} & \textbf{1.13} & $+24.87$ \\
+Chunked stream ($B=100$) & 70.78$\pm$7.77 & 13.26 & \textbf{95.64$\pm$2.42} & \textbf{1.13} & $+24.86$ \\
 Chunked stream ($B=200$) & 87.30$\pm$5.07 & 5.17 & \textbf{96.33$\pm$1.76} & \textbf{0.83} & $+9.03$ \\
-Whole query set (full batch) & \textbf{98.49$\pm$0.59} & \textbf{0.10} & 96.52$\pm$0.98 & 0.69 & $-1.96$ \\
+Whole query set (full batch) & \textbf{98.49$\pm$0.59} & \textbf{0.10} & 96.52$\pm$0.98 & 0.69 & $-1.97$ \\
 \bottomrule
 \end{tabularx}
 
@@ -112,7 +112,7 @@ Whole query set (full batch) & \textbf{98.49$\pm$0.59} & \textbf{0.10} & 96.52$\
 \end{minipage}
 \end{table*}
 
-Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field imagery via PlantDoc~\cite{singh2020plantdoc} in 5-way 5-shot episodic testing over 50 Monte Carlo episodes with fresh support per episode. BioDINO-Edge reaches 82.30\% (inductive), 84.91\% (transductive), and 84.13\% (cascaded), outperforming LaplacianShot (60.93\%) by $+21.37$\,pp to $+23.98$\,pp while lowering false-negative rate from 3.90\% to 0.92\%. Against the Static Multi-Backbone Blend baseline on identical splits (83.09\% accuracy, 82.59\% Macro F1, 1.56\% FNR; \path{cascade_b070_matched_2026-12-06.json}), transductive BioDINO-Edge improves Macro F1 by $+2.22$\,pp ($p = 0.034$) and both transductive and cascaded paths lower FNR to 0.92\% ($p = 0.020$). In cluttered field scenes, nearest-neighbor graph propagation breaks down under visual domain shift, whereas BioDINO-Edge maintains high accuracy and low diagnostic escape through regularized covariance projection and asymmetric healthy escalation.
+Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field imagery via PlantDoc~\cite{singh2020plantdoc} in 5-way 5-shot episodic testing over 50 Monte Carlo episodes with fresh support per episode. BioDINO-Edge reaches 82.30\% (inductive), 84.91\% (transductive), and 84.13\% (cascaded), outperforming LaplacianShot (60.93\%) by $+21.37$\,pp to $+23.98$\,pp while lowering false-negative rate from 3.90\% to 0.92\%. Against the Static Multi-Backbone Blend baseline on identical splits (83.09\% accuracy, 82.59\% Macro F1, 1.56\% FNR), transductive BioDINO-Edge improves Macro F1 by $+2.22$\,pp ($p = 0.034$) and both transductive and cascaded paths lower FNR to 0.92\% ($p = 0.020$). In cluttered field scenes, nearest-neighbor graph propagation breaks down under visual domain shift, whereas BioDINO-Edge maintains high accuracy and low diagnostic escape through regularized covariance projection and asymmetric healthy escalation.
 
 \begin{table}[htbp]
 \caption{In-the-wild field evaluation on PlantDoc (5-way 5-shot, 50 paired episodes, fresh support, 8-view support expansion).}
@@ -127,7 +127,7 @@ Table~\ref{tab:plantdoc_context} extends this evaluation to unconstrained field 
 LaplacianShot & 60.93$\pm$15.84 & 3.90$\pm$10.97 & -- \\
 BioDINO-Edge (Inductive, $\beta_h=0.70$) & 82.30$\pm$11.20 & 1.02$\pm$3.61 & $+21.37$ \\
 BioDINO-Edge (Transductive, $\beta_h=0.70$) & \textbf{84.91$\pm$10.21} & \textbf{0.92$\pm$3.11} & $+23.98$ \\
-BioDINO-Edge (Cascaded, $\tau=0.90$) & 84.13$\pm$10.45 & \textbf{0.92$\pm$3.11} & $+23.21$ \\
+BioDINO-Edge (Cascaded, $\tau=0.90$) & 84.13$\pm$10.45 & \textbf{0.92$\pm$3.11} & $+23.20$ \\
 \bottomrule
 \end{tabular*}
 
@@ -138,7 +138,7 @@ BioDINO-Edge (Cascaded, $\tau=0.90$) & 84.13$\pm$10.45 & \textbf{0.92$\pm$3.11} 
 \end{minipage}
 \end{table}
 
-PlantDoc presents severe environmental challenges: uneven lighting, overlapping foliage, and complex background clutter. Prior cross-dataset evaluations, such as the study by Zhao et al.~\cite{zhao2026lightweight}, report 44.81\% under direct unadapted transfer and 54.24\% following unsupervised target calibration. These all-class transfer numbers are not protocol-matched to our 5-way episodic evaluation; under the 27-way, 30-seed stress test on all 236 test leaves, BioDINO-Edge reaches 57.25\% $\pm$ 2.98\% (58.46\% $\pm$ 2.93\% on the 225 deduplicated leaves; Appendix~\ref{app:plantdoc_stress}). In the few-shot setting, BioDINO-Edge adapts directly to labeled support in closed form without iterative retraining, combining cached botanical text prototypes with analytical Fisher projections for stable in-the-wild diagnosis.
+PlantDoc presents severe environmental challenges: uneven lighting, overlapping foliage, and complex background clutter. Prior cross-dataset evaluations, such as the study by Zhao et al.~\cite{zhao2026lightweight}, report 44.81\% under direct unadapted transfer and 54.24\% following unsupervised target calibration. These all-class transfer numbers are not protocol-matched to our 5-way episodic evaluation; under the 27-way, 30-seed stress test on all 236 test leaves, BioDINO-Edge reaches 57.25\% $\pm$ 2.98\% (58.46\% $\pm$ 2.93\% on the 225 deduplicated leaves; \ref{app:plantdoc_stress}). In the few-shot setting, BioDINO-Edge adapts directly to labeled support in closed form without iterative retraining, combining cached botanical text prototypes with analytical Fisher projections for stable in-the-wild diagnosis.
 
 % -----------------------------------------------------------------------------
 % 5.2 Statistical Significance and Hypothesis Testing
@@ -182,34 +182,36 @@ Transductive (recalibrated) & \textbf{96.78 $\pm$ 0.90} & 0.70 $\pm$ 0.31 & \tex
 
 To isolate the contribution of each architectural module, Table~\ref{tab:ablation} presents a step-by-step ablation on the canonical 11-class PlantVillage benchmark under identical 5-shot splits and the deployed 8-view support protocol.
 
-\begin{table}[htbp]
+\begin{table*}[htbp]
 \caption{Systematic ablation of BioDINO-Edge architectural components on PlantVillage (8-view support protocol).}
 \label{tab:ablation}
 \centering
 
 \footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{4}{>{\centering\arraybackslash}p{2.25cm}}@{}}
 \toprule
-\textbf{Configuration / Component} & \textbf{Acc. (\%) ($\uparrow$)} & \textbf{Macro F1 (\%) ($\uparrow$)} \\
+& \multicolumn{2}{c}{\textbf{Canonical Ep.\ 0 (\%)}} & \multicolumn{2}{c}{\textbf{30-Ep.\ Mean (\%)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Configuration / Component} & \textbf{Acc. ($\uparrow$)} & \textbf{Macro F1 ($\uparrow$)} & \textbf{Acc. ($\uparrow$)} & \textbf{Macro F1 ($\uparrow$)} \\
 \midrule
-(1) Fast-Path DINOv2 Small alone & 87.83 & 86.05 \\
-(2) Deep-Path BioCLIP ViT-B alone & 93.54 & 90.74 \\
-(3) Text Prototypes Only & 19.20 & 18.55 \\
-(4) Static Cosine Blend (8-view aug.) & 94.66 & 92.21 \\
-(5) + Regularized Fisher Alignment & \textbf{97.16} & \textbf{96.48} \\
-(6) + Transductive Recalibration (30-Ep.\ Mean) & \underline{96.78} & \underline{96.27} \\
+(1) Fast-Path DINOv2 Small alone & 87.83 & 86.05 & -- & -- \\
+(2) Deep-Path BioCLIP ViT-B alone & 93.54 & 90.74 & -- & -- \\
+(3) Text Prototypes Only & 19.20 & 18.55 & -- & -- \\
+(4) Static Cosine Blend (8-view aug.) & 94.66 & 92.21 & -- & -- \\
+(5) + Regularized Fisher Alignment & \textbf{97.16} & \textbf{96.48} & \underline{96.30} & \underline{95.82} \\
+(6) + Transductive Recalibration & \underline{96.69} & \underline{95.96} & \textbf{96.78} & \textbf{96.27} \\
 \midrule
-Full System (Peak Statistical Episode) & \textbf{98.47} & \textbf{97.90} \\
+Full System (Peak Statistical Episode) & -- & -- & \textbf{98.47} & \textbf{97.90} \\
 \bottomrule
-\end{tabular*}
+\end{tabularx}
 
 \vspace{3pt}
-\begin{minipage}{\columnwidth}
+\begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Evaluated on 11-class PlantVillage (5-shot, 9,330 queries). Rows (1)--(5) report the canonical episode; row (6) reports the 30-episode mean (Table~\ref{tab:paired_test}), and the final row reports the peak episode across 30 draws. Bold marks top performance in each block; underline marks second-best among rows (1)--(6).
+\textit{Notes.} Evaluated on 11-class PlantVillage (5-shot, 9,330 queries). Canonical Ep.\ 0 reports the single canonical episode, whereas 30-Ep.\ Mean reports the 30-episode average (Table~\ref{tab:paired_test}); the final row reports the peak episode across 30 draws. Bold marks top performance in each block; underline marks second-best among rows (1)--(6).
 \end{minipage}
-\end{table}
+\end{table*}
 
 \textbf{Component analysis:}
 \begin{enumerate}
@@ -299,7 +301,7 @@ PlantVillage (11) & Tier-1 calibrated & 93.34 & 93.75 & $+0.41$ \\
  & Cascaded edge & 96.71 & 96.57 & $-0.14$ \\
 \midrule
 PlantDoc (5-way) & Tier-1 calibrated & 78.04 & 77.70 & $-0.34$ \\
- & Split-inductive Fisher & 81.88 & 81.98 & $+0.09$ \\
+ & Split-inductive Fisher & 81.88 & 81.98 & $+0.10$ \\
  & Split-transductive & 84.36 & 83.27 & $-1.09$ \\
  & Cascaded edge & 83.55 & 82.95 & $-0.60$ \\
 \bottomrule
@@ -346,7 +348,7 @@ Monolithic Tier-2 executed on all queries & 128.75$\pm$13.66 & 125.13 & 144.10$^
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} INT8 execution on ARM64 CPU cores; $p_{95}$ is the 95th-percentile latency. On the 11-query handset set, 18.00\% of frames exit at Tier-1 (versus 49.07\% across the 30-episode stream, which yields the 88.13\,ms weighted mean). $^\ast$Both rows share $p_{95}=144.10$\,ms because the slowest 5\% of queries escalate to Tier-2.
+\textit{Notes.} INT8 execution on ARM64 CPU cores; $p_{95}$ is the 95th-percentile latency. On the 11-query handset set, 18.00\% of frames exit at Tier-1 (rounded across 100 timed iterations on the 11-query set, $2/11 = 18.18\%$; versus 49.07\% across the 30-episode stream, which yields the 88.13\,ms weighted mean). $^\ast$Both rows share $p_{95}=144.10$\,ms because the slowest 5\% of queries escalate to Tier-2.
 \end{minipage}
 \end{table}
 
@@ -446,7 +448,7 @@ Android thermal status during 600\,s soak & 0 $\rightarrow$ 2 (none $\rightarrow
 \textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the mobile CPU. Initializing a full 11-class catalog (5 support leaves per class expanded to 440 views) requires one feature extraction pass of 82.36\,s, or 1.50\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only $\approx$7.5\,s. Covariance estimation and discriminant solving are then closed-form, taking 341.32\,ms of one-time Phase~0 algebra on the mobile CPU (executed only during catalog enrollment, not during per-query inference).
 
 \begin{table}[!htbp]
-\caption{Closed-form adaptation computational cost breakdown on edge CPU ($N=440$, $d=896$, $C=11$).}
+\caption{Closed-form adaptation computational cost breakdown on edge CPU ($N=440$, $C=11$; benchmarked on the joint $d=896$ system as a conservative upper bound).}
 \label{tab:adaptation_breakdown}
 \centering
 
@@ -465,6 +467,12 @@ Discriminant projection solve ($W, b$) & 32.67$\pm$2.69 & $O(Cd^2)$ \\
 Complete end-to-end adaptation (Extraction + Algebra) & 82,702.42 & $O(N(C_{\text{dino}}+C_{\text{bio}}) + d^3/3)$ \\
 \bottomrule
 \end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes.} The physical handset benchmark solves the joint $d=896$ linear system ($W, b$) as a conservative upper bound; the split-backbone formulation ($d_{\text{bio}}=512$, $d_{\text{dino}}=384$) reduces cubic Cholesky work from $O(d^3/3)$ to $O((d_{\text{bio}}^3 + d_{\text{dino}}^3)/3)$.
+\end{minipage}
 \end{table}
 
 % -----------------------------------------------------------------------------
@@ -476,7 +484,7 @@ Complete end-to-end adaptation (Extraction + Algebra) & 82,702.42 & $O(N(C_{\tex
 
 This section evaluates BioDINO-Edge across three remaining operational dimensions: (i) selective ranking and confidence calibration (Fig.~\ref{fig:risk_coverage}, Table~\ref{tab:calibration_metrics}); (ii) hyperparameter stability during continuous field streaming (Table~\ref{tab:transductive_sensitivity}); and (iii) the impact of multi-view support generation on Ledoit--Wolf shrinkage and covariance conditioning (Table~\ref{tab:aug_sensitivity}).
 
-\textbf{Selective sample-ranking and AURC.} AURC measures how well a confidence score separates correct predictions from errors across all acceptance thresholds ($0$--$100\%$ coverage); lower values indicate better ranking. On PlantVillage (Fig.~\ref{fig:risk_coverage}), Tier-1 Mahalanobis calibration lowers AURC from 3.56\% (unscaled raw cosine softmax) to 0.75\%, and the deployed cascade reaches 0.41\% by escalating uncertain leaves to Tier-2. At the deployed operating point ($\tau = 0.90$ with the non-healthy fast-exit filter), Tier-1 accepts 49.07\% of queries (30-episode mean; 47.92\% in the canonical run) at 0.40\% selective error and 0.00\% Tier-1 FNR, escalating the remaining 50.93\% to Tier-2. On the 50-episode PlantDoc benchmark, selective ranking is noisier under 5-shot domain shift, so AURC is higher than on PlantVillage (Table~\ref{tab:calibration_metrics}).
+\textbf{Selective sample-ranking and AURC.} AURC measures how well a confidence score separates correct predictions from errors across all acceptance thresholds ($0$--$100\%$ coverage); lower values indicate better ranking. On PlantVillage (Fig.~\ref{fig:risk_coverage}), Tier-1 Mahalanobis calibration lowers AURC from 3.56\% (unscaled raw cosine softmax) to 0.75\%, and the deployed cascade reaches 0.41\% by escalating uncertain leaves to Tier-2. At the deployed operating point ($\tau = 0.90$ with the non-healthy fast-exit filter), Tier-1 accepts 49.07\% of queries at 0.85\% selective error (99.15\% Tier-1 accuracy) across 30 episodes—and 47.92\% at 0.40\% selective error (99.60\% accuracy) in the canonical run—with 0.00\% Tier-1 FNR in both, escalating the remaining queries to Tier-2. On the 50-episode PlantDoc benchmark, selective ranking is noisier under 5-shot domain shift, so AURC is higher than on PlantVillage (Table~\ref{tab:calibration_metrics}).
 
 \textbf{Probabilistic calibration (ECE, MCE, and Brier Score).} Table~\ref{tab:calibration_metrics} compares empirical probability calibration against selective ranking. On PlantVillage, Tier-1 Mahalanobis calibration ($\beta_h=0.70$) achieves low overall ECE (0.43\%) without post-hoc temperature scaling—unlike over-confident raw cosine scores (5.89\% ECE)—though its worst-bin MCE remains high (45.59\%). In contrast, the uncalibrated deployed cascade is under-confident because its Tier-2 split-Fisher logits are smoothed by $s_{\text{split}} = 0.02$ prior to multimodal blending (Section~\ref{sec:edge_cascade}). Fitting a single post-hoc temperature ($T=0.41$ on a disjoint 50\% calibration split) removes this under-confidence on the remaining 50\% held-out split and reduces both Brier score and worst-bin calibration error (MCE), which otherwise remains high due to sparsely populated confidence bins. On PlantDoc (where 5-way episodes average fewer than 10 test queries per class, leaving too few samples to fit a per-episode held-out temperature split), no domain temperature is fitted, so uncalibrated ECE and MCE remain elevated across both the Static Blend baseline and the deployed cascade, while the cascade lowers FNR ($0.92\%$ vs.\ $1.56\%$).
 
@@ -492,7 +500,7 @@ This section evaluates BioDINO-Edge across three remaining operational dimension
 \midrule
 \multicolumn{6}{@{}l}{\textit{PlantVillage Benchmark (11-class, 9,330 queries; canonical 8-view run)}} \\
 Tier-1 Mobile Engine (raw unscaled cosine) & 5.89 & 35.36 & 0.119 & 3.56 & 1.95 \\
-Tier-1 Calibrated Mahalanobis ($\beta_h=0.70$) & 0.43 & 45.59 & 0.088 & 0.75 & -- \\
+Tier-1 Calibrated Mahalanobis ($\beta_h=0.70$) & 0.43 & 45.59 & 0.088 & 0.75 & 1.63 \\
 Deployed Cascade ($\tau=0.90$, unscaled) & 14.28 & 31.61 & 0.100 & \textbf{0.41} & \textbf{0.90} \\
 Deployed Cascade (calibrated, $T=0.41$) & \textbf{0.34} ($0.59^\dagger$) & \textbf{11.77}$^\dagger$ & \textbf{0.056}$^\dagger$ & \textbf{0.41} & \textbf{0.90} \\
 \midrule
@@ -510,7 +518,7 @@ Deployed Cascade ($\tau=0.90$) & 13.44$\pm$4.89 & 44.17$\pm$13.17 & 0.255$\pm$0.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.58\textwidth]{fig_risk_coverage.pdf}
+\includegraphics[width=0.46\textwidth]{fig_risk_coverage.pdf}
 \caption{Risk--coverage curves comparing Tier-1 maximum probability, the dual-metric Shannon gate score $\mathcal{C}(\mathbf{x})$, and Tier-2 refined consensus confidence (canonical 8-view run). The black diamond marks the deployed operating point at $\tau=0.90$ (47.92\% coverage at 0.40\% selective risk on this run).}
 \label{fig:risk_coverage}
 \end{figure}

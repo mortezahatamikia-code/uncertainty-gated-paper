@@ -68,11 +68,11 @@ def create_architecture_diagram():
                                         facecolor=banner_bg, edgecolor=border, linewidth=0.85, zorder=3)
         ax.add_patch(banner)
         ax.text(bx + bw / 2, y + h - banner_h / 2 - 0.4, title, ha='center', va='center',
-                fontsize=7.8, fontweight='bold', color=banner_txt_color, zorder=4)
+                fontsize=8.6, fontweight='bold', color=banner_txt_color, zorder=4)
 
     # Helper: Draw inner component cards with evenly distributed content
     def draw_card(x, y, w, h, bg, border, title="", items=None, radius=0.5, lw=1.0,
-                  title_color="#0F172A", title_fs=7.8, zorder=4):
+                  title_color="#0F172A", title_fs=8.5, zorder=4):
         box = patches.FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0.14,rounding_size={radius}",
                                      facecolor=bg, edgecolor=border, linewidth=lw, zorder=zorder)
         ax.add_patch(box)
@@ -94,13 +94,13 @@ def create_architecture_diagram():
 
         for text_str, color, fs, is_bold in items:
             ax.text(x + w / 2, curr_y, text_str, ha='center', va='center',
-                    fontsize=fs, color=color, fontweight='bold' if is_bold else 'normal', zorder=zorder + 1)
+                    fontsize=fs + 0.85, color=color, fontweight='bold' if is_bold else 'normal', zorder=zorder + 1)
             curr_y -= step
 
     # Helper: Draw straight arrow with centered badge on the line
     def draw_arrow(x1, y1, x2, y2, color="#2563EB", lw=1.4, ls='-',
                    label="", label_pos=0.5,
-                   label_color="#1D4ED8", label_bg="white", label_fs=6.6):
+                   label_color="#1D4ED8", label_bg="white", label_fs=7.1):
         if ls == '-':
             ax.annotate('', xy=(x2, y2), xytext=(x1, y1),
                         arrowprops=dict(arrowstyle="->,head_width=0.25,head_length=0.36",
@@ -129,7 +129,7 @@ def create_architecture_diagram():
     # Helper: Draw multi-segment 90-degree orthogonal path with arrow on final segment
     def draw_orthogonal_arrow(waypoints, color="#2563EB", lw=1.4, ls='-',
                               label="", label_seg=1, label_pos=0.5,
-                              label_color="#1D4ED8", label_bg="white", label_fs=6.5):
+                              label_color="#1D4ED8", label_bg="white", label_fs=7.0):
         if ls == '-':
             for i in range(len(waypoints) - 2):
                 ax.plot([waypoints[i][0], waypoints[i+1][0]],
@@ -201,16 +201,16 @@ def create_architecture_diagram():
               items=[
                   (r"Fixed Ensemble: $M=3$ Templates / Class", "#0369A1", 6.8, True),
                   (r"Taxonomic Botany: Host + Pathogen Etiology", "#334155", 6.5, False),
-                  (r"BioCLIP Text Enc. $\phi_{\mathrm{bio}} \to \mathbf{P}_{\mathrm{text}}^{(c)}$ (Cached)", "#0F172A", 6.7, True)
-              ], title_color="#0369A1", title_fs=7.1)
+                  (r"BioCLIP Text $\phi_{\mathrm{bio}} \to \mathbf{P}_{\mathrm{text}}^{(c)}$ (Cached)", "#0F172A", 6.6, True)
+              ], title_color="#0369A1", title_fs=8.0)
 
     # Card 2.2: Few-Shot Support Foliage
     draw_card(2.4, 15.6, 18.4, 5.4, "#FFFFFF", "#F97316",
               title="Few-Shot Support Foliage",
               items=[
-                  (r"$\mathcal{S}_c = \{(\mathbf{x}_i, c)\}_{i=1}^5$ ($K=5$ Shots/Class, 11 Classes)", "#0F172A", 6.8, True),
+                  (r"$\mathcal{S}_c = \{(\mathbf{x}_i, c)\}_{i=1}^5$ ($K=5$, 11 Classes)", "#0F172A", 6.7, True),
                   (r"8$\times$ Multi-View Foliar Augmentation", "#C2410C", 6.7, True),
-                  ("Generates $N=440$ Synthetic Field Views", "#334155", 6.4, False)
+                  ("Generates $N=440$ Field Views", "#334155", 6.4, False)
               ], title_color="#C2410C")
 
     # Arrow 1: Support Foliage -> Extraction (edge-to-edge)
@@ -267,7 +267,7 @@ def create_architecture_diagram():
                   (r"$\mathbf{l}_1 = s_{\mathrm{cal}}(\mathbf{f}_{\mathrm{dino}}\mathbf{A}_{\mathrm{dino}} + \mathbf{b}_{\mathrm{dino}})$", "#065F46", 6.5, True),
                   (r"Healthy Prior Cost ($\beta_h = 0.70$)", "#334155", 6.5, False),
                   (r"Temperature-Calibrated ($s_{\mathrm{cal}} = 0.0438$)", "#334155", 6.3, False)
-              ], title_color="#065F46", title_fs=7.1)
+              ], title_color="#065F46", title_fs=8.0)
 
     draw_arrow(41.2, 36.7, 42.4, 36.7, color="#059669", lw=1.4)
 
@@ -277,8 +277,8 @@ def create_architecture_diagram():
               items=[
                   (r"$\mathcal{C} = \Delta p \cdot (1 - \mathcal{H}_{\mathrm{norm}})_+$", "#A16207", 6.8, True),
                   (r"$\tau_{\mathrm{conf}} = 0.90$ & $\hat{y}_1 \notin \mathcal{Y}_{\mathrm{healthy}}$", "#C2410C", 6.6, True),
-                  ("Healthy Flags Always Escalate", "#334155", 6.1, False)
-              ], title_color="#A16207", title_fs=7.0)
+                  ("Healthy Flags Escalate", "#334155", 6.2, False)
+              ], title_color="#A16207", title_fs=7.9)
 
     draw_arrow(56.8, 36.7, 58.0, 36.7, color="#CA8A04", lw=1.4)
 
@@ -320,8 +320,8 @@ def create_architecture_diagram():
               items=[
                   (r"$\mathbf{p}_{\mathrm{blend}} = 0.75\mathbf{p}_{\mathrm{split}} + 0.25\mathbf{p}_{\mathrm{text}}$", "#0284C7", 6.5, True),
                   (r"Applies $\beta_h = 0.70$ Healthy Cost", "#0369A1", 6.4, True),
-                  ("Tier-2 Total: 128.75 ms (7.8 FPS)", "#0F172A", 6.4, False)
-              ], title_color="#0369A1", title_fs=7.1)
+                  ("Tier-2 Total: 128.75 ms (7.8 FPS)", "#0F172A", 6.3, False)
+              ], title_color="#0369A1", title_fs=8.0)
 
     draw_arrow(56.8, 20.5, 58.0, 20.5, color="#0284C7", lw=1.4)
 
@@ -374,7 +374,7 @@ def create_architecture_diagram():
               items=[
                   (r"Anchor Gate: $p_{\mathrm{max}} \geq 0.70$", "#0369A1", 6.8, True),
                   ("Up to 20 Anchors / Class", "#334155", 6.5, False)
-              ], title_color="#0369A1", title_fs=7.1)
+              ], title_color="#0369A1", title_fs=8.0)
 
     # Card 5.2: Soft-Anchoring (3x Weight)
     draw_card(42.4, 2.2, 14.4, 6.8, "#FEFCE8", "#D97706",
@@ -465,8 +465,8 @@ def create_architecture_diagram():
                   ("PlantVillage (30-Ep): 96.72% (FNR 0.65%)", "#A7F3D0", 6.5, True),
                   ("PlantDoc (5-Way): 84.13% (FNR 0.92%)", "#FFFFFF", 6.5, True),
                   ("Fast-Exit Rate: 49.1% (PlantVillage)", "#E2E8F0", 6.4, False),
-                  (r"APK: $\approx$22.8 MB | 100% Offline ARM64", "#6EE7B7", 6.7, True)
-              ], title_color="#A7F3D0", title_fs=7.5)
+                  (r"APK: $\approx$22.8 MB | 100% Offline ARM64", "#6EE7B7", 6.6, True)
+              ], title_color="#A7F3D0", title_fs=8.3)
 
     # Save vector PDF and high-res raster PNG (paper/ and paper/sections/ where LaTeX compiles)
     sections_dir = PAPER_DIR / "sections"

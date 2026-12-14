@@ -43,7 +43,7 @@ $M_{\max}, \text{Mem}_{\text{PSS}}$ & Mobile resident memory budget ($M_{\max} =
 
 \begin{figure*}[htbp]
 \centering
-\includegraphics[width=0.88\textwidth]{fig_architecture.pdf}
+\includegraphics[width=\textwidth]{fig_architecture.pdf}
 \caption{Architecture of BioDINO-Edge. Phase~0 (offline) fits the Tier-1 calibrated DINOv2 Mahalanobis head and Tier-2 split-backbone regularized Mahalanobis heads while caching BioCLIP botanical text prototypes. During inference, the Bayesian cost-adjusted Shannon-margin gate with asymmetric healthy escalation routes confident diseased foliage to exit at Tier-1 and escalates uncertain or healthy-flagged queries to Tier-2 split-backbone multimodal consensus, followed by closed-form soft-anchored transductive recalibration.}
 \label{fig:architecture}
 \end{figure*}
