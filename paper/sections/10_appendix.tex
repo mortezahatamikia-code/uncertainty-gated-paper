@@ -89,7 +89,7 @@ Table~\ref{tab:hyperparameters} lists the architecture and solver configurations
 \label{tab:hyperparameters}
 \centering
 \footnotesize
-\renewcommand{\arraystretch}{1.0}
+\renewcommand{\arraystretch}{0.95}
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\columnwidth}{@{}l X c@{}}
 \toprule
@@ -132,15 +132,15 @@ Table~\ref{tab:provenance} maps every reported table and audit to its local repr
 \centering
 
 \scriptsize
-\renewcommand{\arraystretch}{1.0}
+\renewcommand{\arraystretch}{0.95}
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm} X@{}}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.15cm} X@{}}
 \toprule
 \textbf{Value} & \textbf{Provenance} \\
 \midrule
-Table~\ref{tab:comparative}--\ref{tab:batchsize} & Single-view controlled splits/seeds (\path{controlled_baseline_results_2026-12-06.json}) \\
-Table~\ref{tab:plantdoc_context} & 8-view 5-way PlantDoc comparison (\path{laplacianshot_plantdoc_2026-12-06.json}, \path{cascade_b070_matched_2026-12-06.json}) \\
-Tables~\ref{tab:paired_test}--\ref{tab:fnr_ablation}, \ref{tab:calibration_metrics}--\ref{tab:aug_sensitivity}, \ref{tab:per_class} & Split-backbone 8-view validation, routing, FNR, and augmentation audits (\path{transductive_validation_results_2026-12-06.json}, \path{cascade_b070_matched_2026-12-06.json}, \path{routing_validation_results_2026-12-06.json}, \path{augmentation_sensitivity_2026-12-06.json}) \\
+Tables~\ref{tab:comparative}--\ref{tab:batchsize} & Single-view runs (\path{controlled_baseline_results_2026-12-06.json}, \path{batchsize_2026-12-06.json}) \\
+Table~\ref{tab:plantdoc_context} & 8-view 5-way PlantDoc (\path{laplacianshot_plantdoc_2026-12-06.json}, \path{cascade_b070_matched_2026-12-06.json}) \\
+Tables~\ref{tab:paired_test}--\ref{tab:fnr_ablation}, \ref{tab:calibration_metrics}--\ref{tab:aug_sensitivity}, \ref{tab:per_class} & 8-view validation, routing, FNR, and aug.\ audits (\path{transductive_validation_results_2026-12-06.json}, \path{cascade_b070_matched_2026-12-06.json}, \path{routing_validation_results_2026-12-06.json}, \path{augmentation_sensitivity_2026-12-06.json}) \\
 Table~\ref{tab:quantization} & 8-view FP32/INT8 ONNX audit (PlantVillage: \path{quantization_split_mahal_b070_2026-12-06.json}; PlantDoc fresh-support: \path{quantization_split_mahal_b070_fresh.json}) \\
 Tables~\ref{tab:device_perf}--\ref{tab:adaptation_breakdown} & On-device latency, memory, and adaptation profiling (\path{experiments/edge_device_benchmark/results/benchmark_report.json}) \\
 Table~\ref{tab:shot_ladder} literature rows & As reported, not re-run; controlled rows from \path{controlled_baseline_results_2026-12-06.json} \\

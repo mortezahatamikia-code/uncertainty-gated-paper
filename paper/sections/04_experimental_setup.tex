@@ -36,7 +36,7 @@ Experiments on PlantVillage are evaluated over 30 independent Monte Carlo episod
     \end{equation}
 \end{itemize}
 
-To ensure unbiased cross-domain evaluation, shared hyperparameters ($s_{\text{cal}} = 0.0438$, $s_{\text{split}} = 0.02$, $\gamma = 20.0$, $w_{\text{lda}} = 0.75$, $w_{\text{bio}} = 0.65$, $\beta_h = 0.70$, $\tau = 0.90$, and $\tau_{\text{anchor}} = 0.70$) were calibrated or fixed on PlantVillage and applied to PlantDoc without domain re-tuning. We report both static inductive and transductive results across all benchmarks to separate baseline feature discrimination from dynamic adaptation gains.
+To ensure unbiased cross-domain evaluation, shared inference, fusion, and gating hyperparameters ($s_{\text{cal}} = 0.0438$, $s_{\text{split}} = 0.02$, $\gamma = 20.0$, $w_{\text{lda}} = 0.75$, $w_{\text{bio}} = 0.65$, $\beta_h = 0.70$, and $\tau = 0.90$) were calibrated or fixed on PlantVillage and applied to PlantDoc without domain re-tuning. Only the transductive anchor buffer parameters ($w_{\mathrm{sup}}$, per-class capacity, and relative top-$k$ admission; Section~\ref{sec:transductive} and Table~\ref{tab:hyperparameters}) were scaled to PlantDoc's small per-class query pool ($<10$ test images per class). We report both static inductive and transductive results across all benchmarks to separate baseline feature discrimination from dynamic adaptation gains.
 
 \subsection{Edge Hardware Testbed}
 \label{sec:edge_hardware_testbed}

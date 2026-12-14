@@ -10,13 +10,13 @@ Field diagnosis requires identifying crop diseases directly on mobile devices as
 \begin{equation}
     \mathcal{S} = \{(\mathbf{x}_i, y_i)\}_{i=1}^{N_s}, \qquad N_s = C \times K,
 \end{equation}
-where $C$ is the number of target pathology classes (e.g., $C \in \{5, 11, 27\}$) and $K$ is the number of labeled examples per class (typically $K = 5$). The target classes themselves are absent from pre-training ($\mathcal{Y}_{\text{base}} \cap \mathcal{Y}_{\text{novel}} = \emptyset$).
+where $C$ is the number of target pathology classes (e.g., $C \in \{5, 11, 27\}$) and $K$ is the number of labeled examples per class (typically $K = 5$). The frozen pre-trained encoders receive no task-specific supervision or fine-tuning on these downstream target classes ($\mathcal{Y}_{\text{novel}}$) before few-shot calibration.
 
 During active scouting, leaves are observed sequentially as an online stream:
 \begin{equation}
     \mathcal{Q}_{\text{stream}} = \{\mathbf{x}_t\}_{t=1}^{T}, \qquad \mathbf{x}_t \in \mathbb{R}^{H \times W \times 3}.
 \end{equation}
-The system must output an immediate diagnosis $\hat{y}_t \in \{1, \dots, C\}$ for each incoming frame $\mathbf{x}_t$, without buffering queries or waiting for future images.
+The system must output an immediate diagnosis $\hat{y}_t \in \{1, \dots, C\}$ for each incoming frame $\mathbf{x}_t$ without waiting for future images or forming batch-wide query graphs (any transductive anchor updates occur in the background only for subsequent frames).
 
 Performing this diagnosis on edge hardware faces strict computational limits. Fine-tuning deep backbones on device requires memory overhead for activation caching and optimizer state, exceeding embedded memory and power budgets~\cite{lin2022device,sharif2026real}. Our model therefore relies on frozen foundation encoders ($\nabla_\theta = \emptyset$). We extract complementary visual and biological features using DINOv2-Small ($d_1 = 384$)~\cite{oquab2023dinov2} and BioCLIP ($d_2 = 512$)~\cite{stevens2024bioclip}, modeling each backbone dimension $d_m \in \{384, 512\}$ ($m \in \{\text{dino}, \text{bio}\}$) without gradient calculations during field adaptation.
 

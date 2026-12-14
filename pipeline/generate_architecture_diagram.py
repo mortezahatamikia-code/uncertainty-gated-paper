@@ -34,7 +34,7 @@ def create_architecture_diagram():
     })
 
     # Aspect ratio: 16.0 x 7.2 (Canvas: 100 x 46)
-    fig = plt.figure(figsize=(16.0, 7.2), dpi=300)
+    fig = plt.figure(figsize=(15.0, 6.75), dpi=300)
     ax = fig.add_axes((0.0, 0.0, 1.0, 1.0))
     ax.axis('off')
     ax.set_xlim(0, 100)
@@ -49,7 +49,8 @@ def create_architecture_diagram():
 
     # Helper: Draw container panels with solid top header banners
     def draw_container(x, y, w, h, bg, border, title,
-                       banner_bg, banner_txt_color="#FFFFFF", banner_h=2.3, banner_w=None, lw=1.3):
+                       banner_bg, banner_txt_color="#FFFFFF", banner_h=2.3, banner_w=None,
+                       banner_fs=9.0, lw=1.3):
         # Outer panel
         panel = patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.15,rounding_size=0.7",
                                        facecolor=bg, edgecolor=border, linewidth=lw, zorder=2)
@@ -57,8 +58,8 @@ def create_architecture_diagram():
 
         # Header banner pill: if banner_w is specified, center it over container
         if banner_w is None:
-            bw = w - 1.2
-            bx = x + 0.6
+            bw = w - 1.0
+            bx = x + 0.5
         else:
             bw = banner_w
             bx = x + (w - bw) / 2.0
@@ -68,11 +69,11 @@ def create_architecture_diagram():
                                         facecolor=banner_bg, edgecolor=border, linewidth=0.85, zorder=3)
         ax.add_patch(banner)
         ax.text(bx + bw / 2, y + h - banner_h / 2 - 0.4, title, ha='center', va='center',
-                fontsize=8.6, fontweight='bold', color=banner_txt_color, zorder=4)
+                fontsize=banner_fs, fontweight='bold', color=banner_txt_color, zorder=4)
 
     # Helper: Draw inner component cards with evenly distributed content
     def draw_card(x, y, w, h, bg, border, title="", items=None, radius=0.5, lw=1.0,
-                  title_color="#0F172A", title_fs=8.5, zorder=4):
+                  title_color="#0F172A", title_fs=9.0, zorder=4):
         box = patches.FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0.14,rounding_size={radius}",
                                      facecolor=bg, edgecolor=border, linewidth=lw, zorder=zorder)
         ax.add_patch(box)
@@ -94,7 +95,7 @@ def create_architecture_diagram():
 
         for text_str, color, fs, is_bold in items:
             ax.text(x + w / 2, curr_y, text_str, ha='center', va='center',
-                    fontsize=fs + 0.85, color=color, fontweight='bold' if is_bold else 'normal', zorder=zorder + 1)
+                    fontsize=fs + 1.05, color=color, fontweight='bold' if is_bold else 'normal', zorder=zorder + 1)
             curr_y -= step
 
     # Helper: Draw straight arrow with centered badge on the line
@@ -193,7 +194,8 @@ def create_architecture_diagram():
     draw_container(x=1.6, y=1.6, w=20.0, h=29.6,
                    bg="#FFF7ED", border="#EA580C",
                    title="PHASE 0: OFFLINE CALIBRATION & SETUP",
-                   banner_bg="#C2410C", banner_txt_color="#FFFFFF")
+                   banner_bg="#C2410C", banner_txt_color="#FFFFFF",
+                   banner_w=19.2, banner_fs=8.1)
 
     # Card 2.1: Predefined Botanical Prompts (Offline)
     draw_card(2.4, 22.4, 18.4, 5.5, "#F0F9FF", "#0284C7",
@@ -232,7 +234,7 @@ def create_architecture_diagram():
     draw_card(2.4, 2.4, 18.4, 5.2, "#FEF3C7", "#D97706",
               title="Ledoit--Wolf & Split Mahalanobis",
               items=[
-                  (r"Per-Backbone Shrinkage: $\hat{\mathbf{\Sigma}}_m^{-1}$ ($m \in \{\mathrm{dino}, \mathrm{bio}\}$)", "#0F172A", 6.5, False),
+                  (r"Per-Backbone Shrinkage: $\hat{\mathbf{\Sigma}}_m^{-1}$ ($m \in \{\mathrm{dino}, \mathrm{bio}\}$)", "#0F172A", 6.0, False),
                   (r"Exact Heads: $(\mathbf{A}_m, \mathbf{b}_m)$ (Zero Grads)", "#B45309", 6.8, True),
                   (r"Scales: $s_{\mathrm{cal}} = 0.0438$, $s_{\mathrm{split}} = 0.02$", "#334155", 6.4, False)
               ], title_color="#92400E")
@@ -433,7 +435,7 @@ def create_architecture_diagram():
     # Wire 6: Fast-Exit
     draw_arrow(71.6, 36.7, 79.4, 36.7, color="#059669", lw=1.6,
                label="Fast-Exit (Non-Healthy Leaf)\n" + r"$\mathcal{C}(\mathbf{x}) \geq 0.90$",
-               label_pos=0.5, label_color="#047857", label_bg="#ECFDF5", label_fs=6.2)
+               label_pos=0.5, label_color="#047857", label_bg="#ECFDF5", label_fs=5.7)
 
     # Wire 7: Deep Consensus
     draw_orthogonal_arrow([(71.6, 20.5), (74.8, 20.5), (74.8, 34.0), (79.4, 34.0)],
