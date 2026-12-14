@@ -1,6 +1,6 @@
 # Reyhane Javidi Alsaadi — Academic & Research Profile
 
-> Computer Engineering Scholar (Top 5% Cohort, 19.16/20.00 B.Sc. GPA, Summa Cum Laude) and Lead / First Author of BioDINO-Edge: Biologically-Grounded Multi-Scale Vision Foundation Models for Trustworthy Few-Shot Plant Pathology on Resource-Constrained Hardware (98.72% peak accuracy, <22 ms latency). Prospective M.Sc. / Ph.D. Researcher in Vision Foundation Models, Few-Shot Learning, and Edge AI.
+> Computer Engineering Scholar (Top 5% Cohort, 19.16/20.00 B.Sc. GPA) and prospective M.Sc. / Ph.D. researcher in Vision Foundation Models, Few-Shot Learning, Edge AI, and Full-Stack Systems.
 
 ---
 
@@ -10,9 +10,9 @@
 - **Email**: [reyhane.code@gmail.com](mailto:reyhane.code@gmail.com)
 - **Official Academic Portfolio**: [https://reyhane-code.github.io](https://reyhane-code.github.io)
 - **GitHub**: [https://github.com/reyhane-code](https://github.com/reyhane-code)
-- **LinkedIn**: [https://linkedin.com/in/reyhane-code](https://linkedin.com/in/reyhane-code)
+- **LinkedIn**: [https://www.linkedin.com/in/reyhane-javidi](https://www.linkedin.com/in/reyhane-javidi)
 - **Current Academic Affiliation**: Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran
-- **Primary Research Focus**: Vision Foundation Models (DINOv2, BioCLIP), Few-Shot Learning, Analytical Covariance Shrinkage (Ledoit-Wolf), Out-of-Distribution Calibration & Conformal Prediction, Edge AI Inference Acceleration (ONNX Runtime NNAPI, Kotlin/Android).
+- **Primary Research Focus**: Vision Foundation Models, Few-Shot Learning, Analytical Covariance Regularization, Model Uncertainty Calibration, Edge AI Inference Acceleration (ONNX Runtime Mobile, Kotlin/Android), Full-Stack Systems.
 
 ---
 
@@ -20,94 +20,53 @@
 
 ### Bachelor of Science (B.Sc.) in Computer Engineering (Software)
 - **Institution**: Dr. Shariaty Technical University, Tehran, Iran
-- **Period**: Sep 2024 – Present (Expected Graduation: July 2026)
-- **Grade Point Average (GPA)**: **19.16 / 20.00** (~**3.97 / 4.00** US/Canada equivalent, First Class Honours with Distinction / Summa Cum Laude)
-- **Cohort Standing**: **Top 5% University-Wide Cohort (Rank 1 Distinction)**
-- **Completed Graded Credits**: 55 graded credits completed with exceptional distinction
-- **Key Distinctions**: Consecutive Dean's Honors List, Presidential Letter of Commendation
+- **Period**: 2024 – Expected 2026
+- **Grade Point Average (GPA)**: **19.16 / 20.00** (~**3.97 / 4.00** equivalent, Rank 1 / Top 5% Distinction)
+- **Completed Graded Credits**: 55 graded credits completed
+- **Selected Coursework (20.00 / 20.00)**: Algorithm Design, Artificial Intelligence, AI Laboratory, Theory of Automata & Formal Languages, Software Engineering, Internet of Things (IoT); Probability & Statistics (19.50/20), Discrete Mathematics (19.00/20).
 
-#### Notable B.Sc. Coursework & Exact Grades:
-- Artificial Intelligence & Expert Systems: **20.0 / 20.0** (Grade A+)
-- Cloud Computing Architectures: **20.0 / 20.0** (Grade A+)
-- Computer Networks & Protocols: **20.0 / 20.0** (Grade A+)
-- Operating Systems Design & Internals: **19.0 / 20.0** (Grade A)
-- Software Engineering & Architecture: **19.5 / 20.0** (Grade A+)
-- Relational Database Management Systems: **19.5 / 20.0** (Grade A+)
-- System Analysis & Object-Oriented Modeling: **18.5 / 20.0** (Grade A)
-
-### Associate of Science (A.Sc.) in Computer Engineering (Software)
+### Associate of Science (A.Sc.) in Computer Software Applications
 - **Institution**: Dr. Shariaty Technical University, Tehran, Iran
-- **Period**: Sep 2021 – Feb 2024
-- **Grade Point Average (GPA)**: **18.96 / 20.00** (~**3.91 / 4.00** US/Canada equivalent)
-- **Degree Status**: Conferred Degree with Highest Honors (Feb 2024)
-- **Completed Credits**: 70 semester credits completed
-
-#### Notable A.Sc. Coursework & Exact Grades:
-- Advanced Object-Oriented Programming (C++/Java): **20.0 / 20.0** (Grade A+)
-- Object-Oriented Analysis & Design (OOAD): **20.0 / 20.0** (Grade A+)
-- Microprocessors, Computer Architecture & Assembly: **20.0 / 20.0** (Grade A+)
-- Network Operating Systems Administration: **20.0 / 20.0** (Grade A+)
-- Internet Engineering & Web Applications: **19.5 / 20.0** (Grade A+)
-- Data Structures & Algorithmic Analysis: **19.0 / 20.0** (Grade A)
-- Linear Algebra & Numerical Analysis: **18.0 / 20.0** (Grade A)
+- **Period**: 2022 – 2024 (Conferred Feb 2024)
+- **Grade Point Average (GPA)**: **18.96 / 20.00** (~**3.91 / 4.00** equivalent, Rank 1 / Top 5% Distinction)
+- **Completed Credits**: 70 graded credits conferred
+- **Selected Coursework (20.00 / 20.00)**: Data Structures & Algorithms, Advanced Programming, Database Systems, Digital Logic Circuits, Operating Systems Lab, Final Capstone Project; Computer Networks (19.50/20), Network Security (19.25/20).
 
 ---
 
-## 3. Lead Research Publication
+## 3. Research Manuscript (Double-Blind Peer Review)
 
-### **BioDINO-Edge: Biologically-Grounded Multi-Scale Vision Foundation Models for Trustworthy Few-Shot Plant Pathology on Resource-Constrained Hardware**
-- **Authors**: **Reyhane Javidi Alsaadi** (Lead / First Author), Mohammad Reza Samad Zadeh (Co-Author)
-- **Target Venue**: *Computers and Electronics in Agriculture (CompAg)* / *IEEE Transactions on Pattern Analysis and Machine Intelligence (T-PAMI)*
-- **Preprint / Article Link**: [https://reyhane-code.github.io/research/biodino-edge/](https://reyhane-code.github.io/research/biodino-edge/)
-- **Full Manuscript PDF**: [https://reyhane-code.github.io/biodino_edge_paper.pdf](https://reyhane-code.github.io/biodino_edge_paper.pdf)
-
-### Core Scientific Contributions:
-1. **Dual-Foundation Model Synthesis**: Unites self-supervised geometric/structural patch representations from **DINOv2 Small** with biological domain priors from **BioCLIP ViT-B/16**, capturing both fine-grained surface micro-lesions and phylogenetic disease taxonomy.
-2. **Purified Taxonomic Domain Synthesis (PTDS)**: Formulates class-specific taxonomic prompt synthesis that purifies cross-species visual confusion without needing labeled fine-tuning.
-3. **Regularized Fisher-Discriminant Alignment (RFDA) with Analytical Ledoit-Wolf Shrinkage**: Eliminates the catastrophic singularity of empirical covariance matrices under extreme few-shot regimes ($N \le 5$ samples). Uses the closed-form, zero-hyperparameter **Ledoit-Wolf shrinkage** to compute invertible optimal covariance matrices in millisecond closed-form on CPU hardware.
-4. **Zero-Gradient Test-Time Adaptation**: Entire adaptation runs with **zero backpropagation**, zero optimizer states, and zero GPU memory requirements, making it directly deployable on mobile ARM microprocessors.
-5. **Rigorous Uncertainty Calibration & Out-of-Distribution Gating**: Incorporates a 3-tier rejection gate combining luminance bounds, botanical manifold projection error, and temperature-calibrated Shannon entropy. Reaches **Expected Calibration Error (ECE) < 1.0%**, safeguarding against false-positive treatments.
-
-### Empirical Benchmarks & Results:
-- **PlantVillage Benchmark (5-Shot)**: **98.72% peak accuracy** (exceeding standard ResNet-50 baselines by +14.2% and standalone DINOv2 by +3.8%).
-- **PlantDoc In-The-Wild Benchmark (5-Shot)**: **83.61% accuracy** (**+13.0% higher** than prior published state-of-the-art foundation few-shot methods under complex cluttered agricultural lighting).
-- **Latency & Compute**: **<22 ms** total latency per inference on edge CPU architectures (Raspberry Pi 4 / ARM Cortex-A55 mobile cores) with under **180 MB memory footprint**.
+### **Backpropagation-Free Few-Shot Visual Classification via Multi-Tier Edge Adaptation**
+- **Authors**: **Reyhane Javidi Alsaadi** (First & Corresponding Author), Mohammad Reza Samadzadeh
+- **Status**: Under double-blind peer review. Exact manuscript title, target domain details, figures, quantitative benchmark tables, and public repository URLs are withheld from public indexing to preserve double-anonymized review and are available privately upon institutional request.
+- **Core Scope**: Combines frozen visual and vision--language foundation encoders with analytical covariance regularization, uncertainty-aware gating, and static INT8 quantization on ARM64 mobile CPUs without on-device backpropagation.
 
 ---
 
-## 4. Production Engineering & Applied Edge Systems
+## 4. Engineering & Applied Systems
 
-### **BioDINO-Edge Android: 100% Offline Foliar Disease Scanner**
-- **Architecture**: Native Android application written in **Kotlin 2.0** and declarative **Jetpack Compose**.
-- **Edge Inference Engine**: **Microsoft ONNX Runtime Mobile** with hardware acceleration via Android **NNAPI** and Qualcomm/MediaTek NPU delegates.
-- **Zero-GC Memory Pipeline**: Implements custom `PreallocatedTensor` pooling via direct native memory buffers (`ByteBuffer.allocateDirect`), eliminating JVM Garbage Collection pauses and maintaining a stable **>55 FPS CameraX live stream**.
-- **Packaging**: Compact **22.7 MB standalone APK** containing the entire dual-encoder model weights, quantization tables, and botanical taxonomy. 100% functional with zero internet connectivity.
-- **Download APK**: [https://reyhane-code.github.io/biodino-edge-v1.0.0.apk](https://reyhane-code.github.io/biodino-edge-v1.0.0.apk)
-- **Detailed System Dossier**: [https://reyhane-code.github.io/projects/biodino-edge-android/](https://reyhane-code.github.io/projects/biodino-edge-android/)
+### **Offline Few-Shot Edge Vision — Android Inference Client**
+- **Architecture**: Native Kotlin Android application using CameraX, zero-GC direct native ByteBuffers (`ByteBuffer.allocateDirect`), closed-form linear algebra adaptation, and front-end image quality screening.
+- **Edge Inference Engine**: Static INT8 ONNX Runtime Mobile executing on ARM64 CPU threads with zero cloud dependence.
 
-### **Backend & Cloud Architecture Competencies**
-- **Microservices & API Engineering**: High-throughput REST and WebSocket backends engineered with **NestJS**, **TypeScript**, and **Fastify**.
-- **Databases & Caching**: Advanced relational modeling and query optimization in **PostgreSQL**; sub-millisecond distributed caching, rate-limiting, and queue management with **Redis**.
-- **DevOps & Edge Systems**: Multi-stage **Docker** containerization, Linux systems programming, and CI/CD automation.
+### **Backend & Full-Stack Web Engineering**
+- **Frontend**: Next.js 16 (App Router, Static Export), React 19, TypeScript, Tailwind CSS, GitHub Actions CI/CD.
+- **Backend**: Node.js, NestJS, PostgreSQL, Redis, RESTful microservices.
 
 ---
 
 ## 5. Honors, Distinctions & Academic Appointments
 
-1. **Presidential Letter of Commendation (Office of the President, TVU)**: Conferred in recognition of standing among the top academic scholars university-wide, maintaining consecutive Dean's List honors and exemplary scientific leadership.
-2. **Teaching Assistant (TA) Appointment — Game Development & Advanced Programming**: Selected by faculty to instruct and mentor over 40 undergraduate engineering students in object-oriented software engineering, game engine architecture, and algorithmic design.
-3. **Consecutive Dean's Honors List**: Maintained semester GPAs consistently above 19.00 / 20.00 across both Associate and B.Sc. tenures.
+1. **Presidential Letter of Commendation (Ref: 5039/202/1615)**: Conferred by the President of Dr. Shariaty Technical University recognizing teaching excellence and peer mentorship.
+2. **Teaching Assistant (TA) Appointment — Video Game Design & Interactive Graphics (Spring 2026)**: Supervised by Prof. Toktam Zoghi; instructed and mentored 40+ undergraduate engineering students, validated by the Office of Academic Affairs.
+3. **First-Rank Scholastic Standing**: Ranked 1st across both A.Sc. (18.96/20) and B.Sc. (19.16/20) programs.
 
 ---
 
 ## 6. Official Document & Verification Registry
 
-All authentic original university documents and certified English academic translations are hosted and verifiable via the official portal:
-
 - **Academic Curriculum Vitae (PDF)**:
   [https://reyhane-code.github.io/Reyhane_Javidi_Alsaadi_CV.pdf](https://reyhane-code.github.io/Reyhane_Javidi_Alsaadi_CV.pdf)
-- **Scientific Research Manuscript (PDF)**:
-  [https://reyhane-code.github.io/biodino_edge_paper.pdf](https://reyhane-code.github.io/biodino_edge_paper.pdf)
 - **B.Sc. Official Academic Transcript (English Translation PDF)**:
   [https://reyhane-code.github.io/Reyhane_Javidi_BSc_Transcript_English.pdf](https://reyhane-code.github.io/Reyhane_Javidi_BSc_Transcript_English.pdf)
 - **Associate Official Academic Transcript (English Translation PDF)**:
@@ -116,9 +75,6 @@ All authentic original university documents and certified English academic trans
   [https://reyhane-code.github.io/Reyhane_Javidi_Commendation_Letter_English.pdf](https://reyhane-code.github.io/Reyhane_Javidi_Commendation_Letter_English.pdf)
 - **Teaching Assistant (TA) Certificate of Appointment (English Translation PDF)**:
   [https://reyhane-code.github.io/Reyhane_Javidi_TA_Certificate_English.pdf](https://reyhane-code.github.io/Reyhane_Javidi_TA_Certificate_English.pdf)
-- **BioDINO-Edge Android Standalone APK (22.7 MB)**:
-  [https://reyhane-code.github.io/biodino-edge-v1.0.0.apk](https://reyhane-code.github.io/biodino-edge-v1.0.0.apk)
 
 ---
-*Generated for LLM and AI Agent indexing. For additional verified inquiries, reach out directly to reyhane.code@gmail.com.*
-
+*For confidential working manuscript drafts or academic inquiries, contact reyhane.code@gmail.com.*

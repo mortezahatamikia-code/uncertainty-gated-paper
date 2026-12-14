@@ -42,7 +42,7 @@
 
 % RESEARCH INTERESTS
 \section{Research Interests}
-Computer Vision, Vision Foundation Models (DINOv2, BioCLIP), Resource-Constrained Edge AI, Few-Shot Learning (FSL), Analytical Covariance Shrinkage (Ledoit-Wolf), Model Uncertainty Calibration, Scalable Full-Stack Systems.
+Computer Vision, Vision Foundation Models, Resource-Constrained Edge AI, Few-Shot Learning (FSL), Analytical Covariance Regularization, Model Uncertainty Calibration, Scalable Full-Stack Systems.
 
 % EDUCATION
 \section{Education \& Scholastic Standing}
@@ -64,15 +64,13 @@ $\bullet$ \textbf{First-Rank Scholastic Distinction (Summa Cum Laude Equivalent)
 $\bullet$ \textbf{Official Teaching Assistantship Distinction:} Formally appointed Teaching Assistant (TA) for Video Game Design and Development under Prof. Toktam Zoghi, validated by the seal of the Office of Academic Affairs.
 
 % PUBLICATIONS & WORKING PAPERS
-\section{Publications \& Working Papers}
-\textbf{BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis}\\
-\textit{\textbf{Reyhane Javidi Alsaadi} (Lead / First \& Corresponding Author), Mohammad Reza Samadzadeh}\\
-\textit{Target: Engineering Applications of Artificial Intelligence (Elsevier, EAAI)} \hfill \textbf{Code \& Artifacts:} \href{https://github.com/reyhane-code/BioDINO-Edge}{\texttt{github.com/reyhane-code/BioDINO-Edge}}\\
-$\bullet$ Proposed a gradient-free cascade architecture that adapts frozen vision foundation models for few-shot edge classification without GPU fine-tuning or on-device backpropagation.\\
-$\bullet$ Formulated an analytical closed-form Fisher-LDA projection via parameter-free \textbf{Ledoit-Wolf covariance shrinkage} on an 896-d multimodal manifold fusing \textbf{DINOv2 Small} and \textbf{BioCLIP ViT-B/16}, computing boundaries in \textbf{0.53\,s} on mobile CPU.\\
-$\bullet$ Built a joint \textbf{Shannon entropy and top-2 margin uncertainty gate} routing routine queries through a \textbf{59.78\,ms Tier-1 fast path} ($\approx$16.7 FPS), reserving the Tier-2 consensus path only for ambiguous queries.\\
-$\bullet$ Reached \textbf{97.41\% $\pm$ 0.71\%} 30-episode mean accuracy (peak \textbf{98.67\%}, macro F1 \textbf{98.41\%}) with a \textbf{0.702\%} false-negative rate on 11-class PlantVillage, and \textbf{83.61\% $\pm$ 11.69\%} on in-the-wild PlantDoc.\\
-$\bullet$ Profiled on a physical Android testbed (Samsung Galaxy S24 FE / Exynos 2400e), achieving offline execution within a $\approx$22.8\,MB base package ($\approx$107\,MB total model footprint).
+\section{Research Manuscripts}
+\textbf{Backpropagation-Free Few-Shot Visual Classification via Multi-Tier Edge Adaptation}\\
+\textit{\textbf{Reyhane Javidi Alsaadi} (First \& Corresponding Author), Mohammad Reza Samadzadeh}\\
+\textit{Status: Under Double-Blind Peer Review} \hfill \textbf{Access:} Confidential draft available upon institutional request\\
+$\bullet$ Designed a backpropagation-free two-tier architecture adapting frozen self-supervised visual and vision--language encoders for on-device few-shot classification without GPU fine-tuning.\\
+$\bullet$ Formulated closed-form regularized linear discriminant heads with analytical covariance shrinkage and calibrated confidence gating to prioritize false-negative safety under mobile latency budgets.\\
+$\bullet$ Deployed and profiled end-to-end static INT8 ONNX execution offline on an ARM64 Android handset across controlled and in-the-wild vision benchmarks.
 
 \newpage
 
@@ -89,9 +87,9 @@ $\bullet$ \textbf{Verification:} Backed by an official university certificate se
 
 % SELECTED PROJECTS & SYSTEMS
 \section{Selected Engineering \& Web Development Projects}
-\textbf{BioDINO-Edge Mobile Deployment \& Edge Benchmarking Testbed} \hfill \textit{PyTorch, ONNX Runtime Mobile, Android NNAPI}\\
-$\bullet$ Quantized dual-foundation vision backbones into an INT8 ONNX pipeline and profiled on-device latency across mobile CPU threads and NNAPI delegates, sustaining 59.78\,ms fast-path inference on mobile hardware.\\
-$\bullet$ Built an offline Android demonstration testbed to validate on-device query streaming, input luminance filtering, and confidence-gated two-tier cascade execution without cloud communication.
+\textbf{Offline Few-Shot Edge Vision --- Android Inference Client} \hfill \textit{Kotlin, ONNX Runtime Mobile, ARM64 CPU (INT8)}\\
+$\bullet$ Built a native offline Android application executing static INT8 quantized ONNX vision backbones on ARM64 CPU threads with zero-GC direct tensor buffers and deterministic low-latency inference.\\
+$\bullet$ Implemented on-device closed-form linear algebra adaptation from a few labeled samples and front-end image-quality screening without cloud communication.
 
 \vspace{3pt}
 \textbf{Full-Stack Academic Portfolio \& Interactive Research Platform} \hfill \textit{Next.js 16, TypeScript, React 19, Tailwind CSS}\\
@@ -105,10 +103,10 @@ $\bullet$ Modeled relational databases and optimized queries with PostgreSQL; in
 
 % TECHNICAL SKILLS
 \section{Technical \& Research Competencies}
-$\bullet$ \textbf{AI \& Computer Vision:} PyTorch, TorchVision, Timm, OpenCLIP, Vision Transformers (ViT), Foundation Models (DINOv2, BioCLIP), Few-Shot Learning (Fisher-LDA), Covariance Shrinkage (Ledoit-Wolf), Model Uncertainty Calibration, Scikit-Learn, NumPy, SciPy.\\
-$\bullet$ \textbf{Edge ML Deployment:} ONNX, ONNX Runtime Mobile, Dynamic INT8 Quantization, Edge Latency \& PSS Memory Profiling, Hardware Benchmarking (ARM Cortex SoCs).\\
+$\bullet$ \textbf{AI \& Computer Vision:} PyTorch, TorchVision, Timm, OpenCLIP, Vision Transformers (ViT), Self-Supervised \& VLM Encoders, Few-Shot Learning (Fisher-LDA), Covariance Regularization, Model Uncertainty Calibration, Scikit-Learn, NumPy, SciPy.\\
+$\bullet$ \textbf{Edge ML Deployment:} ONNX, ONNX Runtime Mobile, Static INT8 Quantization (CPUExecutionProvider), Edge Latency \& PSS Memory Profiling, Hardware Benchmarking (ARM Cortex SoCs).\\
 $\bullet$ \textbf{Web \& Full-Stack Development:} Next.js 16 (App Router, Static Export), React 19, TypeScript, JavaScript (ES6+), Tailwind CSS, Node.js, NestJS, Express, PostgreSQL, Redis, RESTful APIs, Responsive UI/UX.\\
-$\bullet$ \textbf{Developer Tools \& Workflow:} Git, GitHub Actions (CI/CD), Linux / Bash, \LaTeX{} (Elsevier elsarticle, IEEEtran), Vite, npm/pnpm.
+$\bullet$ \textbf{Developer Tools \& Workflow:} Git, GitHub Actions (CI/CD), Linux / Bash, \LaTeX{} (Academic Publishing, IEEEtran), Vite, npm/pnpm.
 
 % LANGUAGES & STANDARDIZED TESTS
 \section{Languages \& Standardized Testing}

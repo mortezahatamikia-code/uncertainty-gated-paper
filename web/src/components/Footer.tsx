@@ -17,7 +17,7 @@ export default function Footer() {
             </div>
             <p className="text-zinc-600 text-xs leading-relaxed max-w-md">
               Undergraduate Researcher at Dr. Shariaty Technical University, Tehran.
-              Focusing on Edge AI, Vision Foundation Models (DINOv2 & BioCLIP), Few-Shot Learning, and Trustworthy Full-Stack Systems.
+              Focusing on Edge AI, Vision Foundation Models, Few-Shot Learning, and Trustworthy Full-Stack Systems.
               Prospective M.Sc. / Ph.D. candidate in Computer Science & Artificial Intelligence.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -53,27 +53,22 @@ export default function Footer() {
 
           {/* Col 2: Research */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-zinc-950 uppercase tracking-wider">Publications & Research</h4>
+            <h4 className="text-xs font-bold text-zinc-950 uppercase tracking-wider">Research &amp; Manuscripts</h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link href="/research/biodino-edge/" className="hover:text-zinc-950 text-zinc-600 transition-colors flex items-center space-x-1.5">
+                <Link href="/research/edge-vision/" className="hover:text-zinc-950 text-zinc-600 transition-colors flex items-center space-x-1.5">
                   <IconPaper className="w-3.5 h-3.5 text-zinc-500" />
-                  <span>BioDINO-Edge Paper</span>
+                  <span>Edge Few-Shot Vision Overview</span>
                 </Link>
               </li>
               <li>
-                <a href="mailto:reyhane.code@gmail.com?subject=BioDINO-Edge%20Manuscript%20Request" className="hover:text-zinc-950 text-zinc-600 transition-colors">
-                  Request Working Manuscript (Draft)
+                <a href="mailto:reyhane.code@gmail.com?subject=Confidential%20Manuscript%20Request" className="hover:text-zinc-950 text-zinc-600 transition-colors">
+                  Request Confidential Draft
                 </a>
               </li>
               <li>
-                <Link href="/research/biodino-edge/#benchmarks" className="hover:text-zinc-950 text-zinc-600 transition-colors">
-                  PlantVillage & PlantDoc Benchmarks
-                </Link>
-              </li>
-              <li>
-                <Link href="/research/biodino-edge/#bibtex" className="hover:text-zinc-950 text-zinc-600 transition-colors">
-                  BibTeX Citation
+                <Link href="/cv" className="hover:text-zinc-950 text-zinc-600 transition-colors">
+                  Academic Curriculum Vitae
                 </Link>
               </li>
             </ul>
@@ -81,22 +76,19 @@ export default function Footer() {
 
           {/* Col 3: Engineering */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-zinc-950 uppercase tracking-wider">Open Source & Edge</h4>
+            <h4 className="text-xs font-bold text-zinc-950 uppercase tracking-wider">Edge &amp; Mobile Systems</h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link href="/projects/biodino-edge-android/" className="hover:text-zinc-950 text-zinc-600 transition-colors flex items-center space-x-1.5">
+                <Link href="/projects/edge-vision-android/" className="hover:text-zinc-950 text-zinc-600 transition-colors flex items-center space-x-1.5">
                   <IconApp className="w-3.5 h-3.5 text-zinc-500" />
-                  <span>BioDINO-Edge Android App</span>
+                  <span>Offline Edge Android Client</span>
                 </Link>
               </li>
               <li>
-                <span className="text-zinc-500">Kotlin 2.0 & Jetpack Compose</span>
+                <span className="text-zinc-500">Kotlin &amp; Zero-GC Direct Buffers</span>
               </li>
               <li>
-                <span className="text-zinc-500">Microsoft ONNX Runtime Mobile NNAPI</span>
-              </li>
-              <li>
-                <span className="text-zinc-500">22.7 MB Zero-GC Standalone APK</span>
+                <span className="text-zinc-500">ONNX Runtime Mobile (ARM64 INT8)</span>
               </li>
             </ul>
           </div>

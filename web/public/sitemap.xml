@@ -1,51 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://reyhane-code.github.io/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://reyhane-code.github.io/reyhane-javidi.webp</image:loc>
+      <image:title>Reyhane Javidi Alsaadi — Computer Engineering Scholar and Edge AI Researcher</image:title>
+      <image:caption>Official portrait of Reyhane Javidi Alsaadi, Top 5% Computer Engineering scholar and Edge AI researcher</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://reyhane-code.github.io/cv/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://reyhane-code.github.io/research/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://reyhane-code.github.io/research/biodino-edge/</loc>
-    <lastmod>2026-11-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://reyhane-code.github.io/projects/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://reyhane-code.github.io/projects/biodino-edge-android/</loc>
-    <lastmod>2026-11-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://reyhane-code.github.io/biodino_edge_paper.pdf</loc>
-    <lastmod>2026-11-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://reyhane-code.github.io/Reyhane_Javidi_Alsaadi_CV.pdf</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://reyhane-code.github.io/llms.txt</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
 </urlset>

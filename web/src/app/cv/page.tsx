@@ -104,7 +104,7 @@ export default function CVPage() {
               Research Interests
             </h2>
             <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
-              Computer Vision, Vision Foundation Models (DINOv2, BioCLIP), Resource-Constrained Edge AI, Few-Shot Learning (FSL), Analytical Covariance Shrinkage (Ledoit-Wolf), Model Uncertainty Calibration, Scalable Full-Stack Systems.
+              Computer Vision, Vision Foundation Models, Resource-Constrained Edge AI, Few-Shot Learning (FSL), Analytical Covariance Regularization, Model Uncertainty Calibration, Scalable Full-Stack Systems.
             </p>
           </section>
 
@@ -171,46 +171,33 @@ export default function CVPage() {
             </ul>
           </section>
 
-          {/* Publications & Working Papers */}
+          {/* Manuscripts & Working Papers */}
           <section className="space-y-3">
             <h2 className="text-xs font-mono font-bold text-zinc-950 uppercase tracking-wider border-b border-zinc-200 pb-1">
-              Publications &amp; Working Papers
+              Research Manuscripts
             </h2>
 
             <div className="space-y-2">
               <div className="text-xs sm:text-sm font-bold text-zinc-950 leading-snug">
-                BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis
+                Backpropagation-Free Few-Shot Visual Classification via Multi-Tier Edge Adaptation
               </div>
               <div className="text-xs text-zinc-800 font-medium">
-                <strong>Reyhane Javidi Alsaadi</strong> (Lead / First &amp; Corresponding Author), Mohammad Reza Samadzadeh
+                <strong>Reyhane Javidi Alsaadi</strong> (First &amp; Corresponding Author), Mohammad Reza Samadzadeh
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-600">
-                <span>Target: Engineering Applications of Artificial Intelligence (Elsevier, EAAI)</span>
+                <span>Under Double-Blind Peer Review</span>
                 <span>•</span>
-                <a
-                  href="https://github.com/reyhane-code/BioDINO-Edge"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-zinc-950 underline underline-offset-2"
-                >
-                  Code: github.com/reyhane-code/BioDINO-Edge
-                </a>
+                <span>Manuscript PDF &amp; code available privately upon institutional request</span>
               </div>
               <ul className="text-xs text-zinc-700 space-y-1 list-disc list-inside">
                 <li>
-                  Proposed a gradient-free cascade architecture adapting frozen vision foundation models for few-shot edge classification without GPU fine-tuning or on-device backpropagation.
+                  Designed a backpropagation-free two-tier architecture adapting frozen self-supervised visual and vision--language encoders for on-device few-shot classification.
                 </li>
                 <li>
-                  Formulated an analytical closed-form Fisher-LDA projection via parameter-free <strong>Ledoit-Wolf covariance shrinkage</strong> on an 896-d multimodal manifold fusing <strong>DINOv2 Small</strong> and <strong>BioCLIP ViT-B/16</strong>, computing boundaries in <strong>0.53 s</strong> on mobile CPU.
+                  Formulated closed-form regularized linear discriminant heads with analytical covariance shrinkage and calibrated confidence gating to prioritize false-negative safety under edge latency budgets.
                 </li>
                 <li>
-                  Built a joint <strong>Shannon entropy and top-2 margin uncertainty gate</strong> routing routine queries through a <strong>59.78 ms Tier-1 fast path</strong> (~16.7 FPS), reserving the Tier-2 consensus path only for ambiguous queries.
-                </li>
-                <li>
-                  Reached <strong>97.41% &plusmn; 0.71%</strong> 30-episode mean accuracy (peak <strong>98.67%</strong>, macro F1 <strong>98.41%</strong>) with a <strong>0.702%</strong> false-negative rate on 11-class PlantVillage, and <strong>83.61% &plusmn; 11.69%</strong> on in-the-wild PlantDoc.
-                </li>
-                <li>
-                  Profiled on a physical Android testbed (Samsung Galaxy S24 FE / Exynos 2400e), achieving offline execution within a ~22.8 MB base package (~107 MB total model footprint).
+                  Deployed and profiled end-to-end static INT8 ONNX execution offline on an ARM64 Android handset across controlled and in-the-wild vision benchmarks.
                 </li>
               </ul>
             </div>
@@ -252,11 +239,11 @@ export default function CVPage() {
 
             <div className="space-y-1">
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between text-xs font-bold text-zinc-950">
-                <span>BioDINO-Edge Mobile Deployment &amp; Edge Benchmarking Testbed</span>
-                <span className="font-mono text-[11px] font-normal text-zinc-600">PyTorch, ONNX Runtime Mobile, Android NNAPI</span>
+                <span>Offline Few-Shot Edge Vision — Android Inference Client</span>
+                <span className="font-mono text-[11px] font-normal text-zinc-600">Kotlin, ONNX Runtime Mobile, ARM64 CPU (INT8)</span>
               </div>
               <p className="text-xs text-zinc-700 leading-relaxed">
-                Quantized dual-foundation vision backbones into an INT8 ONNX pipeline and profiled on-device latency across mobile CPU threads and NNAPI delegates, sustaining 59.78 ms fast-path inference on mobile hardware. Built an offline Android demonstration testbed to validate on-device query streaming, input luminance filtering, and confidence-gated two-tier cascade execution without cloud communication.
+                Built a native offline Android application executing quantized ONNX foundation backbones on ARM64 CPU threads with zero-GC direct tensor buffers, on-device closed-form linear algebra adaptation, and front-end image-quality screening.
               </p>
             </div>
 
@@ -288,16 +275,16 @@ export default function CVPage() {
             </h2>
             <ul className="text-xs text-zinc-700 space-y-1.5 list-disc list-inside">
               <li>
-                <strong>AI &amp; Computer Vision:</strong> PyTorch, TorchVision, Timm, OpenCLIP, Vision Transformers (ViT), Foundation Models (DINOv2, BioCLIP), Few-Shot Learning (Fisher-LDA), Covariance Shrinkage (Ledoit-Wolf), Model Uncertainty Calibration, Scikit-Learn, NumPy, SciPy.
+                <strong>AI &amp; Computer Vision:</strong> PyTorch, TorchVision, Timm, OpenCLIP, Vision Transformers (ViT), Foundation Models, Few-Shot Learning (Fisher-LDA), Covariance Shrinkage, Model Uncertainty Calibration, Scikit-Learn, NumPy, SciPy.
               </li>
               <li>
-                <strong>Edge ML Deployment:</strong> ONNX, ONNX Runtime Mobile, Dynamic INT8 Quantization, Edge Latency &amp; PSS Memory Profiling, Hardware Benchmarking (ARM Cortex SoCs).
+                <strong>Edge ML Deployment:</strong> ONNX, ONNX Runtime Mobile, Static INT8 Quantization (CPUExecutionProvider), Edge Latency &amp; PSS Memory Profiling, Hardware Benchmarking (ARM Cortex SoCs).
               </li>
               <li>
                 <strong>Web &amp; Full-Stack Development:</strong> Next.js 16 (App Router, Static Export), React 19, TypeScript, JavaScript (ES6+), Tailwind CSS, Node.js, NestJS, Express, PostgreSQL, Redis, RESTful APIs, Responsive UI/UX.
               </li>
               <li>
-                <strong>Developer Tools &amp; Workflow:</strong> Git, GitHub Actions (CI/CD), Linux / Bash, LaTeX (Elsevier elsarticle, IEEEtran), Vite, npm/pnpm.
+                <strong>Developer Tools &amp; Workflow:</strong> Git, GitHub Actions (CI/CD), Linux / Bash, LaTeX (Academic Publishing, IEEEtran), Vite, npm/pnpm.
               </li>
             </ul>
           </section>

@@ -57,49 +57,93 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-[#fafaf9] text-zinc-900">
-      {/* Schema.org Structured Data for Google Search & Academic Crawlers */}
+      {/* Schema.org Structured Data (@graph: WebSite, ProfilePage, Person, ImageObject) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Reyhane Javidi Alsaadi",
-            url: "https://reyhane-code.github.io/",
-            image: "https://reyhane-code.github.io/reyhane-javidi.webp",
-            email: "reyhane.code@gmail.com",
-            jobTitle: "Computer Engineering Scholar & Edge AI Researcher",
-            affiliation: {
-              "@type": "EducationalOrganization",
-              name: "Department of Computer Engineering, Dr. Shariaty Technical University, Tehran",
-            },
-            alumniOf: {
-              "@type": "EducationalOrganization",
-              name: "Dr. Shariaty Technical University",
-            },
-            award: [
-              "University Presidential Letter of Commendation (Ref: 5039/202/1615)",
-              "Top 5% Cohort Distinction / Dean's Honor Roll",
-              "Official Teaching Assistantship in Game Development",
-            ],
-            sameAs: [
-              "https://github.com/reyhane-code",
-              "https://www.linkedin.com/in/reyhane-javidi",
-            ],
-            knowsAbout: [
-              "Vision Foundation Models",
-              "Few-Shot Learning",
-              "Edge AI",
-              "Ledoit-Wolf Analytical Covariance Shrinkage",
-              "DINOv2",
-              "BioCLIP",
-              "PyTorch",
-              "ONNX Runtime Mobile",
-              "INT8 Model Quantization",
-              "Next.js",
-              "React",
-              "TypeScript",
-              "LaTeX",
+            "@graph": [
+              {
+                "@type": "WebSite",
+                "@id": "https://reyhane-code.github.io/#website",
+                url: "https://reyhane-code.github.io/",
+                name: "Reyhane Javidi Alsaadi — Academic Research Portfolio",
+                inLanguage: "en-US",
+                publisher: { "@id": "https://reyhane-code.github.io/#person" },
+              },
+              {
+                "@type": "ProfilePage",
+                "@id": "https://reyhane-code.github.io/#profilepage",
+                url: "https://reyhane-code.github.io/",
+                name: "Reyhane Javidi Alsaadi | Computer Engineering & Edge AI Researcher",
+                isPartOf: { "@id": "https://reyhane-code.github.io/#website" },
+                mainEntity: { "@id": "https://reyhane-code.github.io/#person" },
+                primaryImageOfPage: {
+                  "@id": "https://reyhane-code.github.io/#portrait",
+                },
+                inLanguage: "en-US",
+              },
+              {
+                "@type": "Person",
+                "@id": "https://reyhane-code.github.io/#person",
+                name: "Reyhane Javidi Alsaadi",
+                alternateName: ["Reyhane Javidi", "ریحانه جاویدی السعدی"],
+                givenName: "Reyhane",
+                familyName: "Javidi Alsaadi",
+                url: "https://reyhane-code.github.io/",
+                mainEntityOfPage: {
+                  "@id": "https://reyhane-code.github.io/#profilepage",
+                },
+                image: { "@id": "https://reyhane-code.github.io/#portrait" },
+                email: "mailto:reyhane.code@gmail.com",
+                jobTitle: "Computer Engineering Scholar & Edge AI Researcher",
+                description:
+                  "Top 5% Computer Engineering scholar (19.16/20 GPA) researching Vision Foundation Models, Few-Shot Learning, Covariance Regularization, and On-Device Edge AI.",
+                affiliation: {
+                  "@type": "EducationalOrganization",
+                  name: "Department of Computer Engineering, Dr. Shariaty Technical University, Tehran",
+                },
+                alumniOf: {
+                  "@type": "EducationalOrganization",
+                  name: "Dr. Shariaty Technical University",
+                },
+                award: [
+                  "University Presidential Letter of Commendation (Ref: 5039/202/1615)",
+                  "Top 5% Cohort Distinction / Dean's Honor Roll",
+                  "Official Teaching Assistantship in Game Development",
+                ],
+                sameAs: [
+                  "https://github.com/reyhane-code",
+                  "https://www.linkedin.com/in/reyhane-javidi",
+                ],
+                knowsAbout: [
+                  "Vision Foundation Models",
+                  "Few-Shot Learning",
+                  "Edge AI",
+                  "Covariance Regularization",
+                  "Model Uncertainty Calibration",
+                  "PyTorch",
+                  "ONNX Runtime Mobile",
+                  "INT8 Model Quantization",
+                  "Next.js",
+                  "React",
+                  "TypeScript",
+                  "LaTeX",
+                ],
+              },
+              {
+                "@type": "ImageObject",
+                "@id": "https://reyhane-code.github.io/#portrait",
+                url: "https://reyhane-code.github.io/reyhane-javidi.webp",
+                contentUrl: "https://reyhane-code.github.io/reyhane-javidi.webp",
+                encodingFormat: "image/webp",
+                width: 750,
+                height: 1000,
+                caption:
+                  "Portrait of Reyhane Javidi Alsaadi, Computer Engineering Scholar and Edge AI Researcher",
+                representativeOfPage: true,
+              },
             ],
           }),
         }}
@@ -131,7 +175,7 @@ export default function HomePage() {
               </div>
 
               <p className="text-zinc-700 text-base leading-relaxed max-w-2xl">
-                Undergraduate researcher working at the intersection of <strong className="text-zinc-950 font-semibold">Vision Foundation Models</strong>, <strong className="text-zinc-950 font-semibold">Resource-Constrained Edge AI</strong>, and <strong className="text-zinc-950 font-semibold">Full-Stack Web Systems</strong>. Lead author of the BioDINO-Edge research framework, university Teaching Assistant, and recipient of the official university Presidential Letter of Commendation.
+                Undergraduate researcher working at the intersection of <strong className="text-zinc-950 font-semibold">Vision Foundation Models</strong>, <strong className="text-zinc-950 font-semibold">Resource-Constrained Edge AI</strong>, and <strong className="text-zinc-950 font-semibold">Full-Stack Web Systems</strong>. First author of an edge computer vision manuscript under peer review, university Teaching Assistant, and recipient of the university Presidential Letter of Commendation.
               </p>
 
               {/* Action Buttons — Categorized 3x2 Grid */}
@@ -148,16 +192,16 @@ export default function HomePage() {
                   </a>
 
                   <a
-                    href="mailto:reyhane.code@gmail.com?subject=BioDINO-Edge%20Manuscript%20Request&body=Dear%20Reyhane,%0A%0AI%20am%20interested%20in%20reviewing%20the%20working%20manuscript%20draft%20of%20BioDINO-Edge...%0A%0ABest%20regards,"
+                    href="mailto:reyhane.code@gmail.com?subject=Working%20Manuscript%20Request%20-%20Edge%20Few-Shot%20Vision&body=Dear%20Reyhane,%0A%0AI%20am%20interested%20in%20reviewing%20your%20confidential%20working%20manuscript%20draft...%0A%0ABest%20regards,"
                     className="flex items-center justify-center space-x-2 px-3 py-2.5 rounded bg-white text-zinc-900 font-medium text-xs hover:bg-zinc-100 border border-zinc-300 hover:border-zinc-950 transition-colors text-center"
-                    title="Request full working draft via email"
+                    title="Request confidential manuscript draft via email"
                   >
                     <IconMail className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
                     <span className="truncate">Request Draft</span>
                   </a>
 
                   <Link
-                    href="/projects/biodino-edge-android/"
+                    href="/projects/edge-vision-android/"
                     className="flex items-center justify-center space-x-2 px-3 py-2.5 rounded bg-white text-zinc-900 font-medium text-xs hover:bg-zinc-100 border border-zinc-300 hover:border-zinc-950 transition-colors text-center"
                   >
                     <IconApp className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
@@ -238,11 +282,20 @@ export default function HomePage() {
             <div className="lg:col-span-4 flex justify-center">
               <div className="w-64 sm:w-72 border border-zinc-200 bg-white p-2.5 shadow-xs">
                 <div className="relative overflow-hidden bg-zinc-100 aspect-[4/5]">
-                  <img
-                    src="/reyhane-javidi.webp"
-                    alt="Reyhane Javidi Alsaadi"
-                    className="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-300"
-                  />
+                  <picture>
+                    <source srcSet="/reyhane-javidi.webp" type="image/webp" />
+                    <img
+                      src="/reyhane-javidi.jpg"
+                      alt="Reyhane Javidi Alsaadi — Computer Engineering Scholar and Edge AI Researcher"
+                      title="Reyhane Javidi Alsaadi"
+                      width={750}
+                      height={1000}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-300"
+                    />
+                  </picture>
                 </div>
                 <div className="p-3 bg-white border-t border-zinc-200 mt-2">
                   <div className="font-bold text-zinc-950 text-sm tracking-tight">Reyhane Javidi Alsaadi</div>
@@ -262,51 +315,43 @@ export default function HomePage() {
       {/* MAIN CONTENT CONTAINER */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
 
-        {/* 01. FEATURED RESEARCH PUBLICATION (RESEARCH FIRST) */}
+        {/* 01. FEATURED RESEARCH MANUSCRIPT (DOUBLE-BLIND SAFE SUMMARY) */}
         <section id="publications" className="space-y-4">
           <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
             <div className="flex items-center space-x-2">
               <span className="w-2 h-2 bg-[#E30613] rounded-xs" />
               <h2 className="text-xs font-mono font-bold text-zinc-950 uppercase tracking-wider">
-                01 // Featured Research Publication
+                01 // Featured Research Manuscript
               </h2>
             </div>
             <Link
-              href="/research/biodino-edge/"
+              href="/research/edge-vision/"
               className="text-xs text-zinc-900 hover:text-zinc-600 flex items-center space-x-1 font-mono font-semibold"
             >
-              <span>Interactive Paper Page</span>
+              <span>Research Scope &amp; Draft Request</span>
               <IconChevronRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="border border-zinc-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="border border-zinc-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-0.5 rounded bg-zinc-950 text-white text-xs font-mono font-medium">
                 Lead / First Author
               </span>
-              <span className="px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-xs font-mono">
-                Target: Engineering Applications of Artificial Intelligence (Elsevier, EAAI)
+              <span className="px-2.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 text-xs font-mono">
+                Under Double-Blind Peer Review
               </span>
-              <a
-                href="https://github.com/reyhane-code/BioDINO-Edge"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2.5 py-0.5 rounded bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-200 text-xs font-mono inline-flex items-center space-x-1 transition-colors"
-              >
-                <span>Code: github.com/reyhane-code/BioDINO-Edge</span>
-              </a>
               <span className="px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-xs font-mono">
-                Gradient-Free Edge Cascades
+                Few-Shot Edge Vision
               </span>
             </div>
 
-            <div className="space-y-2 border-b border-zinc-200 pb-5">
+            <div className="space-y-1.5 border-b border-zinc-200 pb-4">
               <h3 className="text-xl sm:text-2xl font-bold text-zinc-950 leading-snug tracking-tight">
-                BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis
+                Backpropagation-Free Few-Shot Visual Classification via Multi-Tier Edge Adaptation
               </h3>
               <p className="text-sm text-zinc-800 font-medium">
-                <strong className="text-zinc-950 underline decoration-zinc-400">Reyhane Javidi Alsaadi</strong> (Lead / First &amp; Corresponding Author) and Mohammad Reza Samadzadeh
+                <strong className="text-zinc-950 underline decoration-zinc-400">Reyhane Javidi Alsaadi</strong> (First &amp; Corresponding Author) and Mohammad Reza Samadzadeh
               </p>
               <p className="text-xs text-zinc-500 font-mono">
                 Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran
@@ -314,40 +359,47 @@ export default function HomePage() {
             </div>
 
             <p className="text-sm text-zinc-700 leading-relaxed">
-              We propose <strong>BioDINO-Edge</strong>, a gradient-free few-shot framework adapting frozen vision foundation models without fine-tuning or GPU acceleration. It fuses localized spatial patch representations (<strong>DINOv2 Small</strong>) with taxonomic phylogenetic hierarchies (<strong>BioCLIP ViT-B/16</strong>) in an 896-d manifold. Closed-form <em>Ledoit-Wolf covariance shrinkage</em> suppresses shared vegetative background variance and derives Fisher discriminant boundaries in <strong>0.53 s</strong> on mobile CPU. A joint <em>Shannon entropy and top-2 margin uncertainty gate</em> directs routine foliage through a <strong>59.78 ms Tier-1 fast path</strong> ($\approx$16.7 FPS), while soft-anchored transductive recalibration adapts to field shifts in under 0.6 s. Reaches <strong className="text-zinc-950">97.41% &plusmn; 0.71%</strong> 30-episode mean accuracy (peak 98.67%, macro F1 98.41%) on 11-class PlantVillage and <strong className="text-zinc-950">83.61% &plusmn; 11.69%</strong> on in-the-wild PlantDoc.
+              Formulated a backpropagation-free few-shot visual classification framework pairing frozen vision foundation encoders with closed-form covariance regularization and uncertainty-aware multi-tier execution on mobile CPUs. Exact title, target domain details, figures, and benchmark tables are withheld publicly to preserve double-anonymized peer review and are shared privately with prospective advisors upon request.
             </p>
 
-            {/* Research Problem / Innovation / Impact Grid */}
+            {/* Research Problem / Innovation / Scope Grid */}
             <div className="border border-zinc-200 divide-y md:divide-y-0 md:divide-x divide-zinc-200 grid grid-cols-1 md:grid-cols-3 bg-zinc-50/60 text-xs">
               <div className="p-3.5 space-y-1">
                 <span className="text-zinc-500 font-mono text-[11px] font-bold block uppercase">• Problem:</span>
                 <p className="text-zinc-700 text-[11px] leading-relaxed">
-                  Scarce crop annotations, vegetative background clutter, and prohibitive on-device backpropagation cost.
+                  Limited labeled training samples, complex real-world backgrounds, false-negative safety requirements, and mobile compute constraints.
                 </p>
               </div>
               <div className="p-3.5 space-y-1">
-                <span className="text-zinc-950 font-mono text-[11px] font-bold block uppercase">• Core Innovation:</span>
+                <span className="text-zinc-950 font-mono text-[11px] font-bold block uppercase">• Method:</span>
                 <p className="text-zinc-700 text-[11px] leading-relaxed">
-                  Closed-form Ledoit-Wolf shrinkage (0.53 s on mobile CPU) and Shannon-margin confidence gating (59.78 ms fast path).
+                  Closed-form regularized discriminant adaptation with calibrated Tier-1 confidence gating and sequential transductive refinement.
                 </p>
               </div>
               <div className="p-3.5 space-y-1">
-                <span className="text-zinc-950 font-mono text-[11px] font-bold block uppercase">• Empirical Impact:</span>
+                <span className="text-zinc-950 font-mono text-[11px] font-bold block uppercase">• Availability:</span>
                 <p className="text-zinc-700 text-[11px] leading-relaxed">
-                  <strong>97.41% &plusmn; 0.71%</strong> mean (98.67% peak), <strong>0.702%</strong> false-negative rate, <strong>83.61%</strong> PlantDoc.
+                  Confidential manuscript PDF, benchmark audit, and source code shared privately for Ph.D./M.Sc. admissions evaluation.
                 </p>
               </div>
             </div>
 
             {/* Action Links */}
-            <div className="pt-2">
+            <div className="pt-1 flex flex-wrap gap-2.5">
               <Link
-                href="/research/biodino-edge/"
+                href="/research/edge-vision/"
                 className="inline-flex items-center space-x-2 px-4 py-2 rounded bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition-colors shadow-2xs"
               >
                 <IconPaper className="w-3.5 h-3.5" />
-                <span>Read Full Interactive Paper &amp; Saliency Maps</span>
+                <span>View High-Level Overview</span>
               </Link>
+              <a
+                href="mailto:reyhane.code@gmail.com?subject=Confidential%20Manuscript%20Request&body=Dear%20Reyhane,%0A%0AI%20would%20like%20to%20request%20a%20confidential%20copy%20of%20your%20submitted%20manuscript%20for%20graduate%20admissions%20review.%0A%0ABest%20regards,"
+                className="inline-flex items-center space-x-2 px-4 py-2 rounded bg-white text-zinc-900 border border-zinc-300 hover:border-zinc-950 font-medium text-xs transition-colors"
+              >
+                <IconMail className="w-3.5 h-3.5 text-zinc-600" />
+                <span>Request Private Draft</span>
+              </a>
             </div>
           </div>
         </section>
@@ -369,10 +421,10 @@ export default function HomePage() {
             <div className="border border-zinc-200 bg-white p-6 shadow-xs space-y-3">
               <div className="flex items-center space-x-2 border-b border-zinc-100 pb-2">
                 <span className="w-2 h-2 rounded-xs bg-zinc-950" />
-                <h3 className="font-bold text-zinc-950 text-sm">Host-Agnostic / Cross-Crop Pathogen Disentanglement</h3>
+                <h3 className="font-bold text-zinc-950 text-sm">Domain-Invariant Visual Representation Disentanglement</h3>
               </div>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Standard vision models erroneously entangle host leaf morphology (venation, leaf outline, chloroplast pigment) with active pathological lesions. My research aims to formulate <strong className="text-zinc-900">domain-disentangled representation learning</strong>, separating query representations into host-tissue and invariant pathogen manifolds for zero-shot diagnosis across novel crops.
+                Standard vision models frequently entangle background environment and object texture with fine-grained visual cues. My research aims to formulate <strong className="text-zinc-900">domain-disentangled representation learning</strong>, separating query features into context-invariant factors for zero-shot generalization across unseen domains.
               </p>
               <div className="pt-1 flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-700">
                 <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Cross-Crop Invariance</span>
@@ -387,7 +439,7 @@ export default function HomePage() {
                 <h3 className="font-bold text-zinc-950 text-sm">Autonomous Support-Buffer Outlier Rejection on Edge Hardware</h3>
               </div>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                In robotic scouting and few-shot adaptation, support caches frequently encounter sensor blur or non-foliar occlusions. I plan to research <strong className="text-zinc-900">closed-form statistical filtering</strong> (robust Mahalanobis distance and analytical MCD estimators) directly inside edge support buffers for autonomous purge in &lt;0.01 ms with zero backprop.
+                In robotic scouting and few-shot adaptation, support caches frequently encounter sensor blur or background occlusions. I plan to research <strong className="text-zinc-900">closed-form statistical filtering</strong> (robust distance estimators and analytical shrinkage) directly inside edge support buffers for real-time outlier purge without backpropagation.
               </p>
               <div className="pt-1 flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-700">
                 <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Robust Mahalanobis Filter</span>
@@ -402,7 +454,7 @@ export default function HomePage() {
                 <h3 className="font-bold text-zinc-950 text-sm">Resource-Constrained Deep Learning &amp; Zero-Gradient Edge Adaptation</h3>
               </div>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Investigating analytical closed-form linear discriminants, sub-4-bit INT4/INT8 quantization, and transductive calibration on high-throughput microprocessors to deploy multi-scale vision transformers directly onto sub-$20 microcontrollers and drone payloads with deterministic sub-15ms latency.
+                Investigating analytical closed-form linear discriminants, sub-4-bit INT4/INT8 quantization, and transductive calibration on high-throughput microprocessors to deploy multi-scale vision transformers directly onto constrained edge hardware and mobile payloads with deterministic low-latency inference.
               </p>
               <div className="pt-1 flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-700">
                 <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">4-Bit Quantization</span>
@@ -414,10 +466,10 @@ export default function HomePage() {
             <div className="border border-zinc-200 bg-white p-6 shadow-xs space-y-3">
               <div className="flex items-center space-x-2 border-b border-zinc-100 pb-2">
                 <span className="w-2 h-2 rounded-xs bg-zinc-950" />
-                <h3 className="font-bold text-zinc-950 text-sm">Trustworthy, Calibrated &amp; Biologically Grounded Multimodal AI</h3>
+                <h3 className="font-bold text-zinc-950 text-sm">Trustworthy, Calibrated &amp; Taxonomy-Grounded Multimodal AI</h3>
               </div>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Bridging self-supervised visual patch representations with organismal phylogenetic taxonomies and biological knowledge graphs, emphasizing rigorous uncertainty quantification (ECE &lt; 1%) and conformal prediction bounds to guarantee safe, trustworthy recommendations for automated interventions.
+                Bridging self-supervised visual patch representations with hierarchical taxonomies and structured knowledge graphs, emphasizing rigorous uncertainty quantification and conformal prediction bounds to guarantee safe, trustworthy automated decisions.
               </p>
               <div className="pt-1 flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-700">
                 <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Conformal Prediction</span>
@@ -743,30 +795,30 @@ export default function HomePage() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2 py-0.5 rounded bg-zinc-950 text-white text-[10px] font-mono uppercase tracking-wider font-semibold">
-                    Edge SysML Testbed
+                    Edge AI Engineering
                   </span>
                   <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-[10px] font-mono">
-                    Samsung Galaxy S24 FE (Exynos 2400e)
+                    Android Kotlin &bull; ARM64 CPU
                   </span>
                   <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-[10px] font-mono">
-                    22.8 MB Standalone Package
+                    100% Offline INT8 ONNX
                   </span>
                 </div>
                 <h3 className="text-xl font-bold text-zinc-950 tracking-tight mt-1.5">
-                  BioDINO-Edge Mobile: On-Device Deployment &amp; Hardware Benchmarking
+                  Offline Few-Shot Edge Vision — Android Inference Client
                 </h3>
                 <p className="text-xs text-zinc-600 font-mono mt-0.5">
-                  Benchmarked on Physical Android Hardware • INT8 CPU Quantization • Zero Cloud Dependence
+                  On-Device ONNX Runtime Mobile &bull; Static INT8 Quantization &bull; Zero Cloud Dependence
                 </p>
               </div>
 
               <div className="flex items-center space-x-2">
                 <Link
-                  href="/projects/biodino-edge-android/"
+                  href="/projects/edge-vision-android/"
                   className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition-colors shadow-2xs"
                 >
                   <IconApp className="w-3.5 h-3.5" />
-                  <span>Interactive App Page</span>
+                  <span>Android Engineering Overview</span>
                 </Link>
               </div>
             </div>
@@ -774,23 +826,23 @@ export default function HomePage() {
             {/* 3 Core Systems Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-3 border border-zinc-200 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 bg-white text-xs">
               <div className="p-4 space-y-1.5">
-                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">1. Zero-GPU Closed-Form Adaptation</span>
+                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">1. Zero-Backprop Enrollment</span>
                 <p className="text-zinc-600 leading-relaxed text-[11px]">
-                  Closed-form Ledoit-Wolf shrinkage computes linear discriminant boundaries in 0.53 s on mobile CPU without backpropagation or GPU acceleration.
+                  Registers new classes on device from a few labeled photos via closed-form linear algebra in sub-second solve time.
                 </p>
               </div>
 
               <div className="p-4 space-y-1.5">
-                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">2. Two-Tier Confidence Cascade</span>
+                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">2. Two-Stage Confidence Routing</span>
                 <p className="text-zinc-600 leading-relaxed text-[11px]">
-                  Joint Shannon entropy and top-2 margin gate routes routine foliage through a 59.78 ms Tier-1 fast path ($\approx$16.7 FPS) on physical handset hardware.
+                  Routes confident queries through a lightweight Tier-1 encoder and escalates uncertain or safety-critical cases to a deeper second tier.
                 </p>
               </div>
 
               <div className="p-4 space-y-1.5">
-                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">3. Offline INT8 Footprint</span>
+                <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">3. Offline Memory &amp; Guards</span>
                 <p className="text-zinc-600 leading-relaxed text-[11px]">
-                  Quantized ONNX Runtime pipeline within a $\approx$22.8 MB base APK ($\approx$107 MB total model storage: $\approx$23 MB base + $\approx$85 MB on-demand companion).
+                  Compact base APK with modular model loading, zero-GC direct ByteBuffers, and front-end image-quality screening.
                 </p>
               </div>
             </div>
@@ -875,7 +927,7 @@ export default function HomePage() {
               <h3 className="text-xs font-bold text-zinc-950 uppercase tracking-wider font-mono">Artificial Intelligence &amp; Vision</h3>
               <ul className="space-y-1.5 text-xs text-zinc-600">
                 <li>• <strong className="text-zinc-900">PyTorch</strong>, TorchVision, Timm, OpenCLIP</li>
-                <li>• <strong className="text-zinc-900">Vision Transformers (ViT)</strong>, DINOv2, BioCLIP</li>
+                <li>• <strong className="text-zinc-900">Vision Transformers (ViT)</strong>, Self-Supervised &amp; VLM Encoders</li>
                 <li>• <strong className="text-zinc-900">Few-Shot Learning</strong> &amp; Linear Discriminant Analysis</li>
                 <li>• Model Uncertainty Calibration &amp; Conformal Guarantees</li>
                 <li>• Self-Attention Rollout &amp; Model Calibration</li>
@@ -888,8 +940,8 @@ export default function HomePage() {
               <h3 className="text-xs font-bold text-zinc-950 uppercase tracking-wider font-mono">Edge AI &amp; Low-Latency Deployment</h3>
               <ul className="space-y-1.5 text-xs text-zinc-600">
                 <li>• <strong className="text-zinc-900">ONNX Runtime</strong> &amp; ONNX Runtime Mobile</li>
-                <li>• <strong className="text-zinc-900">INT8 Dynamic Quantization</strong> (MatMul)</li>
-                <li>• Hardware-Accelerated Inference (NNAPI / CPU)</li>
+                <li>• <strong className="text-zinc-900">INT8 Static Quantization</strong> (CPUExecutionProvider)</li>
+                <li>• On-Device Mobile CPU Inference (ARM64)</li>
                 <li>• Low-Latency &amp; Zero-Allocation Direct Memory</li>
                 <li>• Real-Time Profiling &amp; Edge Hardware Benchmarking</li>
                 <li>• Python (Model Export, Pipeline &amp; Tooling)</li>
@@ -929,7 +981,7 @@ export default function HomePage() {
 
             <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 min-w-[240px]">
               <a
-                href="mailto:reyhane.code@gmail.com?subject=Prospective%20Graduate%20Research%20Inquiry%20-%20Reyhane%20Javidi%20Alsaadi&body=Dear%20Reyhane,%0A%0AWe%20reviewed%20your%20research%20portfolio%20and%20BioDINO-Edge%20work...%0A%0ABest%20regards,"
+                href="mailto:reyhane.code@gmail.com?subject=Prospective%20Graduate%20Research%20Inquiry%20-%20Reyhane%20Javidi%20Alsaadi&body=Dear%20Reyhane,%0A%0AWe%20reviewed%20your%20research%20portfolio%20and%20edge%20vision%20work...%0A%0ABest%20regards,"
                 className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition-colors shadow-xs"
               >
                 <IconMail className="w-4 h-4" />
