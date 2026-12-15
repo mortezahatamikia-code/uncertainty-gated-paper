@@ -1,0 +1,144 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.58in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\definecolor{primary}{RGB}{15, 80, 115}
+\definecolor{dark}{RGB}{20, 25, 35}
+\definecolor{gray}{RGB}{85, 95, 110}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    filecolor=primary,
+    urlcolor=primary,
+}
+
+\titleformat{\section}{\large\bfseries\color{dark}}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=1.5pt, parsep=0pt, topsep=2pt}
+
+\begin{document}
+\pagestyle{empty}
+
+% HEADER
+\begin{center}
+    {\huge\bfseries \textcolor{dark}{Reyhane Javidi Alsaadi}}\\[3pt]
+    \textcolor{gray}{B.Sc. Candidate in Computer Software Engineering \textperiodcentered\ Computer Vision \& Edge AI}\\[2pt]
+    Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran\\[3pt]
+    {\small
+    \href{mailto:reyhane.code@gmail.com}{\texttt{reyhane.code@gmail.com}} \textperiodcentered\ 
+    \href{https://github.com/reyhane-code}{\texttt{github.com/reyhane-code}} \textperiodcentered\ 
+    \href{https://www.linkedin.com/in/reyhane-javidi}{\texttt{linkedin.com/in/reyhane-javidi}} \textperiodcentered\ 
+    \href{https://reyhane-code.github.io}{\texttt{reyhane-code.github.io}}
+    }
+\end{center}
+
+\vspace{-4pt}
+
+% RESEARCH INTERESTS
+\section{Research Interests}
+Computer Vision, Vision Foundation Models, Few-Shot Learning, Resource-Constrained Edge AI, Analytical Covariance Regularization, Uncertainty Calibration, and Applied Software Systems.
+
+% EDUCATION
+\section{Education}
+\textbf{Dr. Shariaty Technical University} \hfill Tehran, Iran\\
+\textit{B.Sc. in Computer Software Engineering} (\textit{Kardani-be-Karshenasi} top-up track) \hfill \textbf{2024--Feb 2027 (Expected)}
+\begin{itemize}
+    \item \textbf{Academic Standing:} Two-year post-A.Sc. continuation program; Cumulative GPA \textbf{19.16/20.00} (20-point scale); \textbf{Rank 1 in Department} (Top 5\% distinction, Dean's Honor List; 55 graded credits passed, 13 enrolled).
+    \item \textbf{Selected Coursework (20.00/20.00 unless noted):} Algorithm Design, Artificial Intelligence, AI Laboratory, Theory of Automata \& Formal Languages, Software Engineering, Internet of Things (IoT), Probability \& Statistics (\textbf{19.50/20}), Discrete Mathematics (\textbf{19.00/20}).
+\end{itemize}
+
+\vspace{4pt}
+\textbf{Dr. Shariaty Technical University} \hfill Tehran, Iran\\
+\textit{Associate of Science (A.Sc.) in Computer Software Applications} \hfill \textbf{2022--2024 (Conferred Feb 2024)}
+\begin{itemize}
+    \item \textbf{Academic Standing:} Cumulative GPA \textbf{18.96/20.00} (20-point scale); \textbf{Rank 1 in Department} (Top 5\% distinction; 70 graded credits conferred).
+    \item \textbf{Selected Coursework (20.00/20.00 unless noted):} Data Structures \& Algorithms, Advanced Programming, Database Systems, Hardware-Level Programming, Digital Logic Circuits, Systems Analysis \& Design, Computer Networks (\textbf{19.50/20}), Network Security (\textbf{19.25/20}).
+\end{itemize}
+
+% RESEARCH MANUSCRIPTS
+\section{Research Manuscripts}
+\textbf{Backpropagation-Free Few-Shot Visual Classification via Multi-Tier Edge Adaptation}\\
+\textit{\textbf{Reyhane Javidi Alsaadi} (First \& Corresponding Author), Mohammad Reza Samadzadeh}\\
+\textit{Status: Under double-blind peer review} \hfill \textbf{Full CV \& PDF:} Available upon faculty request
+\begin{itemize}
+    \item Designed a backpropagation-free two-tier cascade adapting frozen self-supervised visual and vision--language encoders for on-device few-shot classification without GPU fine-tuning.
+    \item Formulated closed-form regularized Fisher-LDA heads with analytical covariance shrinkage and entropy--margin uncertainty gating for rapid novel-class enrollment on mobile CPUs.
+    \item Deployed via static INT8 ONNX quantization on ARM64 Android; quantitative metrics, benchmark tables, and confidential manuscript PDF are withheld publicly during double-blind review and shared upon faculty request.
+\end{itemize}
+
+% HONORS & AWARDS
+\section{Honors \& Commendations}
+\begin{itemize}
+    \item \textbf{Presidential Letter of Commendation (Ref: 5039/202/1615):} Awarded and sealed by the President of Dr. Shariaty Technical Faculty for instructional excellence, faculty pedagogical collaboration, and peer mentorship.
+    \item \textbf{Departmental First-Rank Standing:} Ranked 1st across the Department of Computer Engineering in both A.Sc. and B.Sc. programs, achieving 20.00/20.00 marks in core theoretical CS, AI, and software engineering courses.
+\end{itemize}
+
+\newpage
+
+% TEACHING & ACADEMIC SERVICE
+\section{Teaching Experience \& Academic Mentorship}
+\textbf{Department of Computer Engineering, Dr. Shariaty Technical University} \hfill Tehran, Iran\\
+\textit{Teaching Assistant (TA) --- Game Development} \hfill \textbf{Spring 2026 (Feb--Jul 2026)}\\
+\textit{Supervising Faculty: Prof. Toktam Zoghi (Assistant Professor, Dept. of Computer Engineering)}
+\begin{itemize}
+    \item Formulated practical programming assignments and laboratory exercises in algorithmic game architecture and graphics rendering.
+    \item Evaluated and graded student code submissions, providing structured technical feedback throughout the semester.
+    \item Conducted weekly office hours, tutorials, and debugging workshops for over 40 undergraduate engineering students.
+    \item Co-supervised and assessed final course capstone projects; verified by an official certificate sealed by the Office of Academic Affairs.
+\end{itemize}
+
+% SELECTED SYSTEMS & PROJECTS
+\section{Selected Engineering \& Research Systems}
+\textbf{On-Device Few-Shot Edge Vision Client (Android)} \hfill \textit{Kotlin, Compose, ONNX Runtime Mobile, EJML}
+\begin{itemize}
+    \item Built an offline Android client executing static INT8 ONNX vision backbones on ARM64 CPU threads with direct byte buffers, front-end image-quality checks, and on-device Cholesky closed-form enrollment without cloud inference.
+    \item Partitioned deployment into a lightweight base application and an optional Tier-2 companion module to keep the primary package compact while preserving full cascade fallback.
+\end{itemize}
+
+\vspace{3pt}
+\textbf{Edge Quantization \& Few-Shot Evaluation Pipeline} \hfill \textit{Python, PyTorch, OpenCLIP, ONNX Runtime}
+\begin{itemize}
+    \item Implemented a reproducible benchmark and static INT8 calibration pipeline supporting episodic few-shot evaluation, FP32-vs-INT8 parity checks, and hardware latency/memory profiling scripts.
+\end{itemize}
+
+\vspace{3pt}
+\textbf{Academic Portfolio \& Interactive Research Portal} \hfill \textit{Next.js 16, TypeScript, Tailwind CSS, GitHub Actions}
+\begin{itemize}
+    \item Engineered and deployed a static-exported academic web portal (\href{https://reyhane-code.github.io}{\texttt{reyhane-code.github.io}}) presenting research summaries, interactive visualizers, and unofficial English translations of university documents via automated GitHub Actions CI/CD.
+\end{itemize}
+
+% TECHNICAL SKILLS
+\section{Technical Skills}
+\begin{itemize}
+    \item \textbf{AI \& Computer Vision:} PyTorch, TorchVision, Timm, OpenCLIP, Vision Transformers (ViT), Self-Supervised \& VLM Encoders, Few-Shot Learning (Fisher-LDA), Covariance Regularization, Uncertainty Calibration, Scikit-Learn, NumPy, SciPy.
+    \item \textbf{Edge ML Deployment:} ONNX, ONNX Runtime Mobile, Static INT8 Quantization (CPUExecutionProvider), Latency \& PSS Memory Profiling, ARM64 Mobile Benchmarking.
+    \item \textbf{Web \& Full-Stack Engineering:} Next.js 16 (App Router, Static Export), React 19, TypeScript, JavaScript (ES6+), Tailwind CSS, Node.js, NestJS, Express, PostgreSQL, Redis, REST APIs.
+    \item \textbf{Tools \& Scientific Writing:} Git, GitHub Actions (CI/CD), Linux / Bash, \LaTeX{}, BibTeX, Vite, npm/pnpm.
+\end{itemize}
+
+% LANGUAGES & STANDARDIZED TESTS
+\section{Languages \& Standardized Testing}
+\begin{itemize}
+    \item \textbf{English:} Professional working and academic proficiency; \textbf{IELTS Academic:} In preparation (exam date to be scheduled).
+    \item \textbf{Persian (Farsi):} Native language.
+\end{itemize}
+
+% CREDENTIAL VERIFICATION & REFERENCES
+\section{Credentials \& Academic References}
+\begin{itemize}
+    \item \textbf{Academic Records:} Unofficial English translations and original Persian scans of university transcripts, Presidential Commendation Letter, and Teaching Assistantship Certificate are accessible at \href{https://reyhane-code.github.io}{\texttt{reyhane-code.github.io}}.
+    \item \textbf{Full CV \& References:} Complete quantitative CV, confidential working manuscript, and faculty letters of recommendation (including Prof. Toktam Zoghi) are available upon email request.
+\end{itemize}
+
+\end{document}
