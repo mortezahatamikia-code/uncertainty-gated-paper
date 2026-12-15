@@ -4,7 +4,6 @@ All notable changes to the BioDINO-Edge Android application are documented in th
 
 ## v1.0.1 - 2026-11-11
 ### Documentation & Synchronization
-* **Paper Title & Alignment:** Updated paper title and citations to *BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis*.
 * **Repository Synchronization:** Synchronized master branch and tag v1.0.1 with full assets and release documentation.
 
 ## v1.0.0 - 2026-11-06
