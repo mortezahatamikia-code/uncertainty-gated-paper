@@ -46,8 +46,8 @@ export default function Navbar() {
       handleScroll();
       return () => window.removeEventListener("scroll", handleScroll);
     } 
-    // Active state for BioDINO-Edge Research Paper Page
-    else if (pathname?.includes("/research/biodino-edge")) {
+    // Active state for Edge Vision Research Page
+    else if (pathname?.includes("/research/edge-vision")) {
       setActiveSection("paper");
     } 
     // Active state for Android Projects Page
@@ -135,9 +135,9 @@ export default function Navbar() {
               <span>Download CV (PDF)</span>
             </a>
             <Link
-              href="/research/biodino-edge/"
+              href="/research/edge-vision/"
               className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded bg-white text-zinc-900 border border-zinc-300 hover:border-zinc-950 hover:bg-zinc-50 text-xs font-medium tracking-wide transition-colors"
-              title="Explore BioDINO-Edge Research Paper Showcase"
+              title="Explore Research Overview"
             >
               <IconPaper className="w-3.5 h-3.5 text-zinc-600" />
               <span>Research Showcase</span>
@@ -206,24 +206,24 @@ export default function Navbar() {
             </Link>
 
             <Link
-              href="/research/biodino-edge/"
+              href="/research/edge-vision/"
               className={`${getPillClass("paper")} flex items-center space-x-1.5`}
             >
               <IconPaper className="w-3.5 h-3.5 text-zinc-500" />
-              <span>BioDINO-Edge Paper</span>
+              <span>Research Overview</span>
               <span className="text-[10px] px-1.5 py-0.2 rounded bg-zinc-100 text-zinc-700 border border-zinc-200 font-mono">
-                98.7%
+                Under Review
               </span>
             </Link>
 
             <Link
-              href="/projects/biodino-edge-android/"
+              href="/projects/edge-vision-android/"
               className={`${getPillClass("app")} flex items-center space-x-1.5`}
             >
               <IconApp className="w-3.5 h-3.5 text-zinc-500" />
               <span>Android App</span>
               <span className="text-[10px] px-1.5 py-0.2 rounded bg-zinc-100 text-zinc-700 border border-zinc-200 font-mono">
-                22.7 MB
+                Offline INT8
               </span>
             </Link>
 
@@ -283,23 +283,23 @@ export default function Navbar() {
               Research Interests &amp; Directions
             </Link>
             <Link
-              href="/research/biodino-edge/"
+              href="/research/edge-vision/"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-between px-3 py-2 rounded text-zinc-700 hover:bg-zinc-100 transition-colors"
             >
-              <span>BioDINO-Edge Paper</span>
+              <span>Research Overview</span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 text-zinc-700 border border-zinc-200">
-                98.7% Peak
+                Under Review
               </span>
             </Link>
             <Link
-              href="/projects/biodino-edge-android/"
+              href="/projects/edge-vision-android/"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-between px-3 py-2 rounded text-zinc-700 hover:bg-zinc-100 transition-colors"
             >
-              <span>Android App (Open Source)</span>
+              <span>Android Edge App</span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 text-zinc-700 border border-zinc-200">
-                22.7 MB APK
+                Offline INT8
               </span>
             </Link>
 
@@ -324,7 +324,7 @@ export default function Navbar() {
               <span>Download Academic CV (PDF)</span>
             </a>
             <Link
-              href="/research/biodino-edge/"
+              href="/research/edge-vision/"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center space-x-2 px-4 py-2 rounded bg-white text-zinc-900 border border-zinc-300 font-medium text-xs transition-colors"
             >

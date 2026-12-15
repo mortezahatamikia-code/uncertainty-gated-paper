@@ -6,22 +6,18 @@ import BackToTop from "@/components/BackToTop";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://reyhane-code.github.io"),
-  title: "Reyhane Javidi Alsaadi | AI Researcher & BioDINO-Edge Lead Author",
+  title: "Reyhane Javidi Alsaadi | Computer Engineering & Edge AI Researcher",
   description:
-    "Computer Engineering Scholar (Top 5%, 19.16/20 GPA) & Lead Author in Vision Foundation Models & Edge AI. Prospective M.Sc./Ph.D. Researcher.",
+    "Computer Engineering Scholar (Top 5%, 19.16/20 GPA) & Lead Author in Vision Foundation Models, Few-Shot Learning, and Edge AI. Prospective M.Sc./Ph.D. Researcher.",
   alternates: {
     canonical: "https://reyhane-code.github.io/",
   },
   keywords: [
     "Reyhane Javidi Alsaadi",
-    "BioDINO-Edge",
     "Few-Shot Learning",
     "Vision Foundation Models",
     "Edge AI",
-    "DINOv2",
-    "BioCLIP",
-    "Plant Pathology",
-    "Ledoit-Wolf Shrinkage",
+    "On-Device Inference",
     "Kotlin Jetpack Compose",
     "ONNX Runtime Mobile",
     "NestJS",
@@ -33,28 +29,41 @@ export const metadata: Metadata = {
   creator: "Reyhane Javidi Alsaadi",
   publisher: "Reyhane Javidi Alsaadi",
   openGraph: {
-    title: "Reyhane Javidi Alsaadi | AI Researcher & BioDINO-Edge Lead Author",
+    title: "Reyhane Javidi Alsaadi | Computer Engineering & Edge AI Researcher",
     description:
-      "Top 5% Scholar (19.16/20 GPA) & Lead Author in Vision Foundation Models & Edge AI. Seeking graduate research assistantships in Edge AI & Vision Models.",
+      "Top 5% Scholar (19.16/20 GPA) researching Vision Foundation Models & Edge AI. Seeking graduate research assistantships in Computer Vision & Edge Systems.",
     url: "https://reyhane-code.github.io/",
     type: "website",
     siteName: "Reyhane Javidi Alsaadi - Academic Research Portfolio",
     locale: "en_US",
     images: [
       {
-        url: "https://reyhane-code.github.io/reyhane-javidi.webp",
-        width: 800,
+        url: "https://reyhane-code.github.io/reyhane-javidi.jpg",
+        width: 750,
         height: 1000,
-        alt: "Reyhane Javidi Alsaadi - Computer Engineering Scholar & Researcher",
+        type: "image/jpeg",
+        alt: "Reyhane Javidi Alsaadi — Computer Engineering Scholar & Edge AI Researcher",
+      },
+      {
+        url: "https://reyhane-code.github.io/reyhane-javidi.webp",
+        width: 750,
+        height: 1000,
+        type: "image/webp",
+        alt: "Reyhane Javidi Alsaadi — Computer Engineering Scholar & Edge AI Researcher",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Reyhane Javidi Alsaadi | AI Researcher & BioDINO-Edge Lead Author",
+    title: "Reyhane Javidi Alsaadi | Computer Engineering & Edge AI Researcher",
     description:
-      "Top 5% Scholar (19.16/20 GPA) & Lead Author in Vision Foundation Models & Edge AI. Seeking graduate research assistantships in Edge AI & Vision Models.",
-    images: ["https://reyhane-code.github.io/reyhane-javidi.webp"],
+      "Top 5% Scholar (19.16/20 GPA) researching Vision Foundation Models & Edge AI. Seeking graduate research assistantships in Computer Vision & Edge Systems.",
+    images: [
+      {
+        url: "https://reyhane-code.github.io/reyhane-javidi.jpg",
+        alt: "Reyhane Javidi Alsaadi — Computer Engineering Scholar & Edge AI Researcher",
+      },
+    ],
   },
   icons: {
     icon: [

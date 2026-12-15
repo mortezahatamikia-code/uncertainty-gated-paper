@@ -1,5 +1,5 @@
-Fuses frozen DINOv2 and BioCLIP encoders for on-device plant disease diagnosis.
-Uncertainty gate pairs a ~60 ms fast visual path with a ~165 ms deep tier.
-Closed-form algebraic parameter solve runs in 0.53 s on mobile processors.
-Full 8-view cascade achieves 97.93% accuracy (97.95% monolithic) on PlantVillage.
-Reaches 84.94% 5-way few-shot accuracy on PlantDoc field images under 8-view support.
+Gradient-free two-tier cascade enables on-device few-shot plant disease diagnosis.
+Closed-form covariance adaptation updates novel disease heads in 0.34 s on CPU.
+Safety-gated cascade reaches 96.72% accuracy and 0.65% FNR at 88.13 ms latency.
+Official PlantDoc 5-way tests reach 84.13% accuracy and 0.92% false-negative rate.
+Runs offline on mobile ARM64 CPU in a 22.8 MB app with an 85.3 MB Tier-2 module.
