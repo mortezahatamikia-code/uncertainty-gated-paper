@@ -20,7 +20,7 @@ BioDINO-Edge separates offline analytical calibration (Phase~0) from an adaptive
 \midrule
 $C, K, N_s, N$ & Number of pathology classes, shots per class ($K=5$), labeled support size ($N_s = C \cdot K$), and 8-view augmented support size ($N = 8CK$). \\
 $\mathcal{S}_c, \tilde{\mathcal{S}}_c, \mathcal{Q}_{\text{stream}}$ & Class-$c$ support set, 8-view augmented support set ($|\tilde{\mathcal{S}}_c| = 40$), and sequential query stream. \\
-$\mathcal{Y}_{\text{base}}, \mathcal{Y}_{\text{novel}}, \mathcal{Y}_{\text{healthy}}$ & Pre-training label space, downstream target classes (frozen encoders receive no target-task fine-tuning), and healthy class indices. \\
+$\mathcal{Y}_{\text{novel}}, \mathcal{Y}_{\text{healthy}}$ & Downstream target classes (frozen encoders receive no target-task fine-tuning) and healthy class indices. \\
 $\phi_{\text{dino}}(\cdot), \phi_{\text{bio}}(\cdot)$ & Frozen INT8 DINOv2-Small ($d_1 = 384$) and BioCLIP ViT-B/16 ($d_2 = 512$) encoders ($d_m$ for $m \in \{\text{dino}, \text{bio}\}$). \\
 $\phi_{\text{bio,txt}}(\cdot), T_c^{(r)}, R$ & BioCLIP text encoder and $R=3$ botanical prompt templates for class $c$. \\
 $\mathbf{f}_{\text{dino}}, \mathbf{f}_{\text{bio}}$ & $\ell_2$-normalized DINOv2-Small ($\mathbb{R}^{384}$) and BioCLIP ViT-B/16 ($\mathbb{R}^{512}$) embeddings. \\
