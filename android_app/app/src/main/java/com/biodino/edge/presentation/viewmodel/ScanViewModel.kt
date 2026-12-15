@@ -19,13 +19,21 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.sqrt
 
 class ScanViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val engine by lazy { BioDinoOnnxEngine(application.applicationContext) }
-    private val ttsManager by lazy { TtsManager(application.applicationContext) }
+    private var isEngineInitialized = false
+    private var isTtsInitialized = false
+
+    private val engine by lazy {
+        isEngineInitialized = true
+        BioDinoOnnxEngine(application.applicationContext)
+    }
+    private val ttsManager by lazy {
+        isTtsInitialized = true
+        TtsManager(application.applicationContext)
+    }
     private val historyRepo by lazy { ScanHistoryRepository(application.applicationContext) }
     private val customPrototypesRepo by lazy { CustomPrototypesRepository(application.applicationContext) }
 
@@ -111,12 +119,12 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun toggleScanningPause() {
-        _uiState.update { it.copy(isScanningPaused = !it.isScanningPaused) }
-    }
-
     fun toggleTorch() {
         _uiState.update { it.copy(isTorchActive = !it.isTorchActive) }
+    }
+
+    fun toggleScanningPause() {
+        _uiState.update { it.copy(isScanningPaused = !it.isScanningPaused) }
     }
 
     fun toggleEcoMode() {
@@ -168,10 +176,6 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
 
     fun openWeather(open: Boolean) {
         _uiState.update { it.copy(isWeatherOpen = open) }
-    }
-
-    fun openSplitView(open: Boolean) {
-        _uiState.update { it.copy(isSplitViewOpen = open) }
     }
 
     fun clearHistory() {
@@ -253,20 +257,22 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun computePrototype(bitmaps: List<Bitmap>): FloatArray {
-        val sum = FloatArray(384)
-        for (bmp in bitmaps) {
-            val emb = engine.extractEmbedding(bmp)
-            for (i in 0 until 384) sum[i] += emb[i]
+        val embeddings = bitmaps.map { engine.extractEmbedding(it) }
+        val dim = embeddings.firstOrNull()?.size ?: 384
+        val sum = FloatArray(dim)
+        for (emb in embeddings) {
+            val limit = minOf(dim, emb.size)
+            for (i in 0 until limit) sum[i] += emb[i]
         }
         val count = bitmaps.size.toFloat()
         var sumSq = 0.0
-        for (i in 0 until 384) {
+        for (i in 0 until dim) {
             val avg = sum[i] / count
             sum[i] = avg
             sumSq += (avg * avg)
         }
         val norm = sqrt(sumSq).toFloat()
-        return FloatArray(384) { i -> if (norm > 0f) sum[i] / norm else 0f }
+        return FloatArray(dim) { i -> if (norm > 0f) sum[i] / norm else 0f }
     }
 
     fun analyzeFrame(bitmap: Bitmap) = frameCoordinator.analyzeFrame(bitmap)
@@ -281,8 +287,8 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
     override fun onCleared() {
         super.onCleared()
         try {
-            ttsManager.shutdown()
-            engine.close()
+            if (isTtsInitialized) ttsManager.shutdown()
+            if (isEngineInitialized) engine.close()
         } catch (_: Exception) {}
     }
 }

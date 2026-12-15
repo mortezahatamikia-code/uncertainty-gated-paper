@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -54,6 +55,7 @@ import com.biodino.edge.presentation.theme.EmeraldNeon
 import com.biodino.edge.presentation.theme.ForestDark
 import com.biodino.edge.presentation.theme.ForestSurfaceGlass
 import com.biodino.edge.presentation.theme.TextPrimary
+import com.biodino.edge.presentation.theme.typographyFor
 import com.biodino.edge.presentation.viewmodel.ScanViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -132,11 +134,15 @@ fun ScanScreen(
         }
     }
 
-    CompositionLocalProvider(
-        LocalLayoutDirection provides layoutDirection,
-        LocalAppLanguage provides language,
-        LocalAppStrings provides strings
+    MaterialTheme(
+        colorScheme = MaterialTheme.colorScheme,
+        typography = typographyFor(isFarsi)
     ) {
+        CompositionLocalProvider(
+            LocalLayoutDirection provides layoutDirection,
+            LocalAppLanguage provides language,
+            LocalAppStrings provides strings
+        ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -250,6 +256,7 @@ fun ScanScreen(
                     strings = strings,
                     isFarsi = isFarsi,
                     isCameraActive = state.isCameraActive,
+                    isScanningPaused = state.isScanningPaused,
                     isGalleryMode = state.galleryBitmap != null,
                     isUsingCustomModel = state.isUsingCustomModel,
                     isEcoMode = state.isEcoMode,
@@ -260,6 +267,7 @@ fun ScanScreen(
                     averageLatencyMs = state.averageLatencyMs,
                     isHardwareAccelerated = state.isHardwareAccelerated,
                     onToggleCameraActive = { active -> viewModel.toggleCameraActive(active) },
+                    onToggleScanningPause = { viewModel.toggleScanningPause() },
                     onClearGalleryImage = { viewModel.clearGalleryImage() },
                     onLaunchGallery = { launchGalleryWithPermissionCheck() },
                     onOpenAtlas = { viewModel.openAtlas(true) },
@@ -289,5 +297,6 @@ fun ScanScreen(
                 viewModel = viewModel
             )
         }
+    }
     }
 }

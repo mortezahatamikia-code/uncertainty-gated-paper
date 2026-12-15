@@ -27,6 +27,7 @@ fun ScanSheetsHost(
             language = language,
             isFarsi = isFarsi,
             customClasses = state.customEnrolledDiseases,
+            errorMessage = state.errorMessage,
             onEnroll = { name, host, latin, healthy, advice, photos, healthyPhotos ->
                 viewModel.enrollCustomClass(name, host, latin, healthy, advice, photos, healthyPhotos)
             },

@@ -8,6 +8,7 @@ import com.biodino.edge.data.service.TtsManager
 import com.biodino.edge.data.repository.ScanHistoryRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -21,6 +22,7 @@ class FrameAnalysisCoordinator(
     private val scope: CoroutineScope
 ) {
     private val isAnalyzing = AtomicBoolean(false)
+    private var galleryJob: Job? = null
     private var lastFrameTimestamp = 0L
     private var lastRecordedHistoryKey: String? = null
     private var lastRecordedTimestamp = 0L
@@ -41,13 +43,20 @@ class FrameAnalysisCoordinator(
 
         lastFrameTimestamp = now
 
-        scope.launch(Dispatchers.Default) {
+        galleryJob?.cancel()
+        galleryJob = scope.launch(Dispatchers.Default) {
             try {
                 val blurred = ImageQualityEvaluator.isBlurred(bitmap)
                 val tooDark = ImageQualityEvaluator.isTooDark(bitmap)
 
                 // Run inference
                 val result = engine.classify(bitmap, currentState.customEnrolledDiseases)
+
+                // Re-read state after inference so a paused/gallery/stopped camera doesn't get overwritten
+                val latestState = uiState.value
+                if (latestState.isScanningPaused || !latestState.isCameraActive || latestState.galleryBitmap != null) {
+                    return@launch
+                }
 
                 val effectiveDark = result.isTooDark || tooDark
                 val isNonLeaf = !result.isFoliage && !effectiveDark
@@ -56,10 +65,10 @@ class FrameAnalysisCoordinator(
                 val frameScore = if (result.isFoliage && !effectiveDark) result.confidence else 0f
 
                 // Smooth confidence and latency (EMA)
-                val prevConf = if (currentState.smoothedConfidence == 0f) frameScore else currentState.smoothedConfidence
+                val prevConf = if (latestState.smoothedConfidence == 0f) frameScore else latestState.smoothedConfidence
                 val smoothedConf = (0.65f * prevConf) + (0.35f * frameScore)
 
-                val prevLat = if (currentState.averageLatencyMs == 0f) result.latencyMs else currentState.averageLatencyMs
+                val prevLat = if (latestState.averageLatencyMs == 0f) result.latencyMs else latestState.averageLatencyMs
                 val smoothedLat = (0.80f * prevLat) + (0.20f * result.latencyMs)
 
                 uiState.update {
@@ -84,10 +93,10 @@ class FrameAnalysisCoordinator(
                         lastRecordedTimestamp = now
                         historyRepo.addFromDiagnosis(result)
 
-                        if (uiState.value.isTtsEnabled) {
+                        if (latestState.isTtsEnabled) {
                             val percent = (smoothedConf * 100).toInt()
                             ttsManager.speakDiagnosis(
-                                result.diseaseInfo.commonName,
+                                result.diseaseInfo.getLocalizedName(latestState.currentLanguage),
                                 percent,
                                 result.diseaseInfo.isHealthy
                             )
@@ -120,7 +129,8 @@ class FrameAnalysisCoordinator(
             )
         }
 
-        scope.launch(Dispatchers.Default) {
+        galleryJob?.cancel()
+        galleryJob = scope.launch(Dispatchers.Default) {
             try {
                 val blurred = ImageQualityEvaluator.isBlurred(bitmap)
                 val tooDark = ImageQualityEvaluator.isTooDark(bitmap)
@@ -148,10 +158,11 @@ class FrameAnalysisCoordinator(
                 if (result.isFoliage && !effectiveDark && !isNonLeaf && displayConfidence >= 0.35f) {
                     historyRepo.addFromDiagnosis(result)
 
+                    val currentLang = uiState.value.currentLanguage
                     if (uiState.value.isTtsEnabled) {
                         val percent = (displayConfidence * 100).toInt()
                         ttsManager.speakDiagnosis(
-                            result.diseaseInfo.commonName,
+                            result.diseaseInfo.getLocalizedName(currentLang),
                             percent,
                             result.diseaseInfo.isHealthy,
                             force = true

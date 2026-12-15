@@ -24,7 +24,7 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
     private val preallocatedTensor = PreallocatedTensor()
 
     private var baseSession: OrtSession
-    private var baseModelBytes: ByteArray
+    private var baseModelBytes: ByteArray?
     private var customSession: OrtSession? = null
 
     var isNnapiActive: Boolean = false
@@ -34,12 +34,14 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
         private set
 
     init {
-        baseModelBytes = appContext.assets.open("biodino_mobile_int8.onnx").use { input: InputStream ->
+        val bytes = appContext.assets.open("biodino_mobile_int8.onnx").use { input: InputStream ->
             input.readBytes()
         }
-        val (bSess, nnapi) = initSession(baseModelBytes)
+        val (bSess, nnapi) = initSession(bytes)
         baseSession = bSess
         isNnapiActive = nnapi
+        // Retain bytes only if NNAPI is active so runtime CPU fallback can recreate the session
+        baseModelBytes = if (nnapi) bytes else null
 
         initCustomSessionIfAvailable()
     }
@@ -48,9 +50,8 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
         if (ModelDownloadManager.isCustomModelActive(appContext)) {
             try {
                 val customFile = ModelDownloadManager.getCustomModelFile(appContext)
-                val bytes = customFile.readBytes()
-                if (bytes.size >= 5 * 1024 * 1024) {
-                    val (cSess, _) = initSession(bytes)
+                if (customFile.length() >= 5 * 1024 * 1024) {
+                    val (cSess, _) = initSessionFromPath(customFile.absolutePath)
                     customSession = cSess
                     isUsingCustomModel = true
                     return
@@ -95,6 +96,14 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
         return true
     }
 
+    private fun createCpuSessionOptions(): OrtSession.SessionOptions {
+        return OrtSession.SessionOptions().apply {
+            setInterOpNumThreads(2)
+            setIntraOpNumThreads(4)
+            setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+        }
+    }
+
     private fun initSession(bytes: ByteArray): Pair<OrtSession, Boolean> {
         if (isDeviceNnapiCapable()) {
             try {
@@ -104,16 +113,27 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
                 }
                 val s = ortEnv.createSession(bytes, nnapiOptions)
                 return Pair(s, true)
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 // Safe silent fallback to multi-threaded CPU if NNAPI driver binding fails
             }
         }
-        val cpuOptions = OrtSession.SessionOptions().apply {
-            setInterOpNumThreads(2)
-            setIntraOpNumThreads(4)
-            setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+        return Pair(ortEnv.createSession(bytes, createCpuSessionOptions()), false)
+    }
+
+    private fun initSessionFromPath(modelPath: String): Pair<OrtSession, Boolean> {
+        if (isDeviceNnapiCapable()) {
+            try {
+                val nnapiOptions = OrtSession.SessionOptions().apply {
+                    addNnapi()
+                    setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+                }
+                val s = ortEnv.createSession(modelPath, nnapiOptions)
+                return Pair(s, true)
+            } catch (_: Exception) {
+                // Safe silent fallback to multi-threaded CPU if NNAPI driver binding fails
+            }
         }
-        return Pair(ortEnv.createSession(bytes, cpuOptions), false)
+        return Pair(ortEnv.createSession(modelPath, createCpuSessionOptions()), false)
     }
 
     /**
@@ -131,9 +151,8 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
 
             if (ModelDownloadManager.isCustomModelActive(appContext)) {
                 val customFile = ModelDownloadManager.getCustomModelFile(appContext)
-                val bytes = customFile.readBytes()
-                if (bytes.size >= 5 * 1024 * 1024) {
-                    val (cSess, _) = initSession(bytes)
+                if (customFile.length() >= 5 * 1024 * 1024) {
+                    val (cSess, _) = initSessionFromPath(customFile.absolutePath)
                     customSession = cSess
                     isUsingCustomModel = true
                     return true
@@ -154,16 +173,13 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
         return try {
             baseSession.run(mapOf(inputName to tensor))
         } catch (e: OrtException) {
-            if (isNnapiActive) {
+            val fallbackBytes = baseModelBytes
+            if (isNnapiActive && fallbackBytes != null) {
                 // NNAPI runtime kernel failure - seamlessly fallback to CPU execution
                 isNnapiActive = false
-                val cpuOptions = OrtSession.SessionOptions().apply {
-                    setInterOpNumThreads(2)
-                    setIntraOpNumThreads(4)
-                    setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-                }
                 baseSession.close()
-                baseSession = ortEnv.createSession(baseModelBytes, cpuOptions)
+                baseSession = ortEnv.createSession(fallbackBytes, createCpuSessionOptions())
+                baseModelBytes = null
                 baseSession.run(mapOf(inputName to tensor))
             } else {
                 throw e

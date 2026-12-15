@@ -34,10 +34,7 @@ object BitmapUtils {
         // 2. Decode bitmap safely
         val decodedBitmap: Bitmap? = try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                val source = ImageDecoder.createSource(rawBytes.inputStream().let { cr.openInputStream(uri) ?: it }.let {
-                    // Use ImageDecoder with ByteBuffer
-                    java.nio.ByteBuffer.wrap(rawBytes)
-                })
+                val source = ImageDecoder.createSource(java.nio.ByteBuffer.wrap(rawBytes))
                 ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
                     decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
                     decoder.isMutableRequired = true

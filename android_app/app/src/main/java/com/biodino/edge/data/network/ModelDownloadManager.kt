@@ -97,6 +97,7 @@ object ModelDownloadManager {
             var currentUrl = normalizeDownloadUrl(downloadUrl)
             var redirects = 0
             val maxRedirects = 6
+            var reachedOk = false
 
             // Follow HTTP redirects (301, 302, 303, 307, 308 - crucial for GitHub Releases assets)
             while (redirects < maxRedirects) {
@@ -121,10 +122,15 @@ object ModelDownloadManager {
                     }
                     redirects++
                 } else if (responseCode == HttpURLConnection.HTTP_OK) {
+                    reachedOk = true
                     break
                 } else {
                     throw IllegalStateException("Server returned HTTP $responseCode: ${connection.responseMessage}")
                 }
+            }
+
+            if (!reachedOk) {
+                throw IllegalStateException("Too many HTTP redirects (>$maxRedirects)")
             }
 
             val conn = connection ?: throw IllegalStateException("Failed to establish HTTP connection")
@@ -160,10 +166,11 @@ object ModelDownloadManager {
             inputStream = null
 
             // Validate downloaded payload size
-            if (tempFile.length() < MIN_VALID_MODEL_BYTES) {
+            val actualSize = tempFile.length()
+            if (actualSize < MIN_VALID_MODEL_BYTES) {
                 tempFile.delete()
                 return@withContext Result.failure(
-                    IllegalStateException("Downloaded file is too small (${tempFile.length()} bytes). Verify URL.")
+                    IllegalStateException("Downloaded file is too small ($actualSize bytes). Verify URL.")
                 )
             }
 

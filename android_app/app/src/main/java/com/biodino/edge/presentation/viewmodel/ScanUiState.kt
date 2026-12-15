@@ -29,7 +29,6 @@ data class ScanUiState(
     val isCalculatorOpen: Boolean = false,
     val isCareGuideOpen: Boolean = false,
     val isWeatherOpen: Boolean = false,
-    val isSplitViewOpen: Boolean = false,
     val galleryBitmap: Bitmap? = null,
     val latestDiagnosis: DiagnosisResult? = null,
     val smoothedConfidence: Float = 0f,

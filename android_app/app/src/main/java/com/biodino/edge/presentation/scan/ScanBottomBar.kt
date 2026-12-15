@@ -41,6 +41,7 @@ fun ScanBottomBar(
     strings: AppStrings,
     isFarsi: Boolean,
     isCameraActive: Boolean,
+    isScanningPaused: Boolean,
     isGalleryMode: Boolean,
     isUsingCustomModel: Boolean,
     isEcoMode: Boolean,
@@ -51,6 +52,7 @@ fun ScanBottomBar(
     averageLatencyMs: Float,
     isHardwareAccelerated: Boolean,
     onToggleCameraActive: (Boolean) -> Unit,
+    onToggleScanningPause: () -> Unit,
     onClearGalleryImage: () -> Unit,
     onLaunchGallery: () -> Unit,
     onOpenAtlas: () -> Unit,
@@ -111,9 +113,12 @@ fun ScanBottomBar(
         // Action dock
         ScanFloatingDock(
             strings = strings,
+            isCameraActive = isCameraActive,
+            isScanningPaused = isScanningPaused,
             isGalleryMode = isGalleryMode,
             isUsingCustomModel = isUsingCustomModel,
             isEcoMode = isEcoMode,
+            onToggleScanningPause = onToggleScanningPause,
             onClearGalleryImage = onClearGalleryImage,
             onLaunchGallery = onLaunchGallery,
             onOpenAtlas = onOpenAtlas,

@@ -1,5 +1,7 @@
 package com.biodino.edge.presentation.scan
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,18 +25,29 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.LocalFlorist
+import androidx.compose.material.icons.filled.PauseCircle
 import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.biodino.edge.data.locale.AppStrings
+import com.biodino.edge.presentation.theme.AlertAmber
 import com.biodino.edge.presentation.theme.BorderHighlight
 import com.biodino.edge.presentation.theme.EmeraldAccent
 import com.biodino.edge.presentation.theme.EmeraldNeon
@@ -46,9 +59,12 @@ import com.biodino.edge.presentation.theme.TextSecondary
 @Composable
 fun ScanFloatingDock(
     strings: AppStrings,
+    isCameraActive: Boolean,
+    isScanningPaused: Boolean,
     isGalleryMode: Boolean,
     isUsingCustomModel: Boolean,
     isEcoMode: Boolean,
+    onToggleScanningPause: () -> Unit,
     onClearGalleryImage: () -> Unit,
     onLaunchGallery: () -> Unit,
     onOpenAtlas: () -> Unit,
@@ -60,6 +76,8 @@ fun ScanFloatingDock(
     modifier: Modifier = Modifier
 ) {
     val dockScrollState = rememberScrollState()
+    var isMoreMenuOpen by remember { mutableStateOf(false) }
+
     Row(
         modifier = modifier
             .padding(horizontal = 14.dp)
@@ -74,174 +92,182 @@ fun ScanFloatingDock(
     ) {
         // Live scan
         val isLiveMode = !isGalleryMode
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(16.dp))
-                .background(if (isLiveMode) EmeraldNeon.copy(alpha = 0.22f) else ForestSurface)
-                .border(1.dp, if (isLiveMode) EmeraldNeon else BorderHighlight, RoundedCornerShape(16.dp))
-                .clickable { onClearGalleryImage() }
-                .padding(horizontal = 12.dp, vertical = 7.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    Icons.Default.CameraAlt,
-                    contentDescription = null,
-                    tint = if (isLiveMode) EmeraldNeon else TextSecondary,
-                    modifier = Modifier.size(17.dp)
-                )
-                Spacer(modifier = Modifier.width(5.dp))
-                Text(
-                    text = strings.tabLiveScan,
-                    color = if (isLiveMode) EmeraldNeon else TextPrimary,
-                    fontSize = 11.sp,
-                    fontWeight = if (isLiveMode) FontWeight.Bold else FontWeight.Medium
-                )
-            }
-        }
+        DockPillButton(
+            icon = Icons.Default.CameraAlt,
+            label = strings.tabLiveScan,
+            isActive = isLiveMode,
+            activeColor = EmeraldNeon,
+            onClick = onClearGalleryImage
+        )
 
         // Gallery picker
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(16.dp))
-                .background(if (isGalleryMode) Color(0xFF00B0FF).copy(alpha = 0.22f) else ForestSurface)
-                .border(1.dp, if (isGalleryMode) Color(0xFF00B0FF) else BorderHighlight, RoundedCornerShape(16.dp))
-                .clickable { onLaunchGallery() }
-                .padding(horizontal = 11.dp, vertical = 7.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    Icons.Default.PhotoLibrary,
-                    contentDescription = null,
-                    tint = if (isGalleryMode) Color(0xFF00B0FF) else TextPrimary,
-                    modifier = Modifier.size(17.dp)
-                )
-                Spacer(modifier = Modifier.width(5.dp))
-                Text(
-                    text = strings.tabGallery,
-                    color = if (isGalleryMode) Color(0xFF00B0FF) else TextPrimary,
-                    fontSize = 11.sp,
-                    fontWeight = if (isGalleryMode) FontWeight.Bold else FontWeight.SemiBold
-                )
-            }
-        }
+        DockPillButton(
+            icon = Icons.Default.PhotoLibrary,
+            label = strings.tabGallery,
+            isActive = isGalleryMode,
+            activeColor = EmeraldAccent,
+            onClick = onLaunchGallery
+        )
 
-        // Atlas
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(16.dp))
-                .background(ForestSurface)
-                .border(1.dp, BorderHighlight, RoundedCornerShape(16.dp))
-                .clickable { onOpenAtlas() }
-                .padding(horizontal = 10.dp, vertical = 7.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.LocalFlorist, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(17.dp))
-                Spacer(modifier = Modifier.width(5.dp))
-                Text(strings.tabAtlas, color = TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-            }
-        }
-
-        // Dosage calculator
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(16.dp))
-                .background(ForestSurface)
-                .border(1.dp, BorderHighlight, RoundedCornerShape(16.dp))
-                .clickable { onOpenCalculator() }
-                .padding(horizontal = 10.dp, vertical = 7.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Calculate, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(17.dp))
-                Spacer(modifier = Modifier.width(5.dp))
-                Text(strings.tabDosage, color = TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-            }
-        }
-
-        // History
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(16.dp))
-                .background(ForestSurface)
-                .border(1.dp, BorderHighlight, RoundedCornerShape(16.dp))
-                .clickable { onOpenHistory() }
-                .padding(horizontal = 10.dp, vertical = 7.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.History, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(17.dp))
-                Spacer(modifier = Modifier.width(5.dp))
-                Text(strings.tabHistory, color = TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-            }
+        // Freeze / Resume live frame
+        if (isLiveMode && isCameraActive) {
+            DockPillButton(
+                icon = if (isScanningPaused) Icons.Default.PlayCircle else Icons.Default.PauseCircle,
+                label = if (isScanningPaused) "Resume" else "Freeze",
+                isActive = isScanningPaused,
+                activeColor = AlertAmber,
+                onClick = onToggleScanningPause
+            )
         }
 
         // Custom class enrollment
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(16.dp))
-                .background(ForestSurface)
-                .border(1.dp, BorderHighlight, RoundedCornerShape(16.dp))
-                .clickable { onOpenEnrollment() }
-                .padding(horizontal = 11.dp, vertical = 7.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.AddCircle, contentDescription = null, tint = EmeraldAccent, modifier = Modifier.size(17.dp))
-                Spacer(modifier = Modifier.width(5.dp))
-                Text(
-                    text = strings.tabEnrollClass,
-                    color = EmeraldAccent,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium
+        DockPillButton(
+            icon = Icons.Default.AddCircle,
+            label = strings.tabEnrollClass,
+            isActive = false,
+            activeColor = EmeraldAccent,
+            defaultContentColor = EmeraldAccent,
+            onClick = onOpenEnrollment
+        )
+
+        // History
+        DockPillButton(
+            icon = Icons.Default.History,
+            label = strings.tabHistory,
+            isActive = false,
+            activeColor = EmeraldNeon,
+            onClick = onOpenHistory
+        )
+
+        // Secondary tools menu (Atlas, Dosage, Model Manager, Eco Mode)
+        Box {
+            DockPillButton(
+                icon = Icons.Default.Tune,
+                label = "",
+                isActive = isUsingCustomModel || isEcoMode,
+                activeColor = if (isUsingCustomModel) EmeraldAccent else EmeraldNeon,
+                onClick = { isMoreMenuOpen = true }
+            )
+
+            DropdownMenu(
+                expanded = isMoreMenuOpen,
+                onDismissRequest = { isMoreMenuOpen = false },
+                modifier = Modifier
+                    .background(ForestSurface)
+                    .border(1.dp, BorderHighlight, RoundedCornerShape(12.dp))
+            ) {
+                DropdownMenuItem(
+                    text = { Text(strings.tabAtlas, color = TextPrimary, fontSize = 13.sp) },
+                    leadingIcon = {
+                        Icon(Icons.Default.LocalFlorist, contentDescription = null, tint = EmeraldNeon)
+                    },
+                    onClick = {
+                        isMoreMenuOpen = false
+                        onOpenAtlas()
+                    }
+                )
+                DropdownMenuItem(
+                    text = { Text(strings.tabDosage, color = TextPrimary, fontSize = 13.sp) },
+                    leadingIcon = {
+                        Icon(Icons.Default.Calculate, contentDescription = null, tint = EmeraldAccent)
+                    },
+                    onClick = {
+                        isMoreMenuOpen = false
+                        onOpenCalculator()
+                    }
+                )
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = if (isUsingCustomModel) strings.tabModelActive else strings.tabModelDownload,
+                            color = if (isUsingCustomModel) EmeraldAccent else TextPrimary,
+                            fontSize = 13.sp
+                        )
+                    },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = if (isUsingCustomModel) Icons.Default.CheckCircle else Icons.Default.CloudDownload,
+                            contentDescription = null,
+                            tint = if (isUsingCustomModel) EmeraldAccent else EmeraldNeon
+                        )
+                    },
+                    onClick = {
+                        isMoreMenuOpen = false
+                        onOpenModelManager()
+                    }
+                )
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = strings.tabEcoMode,
+                            color = if (isEcoMode) EmeraldNeon else TextSecondary,
+                            fontSize = 13.sp
+                        )
+                    },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = if (isEcoMode) Icons.Default.BatterySaver else Icons.Default.BatteryChargingFull,
+                            contentDescription = null,
+                            tint = if (isEcoMode) EmeraldNeon else TextSecondary
+                        )
+                    },
+                    onClick = {
+                        isMoreMenuOpen = false
+                        onToggleEcoMode()
+                    }
                 )
             }
         }
+    }
+}
 
-        // Model manager
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(16.dp))
-                .background(if (isUsingCustomModel) Color(0xFF00B0FF).copy(alpha = 0.22f) else ForestSurface)
-                .border(1.dp, if (isUsingCustomModel) Color(0xFF00B0FF) else BorderHighlight, RoundedCornerShape(16.dp))
-                .clickable { onOpenModelManager() }
-                .padding(horizontal = 10.dp, vertical = 7.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = if (isUsingCustomModel) Icons.Default.CheckCircle else Icons.Default.CloudDownload,
-                    contentDescription = null,
-                    tint = if (isUsingCustomModel) Color(0xFF00B0FF) else EmeraldNeon,
-                    modifier = Modifier.size(17.dp)
-                )
+@Composable
+private fun DockPillButton(
+    icon: ImageVector,
+    label: String,
+    isActive: Boolean,
+    activeColor: Color,
+    defaultContentColor: Color = TextPrimary,
+    onClick: () -> Unit
+) {
+    val bgColor by animateColorAsState(
+        targetValue = if (isActive) activeColor.copy(alpha = 0.22f) else ForestSurface,
+        animationSpec = tween(180),
+        label = "DockPillBg"
+    )
+    val borderColor by animateColorAsState(
+        targetValue = if (isActive) activeColor else BorderHighlight,
+        animationSpec = tween(180),
+        label = "DockPillBorder"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (isActive) activeColor else defaultContentColor,
+        animationSpec = tween(180),
+        label = "DockPillContent"
+    )
+
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(16.dp))
+            .background(bgColor)
+            .border(1.dp, borderColor, RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = if (label.isEmpty()) 10.dp else 11.dp, vertical = 7.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = icon,
+                contentDescription = if (label.isNotEmpty()) label else null,
+                tint = contentColor,
+                modifier = Modifier.size(17.dp)
+            )
+            if (label.isNotEmpty()) {
                 Spacer(modifier = Modifier.width(5.dp))
                 Text(
-                    text = if (isUsingCustomModel) strings.tabModelActive else strings.tabModelDownload,
-                    color = if (isUsingCustomModel) Color(0xFF00B0FF) else TextPrimary,
+                    text = label,
+                    color = contentColor,
                     fontSize = 11.sp,
-                    fontWeight = if (isUsingCustomModel) FontWeight.Bold else FontWeight.Medium
-                )
-            }
-        }
-
-        // Eco mode
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(16.dp))
-                .background(if (isEcoMode) EmeraldNeon.copy(alpha = 0.2f) else ForestSurface)
-                .border(1.dp, if (isEcoMode) EmeraldNeon else BorderHighlight, RoundedCornerShape(16.dp))
-                .clickable { onToggleEcoMode() }
-                .padding(horizontal = 9.dp, vertical = 7.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = if (isEcoMode) Icons.Default.BatterySaver else Icons.Default.BatteryChargingFull,
-                    contentDescription = null,
-                    tint = if (isEcoMode) EmeraldNeon else TextSecondary,
-                    modifier = Modifier.size(17.dp)
-                )
-                Spacer(modifier = Modifier.width(5.dp))
-                Text(
-                    text = strings.tabEcoMode,
-                    color = if (isEcoMode) EmeraldNeon else TextSecondary,
-                    fontSize = 11.sp,
-                    fontWeight = if (isEcoMode) FontWeight.Bold else FontWeight.Medium
+                    fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium
                 )
             }
         }

@@ -5,9 +5,11 @@ import com.biodino.edge.data.engine.BioDinoOnnxEngine
 import com.biodino.edge.data.network.ModelDownloadManager
 import com.biodino.edge.data.locale.I18n
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ModelDownloadCoordinator(
     private val context: Context,
@@ -58,7 +60,7 @@ class ModelDownloadCoordinator(
 
             result.fold(
                 onSuccess = { targetFile ->
-                    val reloadOk = engine.reloadModel()
+                    val reloadOk = withContext(Dispatchers.IO) { engine.reloadModel() }
                     val sizeMb = targetFile.length() / (1024f * 1024f)
                     val strings = I18n.getStrings(uiState.value.currentLanguage)
                     uiState.update {
@@ -86,15 +88,17 @@ class ModelDownloadCoordinator(
     }
 
     fun revertToDefaultModel() {
-        ModelDownloadManager.deleteCustomModel(context)
-        engine.reloadModel()
-        uiState.update {
-            it.copy(
-                isUsingCustomModel = engine.isUsingCustomModel,
-                customModelSizeMb = 0f,
-                isHardwareAccelerated = engine.isNnapiActive,
-                modelDownloadError = null
-            )
+        scope.launch(Dispatchers.IO) {
+            ModelDownloadManager.deleteCustomModel(context)
+            engine.reloadModel()
+            uiState.update {
+                it.copy(
+                    isUsingCustomModel = engine.isUsingCustomModel,
+                    customModelSizeMb = 0f,
+                    isHardwareAccelerated = engine.isNnapiActive,
+                    modelDownloadError = null
+                )
+            }
         }
     }
 }
