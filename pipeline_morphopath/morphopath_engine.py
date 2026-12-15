@@ -65,7 +65,7 @@ class MorphoPathEngine:
                 negative_prototypes=negative_prototypes, gamma_glare=gamma_glare, threshold_glare=threshold_glare
             )
 
-        self.micro_prototypes = l2_normalize(micro_prototypes) if micro_prototypes is not None else None
+        self.micro_prototypes: Any = l2_normalize(micro_prototypes) if micro_prototypes is not None else None
         self.class_names, self.archetype_map = class_names or [], archetype_map or DEFAULT_ARCHETYPE_MAP
         self.is_fitted = False
         self.class_to_arch: Any = None
