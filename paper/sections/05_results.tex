@@ -322,7 +322,7 @@ PlantDoc (5-way) & Tier-1 calibrated & 78.04 & 77.70 & $-0.34$ \\
 
 We evaluate the standalone BioDINO-Edge Android application on the commodity handset in Table~\ref{tab:device_spec}, a representative field-deployable mobile device. Execution runs entirely on-device on CPU threads via INT8 ONNX Runtime, without cloud access or dedicated artificial intelligence (AI) accelerators.
 
-\textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 43.10\,ms, while an escalated Tier-2 query takes 125.22\,ms. On the 11-class physical handset test set (one representative query leaf per class) at the deployed operating point ($\tau=0.90$, $\beta_h=0.70$, \texttt{nohf}=\texttt{true}), cascaded pipeline latency averages 125.22\,ms with a 0.00\% fast-exit acceptance ratio (all 11 handset queries escalate to Tier-2); this is a per-query measurement on the 11-query test set, not the 9,330-query stream average (Table~\ref{tab:hardware_footprint}). Across the full 30-episode stream (9,330 queries), 49.07\% $\pm$ 3.25\% of queries exit via Tier-1 and 50.93\% escalate to Tier-2. Weighting the two cool single-frame stage latencies by these 30-episode coverage fractions yields an expected intermittent per-frame latency of 84.92\,ms (11.78\,FPS equivalent burst rate) within the 170\,ms interactive response budget ($L_{\max}$), reflecting discontinuous operation rather than continuous full-duty-cycle throughput. The cascade retains 96.72\% diagnostic accuracy across 30 episodes, with a 95th-percentile tail latency of $p_{95} = 138.75$\,ms from Tier-2 execution.
+\textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 43.10\,ms, while an escalated Tier-2 query takes 125.22\,ms. On the 11-class physical handset test set (one representative query leaf per class: 3 healthy, 8 diseased) at the deployed operating point ($\tau=0.90$, $\beta_h=0.70$, \texttt{nohf}=\texttt{true}), cascaded pipeline latency averages 125.22\,ms with a 0.00\% fast-exit acceptance ratio: under INT8 ONNX scoring and Android preprocessing, none of the 11 single-frame queries exceeded the strict $\tau=0.90$ confidence gate (while healthy predictions also escalate under \texttt{nohf}=\texttt{true}), so all 11 frames safely escalated to Tier-2; this reflects the small 11-query handset sample rather than the 9,330-query stream average (Table~\ref{tab:hardware_footprint}). Across the full 30-episode stream (9,330 queries), 49.07\% $\pm$ 3.25\% of queries exit via Tier-1 and 50.93\% escalate to Tier-2. Weighting the two cool single-frame stage latencies by these 30-episode coverage fractions yields an expected intermittent per-frame latency of 84.92\,ms (11.78\,FPS equivalent burst rate) within the 170\,ms interactive response budget ($L_{\max}$), reflecting discontinuous operation rather than continuous full-duty-cycle throughput. The cascade retains 96.72\% diagnostic accuracy across 30 episodes, with a 95th-percentile tail latency of $p_{95} = 138.75$\,ms from Tier-2 execution.
 
 \begin{table}[htbp]
 \caption{Measured on-device diagnostic latency breakdown on Samsung Galaxy S24 FE ($n = 100$ timed iterations after 10 warm-up runs on the 11-query handset set).}
@@ -352,7 +352,7 @@ Monolithic Tier-2 executed on all queries & 125.22$\pm$8.28 & 123.75 & 138.75$^\
 \end{minipage}
 \end{table}
 
-Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.90$) under the 8-view support protocol. The Tier-1 fast path (49.07\% coverage) executes in 43.10\,ms with 99.15\% accuracy and an FNR of 0.00\%. The Tier-2 escalated path (50.93\% coverage) executes in 125.22\,ms with 94.39\% accuracy. Compared to routing all queries through monolithic Tier-2 (96.78\% accuracy at 125.22\,ms latency; Table~\ref{tab:paired_test}), cascaded execution reduces mean latency to 84.92\,ms (saving 40.29\,ms per diagnosis) while maintaining 96.72\% overall accuracy (0.06\,pp lower) and an FNR of 0.65\%.
+Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.90$) under the 8-view support protocol. The Tier-1 fast path (49.07\% coverage) executes in 43.10\,ms with 99.15\% accuracy and an FNR of 0.00\%. The Tier-2 escalated path (50.93\% coverage) executes in 125.22\,ms with 94.39\% accuracy. Compared to routing all queries through monolithic Tier-2 (96.78\% accuracy at 125.22\,ms latency; Table~\ref{tab:paired_test}), cascaded execution reduces mean latency to 84.92\,ms (saving 40.30\,ms per diagnosis) while maintaining 96.72\% overall accuracy (0.06\,pp lower) and an FNR of 0.65\%.
 
 \begin{table}[htbp]
 \caption{Tier-separated performance, diagnostic escape rate, and latency breakdown at the selected gating threshold ($\tau=0.90$; 8-view support protocol).}
@@ -427,11 +427,11 @@ No fast path (monolithic Tier-2) & 0.00 & -- & 96.78$\pm$0.90 & 125.22 \\
 \toprule
 \textbf{Hardware Resource / Deployment Metric} & \textbf{Measured Value} \\
 \midrule
-Settled physical memory footprint (PSS RAM) & \textbf{454.53 MB} \\
+Peak runtime physical memory (PSS RAM) & \textbf{454.53 MB} (308.37\,MB settled) \\
 Tier-1 cold model initialization & 259.96 ms \\
 Tier-2 companion model initialization & 348.23 ms \\
 Standalone application package (Base APK size) & $\approx$22.8 MB \\
-Fast-exit acceptance ratio (on-device test set) & 0.00\% \\
+Fast-exit acceptance ratio & 0.00\% (0/11 handset; 49.07\% 30-ep.\ stream) \\
 Interactive burst throughput (Tier-1 fast path) & 23.20 FPS (43.10 ms) \\
 Sustained continuous throughput under thermal load & \textbf{5.48 FPS} (600\,s continuous stress) \\
 Android thermal status during 600\,s soak & 0 $\rightarrow$ 1 (none $\rightarrow$ light) \\
@@ -448,7 +448,7 @@ Android thermal status during 600\,s soak & 0 $\rightarrow$ 1 (none $\rightarrow
 \textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the mobile CPU. Initializing a full 11-class catalog (5 support leaves per class expanded to 440 views) requires one feature extraction pass of 70.69\,s, or 1.29\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only $\approx$6.43\,s. Covariance estimation and discriminant solving are then closed-form, taking 137.84\,ms under the split-backbone formulation ($512+384$, a 2.22$\times$ speedup over the 306.18\,ms joint $896$-D upper bound) of one-time Phase~0 algebra on the mobile CPU (executed only during catalog enrollment, not during per-query inference).
 
 \begin{table}[!htbp]
-\caption{Closed-form adaptation computational cost breakdown on edge CPU ($N=440$, $C=11$; benchmarked on the joint $d=896$ system as a conservative upper bound).}
+\caption{Closed-form adaptation computational cost breakdown on edge CPU ($N=440$, $C=11$; stage breakdown on the joint $d=896$ upper bound with split $512+384$ total).}
 \label{tab:adaptation_breakdown}
 \centering
 
@@ -461,7 +461,7 @@ Support feature extraction (440 augmented views) & 70,688.04 & $O(N(C_{\text{din
 Empirical scatter matrix accumulation & 93.09$\pm$1.57 & $O(Nd^2)$ \\
 Frobenius Ledoit--Wolf shrinkage parameter estimation & 2.42$\pm$0.44 & $O(Nd)$ \\
 Cholesky decomposition of regularized covariance & 178.08$\pm$2.07 & $O(d^3/3)$ \\
-Discriminant projection solve ($W, b$) & 32.59$\pm$2.06 & $O(Cd^2)$ \\
+Discriminant projection solve ($\mathbf{A}_m, \mathbf{b}_m$) & 32.59$\pm$2.06 & $O(Cd^2)$ \\
 \midrule
 \textbf{Algebraic adaptation total (joint 896-D)} & 306.18$\pm$4.83 & $O(d^3/3 + Nd^2)$ \\
 \textbf{Algebraic adaptation total (split 512+384)} & \textbf{137.84$\pm$7.25} & $O((d_{\text{bio}}^3+d_{\text{dino}}^3)/3)$ \\
@@ -472,7 +472,7 @@ Complete end-to-end adaptation (Extraction + Split Algebra) & 70,825.87 & $O(N(C
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} The physical handset benchmark solves the joint $d=896$ linear system ($W, b$) as a conservative upper bound; the split-backbone formulation ($d_{\text{bio}}=512$, $d_{\text{dino}}=384$) reduces cubic Cholesky work from $O(d^3/3)$ to $O((d_{\text{bio}}^3 + d_{\text{dino}}^3)/3)$.
+\textit{Notes.} The physical handset benchmark solves the joint $d=896$ linear system ($\mathbf{A}_m, \mathbf{b}_m$) as a conservative upper bound; the split-backbone formulation ($d_{\text{bio}}=512$, $d_{\text{dino}}=384$) reduces cubic Cholesky work from $O(d^3/3)$ to $O((d_{\text{bio}}^3 + d_{\text{dino}}^3)/3)$.
 \end{minipage}
 \end{table}
 
