@@ -78,7 +78,7 @@ export default function ResearchOverviewPage() {
           <div className="p-5 rounded-md bg-white border border-zinc-200 space-y-2 shadow-xs">
             <h3 className="font-bold text-zinc-950 text-sm font-mono">1. Frozen Dual-Backbone Representation</h3>
             <p className="leading-relaxed">
-              Combines frozen self-supervised visual patch features with contrastive vision--language representations in split discriminant heads without GPU fine-tuning or on-device backpropagation.
+              Combines frozen self-supervised visual patch features with contrastive vision–language representations in split discriminant heads without GPU fine-tuning or on-device backpropagation.
             </p>
           </div>
 

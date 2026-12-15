@@ -1,157 +1,102 @@
-# Academic Curriculum Vitae & Research Dossier
+# Academic Curriculum Vitae
 **Reyhane Javidi Alsaadi (ریحانه جاویدی السعدی)**  
-*Computer Engineering Scholar $\cdot$ Vision Foundation Models Researcher $\cdot$ Full-Stack AI Systems Engineer*  
+*B.Sc. Candidate in Computer Software Engineering · Computer Vision & Edge AI*
 
 ---
 
-## 1. Executive Contact & Scholastic Identity
+## 1. Contact & Research Interests
 
-* **Full Name:** Reyhane Javidi Alsaadi (Reyhane Javidi)
+* **Full Name:** Reyhane Javidi Alsaadi
 * **Email:** [reyhane.code@gmail.com](mailto:reyhane.code@gmail.com)
-* **Academic Portfolio & Web Dossier:** [https://reyhane-code.github.io/](https://reyhane-code.github.io/)
-* **GitHub Profile:** [https://github.com/reyhane-code](https://github.com/reyhane-code)
+* **Academic Portfolio:** [https://reyhane-code.github.io/](https://reyhane-code.github.io/)
+* **GitHub:** [https://github.com/reyhane-code](https://github.com/reyhane-code)
 * **LinkedIn:** [https://www.linkedin.com/in/reyhane-javidi](https://www.linkedin.com/in/reyhane-javidi)
 * **Institutional Affiliation:** Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran
-* **Target Program:** Graduate Research Assistantship (Direct Ph.D. / M.Sc. in Computer Science & Artificial Intelligence) starting **Spring 2027 / Fall 2027**.
-* **Primary Research Interests:** Computer Vision, Vision Foundation Models, Resource-Constrained Edge AI, Few-Shot Learning (FSL), Analytical Covariance Regularization, Model Uncertainty Calibration, Scalable Full-Stack Systems.
+* **Research Interests:** Computer Vision, Vision Foundation Models, Few-Shot Learning, Resource-Constrained Edge AI, Analytical Covariance Regularization, Uncertainty Calibration, and Applied Software Systems.
 
 ---
 
-## 2. Scholastic Standing & Academic Honors
+## 2. Education
 
-* **Academic Standing:** Ranked in the **Top 5% of Cohort / Rank 1** across both B.Sc. and Associate degree programs (Summa Cum Laude equivalent).
-* **B.Sc. Cumulative GPA:** **19.16 / 20.00** (~**3.97 / 4.00**) across 55 graded credits passed (senior undergraduate year ongoing, 13 enrolled units).
-* **Associate Cumulative GPA:** **18.96 / 20.00** (~**3.91 / 4.00**) across 70 conferred credits (graduated Feb 2024).
-* **Presidential Letter of Commendation (Ref: 5039/202/1615):** Formally awarded and sealed by the President of Dr. Shariaty Technical Faculty in recognition of sustained instructional excellence, collaborative pedagogical research with faculty, and peer mentorship.
-* **Official Teaching Assistantship Distinction:** Formally appointed Teaching Assistant (TA) for Video Game Design & Interactive Graphics under Prof. Toktam Zoghi, validated with the official seal of the Office of Academic Affairs.
-
----
-
-## 3. Formal Academic Education & Coursework Transcripts
-
-### 3.1. Bachelor of Science (B.Sc.) in Computer Engineering — Software
+### B.Sc. in Computer Software Engineering *(Kardani-be-Karshenasi top-up track)*
 * **Institution:** Dr. Shariaty Technical University, Tehran, Iran
-* **Department:** Department of Computer Engineering
-* **Duration:** 2024 — Expected 2026 (Senior Undergraduate, Final Academic Year)
-* **Cumulative GPA:** **19.16 / 20.00** (~**3.97 / 4.00**)
-* **Cohort Rank:** **Top 5% Distinction / Rank 1 (Dean's Honor List)**
-* **Credits Completed:** **55 Graded Credits (Passed)**, 13 enrolled units in progress
-* **Verification Artifact:** Official transcript scan accessible in the web dossier (`nomerat-2.jpg`, `Reyhane_Javidi_BSc_Transcript_English.pdf`).
+* **Duration:** 2024–Feb 2027 (Expected)
+* **Academic Standing:** Two-year post-A.Sc. continuation program; Cumulative GPA **19.16/20.00** (20-point scale); **Rank 1 in Department** (Top 5% distinction, Dean's Honor List; 55 graded credits passed, 13 enrolled).
+* **Selected Coursework (20.00/20.00 unless noted):** Algorithm Design, Artificial Intelligence, AI Laboratory, Theory of Automata & Formal Languages, Software Engineering, Internet of Things (IoT), Probability & Statistics (**19.50/20**), Discrete Mathematics (**19.00/20**).
 
-#### Selected Core Coursework (Exact Marks / 20.00):
-| Course Title | Grade (out of 20.00) | Category | Verification / Distinction |
-| :--- | :---: | :--- | :--- |
-| **Algorithm Design** | **20.00** | Core Theoretical CS | Perfect Score |
-| **Artificial Intelligence** | **20.00** | Machine Learning & AI | Perfect Score |
-| **AI Laboratory** | **20.00** | Practical Machine Learning | Perfect Score |
-| **Theory of Automata & Formal Languages** | **20.00** | Theoretical CS | Perfect Score |
-| **Software Engineering** | **20.00** | Software Systems Design | Perfect Score |
-| **Video Game Design (TA Course)** | **20.00** | Interactive Graphics | Perfect Score (Appointed TA) |
-| **Internet of Things (IoT)** | **20.00** | Embedded & Edge Systems | Perfect Score |
-| **Probability & Statistics** | **19.50** | Mathematics & Modeling | High Distinction |
-| **Discrete Mathematics** | **19.00** | Theoretical Mathematics | High Distinction |
-| **Internet Engineering** | **19.00** | Distributed Systems | High Distinction |
-
----
-
-### 3.2. Associate of Science (A.Sc.) in Computer Software Applications
+### Associate of Science (A.Sc.) in Computer Software Applications
 * **Institution:** Dr. Shariaty Technical University, Tehran, Iran
-* **Department:** Department of Computer Engineering
-* **Duration:** 2022 — 2024 (Graduated & Conferred Feb 2024)
-* **Cumulative GPA:** **18.96 / 20.00** (~**3.91 / 4.00**)
-* **Total Credits:** **70 Units Completed (Passed)**
-* **Cohort Rank:** **Top 5% Departmental Distinction / Rank 1**
-* **Verification Artifact:** Official registry transcript scan (`nomerat-1.jpg`, `Reyhane_Javidi_Associate_Transcript_English.pdf`).
-
-#### Selected Core Coursework (Exact Marks / 20.00):
-| Course Title | Grade (out of 20.00) | Category | Notes |
-| :--- | :---: | :--- | :--- |
-| **Data Structures & Algorithms** | **20.00** | Fundamental CS | Perfect Score |
-| **Advanced Programming** | **20.00** | Software Architecture | Perfect Score |
-| **Digital Logic Circuits** | **20.00** | Computer Hardware | Perfect Score |
-| **Database Systems** | **20.00** | Relational Systems | Perfect Score |
-| **Hardware-Level Programming** | **20.00** | Systems Programming | Perfect Score |
-| **Mobile App Development Tools** | **20.00** | Mobile Engineering | Perfect Score |
-| **Systems Analysis & Design** | **20.00** | Software Engineering | Perfect Score |
-| **Final Capstone Project** | **20.00** | Applied Software Systems | Perfect Score |
-| **Computer Networks** | **19.50** | Network Architectures | High Distinction |
-| **Network Security** | **19.25** | Cybersecurity | High Distinction |
+* **Duration:** 2022–2024 (Conferred Feb 2024)
+* **Academic Standing:** Cumulative GPA **18.96/20.00** (20-point scale); **Rank 1 in Department** (Top 5% distinction; 70 graded credits conferred).
+* **Selected Coursework (20.00/20.00 unless noted):** Data Structures & Algorithms, Advanced Programming, Database Systems, Hardware-Level Programming, Digital Logic Circuits, Systems Analysis & Design, Computer Networks (**19.50/20**), Network Security (**19.25/20**).
 
 ---
 
-## 4. Research Manuscripts
+## 3. Research Manuscripts
 
 ### Backpropagation-Free Few-Shot Visual Classification via Multi-Tier Edge Adaptation
-* **Authors:** **Reyhane Javidi Alsaadi** (First & Corresponding Author) and Mohammad Reza Samadzadeh
-* **Affiliation:** Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran
-* **Status:** Under Double-Blind Peer Review (Confidential draft & code available upon institutional request)
+* **Authors:** **Reyhane Javidi Alsaadi** (First & Corresponding Author), Mohammad Reza Samadzadeh
+* **Status:** Under double-blind peer review
+* **Full CV & PDF:** Available upon faculty email request
+* **Public Summary:**
+  - Designed a backpropagation-free two-tier cascade adapting frozen self-supervised visual and vision–language encoders for on-device few-shot classification without GPU fine-tuning.
+  - Formulated closed-form regularized Fisher-LDA heads with analytical covariance shrinkage and entropy–margin uncertainty gating for rapid novel-class enrollment on mobile CPUs.
+  - Deployed via static INT8 ONNX quantization on ARM64 Android; quantitative metrics, benchmark tables, and confidential manuscript PDF are withheld publicly during double-blind review and shared upon faculty request.
 
-#### Key Methodological Contributions:
-1. **Gradient-Free Foundation Adaptation:**
-   - Designed a backpropagation-free two-tier architecture adapting frozen self-supervised visual and vision--language encoders for on-device few-shot classification without GPU fine-tuning.
-2. **Covariance-Regularized Discriminants:**
-   - Formulated closed-form regularized linear discriminant heads with analytical covariance shrinkage to resolve small-sample covariance singularity on mobile CPUs.
-3. **Uncertainty-Gated Routing:**
-   - Built calibrated Tier-1 confidence gating and sequential transductive refinement to prioritize false-negative safety under edge latency budgets.
-4. **Offline ARM64 Profiling:**
-   - Deployed and benchmarked end-to-end static INT8 ONNX execution offline on an ARM64 Android handset across controlled and in-the-wild vision benchmarks.
+---
+
+## 4. Honors & Commendations
+
+* **Presidential Letter of Commendation (Ref: 5039/202/1615):** Awarded and sealed by the President of Dr. Shariaty Technical Faculty for instructional excellence, faculty pedagogical collaboration, and peer mentorship.
+* **Departmental First-Rank Standing:** Ranked 1st across the Department of Computer Engineering in both A.Sc. and B.Sc. programs, achieving 20.00/20.00 marks in core theoretical CS, AI, and software engineering courses.
 
 ---
 
 ## 5. Teaching Experience & Academic Mentorship
 
-### Teaching Assistant (TA) — Video Game Design & Interactive Graphics
-* **Department:** Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran
+### Teaching Assistant (TA) — Game Development
+* **Institution:** Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran
 * **Supervising Faculty:** Prof. Toktam Zoghi (Assistant Professor, Dept. of Computer Engineering)
-* **Term:** Spring Semester 2026 (February — July 2026)
-* **Official Verification:** Certificate of Assistantship signed by faculty and stamped with the official seal of the **Office of Academic Affairs (اداره امور آموزش)** (`ta_certificate_en.png`, `Reyhane_Javidi_TA_Certificate_English.pdf`).
-
-#### Core Responsibilities:
-1. **Assignment Formulation:** Designed and formulated practical programming assignments and laboratory exercises in algorithmic game architecture and graphics rendering.
-2. **Grading & Code Evaluation:** Evaluated, tested, and graded student code submissions, providing detailed technical feedback throughout the semester.
-3. **Student Tutoring & Mentorship:** Conducted weekly office hours, tutorial sessions, and debugging workshops to mentor over 40 undergraduate engineering students.
-4. **Capstone Project Supervision:** Defined, supervised, and evaluated final course capstone projects in direct coordination with lead faculty.
+* **Term:** Spring 2026 (Feb–Jul 2026)
+* **Responsibilities:**
+  - Formulated practical programming assignments and laboratory exercises in algorithmic game architecture and graphics rendering.
+  - Evaluated and graded student code submissions, providing structured technical feedback throughout the semester.
+  - Conducted weekly office hours, tutorials, and debugging workshops for over 40 undergraduate engineering students.
+  - Co-supervised and assessed final course capstone projects; verified by an official certificate sealed by the Office of Academic Affairs.
 
 ---
 
-## 6. Selected Engineering & Web Development Projects
+## 6. Selected Engineering & Research Systems
 
-### 6.1. Offline Few-Shot Edge Vision — Android Inference Client
-* **Stack:** Kotlin, ONNX Runtime Mobile, Static INT8 Quantization, ARM64 CPU.
-* **Highlights:**
-  - Built a native offline Android application executing static INT8 quantized ONNX vision backbones on ARM64 CPU threads with zero-GC direct tensor buffers and deterministic low-latency inference.
-  - Implemented on-device closed-form linear algebra adaptation from a few labeled samples and front-end image-quality screening without cloud communication.
+### On-Device Few-Shot Edge Vision Client (Android) — *Kotlin, Compose, ONNX Runtime Mobile, EJML*
+* Built an offline Android client executing static INT8 ONNX vision backbones on ARM64 CPU threads with direct byte buffers, front-end image-quality checks, and on-device Cholesky closed-form enrollment without cloud inference.
+* Partitioned deployment into a lightweight base application and an optional Tier-2 companion module to keep the primary package compact while preserving full cascade fallback.
 
-### 6.2. Full-Stack Academic Portfolio & Interactive Research Showcase
-* **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, GitHub Actions CI/CD.
-* **Live Deployment:** [https://reyhane-code.github.io/](https://reyhane-code.github.io/)
-* **Highlights:**
-  - Designed and deployed an offline-ready, responsive academic web application showcasing research monographs, interactive data visualizers, and verified transcript registries.
-  - Implemented static export optimizations, automated CI/CD workflows, and accessible responsive layouts with zero layout shift (CLS 0.00).
+### Edge Quantization & Few-Shot Evaluation Pipeline — *Python, PyTorch, OpenCLIP, ONNX Runtime*
+* Implemented a reproducible benchmark and static INT8 calibration pipeline supporting episodic few-shot evaluation, FP32-vs-INT8 parity checks, and hardware latency/memory profiling scripts.
 
-### 6.3. Scalable Enterprise Web Services & Microservices Architecture
-* **Stack:** Node.js, NestJS, TypeScript, PostgreSQL, Redis, RESTful APIs, Docker.
-* **Highlights:**
-  - Architected modular backend services applying strict dependency injection, domain-driven boundaries, and secure REST APIs.
-  - Designed relational schemas and indexes in PostgreSQL; integrated Redis for low-latency session caching and request queuing.
+### Academic Portfolio & Interactive Research Portal — *Next.js 16, TypeScript, Tailwind CSS, GitHub Actions*
+* Engineered and deployed a static-exported academic web portal ([https://reyhane-code.github.io/](https://reyhane-code.github.io/)) presenting research summaries, interactive visualizers, and unofficial English translations of university documents via automated GitHub Actions CI/CD.
 
 ---
 
-## 7. Technical Competencies & Taxonomy
+## 7. Technical Skills
 
-* **Artificial Intelligence & Computer Vision:** PyTorch, TorchVision, Timm, OpenCLIP, Vision Transformers (ViT), Self-Supervised & VLM Encoders, Few-Shot Learning (Fisher-LDA), Covariance Regularization, Model Uncertainty Calibration, Scikit-Learn, NumPy, SciPy.
-* **Edge ML Deployment:** ONNX, ONNX Runtime Mobile, Static INT8 Quantization (CPUExecutionProvider), Edge Latency & PSS Memory Profiling, Hardware Benchmarking (ARM Cortex SoCs).
-* **Web & Full-Stack Development:** Next.js 16 (App Router, Static Export), React 19, TypeScript, JavaScript (ES6+), Tailwind CSS, Node.js, NestJS, Express, PostgreSQL, Redis, RESTful APIs, Responsive UI/UX.
-* **Tooling, Systems & Writing:** Git, GitHub Actions (CI/CD), Linux / Bash, LaTeX (Academic Publishing, IEEEtran), BibTeX, Vite, npm/pnpm.
+* **AI & Computer Vision:** PyTorch, TorchVision, Timm, OpenCLIP, Vision Transformers (ViT), Self-Supervised & VLM Encoders, Few-Shot Learning (Fisher-LDA), Covariance Regularization, Uncertainty Calibration, Scikit-Learn, NumPy, SciPy.
+* **Edge ML Deployment:** ONNX, ONNX Runtime Mobile, Static INT8 Quantization (CPUExecutionProvider), Latency & PSS Memory Profiling, ARM64 Mobile Benchmarking.
+* **Web & Full-Stack Engineering:** Next.js 16 (App Router, Static Export), React 19, TypeScript, JavaScript (ES6+), Tailwind CSS, Node.js, NestJS, Express, PostgreSQL, Redis, REST APIs.
+* **Tools & Scientific Writing:** Git, GitHub Actions (CI/CD), Linux / Bash, LaTeX, BibTeX, Vite, npm/pnpm.
 
 ---
 
 ## 8. Languages & Standardized Testing
 
-* **English:** Professional Working & Academic Proficiency.
-  * **IELTS Academic:** In Preparation (Exam date to be scheduled).
-* **Persian (Farsi):** Native Proficiency.
-* **Official Verification Credentials:** Academic transcripts (19.16 B.Sc. & 18.96 A.Sc.), Faculty Teaching Assistantship verification, and Presidential Commendation Letter are officially translated and available via the web portal: [https://reyhane-code.github.io/](https://reyhane-code.github.io/).
+* **English:** Professional working and academic proficiency; **IELTS Academic:** In preparation (exam date to be scheduled).
+* **Persian (Farsi):** Native language.
 
 ---
-*Verified Academic Record $\cdot$ Department of Computer Engineering $\cdot$ Dr. Shariaty Technical University*
+
+## 9. Credentials & Academic References
+
+* **Academic Records:** Unofficial English translations and original Persian scans of university transcripts, Presidential Commendation Letter, and Teaching Assistantship Certificate are accessible at [https://reyhane-code.github.io/](https://reyhane-code.github.io/).
+* **Full CV & References:** Complete quantitative CV, confidential working manuscript, and faculty letters of recommendation (including Prof. Toktam Zoghi) are available upon email request.

@@ -87,7 +87,7 @@ export default function ResearchCatalogPage() {
           </div>
 
           <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-            Develops a backpropagation-free multi-tier architecture combining frozen visual and vision--language foundation encoders with closed-form covariance regularization and uncertainty-aware routing on an offline mobile CPU. To preserve double-anonymized peer review, the exact manuscript title, domain specifics, repository URL, figures, and benchmark tables are withheld from public pages and shared privately upon academic inquiry.
+            Develops a backpropagation-free multi-tier architecture combining frozen visual and vision–language foundation encoders with closed-form covariance regularization and uncertainty-aware routing on an offline mobile CPU. To preserve double-anonymized peer review, the exact manuscript title, domain specifics, repository URL, figures, and benchmark tables are withheld from public pages and shared privately upon academic inquiry.
           </p>
 
           <div className="pt-2 flex flex-wrap gap-2.5">
@@ -104,7 +104,7 @@ export default function ResearchCatalogPage() {
               className="inline-flex items-center space-x-2 px-4 py-2 rounded bg-white text-zinc-900 border border-zinc-300 hover:border-zinc-950 hover:bg-zinc-50 font-medium text-xs transition-colors"
             >
               <IconDownload className="w-3.5 h-3.5 text-zinc-600" />
-              <span>Request Private Draft</span>
+              <span>Request Confidential Manuscript</span>
             </a>
           </div>
         </div>

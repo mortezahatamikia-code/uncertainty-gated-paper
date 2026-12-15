@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://reyhane-code.github.io"),
   title: "Reyhane Javidi Alsaadi | Computer Engineering & Edge AI Researcher",
   description:
-    "Computer Engineering Scholar (Top 5%, 19.16/20 GPA) & Lead Author in Vision Foundation Models, Few-Shot Learning, and Edge AI. Prospective M.Sc./Ph.D. Researcher.",
+    "Computer Engineering Scholar (Rank 1, 19.16/20 GPA; B.Sc. expected Feb 2027) researching Vision Foundation Models, Few-Shot Learning, and Edge AI. Seeking funded thesis-based M.Sc. or direct Ph.D. positions.",
   alternates: {
     canonical: "https://reyhane-code.github.io/",
   },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Reyhane Javidi Alsaadi | Computer Engineering & Edge AI Researcher",
     description:
-      "Top 5% Scholar (19.16/20 GPA) researching Vision Foundation Models & Edge AI. Seeking graduate research assistantships in Computer Vision & Edge Systems.",
+      "Rank 1 Computer Engineering scholar (19.16/20 GPA; B.Sc. expected Feb 2027) seeking funded M.Sc. / direct Ph.D. research assistantships in Computer Vision & Edge AI.",
     url: "https://reyhane-code.github.io/",
     type: "website",
     siteName: "Reyhane Javidi Alsaadi - Academic Research Portfolio",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Reyhane Javidi Alsaadi | Computer Engineering & Edge AI Researcher",
     description:
-      "Top 5% Scholar (19.16/20 GPA) researching Vision Foundation Models & Edge AI. Seeking graduate research assistantships in Computer Vision & Edge Systems.",
+      "Rank 1 Computer Engineering scholar (19.16/20 GPA; B.Sc. expected Feb 2027) seeking funded M.Sc. / direct Ph.D. research assistantships in Computer Vision & Edge AI.",
     images: [
       {
         url: "https://reyhane-code.github.io/reyhane-javidi.jpg",

@@ -6,14 +6,14 @@ import { IconApp, IconChevronRight, IconArrowLeft, IconGithub } from "@/componen
 export const metadata: Metadata = {
   title: "Open-Source Software & Edge Systems | Reyhane Javidi Alsaadi",
   description:
-    "Production-grade open-source software, edge AI applications, and high-performance mobile systems engineered by Reyhane Javidi Alsaadi.",
+    "Applied open-source software, edge AI applications, and mobile systems engineered by Reyhane Javidi Alsaadi.",
   alternates: {
     canonical: "https://reyhane-code.github.io/projects/",
   },
   openGraph: {
     title: "Open-Source Software & Edge Systems | Reyhane Javidi Alsaadi",
     description:
-      "Production-grade open-source software, edge AI applications, and high-performance mobile systems engineered by Reyhane Javidi Alsaadi.",
+      "Applied open-source software, edge AI applications, and mobile systems engineered by Reyhane Javidi Alsaadi.",
     url: "https://reyhane-code.github.io/projects/",
     type: "website",
     images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Open-Source Software & Edge Systems | Reyhane Javidi Alsaadi",
     description:
-      "Production-grade open-source software, edge AI applications, and high-performance mobile systems engineered by Reyhane Javidi Alsaadi.",
+      "Applied open-source software, edge AI applications, and mobile systems engineered by Reyhane Javidi Alsaadi.",
     images: ["https://reyhane-code.github.io/reyhane-javidi.webp"],
   },
 };
@@ -55,7 +55,7 @@ export default function ProjectsCatalogPage() {
           </h1>
         </div>
         <p className="text-sm text-zinc-600 max-w-2xl leading-relaxed">
-          Production-grade engineering software, mobile AI applications, and embedded tools engineered by Reyhane Javidi Alsaadi.
+          Open-source engineering software, mobile AI applications, and embedded tools built by Reyhane Javidi Alsaadi.
         </p>
       </div>
 
@@ -84,7 +84,7 @@ export default function ProjectsCatalogPage() {
           </div>
 
           <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-            Native Android application deploying static INT8 ONNX models on ARM64 CPU threads with zero-GC direct ByteBuffers, closed-form linear-algebra enrollment from a handful of photos, and front-end image quality guards. Public repository links and APK artifacts are withheld during double-anonymized peer review.
+            Native Android application deploying static INT8 ONNX models on ARM64 CPU threads with preallocated direct ByteBuffers, closed-form linear-algebra enrollment from a handful of photos, and front-end image quality guards. Public repository links and APK artifacts are withheld during double-anonymized peer review.
           </p>
 
           <div className="pt-2 flex flex-wrap gap-2.5">
@@ -127,7 +127,7 @@ export default function ProjectsCatalogPage() {
               Full-Stack Academic Portfolio &amp; Interactive Research Platform
             </h2>
             <p className="text-sm text-zinc-600 font-mono">
-              Production-grade, offline-ready web application showcasing research monographs and verified academic transcripts
+              Static-exported Next.js web application presenting research summaries alongside original transcripts and unofficial English translations
             </p>
           </div>
 
@@ -171,10 +171,10 @@ export default function ProjectsCatalogPage() {
 
           <div className="space-y-2 border-b border-zinc-200 pb-4">
             <h2 className="text-2xl font-bold text-zinc-950 leading-snug tracking-tight">
-              Scalable Enterprise Web Services &amp; Microservices Architecture
+              Full-Stack Web Services &amp; Microservices Architecture
             </h2>
             <p className="text-sm text-zinc-600 font-mono">
-              High-throughput backend service layer with strict dependency injection and caching
+              Modular Node.js / NestJS backend service layer with dependency injection and Redis caching
             </p>
           </div>
 

@@ -16,9 +16,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-zinc-600 text-xs leading-relaxed max-w-md">
-              Undergraduate Researcher at Dr. Shariaty Technical University, Tehran.
-              Focusing on Edge AI, Vision Foundation Models, Few-Shot Learning, and Trustworthy Full-Stack Systems.
-              Prospective M.Sc. / Ph.D. candidate in Computer Science & Artificial Intelligence.
+              Undergraduate Researcher at Dr. Shariaty Technical University, Tehran (B.Sc. expected Feb 2027), focusing on Vision Foundation Models, Few-Shot Edge AI, and Web Systems. Seeking funded thesis-based M.Sc. or direct-entry Ph.D. positions (Fall 2027 / Spring 2028).
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
@@ -63,7 +61,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="mailto:reyhane.code@gmail.com?subject=Confidential%20Manuscript%20Request" className="hover:text-zinc-950 text-zinc-600 transition-colors">
-                  Request Confidential Draft
+                  Request Confidential Manuscript
                 </a>
               </li>
               <li>
@@ -85,7 +83,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <span className="text-zinc-500">Kotlin &amp; Zero-GC Direct Buffers</span>
+                <span className="text-zinc-500">Kotlin &amp; Direct Native ByteBuffers</span>
               </li>
               <li>
                 <span className="text-zinc-500">ONNX Runtime Mobile (ARM64 INT8)</span>
@@ -97,7 +95,7 @@ export default function Footer() {
         <div className="border-t border-zinc-200 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500">
           <p>© {new Date().getFullYear()} Reyhane Javidi Alsaadi. Academic portfolio & research dossier.</p>
           <p className="mt-2 sm:mt-0 font-mono text-[11px] text-zinc-500">
-            Machine-Readable ATS &amp; Schema.org Semantic Microdata Enabled
+            Double-blind review safe academic portfolio
           </p>
         </div>
       </div>

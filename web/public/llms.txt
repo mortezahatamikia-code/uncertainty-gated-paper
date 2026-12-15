@@ -1,6 +1,6 @@
 # Reyhane Javidi Alsaadi — Academic & Research Profile
 
-> Computer Engineering Scholar (Top 5% Cohort, 19.16/20.00 B.Sc. GPA) and prospective M.Sc. / Ph.D. researcher in Vision Foundation Models, Few-Shot Learning, Edge AI, and Full-Stack Systems.
+> Computer Engineering Scholar (Rank 1, 19.16/20.00 B.Sc. GPA; expected Feb 2027) and prospective researcher in Vision Foundation Models, Few-Shot Learning, Edge AI, and Full-Stack Systems. Seeking funded thesis-based M.Sc. (primary) or direct-entry Ph.D. positions with RA/TA or fellowship support for Fall 2027 or Spring 2028 intake.
 
 ---
 
@@ -18,17 +18,17 @@
 
 ## 2. Academic Background & Degrees
 
-### Bachelor of Science (B.Sc.) in Computer Engineering (Software)
+### Bachelor of Science (B.Sc.) in Computer Engineering (Software — Kardani-be-Karshenasi Top-Up Track)
 - **Institution**: Dr. Shariaty Technical University, Tehran, Iran
-- **Period**: 2024 – Expected 2026
-- **Grade Point Average (GPA)**: **19.16 / 20.00** (~**3.97 / 4.00** equivalent, Rank 1 / Top 5% Distinction)
+- **Period**: 2024 – Expected Feb 2027 (two-year post-A.Sc. continuation program)
+- **Grade Point Average (GPA)**: **19.16 / 20.00** (20-point scale, Rank 1 / Top 5% Distinction)
 - **Completed Graded Credits**: 55 graded credits completed
 - **Selected Coursework (20.00 / 20.00)**: Algorithm Design, Artificial Intelligence, AI Laboratory, Theory of Automata & Formal Languages, Software Engineering, Internet of Things (IoT); Probability & Statistics (19.50/20), Discrete Mathematics (19.00/20).
 
 ### Associate of Science (A.Sc.) in Computer Software Applications
 - **Institution**: Dr. Shariaty Technical University, Tehran, Iran
 - **Period**: 2022 – 2024 (Conferred Feb 2024)
-- **Grade Point Average (GPA)**: **18.96 / 20.00** (~**3.91 / 4.00** equivalent, Rank 1 / Top 5% Distinction)
+- **Grade Point Average (GPA)**: **18.96 / 20.00** (20-point scale, Rank 1 / Top 5% Distinction)
 - **Completed Credits**: 70 graded credits conferred
 - **Selected Coursework (20.00 / 20.00)**: Data Structures & Algorithms, Advanced Programming, Database Systems, Digital Logic Circuits, Operating Systems Lab, Final Capstone Project; Computer Networks (19.50/20), Network Security (19.25/20).
 
@@ -39,14 +39,14 @@
 ### **Backpropagation-Free Few-Shot Visual Classification via Multi-Tier Edge Adaptation**
 - **Authors**: **Reyhane Javidi Alsaadi** (First & Corresponding Author), Mohammad Reza Samadzadeh
 - **Status**: Under double-blind peer review. Exact manuscript title, target domain details, figures, quantitative benchmark tables, and public repository URLs are withheld from public indexing to preserve double-anonymized review and are available privately upon institutional request.
-- **Core Scope**: Combines frozen visual and vision--language foundation encoders with analytical covariance regularization, uncertainty-aware gating, and static INT8 quantization on ARM64 mobile CPUs without on-device backpropagation.
+- **Core Scope**: Combines frozen visual and vision–language foundation encoders with analytical covariance regularization, uncertainty-aware gating, and static INT8 quantization on ARM64 mobile CPUs without on-device backpropagation.
 
 ---
 
 ## 4. Engineering & Applied Systems
 
 ### **Offline Few-Shot Edge Vision — Android Inference Client**
-- **Architecture**: Native Kotlin Android application using CameraX, zero-GC direct native ByteBuffers (`ByteBuffer.allocateDirect`), closed-form linear algebra adaptation, and front-end image quality screening.
+- **Architecture**: Native Kotlin Android application using CameraX, preallocated direct native ByteBuffers (`ByteBuffer.allocateDirect`), closed-form linear algebra adaptation, and front-end image quality screening.
 - **Edge Inference Engine**: Static INT8 ONNX Runtime Mobile executing on ARM64 CPU threads with zero cloud dependence.
 
 ### **Backend & Full-Stack Web Engineering**
@@ -58,23 +58,23 @@
 ## 5. Honors, Distinctions & Academic Appointments
 
 1. **Presidential Letter of Commendation (Ref: 5039/202/1615)**: Conferred by the President of Dr. Shariaty Technical University recognizing teaching excellence and peer mentorship.
-2. **Teaching Assistant (TA) Appointment — Video Game Design & Interactive Graphics (Spring 2026)**: Supervised by Prof. Toktam Zoghi; instructed and mentored 40+ undergraduate engineering students, validated by the Office of Academic Affairs.
+2. **Teaching Assistant (TA) Appointment — Game Development (Spring 2026)**: Supervised by Prof. Toktam Zoghi; instructed and mentored 40+ undergraduate engineering students, validated by the Office of Academic Affairs.
 3. **First-Rank Scholastic Standing**: Ranked 1st across both A.Sc. (18.96/20) and B.Sc. (19.16/20) programs.
 
 ---
 
-## 6. Official Document & Verification Registry
+## 6. Academic Records (Unofficial English Translations)
 
 - **Academic Curriculum Vitae (PDF)**:
   [https://reyhane-code.github.io/Reyhane_Javidi_Alsaadi_CV.pdf](https://reyhane-code.github.io/Reyhane_Javidi_Alsaadi_CV.pdf)
-- **B.Sc. Official Academic Transcript (English Translation PDF)**:
+- **B.Sc. Academic Transcript (Unofficial English Translation PDF)**:
   [https://reyhane-code.github.io/Reyhane_Javidi_BSc_Transcript_English.pdf](https://reyhane-code.github.io/Reyhane_Javidi_BSc_Transcript_English.pdf)
-- **Associate Official Academic Transcript (English Translation PDF)**:
+- **Associate Academic Transcript (Unofficial English Translation PDF)**:
   [https://reyhane-code.github.io/Reyhane_Javidi_Associate_Transcript_English.pdf](https://reyhane-code.github.io/Reyhane_Javidi_Associate_Transcript_English.pdf)
-- **Presidential Letter of Commendation (English Translation PDF)**:
+- **Presidential Letter of Commendation (Unofficial English Translation PDF)**:
   [https://reyhane-code.github.io/Reyhane_Javidi_Commendation_Letter_English.pdf](https://reyhane-code.github.io/Reyhane_Javidi_Commendation_Letter_English.pdf)
-- **Teaching Assistant (TA) Certificate of Appointment (English Translation PDF)**:
+- **Teaching Assistant (TA) Certificate of Appointment (Unofficial English Translation PDF)**:
   [https://reyhane-code.github.io/Reyhane_Javidi_TA_Certificate_English.pdf](https://reyhane-code.github.io/Reyhane_Javidi_TA_Certificate_English.pdf)
 
 ---
-*For confidential working manuscript drafts or academic inquiries, contact reyhane.code@gmail.com.*
+*For the full quantitative CV, confidential working manuscript, or academic inquiries, contact reyhane.code@gmail.com.*

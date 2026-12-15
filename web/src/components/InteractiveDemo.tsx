@@ -154,7 +154,7 @@ export default function InteractiveDemo() {
             <span>Interactive Client-Side Engine Demo</span>
           </div>
           <h2 className="text-2xl font-bold text-white tracking-tight">
-            Live BioDINO-Edge Foliar Inference Simulator
+            Interactive Multi-Tier Edge Inference Simulator
           </h2>
         </div>
         <p className="text-xs text-slate-400 max-w-sm">

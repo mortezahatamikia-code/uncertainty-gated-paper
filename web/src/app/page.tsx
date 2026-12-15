@@ -158,7 +158,7 @@ export default function HomePage() {
             <div className="lg:col-span-8 space-y-6">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-mono font-medium tracking-wide">
                 <span className="w-2 h-2 bg-[#E30613] rounded-xs" />
-                <span>Prospective Graduate Researcher • Seeking M.Sc. / Ph.D. Positions (Spring 2027 / Fall 2027)</span>
+                <span>Seeking Funded M.Sc. / Direct-Ph.D. (Fall 2027 / Spring 2028) • B.Sc. Expected Feb 2027</span>
               </div>
 
               <div className="space-y-2">
@@ -175,7 +175,7 @@ export default function HomePage() {
               </div>
 
               <p className="text-zinc-700 text-base leading-relaxed max-w-2xl">
-                Undergraduate researcher working at the intersection of <strong className="text-zinc-950 font-semibold">Vision Foundation Models</strong>, <strong className="text-zinc-950 font-semibold">Resource-Constrained Edge AI</strong>, and <strong className="text-zinc-950 font-semibold">Full-Stack Web Systems</strong>. First author of an edge computer vision manuscript under peer review, university Teaching Assistant, and recipient of the university Presidential Letter of Commendation.
+                Computer Engineering scholar working on <strong className="text-zinc-950 font-semibold">Vision Foundation Models</strong>, <strong className="text-zinc-950 font-semibold">Few-Shot Edge AI</strong>, and <strong className="text-zinc-950 font-semibold">Full-Stack Web Systems</strong>. First author of a manuscript under double-blind review, university Teaching Assistant, and recipient of a Presidential Letter of Commendation.
               </p>
 
               {/* Action Buttons — Categorized 3x2 Grid */}
@@ -192,12 +192,12 @@ export default function HomePage() {
                   </a>
 
                   <a
-                    href="mailto:reyhane.code@gmail.com?subject=Working%20Manuscript%20Request%20-%20Edge%20Few-Shot%20Vision&body=Dear%20Reyhane,%0A%0AI%20am%20interested%20in%20reviewing%20your%20confidential%20working%20manuscript%20draft...%0A%0ABest%20regards,"
+                    href="mailto:reyhane.code@gmail.com?subject=Full%20CV%20%26%20Confidential%20Manuscript%20Request&body=Dear%20Reyhane,%0A%0AI%20am%20interested%20in%20reviewing%20your%20full%20quantitative%20CV%20and%20confidential%20working%20manuscript%20draft.%0A%0ABest%20regards,"
                     className="flex items-center justify-center space-x-2 px-3 py-2.5 rounded bg-white text-zinc-900 font-medium text-xs hover:bg-zinc-100 border border-zinc-300 hover:border-zinc-950 transition-colors text-center"
-                    title="Request confidential manuscript draft via email"
+                    title="Request full quantitative CV and submitted manuscript via email"
                   >
                     <IconMail className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
-                    <span className="truncate">Request Draft</span>
+                    <span className="truncate">Request Full CV &amp; Manuscript</span>
                   </a>
 
                   <Link
@@ -273,7 +273,7 @@ export default function HomePage() {
                 <div className="p-3.5">
                   <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Academic Service</div>
                   <div className="text-xl font-bold text-zinc-950 font-mono mt-0.5">Teaching Asst.</div>
-                  <div className="text-[11px] text-zinc-600 mt-0.5">Graphics &amp; Game Dev</div>
+                  <div className="text-[11px] text-zinc-600 mt-0.5">Game Development</div>
                 </div>
               </div>
             </div>
@@ -302,7 +302,7 @@ export default function HomePage() {
                   <div className="text-xs text-zinc-500 font-mono mt-0.5">Edge AI &amp; Vision Researcher</div>
                   <div className="mt-2.5 flex items-center justify-between text-[11px] font-mono text-zinc-600 pt-2 border-t border-zinc-100">
                     <span>Tehran, IR</span>
-                    <span className="text-zinc-950 font-medium">Open to M.Sc. / Ph.D.</span>
+                    <span className="text-zinc-950 font-medium">B.Sc. Exp. Feb 2027</span>
                   </div>
                 </div>
               </div>
@@ -328,7 +328,7 @@ export default function HomePage() {
               href="/research/edge-vision/"
               className="text-xs text-zinc-900 hover:text-zinc-600 flex items-center space-x-1 font-mono font-semibold"
             >
-              <span>Research Scope &amp; Draft Request</span>
+              <span>Research Scope &amp; Manuscript Request</span>
               <IconChevronRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -398,97 +398,97 @@ export default function HomePage() {
                 className="inline-flex items-center space-x-2 px-4 py-2 rounded bg-white text-zinc-900 border border-zinc-300 hover:border-zinc-950 font-medium text-xs transition-colors"
               >
                 <IconMail className="w-3.5 h-3.5 text-zinc-600" />
-                <span>Request Private Draft</span>
+                <span>Request Confidential Manuscript</span>
               </a>
             </div>
           </div>
         </section>
 
-        {/* 02. PROSPECTIVE GRADUATE RESEARCH DIRECTIONS */}
+        {/* 02. GRADUATE RESEARCH INTERESTS & OPEN QUESTIONS */}
         <section id="research-interests" className="space-y-4">
           <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
             <div className="flex items-center space-x-2">
               <span className="w-2 h-2 bg-[#E30613] rounded-xs" />
               <h2 className="text-xs font-mono font-bold text-zinc-950 uppercase tracking-wider">
-                02 // Prospective Graduate Research Directions
+                02 // Graduate Research Interests
               </h2>
             </div>
-            <span className="text-xs text-zinc-500 font-mono">Future Ph.D. / M.Sc. Thrusts</span>
+            <span className="text-xs text-zinc-500 font-mono">M.Sc. / Ph.D. Inquiry Areas</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {/* Direction 1 */}
+            {/* Interest 1 */}
             <div className="border border-zinc-200 bg-white p-6 shadow-xs space-y-3">
               <div className="flex items-center space-x-2 border-b border-zinc-100 pb-2">
                 <span className="w-2 h-2 rounded-xs bg-zinc-950" />
-                <h3 className="font-bold text-zinc-950 text-sm">Domain-Invariant Visual Representation Disentanglement</h3>
+                <h3 className="font-bold text-zinc-950 text-sm">Context-Invariant Visual Representations</h3>
               </div>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Standard vision models frequently entangle background environment and object texture with fine-grained visual cues. My research aims to formulate <strong className="text-zinc-900">domain-disentangled representation learning</strong>, separating query features into context-invariant factors for zero-shot generalization across unseen domains.
+                Investigating how self-supervised visual patch features separate target object attributes from cluttered backgrounds under domain shift without retraining full backbone weights.
               </p>
               <div className="pt-1 flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-700">
-                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Cross-Crop Invariance</span>
-                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Disentangled Manifolds</span>
+                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Domain Shift</span>
+                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Foundation Embeddings</span>
               </div>
             </div>
 
-            {/* Direction 2 */}
+            {/* Interest 2 */}
             <div className="border border-zinc-200 bg-white p-6 shadow-xs space-y-3">
               <div className="flex items-center space-x-2 border-b border-zinc-100 pb-2">
                 <span className="w-2 h-2 rounded-xs bg-zinc-950" />
-                <h3 className="font-bold text-zinc-950 text-sm">Autonomous Support-Buffer Outlier Rejection on Edge Hardware</h3>
+                <h3 className="font-bold text-zinc-950 text-sm">Robust Few-Shot Support Filtering</h3>
               </div>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                In robotic scouting and few-shot adaptation, support caches frequently encounter sensor blur or background occlusions. I plan to research <strong className="text-zinc-900">closed-form statistical filtering</strong> (robust distance estimators and analytical shrinkage) directly inside edge support buffers for real-time outlier purge without backpropagation.
+                Studying how analytical covariance shrinkage and statistical outlier rejection behave when few-shot support sets contain blurred, occluded, or mislabeled samples.
               </p>
               <div className="pt-1 flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-700">
-                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Robust Mahalanobis Filter</span>
-                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Zero-Gradient Support</span>
+                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Covariance Shrinkage</span>
+                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Outlier Rejection</span>
               </div>
             </div>
 
-            {/* Direction 3 */}
+            {/* Interest 3 */}
             <div className="border border-zinc-200 bg-white p-6 shadow-xs space-y-3">
               <div className="flex items-center space-x-2 border-b border-zinc-100 pb-2">
                 <span className="w-2 h-2 rounded-xs bg-zinc-950" />
-                <h3 className="font-bold text-zinc-950 text-sm">Resource-Constrained Deep Learning &amp; Zero-Gradient Edge Adaptation</h3>
+                <h3 className="font-bold text-zinc-950 text-sm">Resource-Constrained Edge Inference</h3>
               </div>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Investigating analytical closed-form linear discriminants, sub-4-bit INT4/INT8 quantization, and transductive calibration on high-throughput microprocessors to deploy multi-scale vision transformers directly onto constrained edge hardware and mobile payloads with deterministic low-latency inference.
+                Exploring accuracy–latency–memory trade-offs across static quantization and adaptive multi-tier cascades when deploying vision backbones on CPU-only mobile devices.
               </p>
               <div className="pt-1 flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-700">
-                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">4-Bit Quantization</span>
-                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Deterministic Latency</span>
+                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">INT8 Quantization</span>
+                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Adaptive Cascades</span>
               </div>
             </div>
 
-            {/* Direction 4 */}
+            {/* Interest 4 */}
             <div className="border border-zinc-200 bg-white p-6 shadow-xs space-y-3">
               <div className="flex items-center space-x-2 border-b border-zinc-100 pb-2">
                 <span className="w-2 h-2 rounded-xs bg-zinc-950" />
-                <h3 className="font-bold text-zinc-950 text-sm">Trustworthy, Calibrated &amp; Taxonomy-Grounded Multimodal AI</h3>
+                <h3 className="font-bold text-zinc-950 text-sm">Uncertainty Calibration &amp; Safe Abstention</h3>
               </div>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Bridging self-supervised visual patch representations with hierarchical taxonomies and structured knowledge graphs, emphasizing rigorous uncertainty quantification and conformal prediction bounds to guarantee safe, trustworthy automated decisions.
+                Examining how entropy-based gating and conformal calibration can quantify predictive uncertainty and flag ambiguous cases reliably in cost-sensitive applications.
               </p>
               <div className="pt-1 flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-700">
-                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Conformal Prediction</span>
-                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Uncertainty Calibration</span>
+                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Conformal Calibration</span>
+                <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200">Uncertainty Gating</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 03. ACADEMIC EDUCATION & VERIFIED TRANSCRIPTS */}
+        {/* 03. ACADEMIC EDUCATION & OFFICIAL TRANSCRIPTS */}
         <section id="education" className="space-y-6">
           <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
             <div className="flex items-center space-x-2">
               <span className="w-2 h-2 bg-[#E30613] rounded-xs" />
               <h2 className="text-xs font-mono font-bold text-zinc-950 uppercase tracking-wider">
-                03 // Academic Education &amp; Verified Transcripts
+                03 // Academic Education &amp; Official Transcripts
               </h2>
             </div>
-            <span className="text-xs text-zinc-500 font-mono">B.Sc. &amp; A.Sc. Official Portals</span>
+            <span className="text-xs text-zinc-500 font-mono">B.Sc. &amp; A.Sc. Official Records</span>
           </div>
 
           {/* 1. BACHELOR'S DEGREE */}
@@ -497,15 +497,15 @@ export default function HomePage() {
               <div>
                 <div className="flex items-center space-x-2">
                   <span className="px-2 py-0.5 rounded bg-zinc-950 text-white text-[10px] font-mono uppercase tracking-wider font-semibold">
-                    Current Degree Program
+                    Kardani-be-Karshenasi Track
                   </span>
-                  <span className="text-xs font-mono text-zinc-500">2024 — Expected 2026</span>
+                  <span className="text-xs font-mono text-zinc-500">2024 — Expected Feb 2027</span>
                 </div>
                 <h3 className="text-xl font-bold text-zinc-950 tracking-tight mt-1">
                   Bachelor of Science (B.Sc.) in Computer Engineering — Software
                 </h3>
                 <p className="text-xs text-zinc-600 font-mono mt-0.5">
-                  Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran
+                  Two-year post-A.Sc. continuation program • Dr. Shariaty Technical University, Tehran, Iran
                 </p>
               </div>
               <div>
@@ -518,7 +518,7 @@ export default function HomePage() {
                       hasDualVersion: true,
                       englishSrc: "/bsc_transcript_en.png",
                       englishPdf: "/Reyhane_Javidi_BSc_Transcript_English.pdf",
-                      englishDownloadLabel: "Download English (PDF)",
+                      englishDownloadLabel: "Download Unofficial English (PDF)",
                       persianSrc: "/bsc_transcript_scan.png",
                       persianPdf: "/bachelorDegreeNumbers.pdf",
                       persianDownloadLabel: "Download Original Scan (PDF)",
@@ -528,50 +528,17 @@ export default function HomePage() {
                   className="inline-flex items-center space-x-2 px-3.5 py-2 rounded bg-zinc-950 hover:bg-zinc-800 text-white font-mono text-xs font-medium transition-colors shadow-2xs cursor-pointer"
                 >
                   <IconPaper className="w-3.5 h-3.5" />
-                  <span>Inspect B.Sc. Transcript (EN / Scan)</span>
+                  <span>Inspect B.Sc. Transcript (Unofficial EN / Scan)</span>
                 </button>
               </div>
             </div>
 
-            {/* High-Distinction Coursework Matrix */}
-            <div className="space-y-2">
-              <span className="text-xs font-bold text-zinc-950 uppercase tracking-wider font-mono">
-                Advanced Computer Science &amp; AI Coursework (Official Marks)
+            {/* Compact Core Coursework Summary */}
+            <div className="border border-zinc-200 bg-zinc-50/60 p-4 text-xs text-zinc-700 leading-relaxed">
+              <span className="font-bold text-zinc-950 uppercase tracking-wider font-mono text-[11px] block mb-1">
+                Core CS &amp; AI Coursework (19.16 / 20.00 Cumulative GPA • 55 Graded Credits Passed)
               </span>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 border border-zinc-200 divide-x divide-y divide-zinc-200 bg-white text-xs">
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Algorithm Design</span>
-                  <span className="font-mono font-bold text-[#E30613]">20.00 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Artificial Intelligence</span>
-                  <span className="font-mono font-bold text-[#E30613]">20.00 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">AI Laboratory</span>
-                  <span className="font-mono font-bold text-zinc-950">20.00 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Theory of Automata &amp; Lang.</span>
-                  <span className="font-mono font-bold text-zinc-950">20.00 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Probability &amp; Statistics</span>
-                  <span className="font-mono font-bold text-zinc-950">19.50 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Discrete Mathematics</span>
-                  <span className="font-mono font-bold text-zinc-950">19.00 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Software Engineering</span>
-                  <span className="font-mono font-bold text-zinc-950">20.00 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Internet of Things (IoT)</span>
-                  <span className="font-mono font-bold text-zinc-950">20.00 / 20</span>
-                </div>
-              </div>
+              Algorithm Design, Artificial Intelligence, AI Laboratory, Theory of Automata, Software Engineering, and IoT (<strong className="text-zinc-950">20.00 / 20</strong>); Probability &amp; Statistics (<strong className="text-zinc-950">19.50 / 20</strong>); Discrete Mathematics (<strong className="text-zinc-950">19.00 / 20</strong>). Complete course-by-course grades are viewable in the transcript modal.
             </div>
           </div>
 
@@ -602,7 +569,7 @@ export default function HomePage() {
                       hasDualVersion: true,
                       englishSrc: "/asc_transcript_en.png",
                       englishPdf: "/Reyhane_Javidi_Associate_Transcript_English.pdf",
-                      englishDownloadLabel: "Download English (PDF)",
+                      englishDownloadLabel: "Download Unofficial English (PDF)",
                       persianSrc: "/asc_transcript_scan.png",
                       persianPdf: "/associateDegreeNumbers.pdf",
                       persianDownloadLabel: "Download Original Scan (PDF)",
@@ -612,50 +579,17 @@ export default function HomePage() {
                   className="inline-flex items-center space-x-2 px-3.5 py-2 rounded bg-zinc-950 hover:bg-zinc-800 text-white font-mono text-xs font-medium transition-colors shadow-2xs cursor-pointer"
                 >
                   <IconPaper className="w-3.5 h-3.5" />
-                  <span>Inspect Associate Transcript (EN / Scan)</span>
+                  <span>Inspect Associate Transcript (Unofficial EN / Scan)</span>
                 </button>
               </div>
             </div>
 
-            {/* Foundational Coursework Matrix */}
-            <div className="space-y-2">
-              <span className="text-xs font-bold text-zinc-950 uppercase tracking-wider font-mono">
-                Foundational CS &amp; Systems Coursework (Official Marks)
+            {/* Compact Foundational Coursework Summary */}
+            <div className="border border-zinc-200 bg-zinc-50/60 p-4 text-xs text-zinc-700 leading-relaxed">
+              <span className="font-bold text-zinc-950 uppercase tracking-wider font-mono text-[11px] block mb-1">
+                Foundational CS &amp; Systems Coursework (18.96 / 20.00 Cumulative GPA • 70 Credits Conferred)
               </span>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 border border-zinc-200 divide-x divide-y divide-zinc-200 bg-white text-xs">
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Data Structures</span>
-                  <span className="font-mono font-bold text-[#E30613]">20.00 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Advanced Programming</span>
-                  <span className="font-mono font-bold text-zinc-950">20.00 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Database Systems</span>
-                  <span className="font-mono font-bold text-zinc-950">20.00 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Digital Logic Circuits</span>
-                  <span className="font-mono font-bold text-zinc-950">20.00 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Computer Networks</span>
-                  <span className="font-mono font-bold text-zinc-950">19.50 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Network Security</span>
-                  <span className="font-mono font-bold text-zinc-950">19.25 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Operating Systems Lab</span>
-                  <span className="font-mono font-bold text-zinc-950">20.00 / 20</span>
-                </div>
-                <div className="p-3 flex items-center justify-between">
-                  <span className="text-zinc-800 font-medium">Final Capstone Project</span>
-                  <span className="font-mono font-bold text-zinc-950">20.00 / 20</span>
-                </div>
-              </div>
+              Data Structures, Advanced Programming, Database Systems, Digital Logic Circuits, Operating Systems Lab, and Final Capstone (<strong className="text-zinc-950">20.00 / 20</strong>); Computer Networks (<strong className="text-zinc-950">19.50 / 20</strong>); Network Security (<strong className="text-zinc-950">19.25 / 20</strong>). Full record available via the transcript button.
             </div>
           </div>
         </section>
@@ -706,7 +640,7 @@ export default function HomePage() {
                       hasDualVersion: true,
                       englishSrc: "/commendation_letter_en.png",
                       englishPdf: "/Reyhane_Javidi_Commendation_Letter_English.pdf",
-                      englishDownloadLabel: "Download English (PDF)",
+                      englishDownloadLabel: "Download Unofficial English (PDF)",
                       persianSrc: "/letterOfCommendation.jpg",
                       persianPdf: "/letterOfCommendation.jpg",
                       persianDownloadLabel: "Download Original Parchment (JPG)",
@@ -716,7 +650,7 @@ export default function HomePage() {
                   className="inline-flex items-center space-x-2 px-3.5 py-2 rounded bg-zinc-950 hover:bg-zinc-800 text-white font-mono text-xs font-medium transition-colors shadow-2xs cursor-pointer"
                 >
                   <IconPaper className="w-3.5 h-3.5" />
-                  <span>Inspect Commendation Letter (EN / Scan)</span>
+                  <span>Inspect Commendation Letter (Unofficial EN / Scan)</span>
                 </button>
               </div>
             </div>
@@ -730,7 +664,7 @@ export default function HomePage() {
                     <span>Academic Affairs Certificate</span>
                   </span>
                   <span className="text-[10px] font-mono text-zinc-600 bg-zinc-100 px-2 py-0.5 rounded border border-zinc-200">
-                    Term: 01/2026 – 07/2026
+                    Term: Spring 2026 (Feb–Jul 2026)
                   </span>
                 </div>
                 <h3 className="text-base font-bold text-zinc-950">
@@ -754,7 +688,7 @@ export default function HomePage() {
                       hasDualVersion: true,
                       englishSrc: "/ta_certificate_en.png",
                       englishPdf: "/Reyhane_Javidi_TA_Certificate_English.pdf",
-                      englishDownloadLabel: "Download English (PDF)",
+                      englishDownloadLabel: "Download Unofficial English (PDF)",
                       persianSrc: "/teachingAssistantCertificate.png",
                       persianPdf: "/teachingAssistantCertificate.pdf",
                       persianDownloadLabel: "Download Original Certificate (PDF)",
@@ -764,7 +698,7 @@ export default function HomePage() {
                   className="inline-flex items-center space-x-2 px-3.5 py-2 rounded bg-zinc-950 hover:bg-zinc-800 text-white font-mono text-xs font-medium transition-colors shadow-2xs cursor-pointer"
                 >
                   <IconPaper className="w-3.5 h-3.5" />
-                  <span>Inspect TA Certificate (EN / Scan)</span>
+                  <span>Inspect TA Certificate (Unofficial EN / Scan)</span>
                 </button>
               </div>
             </div>
@@ -842,7 +776,7 @@ export default function HomePage() {
               <div className="p-4 space-y-1.5">
                 <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">3. Offline Memory &amp; Guards</span>
                 <p className="text-zinc-600 leading-relaxed text-[11px]">
-                  Compact base APK with modular model loading, zero-GC direct ByteBuffers, and front-end image-quality screening.
+                  Compact base APK with modular model loading, preallocated direct ByteBuffers, and front-end image-quality screening.
                 </p>
               </div>
             </div>
@@ -867,7 +801,7 @@ export default function HomePage() {
                   Full-Stack Web Platforms &amp; Scalable Microservices Architecture
                 </h3>
                 <p className="text-xs text-zinc-600 font-mono mt-0.5">
-                  Production-Grade Modern Web Engineering • Automated CI/CD • RESTful Service Architecture
+                  Modern Web Engineering • Automated CI/CD • RESTful Service Architecture
                 </p>
               </div>
 
@@ -942,7 +876,7 @@ export default function HomePage() {
                 <li>• <strong className="text-zinc-900">ONNX Runtime</strong> &amp; ONNX Runtime Mobile</li>
                 <li>• <strong className="text-zinc-900">INT8 Static Quantization</strong> (CPUExecutionProvider)</li>
                 <li>• On-Device Mobile CPU Inference (ARM64)</li>
-                <li>• Low-Latency &amp; Zero-Allocation Direct Memory</li>
+                <li>• Direct ByteBuffer Tensor Handling &amp; Profiling</li>
                 <li>• Real-Time Profiling &amp; Edge Hardware Benchmarking</li>
                 <li>• Python (Model Export, Pipeline &amp; Tooling)</li>
               </ul>
@@ -975,7 +909,7 @@ export default function HomePage() {
                 Prospective Faculty &amp; Research Lab Inquiries
               </h2>
               <p className="text-sm text-zinc-600 max-w-2xl leading-relaxed">
-                Currently exploring <strong className="text-zinc-950">M.Sc. / Ph.D. research assistantship positions</strong> for Spring 2027 / Fall 2027. Prepared to contribute immediately with first-author manuscript drafting, closed-form mathematical modeling, and optimized edge deployment.
+                Expected to complete the B.Sc. in <strong className="text-zinc-950">Feb 2027</strong>. Primarily targeting <strong className="text-zinc-950">funded thesis-based M.Sc.</strong> (or <strong className="text-zinc-950">direct-entry Ph.D.</strong>) programs for <strong className="text-zinc-950">Fall 2027 or Spring 2028</strong> intake, seeking full <strong className="text-zinc-950">RA / TA or fellowship funding</strong>.
               </p>
             </div>
 
@@ -1008,9 +942,9 @@ export default function HomePage() {
             </div>
 
             <div className="p-4 space-y-1">
-              <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">Official Verifiable Records</span>
+              <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">Academic Documents &amp; Scans</span>
               <p className="text-zinc-600 leading-relaxed text-[11px]">
-                Official university transcripts (19.16 B.Sc. &amp; 18.96 A.Sc. GPA, Rank 1 Distinction), Presidential commendation, and TA certificate available upon request.
+                Unofficial English translations and original Persian university scans (transcripts, commendation letter, TA certificate) are inspectable in Section 03 above; no document has been officially or sworn-translated yet.
               </p>
             </div>
 
@@ -1025,7 +959,7 @@ export default function HomePage() {
             <div className="p-4 space-y-1">
               <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">Direct Communication</span>
               <p className="text-zinc-600 leading-relaxed text-[11px]">
-                Direct primary contact: <a href="mailto:reyhane.code@gmail.com" className="text-zinc-950 underline font-mono font-medium">reyhane.code@gmail.com</a>. Prompt responses guaranteed within 24 hours.
+                Direct primary contact: <a href="mailto:reyhane.code@gmail.com" className="text-zinc-950 underline font-mono font-medium">reyhane.code@gmail.com</a>.
               </p>
             </div>
           </div>
@@ -1119,7 +1053,7 @@ export default function HomePage() {
                 {activeDocumentModal.hasDualVersion ? (
                   transcriptTab === "en" ? (
                     <p className="leading-relaxed">
-                      <strong className="text-zinc-950 font-semibold">Unofficial English Academic Translation:</strong> Prepared for graduate admissions evaluation. Official certified and sworn translation bearing the seal of the Ministry of Justice and Ministry of Foreign Affairs is available upon institutional request.
+                      <strong className="text-zinc-950 font-semibold">Unofficial English Translation:</strong> Self-prepared for preliminary academic review; no documents have been officially or sworn-translated yet. The original Persian university record is viewable in the adjacent tab.
                     </p>
                   ) : (
                     <p className="leading-relaxed">
@@ -1144,7 +1078,7 @@ export default function HomePage() {
                     <IconDownload className="w-3.5 h-3.5 text-white" />
                     <span>
                       {transcriptTab === "en"
-                        ? (activeDocumentModal.englishDownloadLabel || "Download English (PDF)")
+                        ? (activeDocumentModal.englishDownloadLabel || "Download Unofficial English (PDF)")
                         : (activeDocumentModal.persianDownloadLabel || "Download Original Document")}
                     </span>
                   </a>

@@ -83,7 +83,7 @@ export default function EdgeAndroidOverviewPage() {
             <div className="w-9 h-9 rounded bg-zinc-100 flex items-center justify-center">
               <IconApp className="w-4 h-4 text-zinc-800" />
             </div>
-            <h3 className="font-bold text-zinc-950 text-sm font-mono">1. CameraX &amp; Zero-GC Tensor</h3>
+            <h3 className="font-bold text-zinc-950 text-sm font-mono">1. CameraX &amp; Direct-Buffer Tensors</h3>
             <p className="text-xs text-zinc-600 leading-relaxed">
               Uses preallocated direct ByteBuffers for 224&times;224 image normalization to avoid JVM garbage-collector pauses during live scouting.
             </p>
