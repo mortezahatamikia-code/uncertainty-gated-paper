@@ -133,7 +133,7 @@ com.biodino.edge/
 * **Min SDK:** API 24 (Android 7.0) | **Target / Compile SDK:** API 35 (Android 15)
 
 ### Option A: Install Pre-Compiled APK
-Download the latest release APK (`BioDINO-Edge-v1.0.1-*.apk`) from [Releases](https://github.com/mortezahatamikia-code/uncertainty-gated-paper/releases).
+Download the latest release APK (`BioDINO-Edge-v1.0.1-*.apk`) from [Releases](https://github.com/reyhane-code/BioDINO-Edge-android/releases).
 
 ### Option B: Build from Source
 
