@@ -10,6 +10,7 @@ import java.util.Locale
 class TtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
+    @Volatile
     private var isReady = false
     private var lastSpokenText: String? = null
     private var lastSpokenTimestamp: Long = 0L

@@ -1,226 +1,163 @@
-# BioDINO-Edge Android: On-Device Vision Foundation Models for Trustworthy Few-Shot Plant Pathology
+# BioDINO-Edge Android
 
-[![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026%2B)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
+[![Version](https://img.shields.io/badge/Release-v1.0.1%20(Build%202)-blue)](#-getting-started)
+[![Platform](https://img.shields.io/badge/Platform-Android%207.0%2B%20(API%2024%2B)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0%20%7C%20Compose%20M3-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Runtime](https://img.shields.io/badge/Inference-ONNX%20Runtime%20Mobile-005CED)](https://onnxruntime.ai)
-[![Architecture](https://img.shields.io/badge/Architecture-Clean%20%7C%20MVI-purple)](#-clean-architecture--package-structure)
-[![Quantization](https://img.shields.io/badge/Precision-INT8%20Quantized-success)](#1-dual-tier-edge-architecture-efficiency-vs-lab-rigour)
-[![Edge AI](https://img.shields.io/badge/Network-100%25%20Air--Gapped%20%2F%20Offline-green)](#-abstract--field-motivation)
-[![Peak Accuracy](https://img.shields.io/badge/Peak%20Accuracy-98.39%25-brightgreen)](#-empirical-benchmarks)
-[![Edge Latency](https://img.shields.io/badge/Latency-24ms%20(%3E40%20FPS)-orange)](#-empirical-benchmarks)
+[![Quantization](https://img.shields.io/badge/Precision-INT8%20Quantized-success)](#dual-tier-on-device-inference)
+[![Offline](https://img.shields.io/badge/Network-100%25%20Offline%20Inference-green)](#-overview)
 [![License](https://img.shields.io/badge/License-CC--BY--4.0-lightgrey)](LICENSE)
 
 ---
 
-## 🌾 Abstract & Field Motivation
+## Overview
 
-Modern deep learning architectures for precision agriculture predominantly rely on cloud APIs, creating a catastrophic point of failure for real-world agronomic monitoring in rural environments. In major horticultural and viticultural hubs—such as the **Niagara Peninsula and Okanagan Valley in Canada**, and the **Hawke's Bay and Marlborough regions in New Zealand**—growers routinely operate in rugged orchards, vineyards, and field blocks with intermittent or nonexistent cellular connectivity. Furthermore, standard zero-shot vision classifiers exhibit severe fragility when confronted with fine-grained botanical lookalikes (e.g., distinguishing grapevine *Black rot* from *Esca / Measles*).
-
-**BioDINO-Edge Android** bridges this gap. It is an industrial-grade, fully air-gapped native mobile implementation of our research framework:
-> *"BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis"*
-
-By coupling self-supervised **DINOv2 Small** with biological organismic representations from **BioCLIP**, regularized through **Ledoit-Wolf Fisher Discriminant Analysis (Fisher-LDA)**, the application delivers lab-grade diagnostic precision directly on everyday smartphone hardware with **zero cloud dependencies, sub-25ms latency, and rigorous uncertainty calibration**.
+**BioDINO-Edge Android** is a 100% offline, on-device plant pathology scanner built with Kotlin, Jetpack Compose (Material 3), CameraX, and ONNX Runtime Mobile. It is designed for field diagnosis of foliar diseases without requiring cellular connectivity or cloud APIs.
 
 ---
 
-## 🔬 Core Scientific & Mathematical Innovations
+## Inference Pipeline & Capabilities
 
+```text
+┌────────────────────────────────────────────────────────┐
+│            Android CameraX / Gallery Input             │
+│  640x640 RGBA_8888, KEEP_ONLY_LATEST, Tap-to-Focus,    │
+│  Pinch-to-Zoom, EXIF-safe ARGB_8888 Gallery Decode     │
+└───────────────────────────┬────────────────────────────┘
+                            │
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│      ImageQualityEvaluator & PreallocatedTensor        │
+│  Laplacian Blur & Darkness Guard + 224x224 Center-Crop │
+│  Direct FloatBuffer (NCHW RGB, ImageNet Normalization) │
+└───────────────────────────┬────────────────────────────┘
+                            │
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│       BioDinoOnnxEngine (ONNX Runtime Mobile)          │
+│  - Tier-1: Bundled DINOv2-Small INT8 (~22 MB)          │
+│  - Tier-2: Optional Companion INT8 (~85.3 MB)          │
+│  - NNAPI (Android 10+, >=3.5 GB RAM, >=6 cores)        │
+│    with automatic multi-threaded CPU fallback          │
+└───────────────────────────┬────────────────────────────┘
+                            │
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│       InferenceMath & Reactive Compose Presentation    │
+│  - Shannon Margin-Entropy Confidence & Foliage OOD Gate│
+│  - In-Field 1-to-5-Shot Custom Class Enrollment        │
+│  - Freeze/Resume Scan, Eco Mode (~15 FPS), Torch, TTS  │
+│  - Botanical Atlas, Dosage Calculator & Weather Window │
+└────────────────────────────────────────────────────────┘
 ```
-                     ┌────────────────────────────────────────────────────────┐
-                     │               Android CameraX Hardware                 │
-                     │         (640x640 RGBA_8888, KEEP_ONLY_LATEST)          │
-                     └───────────────────────────┬────────────────────────────┘
-                                                 │ Direct Bitmap Stream
-                                                 ▼
-                     ┌────────────────────────────────────────────────────────┐
-                     │          PreallocatedTensor (Zero-GC Pipeline)         │
-                     │   224x224x3 Direct FloatBuffer + ImageNet Normalization │
-                     └───────────────────────────┬────────────────────────────┘
-                                                 │ Native Memory Pointer
-                                                 ▼
-                     ┌────────────────────────────────────────────────────────┐
-                     │      ONNX Runtime Mobile (NNAPI / Hexagon DSP / CPU)   │
-                     │  Graph: DINOv2 Small + L2 Norm + 5-Shot Prototypes +   │
-                     │        Margin-Entropy Uncertainty Confidence Gate      │
-                     └───────────────────────────┬────────────────────────────┘
-                                                 │ [Probabilities, Confidence]
-                                                 ▼
-                     ┌────────────────────────────────────────────────────────┐
-                     │             Reactive MVI Presentation Layer            │
-                     │   - Real-Time Viewfinder Reticle (Dynamic Feedback)    │
-                     │   - Uncertainty-Gated Clinical Severity Score          │
-                     │   - In-Situ 5-Shot Calibration Engine                  │
-                     │   - Microclimate Agronomic Spray Window Advisory       │
-                     │   - Interactive Chemical & Tank Dosage Calculator      │
-                     └────────────────────────────────────────────────────────┘
-```
 
-### 1. Dual-Tier Edge Architecture (Efficiency vs. Lab Rigour)
-To reconcile strict mobile memory constraints with extreme diagnostic accuracy, the system deploys a dual-tier strategy:
-* **Tier-1 Fast-Path (Embedded, 21.4 MB):** An INT8-quantized DINOv2 Small backbone with an embedded analytical Fisher-LDA classifier. Bundled directly inside the APK; launches instantly and executes on-device inference in ~24 ms (>40 FPS).
-* **Tier-2 Companion Model (Optional In-App Download, 85.3 MB):** Integrates organismic biological foundation features from BioCLIP ViT-B across an 896-dimensional joint manifold ($d = 384 + 512$). Downloadable directly through the app's settings sheet when micro-differentiating highly ambiguous fungal phenotypes.
+### Dual-Tier On-Device Inference
+* **Tier-1 Base Model (Bundled, ~22 MB):** `biodino_mobile_int8.onnx` is packaged directly inside the APK (`assets/`). It outputs base class probabilities across 11 crop pathology/healthy classes (Apple, Grape, Potato), a confidence score, a 384-dimensional L2-normalized DINOv2 embedding, and a foliage score.
+* **Tier-2 Companion Model (Optional In-App Download, ~85.3 MB):** `biodino_companion_int8.onnx` can be downloaded directly from the in-app **Model Manager** sheet. When active, it is loaded from internal storage and refines base class probabilities using both `input_leaf` and `dino_features`.
 
-### 2. High-Dimensional Regularized Fisher-LDA with Ledoit-Wolf Shrinkage
-Standard few-shot nearest-centroid adapters collapse when intra-class leaf surface noise dominates inter-pathology variance. We project high-dimensional embeddings ($d = 896$) onto an optimal discriminant subspace via analytical Ledoit-Wolf covariance shrinkage:
-$$\hat{\mathbf{\Sigma}} = (1 - \rho)\mathbf{S}_W + \rho \nu \mathbf{I}_{d}, \quad \nu = \frac{1}{d}\text{Tr}(\mathbf{S}_W)$$
-This guarantees well-conditioned scatter matrices even in extreme small-sample regimes ($N \ll d$), suppressing background canopy noise while preserving pathogenic lesion signatures.
+### Image Quality & Uncertainty Gating
+* **Pre-Inference Quality Checks:** `ImageQualityEvaluator` evaluates center-crop luminance and discrete Laplacian variance to flag dark or blurred frames before reporting results.
+* **Foliage & OOD Confidence Gate:** `InferenceMath` combines base probabilities with custom prototype logits, applies softmax, and computes Shannon margin-entropy confidence (`margin * (1 - normEntropy) * foliageGate`) alongside foliage-score and dot-product OOD guards.
 
-### 3. Shannon Entropy & Margin-Gated Confidence Filtering
-To prevent hazardous misdiagnoses on out-of-distribution (OOD) objects or blurry foliage, diagnostic output passes through a dual-stage confidence gate:
-$$H(p) = -\sum_{k=1}^K p_k \log p_k, \quad \Delta_{\text{margin}} = p_{(1)} - p_{(2)}$$
-The real-time camera viewfinder dynamically alerts the agronomist when uncertainty exceeds safety thresholds, instructing proper focal distance or illumination adjustments.
-
-### 4. In-Situ 5-Shot Calibration Engine
-Field agronomists and quarantine inspectors can enroll entirely novel regional pathogens directly on the mobile device. By capturing 1 to 5 clear reference leaves, 384-dimensional morphological prototypes are synthesized and calibrated within milliseconds without requiring backpropagation, GPU servers, or internet connectivity.
+### In-Field 1-to-5-Shot Custom Enrollment
+* Growers and scouts can enroll new plant diseases directly on the device using **1 to 5 leaf photos** (plus optional healthy baseline photos).
+* `ScanViewModel` extracts 384-dimensional DINOv2 embeddings per shot, computes the L2-normalized mean prototype, and stores it locally for live inference.
 
 ---
 
-## 🏗️ Clean Architecture & Package Structure
+## Mobile App Features
 
-The codebase is built on **Domain-Driven Clean Architecture** and reactive **Model-View-Intent (MVI)** patterns, organized into strict separation of concerns:
+* **Live Camera & Gallery Modes:** Real-time CameraX viewfinder with **Tap-to-Focus**, **Pinch-to-Zoom**, **Freeze/Resume** frame capture, **Torch** toggle, and **Eco Mode** (~15 FPS throttling). Gallery mode decodes `ARGB_8888` bitmaps safely with EXIF orientation correction.
+* **Hands-Free Text-to-Speech (TTS):** `TtsManager` announces locked diagnoses (`>= 0.35` smoothed confidence) with cooldown protection and localized disease names.
+* **Botanical Atlas (`presentation/atlas/`):** Reference catalog of supported crop pathologies, symptoms, and treatment guidance.
+* **Dosage Calculator (`presentation/dosage/`):** Computes chemical dilution plans for 20L backpack sprayers and 1000L tractor tanks.
+* **Weather Window Advisory (`presentation/weather/`):** Evaluates wind, temperature, and humidity inputs for spray drift, evaporation, and wash-off risk.
+* **Scan History (`presentation/history/`):** Stores past locked diagnoses locally in `SharedPreferences` with summary statistics.
+* **Multilingual & RTL Support:** Full UI localization for **English**, **Persian (فارسی)** with full RTL layout and `Vazirmatn` typography, **French**, and **German**.
+
+---
+
+## Architecture & Package Structure
 
 ```text
 com.biodino.edge/
-├── BioDinoApp.kt                               # Global Application context
+├── BioDinoApp.kt                               # Application entry point
 ├── MainActivity.kt                             # Single-Activity host with Edge-to-Edge display
 │
-├── data/                                       # 📦 Data Layer (Hardware, Engine, Network, Repos)
+├── data/
 │   ├── engine/
-│   │   ├── BioDinoOnnxEngine.kt                # ONNX Runtime session lifecycle & NNAPI acceleration
-│   │   ├── InferenceMath.kt                    # Pure tensor math: Fisher projections, softmax & entropy
-│   │   └── PreallocatedTensor.kt               # Direct native FloatBuffer for zero-GC memory reuse
+│   │   ├── BioDinoOnnxEngine.kt                # ONNX Runtime sessions, NNAPI & CPU fallback
+│   │   ├── InferenceMath.kt                    # Custom prototype fusion, softmax & OOD gating
+│   │   └── PreallocatedTensor.kt               # Direct FloatBuffer NCHW ImageNet preprocessing
 │   ├── image/
-│   │   ├── BitmapUtils.kt                      # RGBA_8888 downsampling, center-cropping & normalization
-│   │   └── ImageQualityEvaluator.kt            # Laplacian blur detection & ambient illumination guard
+│   │   ├── BitmapUtils.kt                      # Safe ARGB_8888 decoding, EXIF fix & center-crop
+│   │   └── ImageQualityEvaluator.kt            # Laplacian blur & darkness detection
 │   ├── locale/
-│   │   ├── AppLanguage.kt                      # Language enum supporting English, Persian, French, German
-│   │   ├── AppStrings.kt                       # Interface contract for all localized UI strings
-│   │   └── [English|Persian|French|German]Strings.kt  # Full native translations & RTL support
+│   │   ├── AppLanguage.kt                      # English, Persian, French, German enum
+│   │   ├── AppStrings.kt                       # Localization contract
+│   │   └── [English|Persian|French|German]Strings.kt
 │   ├── network/
-│   │   └── ModelDownloadManager.kt             # Resilient chunked downloader with auto /blob/ to /raw/ fix
+│   │   └── ModelDownloadManager.kt             # Companion ONNX downloader with redirect handling
 │   ├── repository/
-│   │   ├── CustomPrototypesRepository.kt       # Persistent SQLite/SharedPreferences few-shot prototypes
-│   │   ├── PathologyCatalog.kt                 # Botanical etiology metadata, taxonomy & treatments
-│   │   └── ScanHistoryRepository.kt            # Local audit log of past leaf diagnoses
+│   │   ├── CustomPrototypesRepository.kt       # SharedPreferences persistence for 1-5-shot classes
+│   │   ├── PathologyCatalog.kt                 # Base 11 classes, metadata & treatment plans
+│   │   └── ScanHistoryRepository.kt            # SharedPreferences scan history log
 │   └── service/
-│       └── TtsManager.kt                       # Hands-free Text-to-Speech audio readout for field growers
+│       └── TtsManager.kt                       # On-device Text-to-Speech announcer
 │
-├── domain/                                     # 🏛️ Domain Layer (Pure Business Logic & Models)
-│   ├── model/
-│   │   ├── CustomEnrolledDisease.kt            # Entity representing an on-device 5-shot enrolled class
-│   │   ├── DiagnosisResult.kt                  # Prediction probabilities, confidence & entropy scores
-│   │   ├── DiseaseInfo.kt                      # Scientific name, symptoms & chemical treatment plans
-│   │   ├── DosagePlan.kt                       # Chemical dosage volume, water dilution & tank sizing
-│   │   └── ScanHistoryItem.kt                  # Temporal audit entity for historical review
-│   └── repository/
-│       ├── ICustomPrototypesRepository.kt      # Abstraction contract for prototype persistence
-│       └── IScanHistoryRepository.kt           # Abstraction contract for diagnosis history
+├── domain/
+│   ├── model/                                  # CustomEnrolledDisease, DiagnosisResult, DiseaseInfo, DosagePlan, ScanHistoryItem
+│   └── repository/                             # ICustomPrototypesRepository, IScanHistoryRepository
 │
-└── presentation/                               # 🎨 Presentation Layer (Jetpack Compose M3 UI)
-    ├── common/                                 # Shared design primitives (SheetCloseButton, SheetDragHandle)
+└── presentation/
+    ├── atlas/                                  # Botanical Atlas sheet
+    ├── care/                                   # Plant Care guide sheet
+    ├── common/                                 # Shared UI components & language dialog
     ├── diagnostic/                             # DiagnosticCard, ConfidenceBar, TreatmentProtocolCard
-    ├── dosage/                                 # DosageCalculatorSheet, Chemical & Tank (20L vs 1000L) Selector
-    ├── enrollment/                             # FewShotEnrollmentSheet, ExemplarsGrid (1-to-5-shot workflow)
-    ├── history/                                # HistorySheet, HistoryItemCard, SummaryStatisticsHeader
-    ├── modelmanager/                           # ModelManagementSheet, ModelDownloadCard (Tier-2 loader)
+    ├── dosage/                                 # DosageCalculatorSheet & tank/chemical selectors
+    ├── enrollment/                             # FewShotEnrollmentSheet (1-to-5-shot workflow)
+    ├── history/                                # HistorySheet & summary header
+    ├── modelmanager/                           # ModelManagementSheet (Tier-2 companion downloader)
     ├── scan/                                   # CameraPreview, ReticleOverlay, ScanFloatingDock, Top/Bottom Bars
-    ├── theme/                                  # Botanical dark glassmorphic color palette & typography
+    ├── theme/                                  # Dark forest/emerald palette & Vazirmatn/default typography
     ├── viewmodel/                              # ScanViewModel, ScanUiState, FrameAnalysis & Download Coordinators
-    └── weather/                                # WeatherWindowSheet (evaporation, drift & wash-off risk)
+    └── weather/                                # WeatherWindowSheet
 ```
 
 ---
 
-## 📊 Empirical Benchmarks
+## Getting Started
 
-Extensively evaluated on 7,193 unseen test specimens across apple, grape, and potato pathologies:
-
-| Metric / Attribute | Baseline OpenAI CLIP | Generic CLIP + LoRA | BioDINO-Edge Fast-Path | BioDINO-Edge + Fisher (SOTA) |
-| :--- | :---: | :---: | :---: | :---: |
-| **5-Shot Accuracy (Peak)** | 21.95% | 86.85% | 88.15% | **98.39%** |
-| **30-Episode Monte Carlo Mean** | 20.41% ± 2.1% | 85.12% ± 1.6% | 87.40% ± 1.2% | **97.12% ± 0.82%** |
-| **Macro F1-Score** | 19.84% | 84.22% | 88.02% | **97.14% ± 0.91%** |
-| **False-Negative Rate (Infected Leaves)**| 18.40% | 4.12% | 2.05% | **0.564%** |
-| **On-Device Model Size** | > 350 MB | ~140 MB | **21.40 MB** | **21.40 MB / 85.3 MB** |
-| **Edge CPU Latency (ARM64)** | ~70 ms | 32.5 ms | **20.1 ms** | **24.2 ms** |
-| **Network Requirement** | Mandatory Cloud | Mandatory Cloud | **100% Offline** | **100% Offline** |
-
-> **Biosecurity Relevance:** The False Negative (FN) rate is compressed to **0.564%**, minimizing the hazardous oversight of quarantined infections in high-value crops.
-
----
-
-## 📱 Mobile Systems Engineering
-
-* **Zero Garbage Collection Churn:** Eliminates frame-rate stuttering via `PreallocatedTensor`. Employs pinned, reusable direct native memory (`Direct FloatBuffer`) for CameraX $224 \times 224 \times 3$ RGB transformations, avoiding runtime Java/Kotlin allocations.
-* **Hardware Acceleration (NNAPI & DSP):** Leverages Microsoft ONNX Runtime Mobile bindings targeting the Android Neural Networks API (NNAPI) and Qualcomm Hexagon DSP / ARM Mali GPU.
-* **Interactive Dosage Calculator:** Includes a dedicated calculator sheet (`presentation/dosage/`) that automatically translates diagnosis severity into chemical dilution recipes for 20L backpack sprayers or 1000L tractor spray tanks.
-* **Hands-Free Text-to-Speech (TTS):** Integrated `TtsManager` automatically vocalizes diagnosis and emergency advice, allowing orchard scouts to operate wearing gloves without touching the screen.
-* **Agronomic Weather Window Sheet:** Evaluates ambient microclimate parameters (wind velocity, temperature, relative humidity) to compute pesticide drift, evaporation, and wash-off risks, guiding responsible chemical application.
-* **Comprehensive Internationalization:** Native support for English, Persian (فارسی with complete RTL layout), French, and German.
-
----
-
-## 🏛️ Significance for Canadian & Antipodean Agricultural Research
-
-* **New Zealand (Plant & Food Research, MPI Biosecurity, Hawke's Bay & Marlborough Viticulture):**  
-  Supports early containment of invasive or climate-shifted pathogens. The air-gapped 5-shot enrollment feature empowers biosecurity scouts to isolate localized pathogen strains on remote orchards without exporting proprietary orchard data.
-* **Canada (Agri-Food Canada, Niagara & Okanagan Orchards, Prairie Cereals & Potatoes):**  
-  Provides resilient, battery-efficient diagnostic assistance across vast geographic acreages. Operates reliably under cold field conditions without data roaming or rural tower dependency.
-* **Data Sovereignty & Privacy:**  
-  Farm imagery and diagnostic records remain strictly stored in local sandboxed SQLite storage, fully respecting agricultural data privacy frameworks.
-
----
-
-## 🚀 Getting Started
+### Current Build
+* **Version:** `1.0.1` (`versionCode = 2`)
+* **Min SDK:** API 24 (Android 7.0) | **Target / Compile SDK:** API 35 (Android 15)
 
 ### Option A: Install Pre-Compiled APK
-Download the latest signed release APK from the [Releases](https://github.com/mortezahatamikia-code/uncertainty-gated-paper/releases) section:
-* `BioDINO-Edge-v1.0.0-arm64-v8a.apk` (Recommended for modern 64-bit devices)
-* `BioDINO-Edge-v1.0.0-armeabi-v7a.apk` (For legacy 32-bit devices)
-* `BioDINO-Edge-v1.0.0-universal.apk` (Compatible with all Android ABIs)
+Download the latest release APK (`BioDINO-Edge-v1.0.1-*.apk`) from [Releases](https://github.com/reyhane-code/BioDINO-Edge-android/releases).
 
 ### Option B: Build from Source
 
 #### Prerequisites
 * Android Studio Ladybug (2024.2+) or IntelliJ IDEA
 * JDK 17 (Temurin recommended)
-* Android SDK 35 (API 26 minimum)
+* Android SDK 35 (API 24 minimum)
 
 ```bash
 # Clone the repository
 git clone https://github.com/mortezahatamikia-code/uncertainty-gated-paper.git
 cd uncertainty-gated-paper/android_app
 
-# Compile and assemble the release APK
-./gradlew assembleRelease --no-daemon
+# Build debug APK
+./gradlew assembleDebug --no-daemon
 
-# The generated APKs will be located in:
-# app/build/outputs/apk/release/
+# Or build release APK
+./gradlew assembleRelease --no-daemon
 ```
 
 ### GitHub Actions Automated CI/CD
-The repository features an automated multi-ABI release workflow (`.github/workflows/build-release.yml`):
-* Compiles independent ARM64, ARMv7, and Universal APKs.
-* Generates SHA-256 cryptographic checksums.
-* Automatically extracts version-specific changelog notes from [`CHANGELOG.md`](CHANGELOG.md) and publishes GitHub Releases upon tagging (`git tag v1.0.0 && git push origin v1.0.0`).
+The release workflow (`.github/workflows/build-release.yml`) builds multi-ABI APKs, generates SHA-256 checksums, extracts release notes from [`CHANGELOG.md`](CHANGELOG.md), and publishes GitHub Releases on version tags (e.g., `v1.0.1`).
 
 ---
 
-## 📖 Citation
-
-If you incorporate this edge architecture, model quantization pipeline, or the BioDINO framework in your academic research, please cite our manuscript:
-
-```bibtex
-@article{javidi2026biodinoedge,
-  title     = {BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis},
-  author    = {Javidi Alsaadi, Reyhane and Samadzadeh, Mohammad Reza},
-  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence / Computers and Electronics in Agriculture (Under Review)},
-  year      = {2026},
-  url       = {https://github.com/reyhane-code/BioDINO-Edge-android}
-}
-```
-
----
-
-## 📄 License
-This project is licensed under the [Creative Commons Attribution 4.0 International (CC-BY-4.0)](LICENSE) for open academic research and field innovation.
+## License
+This project is licensed under the [Creative Commons Attribution 4.0 International (CC-BY-4.0)](LICENSE).

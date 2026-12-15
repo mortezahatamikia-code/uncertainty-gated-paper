@@ -32,8 +32,9 @@ object InferenceMath {
         var maxCustomDot = 0f
         for (j in customPrototypes.indices) {
             val proto = customPrototypes[j].prototypeEmbedding
+            val dim = minOf(queryFeatures.size, proto.size)
             var dot = 0f
-            for (k in 0 until 384) {
+            for (k in 0 until dim) {
                 dot += queryFeatures[k] * proto[k]
             }
             if (dot > maxCustomDot) maxCustomDot = dot

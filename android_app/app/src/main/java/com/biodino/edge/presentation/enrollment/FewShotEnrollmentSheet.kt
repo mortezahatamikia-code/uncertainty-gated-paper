@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.LaunchedEffect
 import androidx.core.content.ContextCompat
 import com.biodino.edge.data.image.BitmapUtils
 import kotlinx.coroutines.Dispatchers
@@ -90,6 +91,7 @@ fun FewShotEnrollmentSheet(
     isFarsi: Boolean = false,
     language: AppLanguage = if (isFarsi) AppLanguage.PERSIAN else AppLanguage.ENGLISH,
     customClasses: List<CustomEnrolledDisease>,
+    errorMessage: String? = null,
     onEnroll: (name: String, host: String, latin: String, isHealthy: Boolean, advice: String, photos: List<Bitmap>, healthyPhotos: List<Bitmap>) -> Unit,
     onDeleteClass: (String) -> Unit,
     onDismiss: () -> Unit
@@ -100,6 +102,12 @@ fun FewShotEnrollmentSheet(
     var hostPlant by remember { mutableStateOf("") }
     var adviceText by remember { mutableStateOf("") }
     var isCalibrating by remember { mutableStateOf(false) }
+
+    LaunchedEffect(errorMessage) {
+        if (errorMessage != null) {
+            isCalibrating = false
+        }
+    }
 
     val capturedPhotos = remember { mutableStateListOf<Bitmap>() }
     val healthyPhotos = remember { mutableStateListOf<Bitmap>() }

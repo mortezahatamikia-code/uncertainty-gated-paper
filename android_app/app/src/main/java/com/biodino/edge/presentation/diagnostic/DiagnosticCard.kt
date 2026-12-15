@@ -58,7 +58,6 @@ fun DiagnosticCard(
     onOpenCalculator: () -> Unit = {},
     onOpenCareGuide: () -> Unit = {}
 ) {
-    val context = LocalContext.current
     val strings = I18n.getStrings(language)
     var isExpanded by remember { mutableStateOf(false) }
     val configuration = LocalConfiguration.current
