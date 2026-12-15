@@ -22,13 +22,13 @@ Performing this diagnosis on edge hardware faces strict computational limits. Fi
 
 \subsection{Engineering and Operational Constraints}
 \label{sec:engineering_constraints}
-Because agricultural sites often have limited or unreliable connectivity, foliar diagnosis should run on edge devices rather than depend on cloud servers~\cite{sharif2026real}. In field scouting, high diagnostic accuracy alone is insufficient if missed infections (false-negative rate, FNR) remain unbounded or inference exceeds real-time stream latency budgets. We therefore formalize on-device diagnosis as maximizing accuracy subject to strict agronomic escape and hardware resource constraints:
+Because agricultural sites often have limited or unreliable connectivity, foliar diagnosis should run on edge devices rather than depend on cloud servers~\cite{sharif2026real}. In field scouting, high diagnostic accuracy alone is insufficient if missed infections (false-negative rate, FNR) remain unbounded or inference exceeds intermittent per-frame latency budgets. We therefore formalize on-device diagnosis as maximizing accuracy subject to strict agronomic escape and hardware resource constraints:
 \begin{equation}
 \begin{aligned}
     \max_{\{\mathbf{A}_m, \mathbf{b}_m\}_m, \, \tau} \quad & \mathbb{E}_{(\mathbf{x}_t, y_t)}\big[\mathbb{I}(\hat{y}_t = y_t)\big] \\
     \text{subject to} \quad & \begin{cases}
         \text{FNR}(\hat{y}) \le \epsilon_{\text{esc}} & \text{(agronomic safety)} \\
-        \overline{L}_{\text{inf}}(\tau) \le L_{\max} & \text{(real-time stream latency)} \\
+        \overline{L}_{\text{inf}}(\tau) \le L_{\max} & \text{(intermittent per-frame latency)} \\
         T_{\text{adapt}}(\mathcal{S}) \le T_{\max}, \; \nabla_\theta = \emptyset & \text{(gradient-free calibration)} \\
         \text{Mem}_{\text{PSS}} \le M_{\max} & \text{(mobile thermal and memory budget)},
     \end{cases}
