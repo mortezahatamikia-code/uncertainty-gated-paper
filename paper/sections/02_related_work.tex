@@ -20,4 +20,28 @@ All three formulations require the complete query set at once to build affinity 
 To balance accuracy and efficiency, cascaded architectures and early-exit networks allocate computation adaptively per query~\cite{viola2001rapid,teerapittayanon2016branchynet}, while selective classification withholds predictions when confidence is insufficient~\cite{geifman2017selective,traub2024overcoming}. Deploying vision models directly on agricultural edge platforms requires bounded latency, low memory footprints, and low power draw~\cite{sharif2026real}. BioDINO-Edge synthesizes these paradigms: confident diseased queries exit immediately after Tier-1, whereas uncertain leaves and Tier-1 healthy predictions are escalated to multimodal Tier-2 verification rather than rejected, dynamically matching computation to diagnostic difficulty and safety risk.
 
 \subsection{Positioning BioDINO-Edge}
-In plant pathology, existing cross-domain pipelines typically pass every leaf through a single static inference path (e.g.,~\cite{zhao2026lightweight,babu2025agrifewnet}), and their softmax scores are not calibrated for selective triage~\cite{guo2017calibration,geifman2017selective}. This has two costs: clear leaves spend latency and energy on a full evaluation, while ambiguous lesions can be misclassified with high confidence, leading to chemical over-application or undetected spread of pathogens. BioDINO-Edge addresses both by combining frozen foundation backbones, closed-form shrinkage projections, and uncertainty-gated routing. Instead of running the deep multimodal pipeline on every frame, it scores Tier-1 calibrated Mahalanobis posteriors with Bayesian healthy-class cost weighting, applies a Shannon confidence gate with an asymmetric healthy-escalation rule, and escalates only uncertain or healthy-flagged leaves, keeping false-negative misses low while staying within tight edge latency budgets.
+In plant pathology, existing cross-domain pipelines typically pass every leaf through a single static inference path (e.g.,~\cite{zhao2026lightweight,babu2025agrifewnet}), and their softmax scores are not calibrated for selective triage~\cite{guo2017calibration,geifman2017selective}. This has two costs: clear leaves spend latency and energy on a full evaluation, while ambiguous lesions can be misclassified with high confidence, leading to chemical over-application or undetected spread of pathogens. BioDINO-Edge addresses both by combining frozen foundation backbones, closed-form shrinkage projections, and uncertainty-gated routing (Table~\ref{tab:positioning}). Instead of running the deep multimodal pipeline on every frame, it scores Tier-1 calibrated Mahalanobis posteriors with Bayesian healthy-class cost weighting, applies a Shannon confidence gate with an asymmetric healthy-escalation rule, and escalates only uncertain or healthy-flagged leaves, keeping false-negative misses low while staying within tight edge latency budgets.
+
+\begin{table*}[htbp]
+\caption{Methodological positioning of BioDINO-Edge against closely related few-shot learning paradigms along five edge-deployment criteria.}
+\label{tab:positioning}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X *{5}{>{\centering\arraybackslash}p{2.15cm}}@{}}
+\toprule
+\textbf{Paradigm / Representative Methods} & \textbf{Gradient-Free Adaptation ($\nabla_\theta = \emptyset$)} & \textbf{Covariance-Aware Whitening} & \textbf{Online Single-Leaf Streaming} & \textbf{Asymmetric Safety / Uncertainty Routing} & \textbf{On-Device ARM64 CPU Profiling} \\
+\midrule
+Metric-based FSL (Prototypical Networks~\cite{snell2017prototypical}, MAFDE-DN4~\cite{zhao2024mafde}) & Partial$^\dagger$ & No & Yes & No & No \\
+Optimization / PEFT (MAML~\cite{finn2017maml}, LoRA~\cite{hu2022lora}) & No & No & Yes & No & No \\
+Training-free VLM cache (Tip-Adapter~\cite{zhang2022tip}) & Yes$^\ddagger$ & No & Yes & No & No \\
+Batch transductive FSL (LaplacianShot~\cite{ziko2020laplacian}, TIM~\cite{boudiaf2020transductive}, BD-CSPN~\cite{liu2020bdcspn}) & Partial$^\S$ & No & No & No & No \\
+\textbf{BioDINO-Edge (Ours)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes.} $^\dagger$Episodic metric/attention backbones use backpropagation during meta-training, whereas novel-class prototype averaging at adaptation can run without gradients~\cite{snell2017prototypical,zhao2024mafde}. $^\ddagger$Cache-only Tip-Adapter avoids gradient updates; its fine-tuned variant uses backpropagation~\cite{zhang2022tip}. $^\S$LaplacianShot and BD-CSPN update prototypes without backbone gradients given a full query batch, whereas TIM optimizes query logits iteratively via gradient descent.
+\end{minipage}
+\end{table*}
