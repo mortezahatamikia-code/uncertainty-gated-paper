@@ -12,7 +12,7 @@ interface Scenario {
   description: string;
   foliageScore: number;
   confidence: number;
-  route: "Tier 1: Fast-Path DINOv2 (21ms)" | "Tier 2: Deep 896-d Consensus (68ms)" | "Gate Filtered (0ms)";
+  route: "Tier 1: Fast-Path Split Encoder (43.1 ms)" | "Tier 2: Split-Backbone Consensus (125.2 ms)" | "Gate Filtered (<1 ms)";
   latency: string;
   protocol: string;
   imagePrompt: string;
@@ -29,8 +29,8 @@ const SCENARIOS: Scenario[] = [
     description: "Dark olive-green velvety lesions expanding on the upper adaxial leaf lamina with chlorotic halos.",
     foliageScore: 0.924,
     confidence: 0.968,
-    route: "Tier 1: Fast-Path DINOv2 (21ms)",
-    latency: "14.2 ms (>55 FPS)",
+    route: "Tier 1: Fast-Path Split Encoder (43.1 ms)",
+    latency: "43.1 ms (23.2 FPS burst)",
     protocol: "Apply protective Captan 50WP (2.5 g/L) or Mancozeb at green-tip phenological stage. PHI: 14 days.",
     imagePrompt: "Olive-green fungal spots on apple leaf blade",
     probabilities: [
@@ -49,8 +49,8 @@ const SCENARIOS: Scenario[] = [
     description: "Acute interveinal necrosis forming characteristic 'tiger-stripe' chlorotic patterns while sparing main veins.",
     foliageScore: 0.891,
     confidence: 0.842,
-    route: "Tier 2: Deep 896-d Consensus (68ms)",
-    latency: "64.8 ms (Deep-Path)",
+    route: "Tier 2: Split-Backbone Consensus (125.2 ms)",
+    latency: "125.2 ms (Tier-2 Consensus)",
     protocol: "Sanitary winter pruning; seal wounds with biological Trichoderma paste; prune dead cordons.",
     imagePrompt: "Tiger-stripe interveinal necrosis on grape leaf",
     probabilities: [
@@ -69,14 +69,14 @@ const SCENARIOS: Scenario[] = [
     description: "Water-soaked irregular necrotic lesions surrounded by delicate white sporulating downy mildew margins.",
     foliageScore: 0.952,
     confidence: 0.974,
-    route: "Tier 1: Fast-Path DINOv2 (21ms)",
-    latency: "15.1 ms (>55 FPS)",
+    route: "Tier 1: Fast-Path Split Encoder (43.1 ms)",
+    latency: "43.1 ms (23.2 FPS burst)",
     protocol: "High epidemic alert! Systemic Metalaxyl-M (2 ml/L) or Cymoxanil spray within 24h. PHI: 7 days.",
     imagePrompt: "Water-soaked dark lesions on potato leaf",
     probabilities: [
-      { name: "Potato Late Blight", score: 98.7 },
-      { name: "Potato Early Blight", score: 1.0 },
-      { name: "Potato Healthy", score: 0.3 },
+      { name: "Potato Late Blight", score: 96.7 },
+      { name: "Potato Early Blight", score: 2.5 },
+      { name: "Potato Healthy", score: 0.8 },
     ],
   },
   {
@@ -88,8 +88,8 @@ const SCENARIOS: Scenario[] = [
     description: "Vibrant emerald mesophyll, intact leaf cuticle, smooth margin, devoid of fungal pustules or chlorosis.",
     foliageScore: 0.961,
     confidence: 0.991,
-    route: "Tier 1: Fast-Path DINOv2 (21ms)",
-    latency: "13.9 ms (>55 FPS)",
+    route: "Tier 1: Fast-Path Split Encoder (43.1 ms)",
+    latency: "43.1 ms (23.2 FPS burst)",
     protocol: "Optimal foliar health detected. Maintain baseline preventive IPM bio-monitoring schedule.",
     imagePrompt: "Healthy smooth green apple leaf lamina",
     probabilities: [
@@ -107,7 +107,7 @@ const SCENARIOS: Scenario[] = [
     description: "Camera pointed at indoor desktop object / dark background without valid botanical leaf structure.",
     foliageScore: 0.218,
     confidence: 0.0,
-    route: "Gate Filtered (0ms)",
+    route: "Gate Filtered (<1 ms)",
     latency: "0.2 ms (Gate Filter)",
     protocol: "Classification aborted! Foliage score (0.22) is below valid threshold (0.40). Align leaf in reticle.",
     imagePrompt: "Non-leaf background test",
@@ -158,7 +158,7 @@ export default function InteractiveDemo() {
           </h2>
         </div>
         <p className="text-xs text-slate-400 max-w-sm">
-          Simulating real-time DINOv2 feature extraction, analytical Fisher-LDA alignment, and Shannon uncertainty routing.
+          Simulating on-device split-backbone feature extraction (384-D / 512-D), analytical Fisher-LDA alignment, and Shannon uncertainty routing.
         </p>
       </div>
 
@@ -216,7 +216,7 @@ export default function InteractiveDemo() {
                 {isScanning ? "..." : `${Math.round(scenario.confidence * 100)}%`}
               </div>
               <span className="text-[10px] font-mono text-slate-400 mt-2 bg-slate-950/80 px-2 py-0.5 rounded">
-                896-d Manifold
+                Split-Backbone (384-D + 512-D)
               </span>
             </div>
 
@@ -312,7 +312,7 @@ export default function InteractiveDemo() {
             {/* Class Probability Distribution */}
             <div className="space-y-1.5 pt-1">
               <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">
-                Calibrated Temperature Scaled Posteriors (T=0.50):
+                Calibrated Temperature Scaled Posteriors (T=0.41):
               </span>
               <div className="space-y-1 text-xs">
                 {scenario.probabilities.map((p, i) => (

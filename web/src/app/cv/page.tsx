@@ -190,7 +190,7 @@ export default function CVPage() {
                 <strong>Reyhane Javidi Alsaadi</strong> (First &amp; Corresponding Author), Mohammad Reza Samadzadeh
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-600">
-                <span>Status: Under double-blind peer review</span>
+                <span>Status: Under double-blind peer review (Elsevier EAAI)</span>
                 <span>•</span>
                 <a
                   href="mailto:reyhane.code@gmail.com?subject=Request%20Full%20CV%20%26%20Confidential%20Manuscript&body=Dear%20Reyhane,%0A%0AI%20would%20like%20to%20request%20your%20full%20quantitative%20CV%20and%20submitted%20manuscript%20PDF.%0A%0ABest%20regards,"

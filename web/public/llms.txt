@@ -38,7 +38,7 @@
 
 ### **Backpropagation-Free Few-Shot Visual Classification via Multi-Tier Edge Adaptation**
 - **Authors**: **Reyhane Javidi Alsaadi** (First & Corresponding Author), Mohammad Reza Samadzadeh
-- **Status**: Under double-blind peer review. Exact manuscript title, target domain details, figures, quantitative benchmark tables, and public repository URLs are withheld from public indexing to preserve double-anonymized review and are available privately upon institutional request.
+- **Status**: Under double-blind peer review (Elsevier EAAI). Exact manuscript title, target domain details, figures, quantitative benchmark tables, and public repository URLs are withheld from public indexing to preserve double-anonymized review and are available privately upon institutional request.
 - **Core Scope**: Combines frozen visual and vision–language foundation encoders with analytical covariance regularization, uncertainty-aware gating, and static INT8 quantization on ARM64 mobile CPUs without on-device backpropagation.
 
 ---

@@ -21,7 +21,7 @@ export default function ResearchOverviewPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded bg-amber-50 border border-amber-200 text-amber-900 text-xs font-mono font-semibold uppercase tracking-wider">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-600" />
-            <span>Under Double-Blind Peer Review • Private Access Only</span>
+            <span>Under Double-Blind Review at Elsevier EAAI • Private Access Only</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 leading-tight">

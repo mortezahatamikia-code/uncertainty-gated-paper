@@ -67,7 +67,7 @@ export default function ResearchCatalogPage() {
               Lead / First Author
             </span>
             <span className="px-2.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 text-xs font-mono">
-              Under Double-Blind Peer Review
+              Under Double-Blind Review • Elsevier EAAI
             </span>
             <span className="px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-xs font-mono">
               Few-Shot Learning &bull; Edge AI

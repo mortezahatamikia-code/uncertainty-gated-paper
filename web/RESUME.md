@@ -36,7 +36,7 @@
 
 ### Backpropagation-Free Few-Shot Visual Classification via Multi-Tier Edge Adaptation
 * **Authors:** **Reyhane Javidi Alsaadi** (First & Corresponding Author), Mohammad Reza Samadzadeh
-* **Status:** Under double-blind peer review
+* **Status:** Under double-blind peer review (Elsevier EAAI)
 * **Full CV & PDF:** Available upon faculty email request
 * **Public Summary:**
   - Designed a backpropagation-free two-tier cascade adapting frozen self-supervised visual and vision–language encoders for on-device few-shot classification without GPU fine-tuning.

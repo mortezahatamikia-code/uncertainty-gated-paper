@@ -321,7 +321,7 @@ export default function HomePage() {
             <div className="flex items-center space-x-2">
               <span className="w-2 h-2 bg-[#E30613] rounded-xs" />
               <h2 className="text-xs font-mono font-bold text-zinc-950 uppercase tracking-wider">
-                01 // Featured Research Manuscript
+                01 // Featured Research Manuscript (Under Review at Elsevier EAAI)
               </h2>
             </div>
             <Link
@@ -339,7 +339,7 @@ export default function HomePage() {
                 Lead / First Author
               </span>
               <span className="px-2.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 text-xs font-mono">
-                Under Double-Blind Peer Review
+                Under Review at Elsevier EAAI (Double-Blind)
               </span>
               <span className="px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200 text-xs font-mono">
                 Few-Shot Edge Vision
@@ -863,8 +863,8 @@ export default function HomePage() {
                 <li>• <strong className="text-zinc-900">PyTorch</strong>, TorchVision, Timm, OpenCLIP</li>
                 <li>• <strong className="text-zinc-900">Vision Transformers (ViT)</strong>, Self-Supervised &amp; VLM Encoders</li>
                 <li>• <strong className="text-zinc-900">Few-Shot Learning</strong> &amp; Linear Discriminant Analysis</li>
-                <li>• Model Uncertainty Calibration &amp; Conformal Guarantees</li>
-                <li>• Self-Attention Rollout &amp; Model Calibration</li>
+                <li>• Model Uncertainty Calibration &amp; Entropy Gating</li>
+                <li>• Analytical Covariance Regularization &amp; Shrinkage</li>
                 <li>• Scikit-Learn, <strong className="text-zinc-900">NumPy</strong>, SciPy</li>
               </ul>
             </div>
@@ -937,7 +937,7 @@ export default function HomePage() {
             <div className="p-4 space-y-1">
               <span className="font-bold text-zinc-950 font-mono text-[11px] block uppercase">Virtual Interview Availability</span>
               <p className="text-zinc-600 leading-relaxed text-[11px]">
-                Available for virtual technical and research interviews via Google Meet or Zoom across <strong>European (CET)</strong>, <strong>Eastern (EST)</strong>, and <strong>Pacific (PST)</strong> time zones.
+                Available for virtual technical and research interviews via Google Meet or Zoom — <strong>flexible across international time zones</strong> (including North America, Europe, East Asia, and Oceania).
               </p>
             </div>
 
