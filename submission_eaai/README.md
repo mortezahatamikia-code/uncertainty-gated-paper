@@ -14,8 +14,8 @@
 | مورد | قانون رسمی EAAI | وضعیت بسته |
 |---|---|---|
 | قالب manuscript | single-column (شرط desk-reject) | ✅ `preprint,12pt` |
-| تعداد صفحات | حداکثر ۵۰ صفحه | ✅ **۳۸ صفحه** |
-| حجم فایل PDF | کمتر از ۱۰۰ MB | ✅ **0.91 MB** |
+| تعداد صفحات | حداکثر ۵۰ صفحه | ✅ **۴۰ صفحه** |
+| حجم فایل PDF | کمتر از ۱۰۰ MB | ✅ **2.82 MB** |
 | چکیده | حداکثر ۲۵۰ کلمه | ✅ **۲۱۴ کلمه** |
 | تفکیک سهم AI و کاربرد مهندسی در چکیده | شرط desk-reject | ✅ هر دو صریح در چکیده تفکیک شده‌اند |
 | اختصارهای تعریف‌نشده در عنوان و چکیده | ممنوع (شرط desk-reject) | ✅ `FNR`، `Fisher-LDA`، `CPU`، `DINOv2-Small` و `BioCLIP` در چکیده تعریف و `FPS`/`MB`/`ARM64` به‌صورت کامل نوشته شده‌اند |
@@ -37,7 +37,7 @@
 | `title_page.pdf` (+ `title_page.tex`) | صفحه عنوان شامل نام، دانشگاه، ORCID، CRediT، Funding و بیانیه‌ها | **Title Page** |
 | `cover_letter.pdf` / `cover_letter.docx` (`cover_letter.md`) | کاور لتر رسمی شامل تفکیک AI vs. Engineering | **Cover Letter** |
 | `highlights.docx` (`highlights.txt`) | ۵ بولت Highlights (۷۹–۸۲ کاراکتر) | **Highlights** |
-| `figures/fig_architecture.pdf`, `fig_confusion.pdf`, `fig_risk_coverage.pdf`, `fig_tau_sensitivity.pdf` | شکل‌های برداری به‌روزشده (2026-12-06/14) | **Figure** (آپلود جداگانه هر شکل) |
+| `figures/fig_architecture.png`, `fig_confusion.png`, `fig_risk_coverage.png`, `fig_tau_sensitivity.png` | شکل‌های 600 DPI PNG بدون متن مخفی وکتور (2026-12-17) | **Figure** (آپلود جداگانه هر شکل) |
 | `graphical_abstract.pdf` | شکل معماری به‌عنوان Graphical Abstract | **Graphical Abstract** (اختیاری) |
 | `declaration_of_competing_interest.docx` (`.md`) | بیانیه تعارض منافع (یا خروجی ابزار `declarations.elsevier.com`) | **Declaration of Interest** |
 | `data_availability_statement.docx` (`.md`) | بیانیه داده و کد (Option C) | **Data Availability** |
