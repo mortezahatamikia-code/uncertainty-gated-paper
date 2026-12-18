@@ -177,6 +177,6 @@ Because agricultural field connectivity is often unreliable~\cite{sharif2026real
 
 \textbf{Tier 2 Companion Module} (\path{biodino_companion_int8.onnx}): The $\approx$85.3\,MB companion binary packages the BioCLIP ViT-B INT8 backbone and the split-backbone Mahalanobis heads. It is downloaded on demand and runs offline once stored, bringing total storage for both binaries to $\approx$107.3\,MB.
 
-\textbf{On-Device Few-Shot Pathogen Enrollment.} For uncataloged field pathologies, the Android application includes an on-device enrollment workflow. Users register a new class by adding 1--5 labeled leaf photos to the existing catalog; after on-device 8-view feature extraction ($\approx$6.43\,s for five leaves), Efficient Java Matrix Library (EJML) Cholesky factorization solves the updated split-backbone discriminant projection in $0.14$\,s ($0.31$\,s joint upper bound) offline.
+\textbf{On-Device Few-Shot Pathogen Enrollment.} For uncataloged field pathologies, the Android application includes an on-device enrollment workflow. Users register a new class by adding 1--5 labeled leaf photos to the existing catalog; after on-device 8-view feature extraction ($\approx$7.59\,s for five leaves), Efficient Java Matrix Library (EJML) Cholesky factorization solves the updated split-backbone discriminant projection in $0.14$\,s ($0.32$\,s joint upper bound) offline.
 
 % =============================================================================

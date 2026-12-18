@@ -258,7 +258,7 @@ def create_architecture_diagram():
               title="DINOv2 Small (INT8)",
               items=[
                   (r"$\mathbf{f}_{\mathrm{dino}} \in \mathbb{R}^{384}$ (Patch 14)", "#047857", 6.9, True),
-                  ("Latency: 43.10 ms on CPU", "#334155", 6.7, False),
+                  ("Latency: 44.01 ms on CPU", "#334155", 6.7, False),
                   ("Captures Fine Lesion Edges", "#334155", 6.4, False)
               ], title_color="#047857")
 
@@ -302,7 +302,7 @@ def create_architecture_diagram():
               title="BioCLIP ViT-B (INT8)",
               items=[
                   (r"$\mathbf{f}_{\mathrm{bio}} \in \mathbb{R}^{512}$ (ViT-B/16)", "#6D28D9", 6.9, True),
-                  ("Add-On Latency: +82.12 ms", "#334155", 6.5, False),
+                  ("Add-On Latency: +83.36 ms", "#334155", 6.5, False),
                   ("Taxonomy Priors (TreeOfLife-10M)", "#334155", 6.5, False)
               ], title_color="#6D28D9")
 
@@ -322,7 +322,7 @@ def create_architecture_diagram():
               items=[
                   (r"$\mathbf{p}_{\mathrm{blend}} = 0.75\mathbf{p}_{\mathrm{split}} + 0.25\mathbf{p}_{\mathrm{text}}$", "#0284C7", 6.5, True),
                   (r"Applies $\beta_h = 0.70$ Healthy Cost", "#0369A1", 6.4, True),
-                  ("Tier-2 Total: 125.22 ms (8.0 FPS)", "#0F172A", 6.3, False)
+                  ("Tier-2 Total: 127.37 ms (7.9 FPS)", "#0F172A", 6.3, False)
               ], title_color="#0369A1", title_fs=8.0)
 
     draw_arrow(56.8, 20.5, 58.0, 20.5, color="#0284C7", lw=1.4)
@@ -427,9 +427,9 @@ def create_architecture_diagram():
     draw_card(79.4, 32.2, 18.0, 9.0, "#FFFFFF", "#059669",
               title="Immediate Live Diagnosis",
               items=[
-                  ("Fast-Exit (Tier-1): 43.10 ms (23.2 FPS)", "#047857", 6.8, True),
-                  ("Deep-Path (Tier-2): 125.22 ms (8.0 FPS)", "#0284C7", 6.8, True),
-                  ("Blended Stream: 84.92 ms (11.8 FPS)", "#334155", 6.6, True)
+                  ("Fast-Exit (Tier-1): 44.01 ms (22.7 FPS)", "#047857", 6.8, True),
+                  ("Deep-Path (Tier-2): 127.37 ms (7.9 FPS)", "#0284C7", 6.8, True),
+                  ("Blended Stream: 86.47 ms (11.6 FPS)", "#334155", 6.6, True)
               ], title_color="#047857")
 
     # Wire 6: Fast-Exit

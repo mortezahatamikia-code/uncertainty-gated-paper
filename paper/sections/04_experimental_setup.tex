@@ -40,7 +40,7 @@ Shared inference, fusion, and gating hyperparameters ($s_{\text{cal}} = 0.0438$,
 
 \subsection{Edge Hardware Testbed}
 \label{sec:edge_hardware_testbed}
-On-device profiling is conducted on a physical Samsung Galaxy S24~FE smartphone running Android~17, as detailed in Table~\ref{tab:device_spec}. Neural network inference executes strictly on the ARM64 CPU via ONNX Runtime with per-channel INT8 quantization (4 intra-op threads; GPU and neural accelerators disabled), while closed-form linear algebra runs via EJML. Benchmark latencies and process PSS memory are averaged over 100 iterations following 10 warm-up runs, with thermal stability monitored during continuous operation.
+On-device profiling is conducted on a physical Samsung Galaxy S24~FE smartphone running Android~17, as detailed in Table~\ref{tab:device_spec}. Neural network inference executes strictly on the ARM64 CPU via ONNX Runtime with per-channel INT8 quantization (4 intra-op threads; GPU and neural accelerators disabled), while closed-form linear algebra runs via EJML. Benchmark latencies and process PSS memory are measured over 110 iterations on a stratified 110-image held-out test set (10 images per class from the calibration-disjoint 50\% split) following 10 warm-up runs, with thermal stability monitored during 600\,s continuous operation.
 
 \begin{table}[htbp]
 \caption{On-device edge testbed configuration (physical Android device, CPU-only INT8).}

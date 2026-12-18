@@ -44,8 +44,8 @@ SCALE = 20.0
 W_LDA = 0.75
 BETA_H = 0.70
 TAU_CONF = 0.90
-T1_MS = 43.10
-T2_MS = 125.22
+T1_MS = 44.01
+T2_MS = 127.37
 
 
 def calc_fnr(pred: np.ndarray, y: np.ndarray, healthy: list) -> float:

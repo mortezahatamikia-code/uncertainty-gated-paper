@@ -58,11 +58,9 @@ class EdgeSessions(context: Context) : AutoCloseable {
         val companionFile = resolveCompanionFile()
         if (companionFile != null) {
             t0 = System.nanoTime()
-            val bytes = companionFile.readBytes()
-            t1 = System.nanoTime()
-            tier2FileReadMs = (t1 - t0) / 1e6
-            companionSession = env.createSession(bytes, cpuOptions())
-            tier2SessionCreateMs = (System.nanoTime() - t1) / 1e6
+            tier2FileReadMs = 0.0
+            companionSession = env.createSession(companionFile.absolutePath, cpuOptions())
+            tier2SessionCreateMs = (System.nanoTime() - t0) / 1e6
             tier2Available = true
         }
     }

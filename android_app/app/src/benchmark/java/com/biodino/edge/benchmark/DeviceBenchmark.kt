@@ -22,8 +22,22 @@ class DeviceBenchmark(private val context: Context) {
     private val tag = "BioDinoBench"
     private val nClasses = 11
     private val healthyIndices = setOf(3, 7, 10) // Apple/Grape/Potato healthy in PV-11
-    private val wDinoHead = Array(nClasses) { c -> FloatArray(384) { j -> ((c + 1) * (j + 3) % 97 - 48) * 0.002f } }
     private val wBioHead = Array(nClasses) { c -> FloatArray(512) { j -> ((c + 2) * (j + 5) % 89 - 44) * 0.002f } }
+    private val tier1Head: Triple<Array<FloatArray>, FloatArray, Float> by lazy { loadTier1Head() }
+
+    private fun loadTier1Head(): Triple<Array<FloatArray>, FloatArray, Float> {
+        val text = context.assets.open("tier1_mahal_head.json").bufferedReader().use { it.readText() }
+        val json = JSONObject(text)
+        val sCal = json.getDouble("s_cal").toFloat()
+        val aArr = json.getJSONArray("A")
+        val bArr = json.getJSONArray("b")
+        val w = Array(aArr.length()) { c ->
+            val row = aArr.getJSONArray(c)
+            FloatArray(row.length()) { j -> row.getDouble(j).toFloat() }
+        }
+        val b = FloatArray(bArr.length()) { c -> bArr.getDouble(c).toFloat() }
+        return Triple(w, b, sCal)
+    }
 
     private fun pssMb(): Double = Debug.getPss() / 1024.0
     private fun nativeHeapMb(): Double = Debug.getNativeHeapAllocatedSize() / (1024.0 * 1024.0)
@@ -34,7 +48,7 @@ class DeviceBenchmark(private val context: Context) {
         return try { pm.currentThermalStatus } catch (_: Exception) { -1 }
     }
 
-    private fun loadImages(): List<Bitmap> = BenchmarkImages.load(context)
+    private fun listImageRefs(): List<BenchmarkImages.ImageRef> = BenchmarkImages.list(context)
 
     fun deviceJson(): JSONObject {
         val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
@@ -66,15 +80,28 @@ class DeviceBenchmark(private val context: Context) {
         val healthyBlockedFastExit: Boolean
     )
 
-    private fun linearMahalLogits(w: Array<FloatArray>, feat: FloatArray, scale: Float): FloatArray {
+    private fun linearMahalSoftmax(w: Array<FloatArray>, b: FloatArray?, feat: FloatArray, scale: Float): FloatArray {
         val logits = FloatArray(w.size)
+        var maxLgt = Float.NEGATIVE_INFINITY
         for (c in w.indices) {
             val row = w[c]
-            var acc = 0f
+            var acc = 0.0
             for (j in feat.indices) acc += row[j] * feat[j]
-            logits[c] = acc * scale
+            if (b != null) acc += b[c]
+            val lgt = (acc * scale).toFloat()
+            logits[c] = lgt
+            if (lgt > maxLgt) maxLgt = lgt
         }
-        return logits
+        val probs = FloatArray(w.size)
+        var sumExp = 0.0
+        for (c in w.indices) {
+            val e = kotlin.math.exp((logits[c] - maxLgt).toDouble())
+            probs[c] = e.toFloat()
+            sumExp += e
+        }
+        val norm = if (sumExp > 1e-12) sumExp else 1e-12
+        for (c in w.indices) probs[c] = (probs[c] / norm).toFloat()
+        return probs
     }
 
     private fun applyBetaAndShannon(probs: FloatArray, betaH: Float): Pair<FloatArray, Float> {
@@ -87,18 +114,29 @@ class DeviceBenchmark(private val context: Context) {
         }
         val norm = if (sum > 1e-12f) sum else 1e-12f
         var ent = 0.0
+        var top1 = 0f
+        var top2 = 0f
         for (k in adj.indices) {
             val p = adj[k] / norm
             adj[k] = p
+            if (p > top1) {
+                top2 = top1
+                top1 = p
+            } else if (p > top2) {
+                top2 = p
+            }
             if (p > 1e-12f) ent -= p * ln(p.toDouble())
         }
-        val conf = (1.0 - ent / ln(adj.size.toDouble())).coerceIn(0.0, 1.0).toFloat()
+        val margin = (top1 - top2).coerceAtLeast(0f).toDouble()
+        val normEnt = ent / ln(adj.size.toDouble())
+        val conf = (margin * (1.0 - normEnt)).coerceIn(0.0, 1.0).toFloat()
         return adj to conf
     }
 
     private fun runOnce(
         s: EdgeSessions, bmp: Bitmap, tau: Float, betaH: Float, nohf: Boolean, withTier2: Boolean
     ): Iter {
+        val (wDinoHead, bDinoHead, sCal) = tier1Head
         val t0 = SystemClock.elapsedRealtimeNanos()
         val buf = s.preprocess(bmp)
         val input = s.inputTensor(buf)
@@ -109,9 +147,9 @@ class DeviceBenchmark(private val context: Context) {
         val t2 = SystemClock.elapsedRealtimeNanos()
         val enc1 = (t2 - t1) / 1e6
 
-        // Exercise Tier-1 Mahalanobis linear head + beta_h prior + Shannon gate + nohf check.
-        linearMahalLogits(wDinoHead, o1.dino, 0.043776f)
-        val (t1Adj, conf1) = applyBetaAndShannon(o1.probs, betaH)
+        // Tier-1 Calibrated Mahalanobis head (s_cal=0.043776) + beta_h prior + Shannon M*(1-H) gate + nohf check.
+        val t1Probs = linearMahalSoftmax(wDinoHead, bDinoHead, o1.dino, sCal)
+        val (t1Adj, conf1) = applyBetaAndShannon(t1Probs, betaH)
         var best1 = 0
         for (k in t1Adj.indices) if (t1Adj[k] > t1Adj[best1]) best1 = k
         val blockedByNohf = nohf && (best1 in healthyIndices) && (conf1 >= tau)
@@ -125,7 +163,7 @@ class DeviceBenchmark(private val context: Context) {
         if (withTier2 && s.tier2Available) {
             val o2 = s.runTier2(input, o1.dino)
             // Exercise Split-Fisher (512-D BioCLIP + 384-D DINOv2) head & beta_h adjustment.
-            linearMahalLogits(wBioHead, o2.bio, 0.02f)
+            linearMahalSoftmax(wBioHead, null, o2.bio, 0.02f)
             finalProbs = applyBetaAndShannon(o2.probs, betaH).first
             t4 = SystemClock.elapsedRealtimeNanos()
             enc2 = (t4 - t3) / 1e6
@@ -145,11 +183,11 @@ class DeviceBenchmark(private val context: Context) {
         nIters: Int, warmup: Int, sustainedSeconds: Int, tau: Float,
         betaH: Float = 0.70f, nohf: Boolean = true,
         log: (String) -> Unit,
-        adaptation: ((EdgeSessions, List<Bitmap>) -> JSONObject)? = null
+        adaptation: ((EdgeSessions, List<BenchmarkImages.ImageRef>) -> JSONObject)? = null
     ): JSONObject {
-        val images = loadImages()
-        require(images.isNotEmpty()) { "No benchmark images found in assets/images" }
-        log("Loaded ${images.size} benchmark images")
+        val imageRefs = listImageRefs()
+        require(imageRefs.isNotEmpty()) { "No benchmark images found in benchmark_images or assets/images" }
+        log("Indexed ${imageRefs.size} benchmark images (streaming decode)")
 
         val idlePss = pssMb()
         val sessions = EdgeSessions(context)
@@ -170,7 +208,11 @@ class DeviceBenchmark(private val context: Context) {
         // so the heat soak never contaminates the latency or algebra measurements.
         val thermalLatencyStart = thermalStatus()
         // Warmup (JIT + ORT kernel warm-up), excluded from statistics.
-        repeat(warmup) { runOnce(sessions, images[it % images.size], tau, betaH, nohf, withTier2) }
+        repeat(warmup) {
+            val bmp = imageRefs[it % imageRefs.size].decode(context)
+            runOnce(sessions, bmp, tau, betaH, nohf, withTier2)
+            bmp.recycle()
+        }
 
         val pre = DoubleArray(nIters); val enc1 = DoubleArray(nIters)
         val gate = DoubleArray(nIters); val enc2 = DoubleArray(nIters)
@@ -180,7 +222,9 @@ class DeviceBenchmark(private val context: Context) {
         var peakPss = afterT2Pss; var peakNative = nativeHeapMb()
 
         for (i in 0 until nIters) {
-            val it = runOnce(sessions, images[i % images.size], tau, betaH, nohf, withTier2)
+            val bmp = imageRefs[i % imageRefs.size].decode(context)
+            val it = runOnce(sessions, bmp, tau, betaH, nohf, withTier2)
+            bmp.recycle()
             pre[i] = it.pre; enc1[i] = it.enc1; gate[i] = it.gate; enc2[i] = it.enc2; dec[i] = it.decision
             val cascade = it.pre + it.enc1 + it.gate + (if (it.escalated) it.enc2 else 0.0) + it.decision
             val all = it.pre + it.enc1 + it.gate + it.enc2 + it.decision
@@ -194,7 +238,7 @@ class DeviceBenchmark(private val context: Context) {
         val thermalLatencyEnd = thermalStatus()
 
         // Phase 2: adaptation breakdown on the (still cool) device, before the heat soak.
-        val adaptationJson = adaptation?.invoke(sessions, images)
+        val adaptationJson = adaptation?.invoke(sessions, imageRefs)
 
         // Phase 3 (last): sustained loop for thermal throttling + energy (batterystats parsed externally).
         val thermalStart = thermalStatus()
@@ -204,7 +248,9 @@ class DeviceBenchmark(private val context: Context) {
         val sustainMs = sustainedSeconds * 1000L
         var lastSample = sustainStart
         while (SystemClock.elapsedRealtime() - sustainStart < sustainMs) {
-            runOnce(sessions, images[sustainedIters % images.size], tau, betaH, nohf, withTier2)
+            val bmp = imageRefs[sustainedIters % imageRefs.size].decode(context)
+            runOnce(sessions, bmp, tau, betaH, nohf, withTier2)
+            bmp.recycle()
             sustainedIters++
             val now = SystemClock.elapsedRealtime()
             if (now - lastSample >= 5000L) {

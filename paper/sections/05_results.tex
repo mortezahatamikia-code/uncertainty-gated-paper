@@ -322,10 +322,10 @@ PlantDoc (5-way) & Tier-1 calibrated & 78.04 & 77.70 & $-0.34$ \\
 
 We evaluate the standalone BioDINO-Edge Android application on the commodity handset in Table~\ref{tab:device_spec}, a representative field-deployable mobile device. Execution runs entirely on-device on CPU threads via INT8 ONNX Runtime, without cloud access or dedicated artificial intelligence (AI) accelerators.
 
-\textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 43.10\,ms, while an escalated Tier-2 query takes 125.22\,ms. On the 11-class physical handset test set (one representative query leaf per class: 3 healthy, 8 diseased) at the deployed operating point ($\tau=0.90$, $\beta_h=0.70$, non-healthy fast-exit enabled), cascaded pipeline latency averages 125.22\,ms with a 0.00\% fast-exit acceptance ratio: under INT8 ONNX scoring and Android preprocessing, none of the 11 single-frame queries exceeded the strict $\tau=0.90$ confidence gate (while healthy predictions also escalate under the non-healthy fast-exit rule), so all 11 frames safely escalated to Tier-2; this reflects the small 11-query handset sample rather than the 9,330-query stream average (Table~\ref{tab:hardware_footprint}). Across the full 30-episode stream (9,330 queries), 49.07\% $\pm$ 3.25\% of queries exit via Tier-1 and 50.93\% escalate to Tier-2. Weighting the two cool single-frame stage latencies by these 30-episode coverage fractions yields an expected intermittent per-frame latency of 84.92\,ms (11.78\,FPS equivalent burst rate) within the 170\,ms interactive response budget ($L_{\max}$), reflecting discontinuous operation rather than continuous full-duty-cycle throughput. The cascade retains 96.72\% diagnostic accuracy across 30 episodes, with a 95th-percentile tail latency of $p_{95} = 138.75$\,ms from Tier-2 execution.
+\textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 44.01\,ms, while an escalated Tier-2 query takes 127.37\,ms. On a stratified 110-image held-out handset test set (10 images per class from the calibration-disjoint 50\% split) at the deployed operating point ($\tau=0.90$, $\beta_h=0.70$, non-healthy fast-exit enabled), 46.36\% (51/110) of queries exit via Tier-1 while 19.09\% (21/110) healthy-predicted frames escalate under non-healthy fast-exit filtering, yielding a measured on-device cascaded end-to-end latency of 89.07 $\pm$ 42.61\,ms (median 119.81\,ms, $p_{95} = 135.28$\,ms; 11.23\,FPS burst). Across the full 30-episode stream (9,330 queries), 49.07\% $\pm$ 3.25\% of queries exit via Tier-1 and 50.93\% escalate to Tier-2. Weighting the two measured cool single-frame stage latencies (44.01\,ms Tier-1 and 127.37\,ms Tier-2) by these 30-episode coverage fractions yields a stage-weighted intermittent latency of 86.47\,ms (11.56\,FPS equivalent burst rate) within the 170\,ms interactive response budget ($L_{\max}$), distinct from the 5.25\,FPS sustained thermal throughput under continuous 600\,s load. The cascade retains 96.72\% diagnostic accuracy across 30 episodes.
 
 \begin{table}[htbp]
-\caption{Measured on-device diagnostic latency breakdown on Samsung Galaxy S24 FE ($n = 100$ timed iterations after 10 warm-up runs on the 11-query handset set).}
+\caption{Measured on-device diagnostic latency breakdown on Samsung Galaxy S24 FE ($n = 110$ timed iterations across a stratified 110-image held-out test set, 10 images per class, after 10 warm-up runs).}
 \label{tab:device_perf}
 \centering
 
@@ -334,25 +334,25 @@ We evaluate the standalone BioDINO-Edge Android application on the commodity han
 \toprule
 \textbf{Pipeline Stage / Component} & \textbf{Mean$\pm$std (ms) ($\downarrow$)} & \textbf{Median (ms) ($\downarrow$)} & \textbf{$p_{95}$ Latency (ms) ($\downarrow$)} \\
 \midrule
-Input preprocessing \& normalization & 1.88$\pm$0.42 & 1.76 & 2.96 \\
-Tier-1 DINOv2 Small visual encoder & 41.20$\pm$2.11 & 40.39 & 45.13 \\
-Uncertainty gate routing decision & 0.02$\pm$0.00 & 0.02 & 0.02 \\
-Tier-2 BioCLIP ViT-B encoder \& Split-Fisher head & 82.12$\pm$7.79 & 79.00 & 96.35 \\
+Input preprocessing \& normalization & 1.89$\pm$0.44 & 1.70 & 2.95 \\
+Tier-1 DINOv2 Small visual encoder & 42.10$\pm$1.94 & 42.55 & 44.46 \\
+Uncertainty gate routing decision & 0.02$\pm$0.01 & 0.02 & 0.03 \\
+Tier-2 BioCLIP ViT-B encoder \& Split-Fisher head & 83.36$\pm$5.17 & 82.76 & 92.61 \\
 Classification output assembly & $<$0.01 & $<$0.01 & $<$0.01 \\
 \midrule
-\textbf{Cascaded pipeline end-to-end (ours)} & \textbf{125.22$\pm$8.28} & \textbf{123.75} & \textbf{138.75}$^\ast$ \\
-Monolithic Tier-2 executed on all queries & 125.22$\pm$8.28 & 123.75 & 138.75$^\ast$ \\
+\textbf{Cascaded pipeline end-to-end (ours)} & \textbf{89.07$\pm$42.61} & \textbf{119.81} & \textbf{135.28} \\
+Monolithic Tier-2 executed on all queries & 127.37$\pm$5.55 & 127.21 & 138.13 \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} INT8 execution on ARM64 CPU cores ($\tau=0.90$, $\beta_h=0.70$, non-healthy fast-exit enabled); $p_{95}$ is the 95th-percentile latency. On the 11-query handset test set, the 0.00\% fast-exit fraction ($0/11$, giving 125.22\,ms handset cascade latency) reflects full escalation of those 11 frames to Tier-2, whereas the deployed 49.07\% coverage across the 30-episode stream yields the 84.92\,ms weighted intermittent latency from the measured 43.10\,ms and 125.22\,ms stage timings. $^\ast$Both rows match because all 11 handset queries escalate to Tier-2 at $\tau=0.90$.
+\textit{Notes.} INT8 execution on ARM64 CPU cores ($\tau=0.90$, $\beta_h=0.70$, non-healthy fast-exit enabled); $p_{95}$ is the 95th-percentile latency. On the stratified 110-image held-out handset test set, 46.36\% of queries ($51/110$) exit via Tier-1 and 53.64\% escalate to Tier-2 (including 19.09\% healthy predictions escalated by non-healthy fast-exit filtering), yielding 89.07\,ms measured cascade latency, whereas weighting the measured 44.01\,ms and 127.37\,ms stages by the 49.07\% 30-episode coverage yields 86.47\,ms stage-weighted intermittent latency.
 \end{minipage}
 \end{table}
 
-Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.90$) under the 8-view support protocol. The Tier-1 fast path (49.07\% coverage) executes in 43.10\,ms with 99.15\% accuracy and an FNR of 0.00\%. The Tier-2 escalated path (50.93\% coverage) executes in 125.22\,ms with 94.39\% accuracy. Compared to routing all queries through monolithic Tier-2 (96.78\% accuracy at 125.22\,ms latency; Table~\ref{tab:paired_test}), cascaded execution reduces mean latency to 84.92\,ms (saving 40.30\,ms per diagnosis) while maintaining 96.72\% overall accuracy (0.06\,pp lower) and an FNR of 0.65\%.
+Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.90$) under the 8-view support protocol. The Tier-1 fast path (49.07\% coverage) executes in 44.01\,ms with 99.15\% accuracy and an FNR of 0.00\%. The Tier-2 escalated path (50.93\% coverage) executes in 127.37\,ms with 94.39\% accuracy. Compared to routing all queries through monolithic Tier-2 (96.78\% accuracy at 127.37\,ms latency; Table~\ref{tab:paired_test}), cascaded execution reduces stage-weighted intermittent latency to 86.47\,ms (saving 40.90\,ms per diagnosis; 11.56\,FPS equivalent burst rate, distinct from 89.07\,ms measured across 110 handset queries and 5.25\,FPS under 600\,s continuous load) while maintaining 96.72\% overall accuracy (0.06\,pp lower) and an FNR of 0.65\%.
 
 \begin{table}[htbp]
 \caption{Tier-separated performance, diagnostic escape rate, and latency breakdown at the selected gating threshold ($\tau=0.90$; 8-view support protocol).}
@@ -365,20 +365,20 @@ Table~\ref{tab:tier_routing} reports the operational metrics across execution pa
 \toprule
 \textbf{Execution Path} & \textbf{Coverage (\%)} & \textbf{Accuracy (\%)} & \textbf{FNR (\%)} & \textbf{Latency (ms)} \\
 \midrule
-Tier-1 fast path (accepted) & 49.07$\pm$3.25 & \textbf{99.15$\pm$0.40} & \textbf{0.00$\pm$0.00} & \textbf{43.10} \\
-Tier-2 escalated path & 50.93$\pm$3.25 & 94.39$\pm$1.52 & 1.82$\pm$0.83 & 125.22 \\
-\textbf{Cascaded deployment (full stream)} & \textbf{100.00} & \underline{96.72$\pm$0.91} & \underline{0.65$\pm$0.30} & \underline{84.92$\pm$2.67} \\
+Tier-1 fast path (accepted) & 49.07$\pm$3.25 & \textbf{99.15$\pm$0.40} & \textbf{0.00$\pm$0.00} & \textbf{44.01} \\
+Tier-2 escalated path & 50.93$\pm$3.25 & 94.39$\pm$1.52 & 1.82$\pm$0.83 & 127.37 \\
+\textbf{Cascaded deployment (full stream)} & \textbf{100.00} & \underline{96.72$\pm$0.91} & \underline{0.65$\pm$0.30} & \underline{86.47$\pm$2.71} \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Values are mean $\pm$ std across 30 Monte Carlo episodes under the 8-view support protocol. Bold marks the best result per column; underline marks the full-stream cascade.
+\textit{Notes.} Values are mean $\pm$ std across 30 Monte Carlo episodes under the 8-view support protocol. Tier-1 (44.01\,ms) and Tier-2 (127.37\,ms) stage latencies are measured on the Galaxy S24~FE across 110 stratified held-out images; the cascaded row (86.47\,ms) reports their stage-weighted intermittent expectation using the 30-episode coverage fractions (49.07\% Tier-1), alongside 89.07\,ms measured on-device (46.36\% Tier-1). Bold marks the best result per column; underline marks the full-stream cascade.
 \end{minipage}
 \end{table}
 
-Fig.~\ref{fig:tau_sensitivity} and Table~\ref{tab:threshold_sweep} evaluate how routing performance and stream latency respond to continuous threshold variations across $\tau \in [0.50, 0.98]$. Aggressive thresholds ($\tau = 0.50$) maximize fast-exit throughput, up to 66.40\% coverage at 70.69\,ms, but push Tier-1 accuracy to 97.07\% and lower cascaded accuracy to 96.16\%. Conservative thresholds ($\tau = 0.98$) hold Tier-1 accuracy at 99.66\% but shrink fast-exit coverage to 33.65\%, giving back part of the latency benefit. The deployed $\tau = 0.90$ reaches 99.15\% Tier-1 accuracy at 49.07\% fast-exit (47.92\% canonical at 99.60\% accepted accuracy).
+Fig.~\ref{fig:tau_sensitivity} and Table~\ref{tab:threshold_sweep} evaluate how routing performance and stream latency respond to continuous threshold variations across $\tau \in [0.50, 0.98]$. Aggressive thresholds ($\tau = 0.50$) maximize fast-exit throughput, up to 66.40\% coverage at 72.02\,ms, but push Tier-1 accuracy to 97.07\% and lower cascaded accuracy to 96.16\%. Conservative thresholds ($\tau = 0.98$) hold Tier-1 accuracy at 99.66\% but shrink fast-exit coverage to 33.65\%, giving back part of the latency benefit, to 99.32\,ms. The deployed $\tau = 0.90$ reaches 99.15\% Tier-1 accuracy at 49.07\% fast-exit (47.92\% canonical at 99.60\% accepted accuracy).
 
 \begin{figure}[!htbp]
 \centering
@@ -398,12 +398,12 @@ Fig.~\ref{fig:tau_sensitivity} and Table~\ref{tab:threshold_sweep} evaluate how 
 \toprule
 \textbf{Threshold Policy} & \textbf{Fast-Exit (\%)} & \textbf{Tier-1 Acc. (\%)} & \textbf{Cascaded Acc. (\%)} & \textbf{Latency (ms)} \\
 \midrule
-Aggressive ($\tau=0.50$) & 66.40$\pm$1.85 & 97.07$\pm$0.99 & 96.16$\pm$1.01 & 70.69$\pm$1.52 \\
-Moderate ($\tau=0.70$) & 60.67$\pm$2.48 & 98.11$\pm$0.71 & 96.50$\pm$0.96 & 75.40$\pm$2.04 \\
-\textbf{Selected operating point ($\tau=0.90$)} & \textbf{49.07$\pm$3.25} & \textbf{99.15$\pm$0.40} & \textbf{96.72$\pm$0.91} & \textbf{84.92$\pm$2.67} \\
-Conservative ($\tau=0.95$) & 42.06$\pm$3.27 & 99.45$\pm$0.31 & 96.76$\pm$0.90 & 90.68$\pm$2.69 \\
-Very conservative ($\tau=0.98$) & 33.65$\pm$3.01 & 99.66$\pm$0.24 & 96.77$\pm$0.90 & 97.59$\pm$2.47 \\
-No fast path (monolithic Tier-2) & 0.00 & -- & 96.78$\pm$0.90 & 125.22 \\
+Aggressive ($\tau=0.50$) & 66.40$\pm$1.85 & 97.07$\pm$0.99 & 96.16$\pm$1.01 & 72.02$\pm$1.54 \\
+Moderate ($\tau=0.70$) & 60.67$\pm$2.48 & 98.11$\pm$0.71 & 96.50$\pm$0.96 & 76.79$\pm$2.06 \\
+\textbf{Selected operating point ($\tau=0.90$)} & \textbf{49.07$\pm$3.25} & \textbf{99.15$\pm$0.40} & \textbf{96.72$\pm$0.91} & \textbf{86.47$\pm$2.71} \\
+Conservative ($\tau=0.95$) & 42.06$\pm$3.27 & 99.45$\pm$0.31 & 96.76$\pm$0.90 & 92.31$\pm$2.72 \\
+Very conservative ($\tau=0.98$) & 33.65$\pm$3.01 & 99.66$\pm$0.24 & 96.77$\pm$0.90 & 99.32$\pm$2.51 \\
+No fast path (monolithic Tier-2) & 0.00 & -- & 96.78$\pm$0.90 & 127.37 \\
 \bottomrule
 \end{tabularx}
 
@@ -414,10 +414,10 @@ No fast path (monolithic Tier-2) & 0.00 & -- & 96.78$\pm$0.90 & 125.22 \\
 \end{minipage}
 \end{table}
 
-\textbf{Hardware resource footprint and throughput.} Table~\ref{tab:hardware_footprint} details on-device resource usage and stability. On the tested Samsung Galaxy S24~FE (Exynos 2400e), peak runtime physical memory is 454.53\,MB PSS (settling to 308.37\,MB after Tier-2 load)---below the 500\,MB steady-state target ($M_{\max}$)---following a 495.60\,MB transient initialization peak during Tier-1 model loading. Under unthrottled intermittent operation, single-frame burst throughput reaches 23.20\,FPS on the Tier-1 fast path (43.10\,ms), and the stage-weighted cascade average of 84.92\,ms (11.78\,FPS) satisfies the 170\,ms interactive response budget. Under continuous 600\,s (10-minute) uninterrupted 100\%-duty-cycle execution on this passively cooled handset, thermal throttling (Android thermal status 0 $\rightarrow$ 1) limits sustained continuous throughput to 5.48\,FPS ($\approx$182\,ms per frame), which is below the 6\,FPS interactive pace; continuous multi-frame operation at $\ge$6\,FPS therefore requires active thermal dissipation or an interval duty cycle rather than fanless smartphone cooling.
+\textbf{Hardware resource footprint and throughput.} Table~\ref{tab:hardware_footprint} details on-device resource usage and stability. On the tested Samsung Galaxy S24~FE (Exynos 2400e), peak runtime physical memory is 432.98\,MB PSS (412.96\,MB settled after Tier-1 and Tier-2 loading; 23.44\,MB idle PSS; 380.17\,MB peak native heap)---well below the 500\,MB target ($M_{\max}$). Under unthrottled intermittent operation across 110 stratified held-out images, single-frame burst throughput reaches 22.72\,FPS on the Tier-1 fast path (44.01\,ms) and 11.23\,FPS on the measured cascade (89.07\,ms at 46.36\% fast-exit), while the stage-weighted intermittent cascade average of 86.47\,ms (11.56\,FPS across 30-episode coverage) also satisfies the 170\,ms interactive response budget. Under continuous 600\,s (10-minute) uninterrupted 100\%-duty-cycle execution on this passively cooled handset, thermal throttling (Android thermal status 1 $\rightarrow$ 2) limits sustained continuous throughput to 5.25\,FPS ($\approx$190\,ms per frame), which is below the 6\,FPS interactive pace; continuous multi-frame operation at $\ge$6\,FPS therefore requires active thermal dissipation or an interval duty cycle rather than fanless smartphone cooling.
 
 \begin{table}[htbp]
-\caption{Hardware resource utilization, memory footprint, and operational throughput on Samsung Galaxy S24 FE.}
+\caption{Hardware resource utilization, memory footprint, and operational throughput on Samsung Galaxy S24 FE (110 stratified held-out test images).}
 \label{tab:hardware_footprint}
 \centering
 
@@ -427,25 +427,25 @@ No fast path (monolithic Tier-2) & 0.00 & -- & 96.78$\pm$0.90 & 125.22 \\
 \toprule
 \textbf{Hardware Resource / Deployment Metric} & \textbf{Measured Value} \\
 \midrule
-Peak runtime physical memory (PSS RAM) & \textbf{454.53 MB} (308.37\,MB settled) \\
-Tier-1 cold model initialization & 259.96 ms \\
-Tier-2 companion model initialization & 348.23 ms \\
+Peak runtime physical memory (PSS RAM) & \textbf{432.98 MB} (412.96\,MB settled) \\
+Tier-1 cold model initialization & 313.20 ms \\
+Tier-2 companion model initialization & 370.77 ms \\
 Standalone application package (Base APK size) & $\approx$22.8 MB \\
-Fast-exit acceptance ratio & 0.00\% (0/11 handset; 49.07\% 30-ep.\ stream) \\
-Interactive burst throughput (Tier-1 fast path) & 23.20 FPS (43.10 ms) \\
-Sustained continuous throughput under thermal load & \textbf{5.48 FPS} (600\,s continuous stress) \\
-Android thermal status during 600\,s soak & 0 $\rightarrow$ 1 (none $\rightarrow$ light) \\
+Fast-exit acceptance ratio & 46.36\% (51/110 handset; 49.07\% 30-ep.\ stream) \\
+Interactive burst throughput (Tier-1 / cascade) & 22.72 FPS (44.01 ms) / 11.23 FPS (89.07 ms) \\
+Sustained continuous throughput under thermal load & \textbf{5.25 FPS} (600\,s continuous stress) \\
+Android thermal status during 600\,s soak & 1 $\rightarrow$ 2 (light $\rightarrow$ moderate) \\
 \bottomrule
 \end{tabular*}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Physical measurements recorded on ARM64 CPU with background OS processes active. Memory tracks total PSS (transiently 495.60\,MB right after Tier-1 load, 308.37\,MB after Tier-2 load, and 454.53\,MB peak runtime PSS).
+\textit{Notes.} Physical measurements recorded on ARM64 CPU across the 110-image held-out handset benchmark with background OS processes active. Memory tracks total PSS (23.44\,MB idle, 412.96\,MB after Tier-1/Tier-2 load, 432.98\,MB peak runtime PSS, and 380.17\,MB peak native heap).
 \end{minipage}
 \end{table}
 
-\textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the mobile CPU. Initializing a full 11-class catalog (5 support leaves per class expanded to 440 views) requires one feature extraction pass of 70.69\,s, or 1.29\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only $\approx$6.43\,s. Covariance estimation and discriminant solving are then closed-form, taking 137.84\,ms under the split-backbone formulation ($512+384$, a 2.22$\times$ speedup over the 306.18\,ms joint $896$-D upper bound) of one-time Phase~0 algebra on the mobile CPU (executed only during catalog enrollment, not during per-query inference).
+\textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the mobile CPU. Initializing a full 11-class catalog (5 support leaves per class expanded to 440 views) requires one feature extraction pass of 83.49\,s, or 1.52\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only $\approx$7.59\,s. Covariance estimation and discriminant solving are then closed-form, taking 138.15\,ms under the split-backbone formulation ($512+384$, a 2.28$\times$ speedup over the 315.55\,ms joint $896$-D upper bound) of one-time Phase~0 algebra on the mobile CPU (executed only during catalog enrollment, not during per-query inference).
 
 \begin{table}[!htbp]
 \caption{Closed-form adaptation computational cost breakdown on edge CPU ($N=440$, $C=11$; stage breakdown on the joint $d=896$ upper bound with split $512+384$ total).}
@@ -457,15 +457,15 @@ Android thermal status during 600\,s soak & 0 $\rightarrow$ 1 (none $\rightarrow
 \toprule
 \textbf{Adaptation Pipeline Stage} & \textbf{Execution Time (ms) ($\downarrow$)} & \textbf{Algorithmic Complexity} \\
 \midrule
-Support feature extraction (440 augmented views) & 70,688.04 & $O(N(C_{\text{dino}}+C_{\text{bio}}))$ \\
-Empirical scatter matrix accumulation & 93.09$\pm$1.57 & $O(Nd^2)$ \\
-Frobenius Ledoit--Wolf shrinkage parameter estimation & 2.42$\pm$0.44 & $O(Nd)$ \\
-Cholesky decomposition of regularized covariance & 178.08$\pm$2.07 & $O(d^3/3)$ \\
-Discriminant projection solve ($\mathbf{A}_m, \mathbf{b}_m$) & 32.59$\pm$2.06 & $O(Cd^2)$ \\
+Support feature extraction (440 augmented views) & 83,493.18 & $O(N(C_{\text{dino}}+C_{\text{bio}}))$ \\
+Empirical scatter matrix accumulation & 97.47$\pm$2.34 & $O(Nd^2)$ \\
+Frobenius Ledoit--Wolf shrinkage parameter estimation & 2.58$\pm$0.70 & $O(Nd)$ \\
+Cholesky decomposition of regularized covariance & 186.39$\pm$5.85 & $O(d^3/3)$ \\
+Discriminant projection solve ($\mathbf{A}_m, \mathbf{b}_m$) & 29.11$\pm$2.41 & $O(Cd^2)$ \\
 \midrule
-\textbf{Algebraic adaptation total (joint 896-D)} & 306.18$\pm$4.83 & $O(d^3/3 + Nd^2)$ \\
-\textbf{Algebraic adaptation total (split 512+384)} & \textbf{137.84$\pm$7.25} & $O((d_{\text{bio}}^3+d_{\text{dino}}^3)/3 + N(d_{\text{bio}}^2+d_{\text{dino}}^2))$ \\
-Complete end-to-end adaptation (Extraction + Split Algebra) & 70,825.87 & $O(N(C_{\text{dino}}+C_{\text{bio}}))$ \\
+\textbf{Algebraic adaptation total (joint 896-D)} & 315.55$\pm$9.29 & $O(d^3/3 + Nd^2)$ \\
+\textbf{Algebraic adaptation total (split 512+384)} & \textbf{138.15$\pm$10.20} & $O((d_{\text{bio}}^3+d_{\text{dino}}^3)/3 + N(d_{\text{bio}}^2+d_{\text{dino}}^2))$ \\
+Complete end-to-end adaptation (Extraction + Split Algebra) & 83,631.33 & $O(N(C_{\text{dino}}+C_{\text{bio}}))$ \\
 \bottomrule
 \end{tabularx}
 
@@ -487,7 +487,7 @@ This section evaluates BioDINO-Edge across three remaining operational dimension
 
 \textbf{Selective sample-ranking and Area Under the Risk--Coverage curve (AURC).} AURC measures how well a confidence score separates correct predictions from errors across all acceptance thresholds ($0$--$100\%$ coverage); lower values indicate better ranking. On PlantVillage (Fig.~\ref{fig:risk_coverage}), Tier-1 Mahalanobis calibration lowers AURC from 3.56\% (unscaled raw cosine softmax) to 0.75\%, and the deployed cascade reaches 0.41\% by escalating uncertain leaves to Tier-2. At the deployed operating point ($\tau = 0.90$ with the non-healthy fast-exit filter), Tier-1 accepts 49.07\% of queries at 0.85\% selective error (99.15\% Tier-1 accuracy) across 30 episodes---and 47.92\% at 0.40\% selective error (99.60\% accuracy) in the canonical run---with 0.00\% Tier-1 FNR in both, escalating the remaining queries to Tier-2. On the 50-episode PlantDoc benchmark, selective ranking is noisier under 5-shot domain shift, so AURC is higher than on PlantVillage (Table~\ref{tab:calibration_metrics}).
 
-\textbf{Probabilistic calibration (ECE, MCE, and Brier Score).} Table~\ref{tab:calibration_metrics} compares empirical probability calibration against selective ranking. On PlantVillage, Tier-1 Mahalanobis calibration ($\beta_h=0.70$) achieves low overall ECE (0.43\%) without post-hoc temperature scaling---unlike over-confident raw cosine scores (5.89\% ECE)---though its worst-bin MCE remains high (45.59\%). In contrast, the uncalibrated deployed cascade is under-confident because its Tier-2 split-Fisher logits are smoothed by $s_{\text{split}} = 0.02$ prior to multimodal blending (Section~\ref{sec:edge_cascade}). Fitting a single post-hoc temperature ($T=0.41$ on a disjoint 50\% calibration split) removes this under-confidence on the remaining 50\% held-out split and reduces both Brier score and worst-bin calibration error (MCE), which otherwise remains high due to sparsely populated confidence bins. To verify that the 30-episode cascade results are not inflated by sharing queries with the canonical episode~0 calibration pool ($n=4{,}662$) used to fit $s_{\text{cal}} = 0.0438$, we re-evaluated all 30 PlantVillage episodes strictly on the disjoint 50\% held-out pool ($4{,}642.17 \pm 5.64$ queries per episode, excluding all calibration images from both transductive anchors and queries). Metrics remain closely matched to the full 9,330-query stream: cascaded accuracy is $96.72\% \pm 0.87\%$ (vs.\ $96.72\% \pm 0.91\%$), FNR is $0.69\% \pm 0.29\%$ (vs.\ $0.65\% \pm 0.30\%$), Tier-1 fast-exit coverage is $49.09\% \pm 3.23\%$ (vs.\ $49.07\% \pm 3.25\%$) at $99.12\% \pm 0.44\%$ Tier-1 accepted accuracy (vs.\ $99.15\% \pm 0.40\%$), and stage-weighted intermittent latency is $84.91 \pm 2.66$\,ms (vs.\ $84.92 \pm 2.67$\,ms), confirming negligible calibration leakage. Under PlantDoc domain shift, raw cascade probabilities remain uncalibrated: in Table~\ref{tab:calibration_metrics}, the deployed cascade exhibits higher ECE (13.44\% vs.\ 11.08\%), MCE (44.17\% vs.\ 43.26\%), Brier score (0.255 vs.\ 0.234), and AURC (8.76\% vs.\ 5.95\%) than the Static Multi-Backbone Blend, because the fixed Tier-2 smoothing factor ($s_{\text{split}} = 0.02$) produces conservative, under-confident posteriors and 5-way episodes average fewer than 10 test leaves per class---too few for a per-episode held-out temperature fit. Nevertheless, this miscalibration does not degrade diagnostic accuracy (84.13\% vs.\ 83.09\% cascaded; 84.91\% transductive) or safety (0.92\% vs.\ 1.56\% FNR): Tier-2 decisions depend on relative class ordering rather than absolute probability scale, PlantDoc anchor selection uses relative within-episode top-$k$ ranking rather than an absolute confidence cutoff, and the Tier-1 gate routes ambiguous field queries conservatively to Tier-2. Accordingly, raw PlantDoc confidence values serve as conservative screening and ranking signals rather than calibrated empirical likelihoods.
+\textbf{Probabilistic calibration (ECE, MCE, and Brier Score).} Table~\ref{tab:calibration_metrics} compares empirical probability calibration against selective ranking. On PlantVillage, Tier-1 Mahalanobis calibration ($\beta_h=0.70$) achieves low overall ECE (0.43\%) without post-hoc temperature scaling---unlike over-confident raw cosine scores (5.89\% ECE)---though its worst-bin MCE remains high (45.59\%). In contrast, the uncalibrated deployed cascade is under-confident because its Tier-2 split-Fisher logits are smoothed by $s_{\text{split}} = 0.02$ prior to multimodal blending (Section~\ref{sec:edge_cascade}). Fitting a single post-hoc temperature ($T=0.41$ on a disjoint 50\% calibration split) removes this under-confidence on the remaining 50\% held-out split and reduces both Brier score and worst-bin calibration error (MCE), which otherwise remains high due to sparsely populated confidence bins. To verify that the 30-episode cascade results are not inflated by sharing queries with the canonical episode~0 calibration pool ($n=4{,}662$) used to fit $s_{\text{cal}} = 0.0438$, we re-evaluated all 30 PlantVillage episodes strictly on the disjoint 50\% held-out pool ($4{,}642.17 \pm 5.64$ queries per episode, excluding all calibration images from both transductive anchors and queries). Metrics remain closely matched to the full 9,330-query stream: cascaded accuracy is $96.72\% \pm 0.87\%$ (vs.\ $96.72\% \pm 0.91\%$), FNR is $0.69\% \pm 0.29\%$ (vs.\ $0.65\% \pm 0.30\%$), Tier-1 fast-exit coverage is $49.09\% \pm 3.23\%$ (vs.\ $49.07\% \pm 3.25\%$) at $99.12\% \pm 0.44\%$ Tier-1 accepted accuracy (vs.\ $99.15\% \pm 0.40\%$), and stage-weighted intermittent latency is $86.45 \pm 2.70$\,ms (vs.\ $86.47 \pm 2.71$\,ms), confirming negligible calibration leakage. Under PlantDoc domain shift, raw cascade probabilities remain uncalibrated: in Table~\ref{tab:calibration_metrics}, the deployed cascade exhibits higher ECE (13.44\% vs.\ 11.08\%), MCE (44.17\% vs.\ 43.26\%), Brier score (0.255 vs.\ 0.234), and AURC (8.76\% vs.\ 5.95\%) than the Static Multi-Backbone Blend, because the fixed Tier-2 smoothing factor ($s_{\text{split}} = 0.02$) produces conservative, under-confident posteriors and 5-way episodes average fewer than 10 test leaves per class---too few for a per-episode held-out temperature fit. Nevertheless, this miscalibration does not degrade diagnostic accuracy (84.13\% vs.\ 83.09\% cascaded; 84.91\% transductive) or safety (0.92\% vs.\ 1.56\% FNR): Tier-2 decisions depend on relative class ordering rather than absolute probability scale, PlantDoc anchor selection uses relative within-episode top-$k$ ranking rather than an absolute confidence cutoff, and the Tier-1 gate routes ambiguous field queries conservatively to Tier-2. Accordingly, raw PlantDoc confidence values serve as conservative screening and ranking signals rather than calibrated empirical likelihoods.
 
 \begin{table*}[htbp]
 \caption{Predictive uncertainty, probabilistic calibration (ECE, MCE, Brier Score), and selective ranking (AURC) across key configurations (PlantVillage rows: canonical 8-view run; PlantDoc rows: 8-view 5-way 5-shot).}

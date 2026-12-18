@@ -36,7 +36,7 @@ import kotlin.math.min
 class AdaptationBenchmark(
     private val context: Context,
     private val sessions: EdgeSessions,
-    private val images: List<Bitmap>
+    private val imageRefs: List<BenchmarkImages.ImageRef>
 ) {
 
     private fun thermalStatus(): Int {
@@ -76,7 +76,9 @@ class AdaptationBenchmark(
         var t2Total = 0.0
         val start = SystemClock.elapsedRealtimeNanos()
         for (v in 0 until nViews) {
-            val aug = augment(images[v % images.size], v)
+            val src = imageRefs[v % imageRefs.size].decode(context)
+            val aug = augment(src, v)
+            src.recycle()
             val buf = sessions.preprocess(aug)
             val input = sessions.inputTensor(buf)
             val a = SystemClock.elapsedRealtimeNanos()

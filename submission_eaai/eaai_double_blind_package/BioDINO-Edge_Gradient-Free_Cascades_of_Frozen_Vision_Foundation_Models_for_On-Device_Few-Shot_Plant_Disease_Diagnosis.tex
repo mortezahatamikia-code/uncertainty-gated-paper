@@ -61,13 +61,13 @@
 \title{BioDINO-Edge: Gradient-Free Cascades of Frozen Vision Foundation Models for On-Device Few-Shot Plant Disease Diagnosis}
 
 \begin{abstract}
-Few-shot plant disease diagnosis at the edge is constrained by scarce labels, field clutter, missed infections, and mobile processors unable to run backpropagation. We present \textbf{BioDINO-Edge}, a gradient-free cascade minimizing missed infections (false-negative rate, FNR) and latency on device. As its artificial intelligence contribution, BioDINO-Edge avoids fine-tuning by extracting frozen representations separately from a 384-dimensional self-supervised visual transformer (DINOv2-Small) and a 512-dimensional botanical vision--language model (BioCLIP), solving regularized Fisher Linear Discriminant Analysis (Fisher-LDA) heads via analytical Ledoit--Wolf shrinkage, and blending them with cached text priors. For the agricultural engineering application of offline scouting, 8-view support extraction runs once ($\approx$6.43\,s on a mobile central processing unit (CPU) for five leaves), and closed-form split-backbone adaptation finishes in 0.14\,s (0.31\,s joint upper bound). Bayesian healthy-class weighting and a Shannon gate with non-healthy fast-exit filtering route confident diseased foliage through a 43.10\,ms Tier-1 path, escalating uncertain or healthy-flagged queries to a 125.22\,ms multimodal Tier-2 that sequentially recalibrates heads with high-confidence anchors. Across 30 11-class PlantVillage episodes (8-view support), BioDINO-Edge achieves 96.72\% $\pm$ 0.91\% accuracy and 0.65\% $\pm$ 0.30\% FNR at 84.92\,ms mean intermittent latency (11.78 frames per second; 5.48 sustained). On official 5-way 5-shot PlantDoc foliage, it reaches 84.13\% $\pm$ 10.45\% cascaded accuracy (84.91\% $\pm$ 10.21\% transductive) and 0.92\% $\pm$ 3.11\% FNR within 454.53 megabytes memory on a 64-bit mobile CPU.
+Few-shot plant disease diagnosis at the edge is constrained by scarce labels, field clutter, missed infections, and mobile processors unable to run backpropagation. We present \textbf{BioDINO-Edge}, a gradient-free cascade minimizing missed infections (false-negative rate, FNR) and latency on device. As its artificial intelligence contribution, BioDINO-Edge avoids fine-tuning by extracting frozen representations separately from a 384-dimensional self-supervised visual transformer (DINOv2-Small) and a 512-dimensional botanical vision--language model (BioCLIP), solving regularized Fisher Linear Discriminant Analysis (Fisher-LDA) heads via analytical Ledoit--Wolf shrinkage, and blending them with cached text priors. For the agricultural engineering application of offline scouting, 8-view support extraction runs once ($\approx$7.59\,s on a mobile central processing unit (CPU) for five leaves), and closed-form split-backbone adaptation finishes in 0.14\,s (0.32\,s joint upper bound). Bayesian healthy-class weighting and a Shannon gate with non-healthy fast-exit filtering route confident diseased foliage through a 44.01\,ms Tier-1 path, escalating uncertain or healthy-flagged queries to a 127.37\,ms multimodal Tier-2 that sequentially recalibrates heads with high-confidence anchors. Across 30 11-class PlantVillage episodes (8-view support), BioDINO-Edge achieves 96.72\% $\pm$ 0.91\% accuracy and 0.65\% $\pm$ 0.30\% FNR with a stage-weighted intermittent latency of 86.47\,ms (11.56 frames per second burst from measured 44.01\,ms Tier-1 and 127.37\,ms Tier-2 stages and 49.07\% Tier-1 coverage; 89.07\,ms measured on-device across 110 stratified held-out handset queries at 46.36\% fast-exit, and 5.25 frames per second sustained over 600\,s). On official 5-way 5-shot PlantDoc foliage, it reaches 84.13\% $\pm$ 10.45\% cascaded accuracy (84.91\% $\pm$ 10.21\% transductive) and 0.92\% $\pm$ 3.11\% FNR within 432.98 megabytes peak memory on a 64-bit mobile CPU.
 \end{abstract}
 
 \begin{highlights}
 \item Gradient-free two-tier cascade enables on-device few-shot plant disease diagnosis.
 \item Closed-form covariance adaptation updates novel disease heads in 0.14\,s on CPU.
-\item Safety-gated cascade reaches 96.72\% accuracy and 0.65\% FNR at 84.92\,ms latency.
+\item Cascade: 96.72\% acc., 0.65\% FNR; 89.07\,ms on-device (86.47\,ms stage-weighted).
 \item Official PlantDoc 5-way tests reach 84.13\% accuracy and 0.92\% false-negative rate.
 \item Runs offline on mobile ARM64 CPU in a 22.8\,MB app with an 85.3\,MB Tier-2 module.
 \end{highlights}
@@ -96,7 +96,7 @@ We therefore propose BioDINO-Edge, a gradient-free diagnostic cascade designed t
 The primary contributions of this work are:
 \begin{enumerate}
     \item \textbf{Closed-form, gradient-free edge adaptation:} We formulate few-shot foliar adaptation through closed-form linear algebra. Following a one-time support feature extraction pass, the split-backbone algebraic parameter solve executes in 0.14\,s (0.31\,s joint upper bound) on a mobile CPU without iterative backpropagation, autograd computational graphs, or optimizer tuning.
-    \item \textbf{Uncertainty-gated two-tier cascade:} We design an asymmetric confidence gate combining Shannon confidence thresholding with Bayesian healthy-class cost weighting and non-healthy fast-exit filtering, directing confident diseased foliage to the 43.10\,ms Tier-1 fast path while escalating uncertain or healthy-flagged queries to Tier-2 (125.22\,ms). Under the deployed 8-view PlantVillage protocol, routing 49.07\% of queries through Tier-1 yields 96.72\% $\pm$ 0.91\% accuracy, 0.65\% false-negative rate (FNR), and 84.92\,ms mean intermittent latency (11.78 frames per second (FPS) burst; 5.48\,FPS sustained).
+    \item \textbf{Uncertainty-gated two-tier cascade:} We design an asymmetric confidence gate combining Shannon confidence thresholding with Bayesian healthy-class cost weighting and non-healthy fast-exit filtering, directing confident diseased foliage to the 44.01\,ms Tier-1 fast path while escalating uncertain or healthy-flagged queries to Tier-2 (127.37\,ms). Under the deployed 8-view PlantVillage protocol, routing 49.07\% of queries through Tier-1 yields 96.72\% $\pm$ 0.91\% accuracy, 0.65\% false-negative rate (FNR), and 86.47\,ms stage-weighted intermittent latency (11.56 frames per second (FPS) burst from measured Tier-1/Tier-2 stages and 30-episode coverage; 89.07\,ms measured on-device across 110 stratified held-out images at 46.36\% fast-exit, and 5.25\,FPS sustained over 600\,s).
     \item \textbf{Physical edge benchmarking:} We profile dual-foundation inference directly on a 64-bit Advanced RISC Machine (ARM64) mobile CPU without graphics processing unit (GPU) acceleration, quantifying end-to-end latency, memory footprint, and sustained throughput under realistic edge operating conditions.
     \item \textbf{Field-domain evaluation with target-domain support:} On PlantDoc, BioDINO-Edge achieves 84.13\% cascaded accuracy (84.91\% transductive) and 0.92\% FNR in the 5-way 5-shot protocol without backbone fine-tuning.
 \end{enumerate}
@@ -375,7 +375,7 @@ Because agricultural field connectivity is often unreliable~\cite{sharif2026real
 
 \textbf{Tier 2 Companion Module} (\path{biodino_companion_int8.onnx}): The $\approx$85.3\,MB companion binary packages the BioCLIP ViT-B INT8 backbone and the split-backbone Mahalanobis heads. It is downloaded on demand and runs offline once stored, bringing total storage for both binaries to $\approx$107.3\,MB.
 
-\textbf{On-Device Few-Shot Pathogen Enrollment.} For uncataloged field pathologies, the Android application includes an on-device enrollment workflow. Users register a new class by adding 1--5 labeled leaf photos to the existing catalog; after on-device 8-view feature extraction ($\approx$6.43\,s for five leaves), Efficient Java Matrix Library (EJML) Cholesky factorization solves the updated split-backbone discriminant projection in $0.14$\,s ($0.31$\,s joint upper bound) offline.
+\textbf{On-Device Few-Shot Pathogen Enrollment.} For uncataloged field pathologies, the Android application includes an on-device enrollment workflow. Users register a new class by adding 1--5 labeled leaf photos to the existing catalog; after on-device 8-view feature extraction ($\approx$7.59\,s for five leaves), Efficient Java Matrix Library (EJML) Cholesky factorization solves the updated split-backbone discriminant projection in $0.14$\,s ($0.32$\,s joint upper bound) offline.
 
 % =============================================================================
 
@@ -421,7 +421,7 @@ Shared inference, fusion, and gating hyperparameters ($s_{\text{cal}} = 0.0438$,
 
 \subsection{Edge Hardware Testbed}
 \label{sec:edge_hardware_testbed}
-On-device profiling is conducted on a physical Samsung Galaxy S24~FE smartphone running Android~17, as detailed in Table~\ref{tab:device_spec}. Neural network inference executes strictly on the ARM64 CPU via ONNX Runtime with per-channel INT8 quantization (4 intra-op threads; GPU and neural accelerators disabled), while closed-form linear algebra runs via EJML. Benchmark latencies and process PSS memory are averaged over 100 iterations following 10 warm-up runs, with thermal stability monitored during continuous operation.
+On-device profiling is conducted on a physical Samsung Galaxy S24~FE smartphone running Android~17, as detailed in Table~\ref{tab:device_spec}. Neural network inference executes strictly on the ARM64 CPU via ONNX Runtime with per-channel INT8 quantization (4 intra-op threads; GPU and neural accelerators disabled), while closed-form linear algebra runs via EJML. Benchmark latencies and process PSS memory are measured over 110 iterations on a stratified 110-image held-out test set (10 images per class from the calibration-disjoint 50\% split) following 10 warm-up runs, with thermal stability monitored during 600\,s continuous operation.
 
 \begin{table}[htbp]
 \caption{On-device edge testbed configuration (physical Android device, CPU-only INT8).}
@@ -769,10 +769,10 @@ PlantDoc (5-way) & Tier-1 calibrated & 78.04 & 77.70 & $-0.34$ \\
 
 We evaluate the standalone BioDINO-Edge Android application on the commodity handset in Table~\ref{tab:device_spec}, a representative field-deployable mobile device. Execution runs entirely on-device on CPU threads via INT8 ONNX Runtime, without cloud access or dedicated artificial intelligence (AI) accelerators.
 
-\textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 43.10\,ms, while an escalated Tier-2 query takes 125.22\,ms. On the 11-class physical handset test set (one representative query leaf per class: 3 healthy, 8 diseased) at the deployed operating point ($\tau=0.90$, $\beta_h=0.70$, non-healthy fast-exit enabled), cascaded pipeline latency averages 125.22\,ms with a 0.00\% fast-exit acceptance ratio: under INT8 ONNX scoring and Android preprocessing, none of the 11 single-frame queries exceeded the strict $\tau=0.90$ confidence gate (while healthy predictions also escalate under the non-healthy fast-exit rule), so all 11 frames safely escalated to Tier-2; this reflects the small 11-query handset sample rather than the 9,330-query stream average (Table~\ref{tab:hardware_footprint}). Across the full 30-episode stream (9,330 queries), 49.07\% $\pm$ 3.25\% of queries exit via Tier-1 and 50.93\% escalate to Tier-2. Weighting the two cool single-frame stage latencies by these 30-episode coverage fractions yields an expected intermittent per-frame latency of 84.92\,ms (11.78\,FPS equivalent burst rate) within the 170\,ms interactive response budget ($L_{\max}$), reflecting discontinuous operation rather than continuous full-duty-cycle throughput. The cascade retains 96.72\% diagnostic accuracy across 30 episodes, with a 95th-percentile tail latency of $p_{95} = 138.75$\,ms from Tier-2 execution.
+\textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 44.01\,ms, while an escalated Tier-2 query takes 127.37\,ms. On a stratified 110-image held-out handset test set (10 images per class from the calibration-disjoint 50\% split) at the deployed operating point ($\tau=0.90$, $\beta_h=0.70$, non-healthy fast-exit enabled), 46.36\% (51/110) of queries exit via Tier-1 while 19.09\% (21/110) healthy-predicted frames escalate under non-healthy fast-exit filtering, yielding a measured on-device cascaded end-to-end latency of 89.07 $\pm$ 42.61\,ms (median 119.81\,ms, $p_{95} = 135.28$\,ms; 11.23\,FPS burst). Across the full 30-episode stream (9,330 queries), 49.07\% $\pm$ 3.25\% of queries exit via Tier-1 and 50.93\% escalate to Tier-2. Weighting the two measured cool single-frame stage latencies (44.01\,ms Tier-1 and 127.37\,ms Tier-2) by these 30-episode coverage fractions yields a stage-weighted intermittent latency of 86.47\,ms (11.56\,FPS equivalent burst rate) within the 170\,ms interactive response budget ($L_{\max}$), distinct from the 5.25\,FPS sustained thermal throughput under continuous 600\,s load. The cascade retains 96.72\% diagnostic accuracy across 30 episodes.
 
 \begin{table}[htbp]
-\caption{Measured on-device diagnostic latency breakdown on Samsung Galaxy S24 FE ($n = 100$ timed iterations after 10 warm-up runs on the 11-query handset set).}
+\caption{Measured on-device diagnostic latency breakdown on Samsung Galaxy S24 FE ($n = 110$ timed iterations across a stratified 110-image held-out test set, 10 images per class, after 10 warm-up runs).}
 \label{tab:device_perf}
 \centering
 
@@ -781,25 +781,25 @@ We evaluate the standalone BioDINO-Edge Android application on the commodity han
 \toprule
 \textbf{Pipeline Stage / Component} & \textbf{Mean$\pm$std (ms) ($\downarrow$)} & \textbf{Median (ms) ($\downarrow$)} & \textbf{$p_{95}$ Latency (ms) ($\downarrow$)} \\
 \midrule
-Input preprocessing \& normalization & 1.88$\pm$0.42 & 1.76 & 2.96 \\
-Tier-1 DINOv2 Small visual encoder & 41.20$\pm$2.11 & 40.39 & 45.13 \\
-Uncertainty gate routing decision & 0.02$\pm$0.00 & 0.02 & 0.02 \\
-Tier-2 BioCLIP ViT-B encoder \& Split-Fisher head & 82.12$\pm$7.79 & 79.00 & 96.35 \\
+Input preprocessing \& normalization & 1.89$\pm$0.44 & 1.70 & 2.95 \\
+Tier-1 DINOv2 Small visual encoder & 42.10$\pm$1.94 & 42.55 & 44.46 \\
+Uncertainty gate routing decision & 0.02$\pm$0.01 & 0.02 & 0.03 \\
+Tier-2 BioCLIP ViT-B encoder \& Split-Fisher head & 83.36$\pm$5.17 & 82.76 & 92.61 \\
 Classification output assembly & $<$0.01 & $<$0.01 & $<$0.01 \\
 \midrule
-\textbf{Cascaded pipeline end-to-end (ours)} & \textbf{125.22$\pm$8.28} & \textbf{123.75} & \textbf{138.75}$^\ast$ \\
-Monolithic Tier-2 executed on all queries & 125.22$\pm$8.28 & 123.75 & 138.75$^\ast$ \\
+\textbf{Cascaded pipeline end-to-end (ours)} & \textbf{89.07$\pm$42.61} & \textbf{119.81} & \textbf{135.28} \\
+Monolithic Tier-2 executed on all queries & 127.37$\pm$5.55 & 127.21 & 138.13 \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} INT8 execution on ARM64 CPU cores ($\tau=0.90$, $\beta_h=0.70$, non-healthy fast-exit enabled); $p_{95}$ is the 95th-percentile latency. On the 11-query handset test set, the 0.00\% fast-exit fraction ($0/11$, giving 125.22\,ms handset cascade latency) reflects full escalation of those 11 frames to Tier-2, whereas the deployed 49.07\% coverage across the 30-episode stream yields the 84.92\,ms weighted intermittent latency from the measured 43.10\,ms and 125.22\,ms stage timings. $^\ast$Both rows match because all 11 handset queries escalate to Tier-2 at $\tau=0.90$.
+\textit{Notes.} INT8 execution on ARM64 CPU cores ($\tau=0.90$, $\beta_h=0.70$, non-healthy fast-exit enabled); $p_{95}$ is the 95th-percentile latency. On the stratified 110-image held-out handset test set, 46.36\% of queries ($51/110$) exit via Tier-1 and 53.64\% escalate to Tier-2 (including 19.09\% healthy predictions escalated by non-healthy fast-exit filtering), yielding 89.07\,ms measured cascade latency, whereas weighting the measured 44.01\,ms and 127.37\,ms stages by the 49.07\% 30-episode coverage yields 86.47\,ms stage-weighted intermittent latency.
 \end{minipage}
 \end{table}
 
-Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.90$) under the 8-view support protocol. The Tier-1 fast path (49.07\% coverage) executes in 43.10\,ms with 99.15\% accuracy and an FNR of 0.00\%. The Tier-2 escalated path (50.93\% coverage) executes in 125.22\,ms with 94.39\% accuracy. Compared to routing all queries through monolithic Tier-2 (96.78\% accuracy at 125.22\,ms latency; Table~\ref{tab:paired_test}), cascaded execution reduces mean latency to 84.92\,ms (saving 40.30\,ms per diagnosis) while maintaining 96.72\% overall accuracy (0.06\,pp lower) and an FNR of 0.65\%.
+Table~\ref{tab:tier_routing} reports the operational metrics across execution paths at the selected operating point ($\tau=0.90$) under the 8-view support protocol. The Tier-1 fast path (49.07\% coverage) executes in 44.01\,ms with 99.15\% accuracy and an FNR of 0.00\%. The Tier-2 escalated path (50.93\% coverage) executes in 127.37\,ms with 94.39\% accuracy. Compared to routing all queries through monolithic Tier-2 (96.78\% accuracy at 127.37\,ms latency; Table~\ref{tab:paired_test}), cascaded execution reduces stage-weighted intermittent latency to 86.47\,ms (saving 40.90\,ms per diagnosis; 11.56\,FPS equivalent burst rate, distinct from 89.07\,ms measured across 110 handset queries and 5.25\,FPS under 600\,s continuous load) while maintaining 96.72\% overall accuracy (0.06\,pp lower) and an FNR of 0.65\%.
 
 \begin{table}[htbp]
 \caption{Tier-separated performance, diagnostic escape rate, and latency breakdown at the selected gating threshold ($\tau=0.90$; 8-view support protocol).}
@@ -812,20 +812,20 @@ Table~\ref{tab:tier_routing} reports the operational metrics across execution pa
 \toprule
 \textbf{Execution Path} & \textbf{Coverage (\%)} & \textbf{Accuracy (\%)} & \textbf{FNR (\%)} & \textbf{Latency (ms)} \\
 \midrule
-Tier-1 fast path (accepted) & 49.07$\pm$3.25 & \textbf{99.15$\pm$0.40} & \textbf{0.00$\pm$0.00} & \textbf{43.10} \\
-Tier-2 escalated path & 50.93$\pm$3.25 & 94.39$\pm$1.52 & 1.82$\pm$0.83 & 125.22 \\
-\textbf{Cascaded deployment (full stream)} & \textbf{100.00} & \underline{96.72$\pm$0.91} & \underline{0.65$\pm$0.30} & \underline{84.92$\pm$2.67} \\
+Tier-1 fast path (accepted) & 49.07$\pm$3.25 & \textbf{99.15$\pm$0.40} & \textbf{0.00$\pm$0.00} & \textbf{44.01} \\
+Tier-2 escalated path & 50.93$\pm$3.25 & 94.39$\pm$1.52 & 1.82$\pm$0.83 & 127.37 \\
+\textbf{Cascaded deployment (full stream)} & \textbf{100.00} & \underline{96.72$\pm$0.91} & \underline{0.65$\pm$0.30} & \underline{86.47$\pm$2.71} \\
 \bottomrule
 \end{tabularx}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Values are mean $\pm$ std across 30 Monte Carlo episodes under the 8-view support protocol. Bold marks the best result per column; underline marks the full-stream cascade.
+\textit{Notes.} Values are mean $\pm$ std across 30 Monte Carlo episodes under the 8-view support protocol. Tier-1 (44.01\,ms) and Tier-2 (127.37\,ms) stage latencies are measured on the Galaxy S24~FE across 110 stratified held-out images; the cascaded row (86.47\,ms) reports their stage-weighted intermittent expectation using the 30-episode coverage fractions (49.07\% Tier-1), alongside 89.07\,ms measured on-device (46.36\% Tier-1). Bold marks the best result per column; underline marks the full-stream cascade.
 \end{minipage}
 \end{table}
 
-Fig.~\ref{fig:tau_sensitivity} and Table~\ref{tab:threshold_sweep} evaluate how routing performance and stream latency respond to continuous threshold variations across $\tau \in [0.50, 0.98]$. Aggressive thresholds ($\tau = 0.50$) maximize fast-exit throughput, up to 66.40\% coverage at 70.69\,ms, but push Tier-1 accuracy to 97.07\% and lower cascaded accuracy to 96.16\%. Conservative thresholds ($\tau = 0.98$) hold Tier-1 accuracy at 99.66\% but shrink fast-exit coverage to 33.65\%, giving back part of the latency benefit. The deployed $\tau = 0.90$ reaches 99.15\% Tier-1 accuracy at 49.07\% fast-exit (47.92\% canonical at 99.60\% accepted accuracy).
+Fig.~\ref{fig:tau_sensitivity} and Table~\ref{tab:threshold_sweep} evaluate how routing performance and stream latency respond to continuous threshold variations across $\tau \in [0.50, 0.98]$. Aggressive thresholds ($\tau = 0.50$) maximize fast-exit throughput, up to 66.40\% coverage at 72.02\,ms, but push Tier-1 accuracy to 97.07\% and lower cascaded accuracy to 96.16\%. Conservative thresholds ($\tau = 0.98$) hold Tier-1 accuracy at 99.66\% but shrink fast-exit coverage to 33.65\%, giving back part of the latency benefit, to 99.32\,ms. The deployed $\tau = 0.90$ reaches 99.15\% Tier-1 accuracy at 49.07\% fast-exit (47.92\% canonical at 99.60\% accepted accuracy).
 
 \begin{figure}[!htbp]
 \centering
@@ -845,12 +845,12 @@ Fig.~\ref{fig:tau_sensitivity} and Table~\ref{tab:threshold_sweep} evaluate how 
 \toprule
 \textbf{Threshold Policy} & \textbf{Fast-Exit (\%)} & \textbf{Tier-1 Acc. (\%)} & \textbf{Cascaded Acc. (\%)} & \textbf{Latency (ms)} \\
 \midrule
-Aggressive ($\tau=0.50$) & 66.40$\pm$1.85 & 97.07$\pm$0.99 & 96.16$\pm$1.01 & 70.69$\pm$1.52 \\
-Moderate ($\tau=0.70$) & 60.67$\pm$2.48 & 98.11$\pm$0.71 & 96.50$\pm$0.96 & 75.40$\pm$2.04 \\
-\textbf{Selected operating point ($\tau=0.90$)} & \textbf{49.07$\pm$3.25} & \textbf{99.15$\pm$0.40} & \textbf{96.72$\pm$0.91} & \textbf{84.92$\pm$2.67} \\
-Conservative ($\tau=0.95$) & 42.06$\pm$3.27 & 99.45$\pm$0.31 & 96.76$\pm$0.90 & 90.68$\pm$2.69 \\
-Very conservative ($\tau=0.98$) & 33.65$\pm$3.01 & 99.66$\pm$0.24 & 96.77$\pm$0.90 & 97.59$\pm$2.47 \\
-No fast path (monolithic Tier-2) & 0.00 & -- & 96.78$\pm$0.90 & 125.22 \\
+Aggressive ($\tau=0.50$) & 66.40$\pm$1.85 & 97.07$\pm$0.99 & 96.16$\pm$1.01 & 72.02$\pm$1.54 \\
+Moderate ($\tau=0.70$) & 60.67$\pm$2.48 & 98.11$\pm$0.71 & 96.50$\pm$0.96 & 76.79$\pm$2.06 \\
+\textbf{Selected operating point ($\tau=0.90$)} & \textbf{49.07$\pm$3.25} & \textbf{99.15$\pm$0.40} & \textbf{96.72$\pm$0.91} & \textbf{86.47$\pm$2.71} \\
+Conservative ($\tau=0.95$) & 42.06$\pm$3.27 & 99.45$\pm$0.31 & 96.76$\pm$0.90 & 92.31$\pm$2.72 \\
+Very conservative ($\tau=0.98$) & 33.65$\pm$3.01 & 99.66$\pm$0.24 & 96.77$\pm$0.90 & 99.32$\pm$2.51 \\
+No fast path (monolithic Tier-2) & 0.00 & -- & 96.78$\pm$0.90 & 127.37 \\
 \bottomrule
 \end{tabularx}
 
@@ -861,10 +861,10 @@ No fast path (monolithic Tier-2) & 0.00 & -- & 96.78$\pm$0.90 & 125.22 \\
 \end{minipage}
 \end{table}
 
-\textbf{Hardware resource footprint and throughput.} Table~\ref{tab:hardware_footprint} details on-device resource usage and stability. On the tested Samsung Galaxy S24~FE (Exynos 2400e), peak runtime physical memory is 454.53\,MB PSS (settling to 308.37\,MB after Tier-2 load)—below the 500\,MB steady-state target ($M_{\max}$)—following a 495.60\,MB transient initialization peak during Tier-1 model loading. Under unthrottled intermittent operation, single-frame burst throughput reaches 23.20\,FPS on the Tier-1 fast path (43.10\,ms), and the stage-weighted cascade average of 84.92\,ms (11.78\,FPS) satisfies the 170\,ms interactive response budget. Under continuous 600\,s (10-minute) uninterrupted 100\%-duty-cycle execution on this passively cooled handset, thermal throttling (Android thermal status 0 $\rightarrow$ 1) limits sustained continuous throughput to 5.48\,FPS ($\approx$182\,ms per frame), which is below the 6\,FPS interactive pace; continuous multi-frame operation at $\ge$6\,FPS therefore requires active thermal dissipation or an interval duty cycle rather than fanless smartphone cooling.
+\textbf{Hardware resource footprint and throughput.} Table~\ref{tab:hardware_footprint} details on-device resource usage and stability. On the tested Samsung Galaxy S24~FE (Exynos 2400e), peak runtime physical memory is 432.98\,MB PSS (412.96\,MB settled after Tier-1 and Tier-2 loading; 23.44\,MB idle PSS; 380.17\,MB peak native heap)—well below the 500\,MB target ($M_{\max}$). Under unthrottled intermittent operation across 110 stratified held-out images, single-frame burst throughput reaches 22.72\,FPS on the Tier-1 fast path (44.01\,ms) and 11.23\,FPS on the measured cascade (89.07\,ms at 46.36\% fast-exit), while the stage-weighted intermittent cascade average of 86.47\,ms (11.56\,FPS across 30-episode coverage) also satisfies the 170\,ms interactive response budget. Under continuous 600\,s (10-minute) uninterrupted 100\%-duty-cycle execution on this passively cooled handset, thermal throttling (Android thermal status 1 $\rightarrow$ 2) limits sustained continuous throughput to 5.25\,FPS ($\approx$190\,ms per frame), which is below the 6\,FPS interactive pace; continuous multi-frame operation at $\ge$6\,FPS therefore requires active thermal dissipation or an interval duty cycle rather than fanless smartphone cooling.
 
 \begin{table}[htbp]
-\caption{Hardware resource utilization, memory footprint, and operational throughput on Samsung Galaxy S24 FE.}
+\caption{Hardware resource utilization, memory footprint, and operational throughput on Samsung Galaxy S24 FE (110 stratified held-out test images).}
 \label{tab:hardware_footprint}
 \centering
 
@@ -874,25 +874,25 @@ No fast path (monolithic Tier-2) & 0.00 & -- & 96.78$\pm$0.90 & 125.22 \\
 \toprule
 \textbf{Hardware Resource / Deployment Metric} & \textbf{Measured Value} \\
 \midrule
-Peak runtime physical memory (PSS RAM) & \textbf{454.53 MB} (308.37\,MB settled) \\
-Tier-1 cold model initialization & 259.96 ms \\
-Tier-2 companion model initialization & 348.23 ms \\
+Peak runtime physical memory (PSS RAM) & \textbf{432.98 MB} (412.96\,MB settled) \\
+Tier-1 cold model initialization & 313.20 ms \\
+Tier-2 companion model initialization & 370.77 ms \\
 Standalone application package (Base APK size) & $\approx$22.8 MB \\
-Fast-exit acceptance ratio & 0.00\% (0/11 handset; 49.07\% 30-ep.\ stream) \\
-Interactive burst throughput (Tier-1 fast path) & 23.20 FPS (43.10 ms) \\
-Sustained continuous throughput under thermal load & \textbf{5.48 FPS} (600\,s continuous stress) \\
-Android thermal status during 600\,s soak & 0 $\rightarrow$ 1 (none $\rightarrow$ light) \\
+Fast-exit acceptance ratio & 46.36\% (51/110 handset; 49.07\% 30-ep.\ stream) \\
+Interactive burst throughput (Tier-1 / cascade) & 22.72 FPS (44.01 ms) / 11.23 FPS (89.07 ms) \\
+Sustained continuous throughput under thermal load & \textbf{5.25 FPS} (600\,s continuous stress) \\
+Android thermal status during 600\,s soak & 1 $\rightarrow$ 2 (light $\rightarrow$ moderate) \\
 \bottomrule
 \end{tabular*}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Physical measurements recorded on ARM64 CPU with background OS processes active. Memory tracks total PSS (transiently 495.60\,MB right after Tier-1 load, 308.37\,MB after Tier-2 load, and 454.53\,MB peak runtime PSS).
+\textit{Notes.} Physical measurements recorded on ARM64 CPU across the 110-image held-out handset benchmark with background OS processes active. Memory tracks total PSS (23.44\,MB idle, 412.96\,MB after Tier-1/Tier-2 load, 432.98\,MB peak runtime PSS, and 380.17\,MB peak native heap).
 \end{minipage}
 \end{table}
 
-\textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the mobile CPU. Initializing a full 11-class catalog (5 support leaves per class expanded to 440 views) requires one feature extraction pass of 70.69\,s, or 1.29\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only $\approx$6.43\,s. Covariance estimation and discriminant solving are then closed-form, taking 137.84\,ms under the split-backbone formulation ($512+384$, a 2.22$\times$ speedup over the 306.18\,ms joint $896$-D upper bound) of one-time Phase~0 algebra on the mobile CPU (executed only during catalog enrollment, not during per-query inference).
+\textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the mobile CPU. Initializing a full 11-class catalog (5 support leaves per class expanded to 440 views) requires one feature extraction pass of 83.49\,s, or 1.52\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only $\approx$7.59\,s. Covariance estimation and discriminant solving are then closed-form, taking 138.15\,ms under the split-backbone formulation ($512+384$, a 2.28$\times$ speedup over the 315.55\,ms joint $896$-D upper bound) of one-time Phase~0 algebra on the mobile CPU (executed only during catalog enrollment, not during per-query inference).
 
 \begin{table}[!htbp]
 \caption{Closed-form adaptation computational cost breakdown on edge CPU ($N=440$, $C=11$; stage breakdown on the joint $d=896$ upper bound with split $512+384$ total).}
@@ -904,15 +904,15 @@ Android thermal status during 600\,s soak & 0 $\rightarrow$ 1 (none $\rightarrow
 \toprule
 \textbf{Adaptation Pipeline Stage} & \textbf{Execution Time (ms) ($\downarrow$)} & \textbf{Algorithmic Complexity} \\
 \midrule
-Support feature extraction (440 augmented views) & 70,688.04 & $O(N(C_{\text{dino}}+C_{\text{bio}}))$ \\
-Empirical scatter matrix accumulation & 93.09$\pm$1.57 & $O(Nd^2)$ \\
-Frobenius Ledoit--Wolf shrinkage parameter estimation & 2.42$\pm$0.44 & $O(Nd)$ \\
-Cholesky decomposition of regularized covariance & 178.08$\pm$2.07 & $O(d^3/3)$ \\
-Discriminant projection solve ($\mathbf{A}_m, \mathbf{b}_m$) & 32.59$\pm$2.06 & $O(Cd^2)$ \\
+Support feature extraction (440 augmented views) & 83,493.18 & $O(N(C_{\text{dino}}+C_{\text{bio}}))$ \\
+Empirical scatter matrix accumulation & 97.47$\pm$2.34 & $O(Nd^2)$ \\
+Frobenius Ledoit--Wolf shrinkage parameter estimation & 2.58$\pm$0.70 & $O(Nd)$ \\
+Cholesky decomposition of regularized covariance & 186.39$\pm$5.85 & $O(d^3/3)$ \\
+Discriminant projection solve ($\mathbf{A}_m, \mathbf{b}_m$) & 29.11$\pm$2.41 & $O(Cd^2)$ \\
 \midrule
-\textbf{Algebraic adaptation total (joint 896-D)} & 306.18$\pm$4.83 & $O(d^3/3 + Nd^2)$ \\
-\textbf{Algebraic adaptation total (split 512+384)} & \textbf{137.84$\pm$7.25} & $O((d_{\text{bio}}^3+d_{\text{dino}}^3)/3 + N(d_{\text{bio}}^2+d_{\text{dino}}^2))$ \\
-Complete end-to-end adaptation (Extraction + Split Algebra) & 70,825.87 & $O(N(C_{\text{dino}}+C_{\text{bio}}))$ \\
+\textbf{Algebraic adaptation total (joint 896-D)} & 315.55$\pm$9.29 & $O(d^3/3 + Nd^2)$ \\
+\textbf{Algebraic adaptation total (split 512+384)} & \textbf{138.15$\pm$10.20} & $O((d_{\text{bio}}^3+d_{\text{dino}}^3)/3 + N(d_{\text{bio}}^2+d_{\text{dino}}^2))$ \\
+Complete end-to-end adaptation (Extraction + Split Algebra) & 83,631.33 & $O(N(C_{\text{dino}}+C_{\text{bio}}))$ \\
 \bottomrule
 \end{tabularx}
 
@@ -1111,9 +1111,9 @@ Potato Healthy Foliage & 0.726 & 0.993 & 0.839 & 147 \\
 \subsection{Operational Edge Deployment Considerations}
 BioDINO-Edge is engineered for operational deployment on resource-constrained agricultural edge platforms, accommodating two distinct practical operational regimes:
 
-\textbf{Handheld On-Demand Scouting:} When deployed on mobile handsets for manual field scouting, inspections operate under an intermittent, shutter-triggered duty cycle where agronomists capture targeted leaf photos with inter-frame idle intervals. Under this discontinuous workload, the passively cooled mobile SoC avoids prolonged thermal accumulation, operating at cool burst throughputs of 23.20\,FPS (Tier-1) and 11.78\,FPS (8-view cascaded stream average).
+\textbf{Handheld On-Demand Scouting:} When deployed on mobile handsets for manual field scouting, inspections operate under an intermittent, shutter-triggered duty cycle where agronomists capture targeted leaf photos with inter-frame idle intervals. Under this discontinuous workload, the passively cooled mobile SoC avoids prolonged thermal accumulation, operating at cool burst throughputs of 22.72\,FPS (Tier-1) and 11.56\,FPS (stage-weighted intermittent cascade average; 11.23\,FPS measured across 110 stratified held-out images).
 
-\textbf{Continuous Boom and Rover Scouting:} When deployed on autonomous rovers or tractor booms for continuous canopy scanning, operating fanless mobile hardware at an uninterrupted 100\% duty cycle induces passive thermal throttling, settling steady-state throughput to 5.48\,FPS under prolonged stress (Section~\ref{sec:edge_hardware}). Continuous scanning above this passive thermal envelope would require edge hardware with active thermal dissipation (such as fan-cooled embedded modules powered by vehicle power). The modular two-tier architecture keeps the base application compact ($\approx$22.8\,MB) by separating the companion Tier-2 model weights from the base binary. Agronomists can also register an emerging regional pathogen by adding 1--5 labeled leaf photos to the existing catalog, recomputing the closed-form Fisher-LDA heads on the device CPU.
+\textbf{Continuous Boom and Rover Scouting:} When deployed on autonomous rovers or tractor booms for continuous canopy scanning, operating fanless mobile hardware at an uninterrupted 100\% duty cycle induces passive thermal throttling, settling steady-state throughput to 5.25\,FPS under prolonged stress (Section~\ref{sec:edge_hardware}). Continuous scanning above this passive thermal envelope would require edge hardware with active thermal dissipation (such as fan-cooled embedded modules powered by vehicle power). The modular two-tier architecture keeps the base application compact ($\approx$22.8\,MB) by separating the companion Tier-2 model weights from the base binary. Agronomists can also register an emerging regional pathogen by adding 1--5 labeled leaf photos to the existing catalog, recomputing the closed-form Fisher-LDA heads on the device CPU.
 
 \subsection{Practical Limitations and Scope}
 \textbf{Canopy clutter and leaf segmentation.} BioDINO-Edge processes foliar images at the individual leaf frame level. In unsegmented field imagery with dense, overlapping canopies, multiple leaves from neighboring plants can enter the camera field of view, lowering gating confidence and introducing irrelevant background features into global pooled embeddings. Future work could incorporate leaf segmentation to isolate individual leaves before closed-form classification.
@@ -1134,7 +1134,7 @@ BioDINO-Edge is engineered for operational deployment on resource-constrained ag
 \section{Conclusion and Future Directions}
 \label{sec:conclusion}
 
-This paper presented \textbf{BioDINO-Edge}, an on-device few-shot framework for foliar plant disease diagnosis that operates without gradient computation or backpropagation. By coupling a frozen vision backbone (DINOv2 Small, 384-D) with a botanical vision--language encoder (BioCLIP ViT-B/16, 512-D), the architecture computes separate regularized Fisher-LDA heads in each feature space fused with positive botanical text priors, alongside an asymmetric healthy-class prior ($\beta_h = 0.70$) and non-healthy fast-exit filtering to suppress missed infections. Ledoit--Wolf shrinkage resolves small-sample covariance singularity ($N \ll d$), completing one-time algebraic parameter adaptation across all 11 classes in 137.84\,ms (split 512+384; 306.18\,ms joint 896-D upper bound) on an ARM64 CPU without iterative training (following $\approx$6.43\,s of support feature extraction per five-leaf novel class, or 70.69\,s across all 11 classes), while a bounded FIFO anchor buffer updates prototypes sequentially across incoming queries. At runtime, Tier-1 fast-path inference requires 43.10\,ms, with the dual-metric Shannon uncertainty gate escalating ambiguous or healthy-predicted foliage to Tier-2 consensus to achieve a weighted mean intermittent latency of 84.92\,ms (11.78\,FPS burst; 5.48\,FPS under sustained continuous thermal load). Across 30 benchmark episodes under the deployed 8-view support protocol, BioDINO-Edge achieved 96.78\% $\pm$ 0.90\% monolithic accuracy on PlantVillage (96.72\% $\pm$ 0.91\% full cascade with a 0.65\% $\pm$ 0.30\% false-negative rate), and reached 84.91\% $\pm$ 10.21\% transductive accuracy (84.13\% $\pm$ 10.45\% cascaded, 0.92\% $\pm$ 3.11\% FNR) in 5-way 5-shot field evaluation on PlantDoc.
+This paper presented \textbf{BioDINO-Edge}, an on-device few-shot framework for foliar plant disease diagnosis that operates without gradient computation or backpropagation. By coupling a frozen vision backbone (DINOv2 Small, 384-D) with a botanical vision--language encoder (BioCLIP ViT-B/16, 512-D), the architecture computes separate regularized Fisher-LDA heads in each feature space fused with positive botanical text priors, alongside an asymmetric healthy-class prior ($\beta_h = 0.70$) and non-healthy fast-exit filtering to suppress missed infections. Ledoit--Wolf shrinkage resolves small-sample covariance singularity ($N \ll d$), completing one-time algebraic parameter adaptation across all 11 classes in 138.15\,ms (split 512+384; 315.55\,ms joint 896-D upper bound) on an ARM64 CPU without iterative training (following $\approx$7.59\,s of support feature extraction per five-leaf novel class, or 83.49\,s across all 11 classes), while a bounded FIFO anchor buffer updates prototypes sequentially across incoming queries. At runtime, Tier-1 fast-path inference requires 44.01\,ms, with the dual-metric Shannon uncertainty gate escalating ambiguous or healthy-predicted foliage to Tier-2 consensus to achieve a stage-weighted intermittent latency of 86.47\,ms (11.56\,FPS equivalent burst from measured stage latencies and 30-episode coverage; 89.07\,ms measured on-device across 110 stratified held-out images at 46.36\% fast-exit, and 5.25\,FPS under 600\,s sustained continuous thermal load). Across 30 benchmark episodes under the deployed 8-view support protocol, BioDINO-Edge achieved 96.78\% $\pm$ 0.90\% monolithic accuracy on PlantVillage (96.72\% $\pm$ 0.91\% full cascade with a 0.65\% $\pm$ 0.30\% false-negative rate), and reached 84.91\% $\pm$ 10.21\% transductive accuracy (84.13\% $\pm$ 10.45\% cascaded, 0.92\% $\pm$ 3.11\% FNR) in 5-way 5-shot field evaluation on PlantDoc.
 
 \subsection{Future Directions}
 Building upon the operational findings of this work, future research can pursue several directions. First, evaluating and benchmarking the gradient-free pipeline on low-cost embedded single-board computers, such as Raspberry Pi platforms, would support stationary in-field monitoring stations and automated scouting traps. Second, developing blur-robust feature extraction and restoration modules could elevate diagnostic accuracy on optical frames degraded by severe wind-induced canopy motion or camera defocus. Additionally, integrating BioDINO-Edge into the closed-loop controller of an autonomous robotic sprayer for selective, variable-rate nozzle actuation represents a practical pathway toward automated precision crop protection.
