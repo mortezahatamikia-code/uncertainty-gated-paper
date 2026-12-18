@@ -1,0 +1,252 @@
+{
+  "device": {
+    "manufacturer": "Xiaomi",
+    "model": "2201117SG",
+    "device": "miel",
+    "soc": "Mediatek MT6781",
+    "android_release": "13",
+    "sdk_int": 33,
+    "abi": "arm64-v8a",
+    "cores": 8,
+    "total_ram_mb": 7738.7,
+    "onnxruntime_version": "1.18.0",
+    "cpu_threads_intra": 4,
+    "cpu_threads_inter": 2,
+    "nnapi_enabled": false,
+    "quantization": "INT8"
+  },
+  "model_load": {
+    "tier1_asset_read_ms": 346.9624,
+    "tier1_session_create_ms": 485.1001,
+    "tier1_total_ms": 832.0625,
+    "tier2_available": true,
+    "tier2_source": "adb_pushed",
+    "tier2_file_read_ms": 80.2453,
+    "tier2_session_create_ms": 745.9492,
+    "tier2_total_ms": 826.1945
+  },
+  "memory": {
+    "idle_pss_mb": 35.7,
+    "after_tier1_load_pss_mb": 430.45,
+    "after_tier2_load_pss_mb": 430.47,
+    "peak_pss_mb": 430.47,
+    "peak_native_heap_mb": 446.64
+  },
+  "latency": {
+    "tier1": {
+      "preprocess_ms": {
+        "n": 100,
+        "mean": 4.1715,
+        "std": 1.5068,
+        "median": 3.5445,
+        "p95": 5.8738,
+        "min": 3.3982,
+        "max": 12.0087
+      },
+      "encoder_ms": {
+        "n": 100,
+        "mean": 157.1424,
+        "std": 19.8732,
+        "median": 153.4677,
+        "p95": 173.4224,
+        "min": 138.5568,
+        "max": 328.1258
+      },
+      "gate_ms": {
+        "n": 100,
+        "mean": 0.0543,
+        "std": 0.028,
+        "median": 0.0532,
+        "p95": 0.0855,
+        "min": 0.0284,
+        "max": 0.1795
+      },
+      "total_ms": {
+        "n": 100,
+        "mean": 161.3694,
+        "std": 20.3374,
+        "median": 157.6993,
+        "p95": 177.3711,
+        "min": 142.9948,
+        "max": 333.8378
+      }
+    },
+    "tier2": {
+      "incremental_ms": {
+        "n": 100,
+        "mean": 315.4946,
+        "std": 17.5524,
+        "median": 310.297,
+        "p95": 344.4161,
+        "min": 296.1064,
+        "max": 405.6569
+      },
+      "note": "BioCLIP encoder + Split-Fisher head (512-D + 384-D + beta_h + text fusion)"
+    },
+    "decision_ms": {
+      "n": 100,
+      "mean": 0.0012,
+      "std": 5.0E-4,
+      "median": 9.0E-4,
+      "p95": 0.0018,
+      "min": 6.0E-4,
+      "max": 0.0024
+    },
+    "cascade_end_to_end_ms": {
+      "n": 100,
+      "mean": 476.864,
+      "std": 32.9649,
+      "median": 468.1888,
+      "p95": 522.4511,
+      "min": 443.6882,
+      "max": 682.3535
+    },
+    "tier2_on_all_end_to_end_ms": {
+      "n": 100,
+      "mean": 476.864,
+      "std": 32.9649,
+      "median": 468.1888,
+      "p95": 522.4511,
+      "min": 443.6882,
+      "max": 682.3535
+    },
+    "fast_exit_fraction": 0,
+    "nohf_blocked_fraction": 0,
+    "tau": 0.8999999761581421,
+    "beta_h": 0.699999988079071,
+    "nohf": true,
+    "thermal_start": 0,
+    "thermal_end": 0
+  },
+  "sustained": {
+    "iterations": 916,
+    "wall_seconds": 600.48,
+    "throughput_fps": 1.53,
+    "thermal_start": 0,
+    "thermal_end": 0,
+    "thermal_max": 0,
+    "energy_method": "batterystats (parsed externally by run_device_benchmark.ps1)"
+  },
+  "adaptation": {
+    "n_views": 440,
+    "d": 896,
+    "n_classes": 11,
+    "algebra_repeats": 5,
+    "cooldown_seconds": 60,
+    "thermal_after_extraction": 0,
+    "thermal_before_algebra": 0,
+    "thermal_after_algebra": 0,
+    "shrinkage_alpha": 0.0182,
+    "feature_extraction": {
+      "total_ms": 263544.4963,
+      "per_view_ms": 598.9648,
+      "tier1_total_ms": 83703.7892,
+      "tier2_total_ms": 172450.1141
+    },
+    "covariance_ms": {
+      "n": 5,
+      "mean": 286.7146,
+      "std": 23.1334,
+      "median": 293.6302,
+      "p95": 297.0878,
+      "min": 260.0041,
+      "max": 316.1978
+    },
+    "ledoit_wolf_ms": {
+      "n": 5,
+      "mean": 9.9222,
+      "std": 5.872,
+      "median": 9.4525,
+      "p95": 15.0635,
+      "min": 4.1523,
+      "max": 16.6911
+    },
+    "cholesky_ms": {
+      "n": 5,
+      "mean": 542.0098,
+      "std": 161.2272,
+      "median": 589.0508,
+      "p95": 626.9268,
+      "min": 350.2941,
+      "max": 739.2397
+    },
+    "solve_W_ms": {
+      "n": 5,
+      "mean": 201.7495,
+      "std": 81.6227,
+      "median": 176.0898,
+      "p95": 265.7262,
+      "min": 96.2271,
+      "max": 300.5609
+    },
+    "algebra_total_ms": {
+      "n": 5,
+      "mean": 1040.3961,
+      "std": 237.7019,
+      "median": 1072.973,
+      "p95": 1111.7102,
+      "min": 710.6775,
+      "max": 1360.2499
+    },
+    "full_adaptation_ms": 264584.8924,
+    "split_adaptation": {
+      "bio_d": 512,
+      "dino_d": 384,
+      "shrinkage_alpha_bio": 0.0299,
+      "shrinkage_alpha_dino": 0.0112,
+      "bio_algebra_total_ms": {
+        "n": 5,
+        "mean": 318.1007,
+        "std": 29.3428,
+        "median": 309.6314,
+        "p95": 337.7123,
+        "min": 290.5446,
+        "max": 358.6618
+      },
+      "dino_algebra_total_ms": {
+        "n": 5,
+        "mean": 144.4872,
+        "std": 20.2256,
+        "median": 137.5031,
+        "p95": 151.117,
+        "min": 125.0278,
+        "max": 176.4008
+      },
+      "split_cholesky_ms": {
+        "n": 5,
+        "mean": 174.8776,
+        "std": 40.3251,
+        "median": 167.5461,
+        "p95": 206.6702,
+        "min": 136.0384,
+        "max": 225.8164
+      },
+      "split_algebra_total_ms": {
+        "n": 5,
+        "mean": 462.5878,
+        "std": 46.0761,
+        "median": 460.7484,
+        "p95": 470.0995,
+        "min": 415.5724,
+        "max": 535.0627
+      },
+      "speedup_vs_896x": 2.25,
+      "full_adaptation_ms": 264007.0842
+    },
+    "claim_scope": "algebra_total_ms (stages 2-5) and split_adaptation are measured closed-form recalibration costs (sub-second, gradient-free); feature_extraction is reported separately"
+  },
+  "schema": "biodino_edge_device_benchmark_v2",
+  "timestamp_utc": "2026-12-18T08:12:13Z",
+  "config": {
+    "n_iters": 100,
+    "warmup": 10,
+    "sustained_seconds": 600,
+    "tau": 0.8999999761581421,
+    "beta_h": 0.699999988079071,
+    "nohf": true,
+    "adaptation_views": 440,
+    "adaptation_repeats": 5,
+    "cooldown_seconds": 60
+  },
+  "status": "complete"
+}
