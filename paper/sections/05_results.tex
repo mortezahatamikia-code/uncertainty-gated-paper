@@ -320,7 +320,7 @@ PlantDoc (5-way) & Tier-1 calibrated & 78.04 & 77.70 & $-0.34$ \\
 \subsection{Cascade Latency--Safety Trade-Off and Edge Hardware Feasibility}
 \label{sec:edge_hardware}
 
-We evaluate the standalone BioDINO-Edge Android application on the commodity handset in Table~\ref{tab:device_spec}, a representative field-deployable mobile device. Execution runs entirely on-device on CPU threads via INT8 ONNX Runtime, without cloud access or dedicated artificial intelligence (AI) accelerators.
+We evaluate the standalone BioDINO-Edge Android application on the two commodity handsets in Table~\ref{tab:device_spec}, spanning contrasting ARM64 mobile CPU tiers. Execution runs entirely on-device on CPU threads via INT8 ONNX Runtime, without cloud access or dedicated artificial intelligence (AI) accelerators.
 
 \textbf{On-device latency profiling.} Table~\ref{tab:device_perf} quantifies the on-device diagnostic latency across individual pipeline stages on the physical mobile CPU. Tier-1 fast-path execution requires 44.01\,ms, while an escalated Tier-2 query takes 127.37\,ms. On a stratified 110-image held-out handset test set (10 images per class from the calibration-disjoint 50\% split) at the deployed operating point ($\tau=0.90$, $\beta_h=0.70$, non-healthy fast-exit enabled), 46.36\% (51/110) of queries exit via Tier-1 while 19.09\% (21/110) healthy-predicted frames escalate under non-healthy fast-exit filtering, yielding a measured on-device cascaded end-to-end latency of 89.07 $\pm$ 42.61\,ms (median 119.81\,ms, $p_{95} = 135.28$\,ms; 11.23\,FPS burst). Across the full 30-episode stream (9,330 queries), 49.07\% $\pm$ 3.25\% of queries exit via Tier-1 and 50.93\% escalate to Tier-2. Weighting the two measured cool single-frame stage latencies (44.01\,ms Tier-1 and 127.37\,ms Tier-2) by these 30-episode coverage fractions yields a stage-weighted intermittent latency of 86.47\,ms (11.56\,FPS equivalent burst rate) within the 170\,ms interactive response budget ($L_{\max}$), distinct from the 5.25\,FPS sustained thermal throughput under continuous 600\,s load. The cascade retains 96.72\% diagnostic accuracy across 30 episodes.
 
@@ -425,7 +425,8 @@ No fast path (monolithic Tier-2) & 0.00 & -- & 96.78$\pm$0.90 & 127.37 \\
 
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Hardware Resource / Deployment Metric} & \textbf{Galaxy S24 FE (Exynos 2400e)} & \textbf{Redmi Note 11S (Helio G96)} \\
 \midrule
@@ -440,19 +441,20 @@ Sustained 600\,s throughput (thermal) & \textbf{5.25 FPS} (status 1 $\rightarrow
 Adaptation solve: Split vs.\ Joint 896-D & \textbf{138.15} vs.\ 315.55 ms (2.28$\times$) & \textbf{372.23} vs.\ 722.37 ms (1.94$\times$) \\
 Support extraction per 5-leaf class ($N$=40) & 7.59 s (83.49\,s all 440 views) & 26.86 s (295.51\,s all 440 views) \\
 \bottomrule
-\end{tabular*}
+\end{tabular}%
+}
 
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Physical CPU-only INT8 measurements on the identical 110 stratified held-out images ($\tau=0.90$, $\beta_h=0.70$, non-healthy fast-exit enabled). Base APK $\approx$22.8\,MB + Tier-2 companion $\approx$85.3\,MB. Idle PSS / peak native heap: 23.44 / 380.17\,MB (S24 FE) and 16.36 / 395.11\,MB (Note 11S). $^\dagger$Three cool repeatability passes on Note 11S give 366.28$\pm$9.03\,ms cascade mean (med 428.79$\pm$1.75\,ms, p95 710.84$\pm$17.92\,ms).
+\textit{Notes.} Physical CPU-only INT8 measurements on the identical 110 stratified held-out images ($\tau=0.90$, $\beta_h=0.70$, non-healthy fast-exit enabled). Base APK $\approx$22.8\,MB + Tier-2 companion $\approx$85.3\,MB. Idle PSS / peak native heap: 23.44 / 380.17\,MB (S24 FE) and 16.36 / 395.11\,MB (Note 11S). $^\dagger$Three cool repeatability passes on Note 11S give 366.28$\pm$9.03\,ms cascade mean (med 428.79$\pm$1.75\,ms, p95 710.84$\pm$17.92\,ms). On MediaTek / Android~13, sustained continuous throughput drops under kernel-level DVFS CPU frequency throttling prior to triggering Android's coarse thermal API status transition (status $0 \rightarrow 0$).
 \end{minipage}
 \end{table*}
 
-\textbf{On-device closed-form adaptation.} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the mobile CPU. Initializing a full 11-class catalog (5 support leaves per class expanded to 440 views) requires one feature extraction pass of 83.49\,s, or 1.52\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only $\approx$7.59\,s. Covariance estimation and discriminant solving are then closed-form, taking 138.15\,ms under the split-backbone formulation ($512+384$, a 2.28$\times$ speedup over the 315.55\,ms joint $896$-D upper bound) of one-time Phase~0 algebra on the mobile CPU (executed only during catalog enrollment, not during per-query inference).
+\textbf{On-device closed-form adaptation (Galaxy S24 FE).} Table~\ref{tab:adaptation_breakdown} breaks down the cost of adapting BioDINO-Edge to new foliar pathologies on the primary Galaxy S24~FE mobile CPU (with corresponding Redmi Note~11S totals summarized in Table~\ref{tab:hardware_footprint}). Initializing a full 11-class catalog (5 support leaves per class expanded to 440 views) requires one feature extraction pass of 83.49\,s, or 1.52\,s per leaf. Enrolling a single new class (5 leaves, 40 views) needs only $\approx$7.59\,s. Covariance estimation and discriminant solving are then closed-form, taking 138.15\,ms under the split-backbone formulation ($512+384$, a 2.28$\times$ speedup over the 315.55\,ms joint $896$-D upper bound) of one-time Phase~0 algebra on the Galaxy S24~FE CPU (executed only during catalog enrollment, not during per-query inference).
 
 \begin{table}[!htbp]
-\caption{Closed-form adaptation computational cost breakdown on edge CPU ($N=440$, $C=11$; stage breakdown on the joint $d=896$ upper bound with split $512+384$ total).}
+\caption{Closed-form adaptation computational cost breakdown on the primary Galaxy S24 FE CPU ($N=440$, $C=11$; stage breakdown on the joint $d=896$ upper bound with split $512+384$ total; see Table~\ref{tab:hardware_footprint} for Redmi Note 11S totals).}
 \label{tab:adaptation_breakdown}
 \centering
 
