@@ -40,26 +40,27 @@ Shared inference, fusion, and gating hyperparameters ($s_{\text{cal}} = 0.0438$,
 
 \subsection{Edge Hardware Testbed}
 \label{sec:edge_hardware_testbed}
-On-device profiling is conducted on a physical Samsung Galaxy S24~FE smartphone running Android~17, as detailed in Table~\ref{tab:device_spec}. Neural network inference executes strictly on the ARM64 CPU via ONNX Runtime with per-channel INT8 quantization (4 intra-op threads; GPU and neural accelerators disabled), while closed-form linear algebra runs via EJML. Benchmark latencies and process PSS memory are measured over 110 iterations on a stratified 110-image held-out test set (10 images per class from the calibration-disjoint 50\% split) following 10 warm-up runs, with thermal stability monitored during 600\,s continuous operation.
+On-device profiling is conducted across two contrasting physical Android smartphones---a 2024 upper-mid-range Samsung Galaxy S24~FE (Exynos 2400e) and a 2022 budget Xiaomi Redmi Note~11S (MediaTek Helio G96)---as detailed in Table~\ref{tab:device_spec}. Neural network inference executes strictly on ARM64 CPUs via ONNX Runtime with static per-channel INT8 quantization; both GPU and neural accelerators (Android Neural Networks API, NNAPI) are disabled on both devices to establish conservative CPU-only baselines, while closed-form linear algebra runs via EJML. On the heterogeneous 2$\times$Cortex-A76 + 6$\times$Cortex-A55 Helio G96 topology, a controlled pre-benchmark threading sweep over $(n_{\text{intra}}, n_{\text{inter}}) \in \{2, 4\} \times \{1, 2\}$ showed that matching intra-op threads to the two big Cortex-A76 cores (2~intra / 1~inter) reduces cascade latency by 76.29\,ms (18.6\%) relative to 4~intra / 2~inter (333.46\,ms vs.\ 409.75\,ms) by preventing small-core spillover. On both handsets, benchmark latencies and process PSS memory are measured over 110 iterations on the identical stratified 110-image held-out test set (10 images per class from the calibration-disjoint 50\% split) following 10 warm-up runs, with three cool repeatability passes on Redmi Note~11S and 600\,s continuous thermal soak on each device.
 
 \begin{table}[htbp]
-\caption{On-device edge testbed configuration (physical Android device, CPU-only INT8).}
+\caption{On-device edge testbed configuration across two contrasting ARM64 CPU tiers (CPU-only INT8, NNAPI disabled).}
 \label{tab:device_spec}
 \centering
 \footnotesize
-\begin{tabular}{ll}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Hardware / Software Property} & \textbf{System Specification} \\
+\textbf{Hardware / Software Property} & \textbf{Primary: Galaxy S24 FE} & \textbf{Secondary: Redmi Note 11S} \\
 \midrule
-Physical Device & Samsung SM-S721B (Galaxy S24 FE) \\
-System-on-Chip (SoC) & Samsung s5e9945 (Exynos 2400e) \\
-Operating System & Android 17 (Application Programming Interface (API) Level 37) \\
-CPU Architecture / Cores & arm64-v8a / 10 Cores \\
-Available System RAM & 7,224.3~MB ($\approx$7.2~gigabytes (GB)) \\
-Inference Engine & ONNX Runtime 1.18.0 (CPUExecutionProvider) \\
-Execution Threading & 4 intra-op / 2 inter-op threads \\
-Quantization Precision & Static INT8 (Android Neural Networks API (NNAPI) Disabled) \\
-Application Size & Base APK: $\approx$22.8\,MB \\
+Hardware Tier & 2024 upper-mid-range & 2022 budget / entry-mid-range \\
+Physical Device & Samsung SM-S721B & Xiaomi 2201117SG \\
+System-on-Chip (SoC) & Samsung s5e9945 (Exynos 2400e) & MediaTek MT6781 (Helio G96) \\
+Operating System & Android 17 (API Level 37) & Android 13 (API Level 33) \\
+CPU Architecture / Cores & arm64-v8a / 10 Cores & arm64-v8a / 8 (2$\times$A76 + 6$\times$A55) \\
+Available System RAM & 7,224.3\,MB ($\approx$7.2\,GB) & 7,738.7\,MB ($\approx$7.7\,GB) \\
+Inference Engine & \multicolumn{2}{l}{ONNX Runtime 1.18.0 (CPUExecutionProvider)} \\
+Execution Threading & 4 intra-op / 2 inter-op threads & 2 intra-op / 1 inter-op (big-core match) \\
+Quantization / Storage & \multicolumn{2}{l}{Static INT8 (NNAPI disabled); Base APK $\approx$22.8\,MB + Tier-2 $\approx$85.3\,MB} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}

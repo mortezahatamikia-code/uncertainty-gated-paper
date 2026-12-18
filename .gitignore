@@ -68,6 +68,17 @@ paper/*.spl
 *.synctex.gz
 *.fdb_latexmk
 *.fls
+*.spl
+
+# ==============================================================================
+# Experiment Dataset / Benchmark Images (Local Copies)
+# ==============================================================================
+experiments/edge_device_benchmark/stratified_bundle/images/
+experiments/**/*.jpg
+experiments/**/*.jpeg
+experiments/**/*.png
+experiments/**/*.webp
+experiments/**/*.bmp
 
 # ==============================================================================
 # Secrets, Keys & Credentials

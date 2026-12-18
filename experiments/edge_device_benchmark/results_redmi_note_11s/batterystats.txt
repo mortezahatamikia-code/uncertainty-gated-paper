@@ -1,674 +1,651 @@
-﻿Battery History (0% used, 19KB used of 4096KB, 63 strings using 3619):
-                    0 (14) RESET:TIME: ۲۰۲۶-۱۲-۱۸-۱۱-۲۵-۴۳
-                    0 (1) 057 status=charging health=good plug=ac temp=338 volt=4073 charge=2786 modemRailChargemAh=۰ wifiRailChargemAh=۰ +running +wake_lock +sensor +wifi_radio +screen +plugged phone_signal_strength=good +wifi +usb_data wifi_signal_strength=4 wifi_suppl=completed +ble_scan +cellular_high_tx_power
-                    0 (2) 057 -cellular_high_tx_power fg=1000:"com.miui.securitycenter"
-                    0 (2) 057 fg=u0a150:"com.miui.cleaner"
-                    0 (2) 057 top=1000:"com.android.settings"
-                    0 (2) 057 user=0:"0"
-                    0 (2) 057 userfg=0:"0"
-                    0 (2) 057 tmpwhitelist=u0a393:"ADI verification"
-                    0 (2) 057 tmpwhitelist=u0a150:"fg-service-launch"
-                +68ms (2) 057 stats=0:"reset"
-               +340ms (2) 057 -top=1000:"com.android.settings"
-               +435ms (2) 057 +top=u0a386:"com.biodino.edge"
-               +435ms (2) 057 pkgactive=u0a386:"com.biodino.edge"
-               +849ms (2) 057 +job=u0a218:"com.xiaomi.discover/androidx.work.impl.background.systemjob.SystemJobService"
-               +969ms (2) 057 -job=u0a218:"com.xiaomi.discover/androidx.work.impl.background.systemjob.SystemJobService"
-             +4s671ms (2) 057 phone_signal_strength=moderate
-             +4s916ms (2) 057 phone_signal_strength=good
-             +8s505ms (2) 057 volt=3970
-            +10s125ms (2) 057 -tmpwhitelist=u0a393:"ADI verification"
-            +22s822ms (2) 057 +job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain"
-            +27s105ms (2) 057 -tmpwhitelist=u0a150:"fg-service-launch"
-            +27s183ms (2) 057 -job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain"
-            +32s489ms (2) 057 +fg=u0a378:"com.whatsapp"
-            +34s250ms (2) 057 pkgactive=u0a160:"com.google.android.projection.gearhead"
-            +34s364ms (2) 057 +job=u0a378:"com.whatsapp/.alarmservice.AlarmService"
-            +34s723ms (2) 057 +job=u0a378:"com.whatsapp/.infra.crash.upload.ExceptionsUploadService"
-            +34s760ms (2) 057 -job=u0a378:"com.whatsapp/.infra.crash.upload.ExceptionsUploadService"
-            +36s045ms (2) 057 volt=3993
-            +42s776ms (2) 057 stats=0:"get-stats"
-            +42s808ms (2) 057 +job=u0a378:"com.whatsapp/androidx.work.impl.background.systemjob.SystemJobService"
-            +43s046ms (2) 057 +job=u0a378:"com.whatsapp/.infra.push.RegistrationIntentService"
-            +43s059ms (2) 057 -job=u0a378:"com.whatsapp/.infra.push.RegistrationIntentService"
-            +43s127ms (2) 057 +tmpwhitelist=u0a378:"com.whatsapp"
-            +45s730ms (2) 057 -fg=u0a378:"com.whatsapp"
-            +56s491ms (2) 057 temp=349
-          +1m03s135ms (2) 057 -tmpwhitelist=u0a378:"com.whatsapp"
-          +1m12s838ms (2) 057 -job=u0a378:"com.whatsapp/androidx.work.impl.background.systemjob.SystemJobService"
-          +1m19s403ms (2) 057 +job=u0a378:"com.whatsapp/androidx.work.impl.background.systemjob.SystemJobService"
-          +1m34s357ms (2) 057 +longwake=u0a378:"*job*/com.whatsapp/.alarmservice.AlarmService"
-          +1m34s416ms (2) 057 +longwake=u0a378:"com.whatsapp:NtpAction#updateNtp"
-          +1m42s734ms (2) 057 volt=4027
-          +1m43s733ms (2) 057 stats=0:"procstate-change"
-          +1m49s425ms (2) 057 -job=u0a378:"com.whatsapp/androidx.work.impl.background.systemjob.SystemJobService"
-          +1m56s490ms (2) 057 temp=359
-          +2m25s719ms (2) 057 volt=3981
-          +2m35s497ms (2) 057 +job=u0a155:"com.google.android.googlequicksearchbox/androidx.work.impl.background.systemjob.SystemJobService"
-          +2m35s535ms (2) 057 -job=u0a155:"com.google.android.googlequicksearchbox/androidx.work.impl.background.systemjob.SystemJobService"
-          +3m15s229ms (2) 057 -longwake=u0a378:"com.whatsapp:NtpAction#updateNtp"
-          +3m15s266ms (2) 057 -job=u0a378:"com.whatsapp/.alarmservice.AlarmService"
-          +3m15s266ms (2) 057 -longwake=u0a378:"*job*/com.whatsapp/.alarmservice.AlarmService"
-          +3m27s988ms (2) 057 +job=1000:"com.miui.daemon/.performance.system.am.MemCompactService"
-          +3m27s998ms (2) 057 -job=1000:"com.miui.daemon/.performance.system.am.MemCompactService"
-          +3m33s290ms (2) 057 temp=370 volt=4025
-          +3m36s095ms (2) 057 volt=3988
-          +3m50s229ms (2) 057 volt=4025
-          +3m50s282ms (2) 058 charge=2835
-          +4m18s381ms (2) 058 +job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +4m18s382ms (2) 058 stats=0:"wakelock-change"
-          +4m18s402ms (2) 058 +job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +4m18s421ms (2) 058 +job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +4m18s470ms (2) 058 -job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +4m18s789ms (2) 058 -job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +4m18s799ms (2) 058 -job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +4m19s495ms (2) 058 +job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +4m19s515ms (2) 058 -job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +4m29s544ms (2) 058 +job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +4m29s565ms (2) 058 -job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +4m50s653ms (2) 058 +job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +4m50s665ms (2) 058 +job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +4m50s682ms (2) 058 +job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +4m50s702ms (2) 058 -job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +4m50s881ms (2) 058 -job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +4m50s979ms (2) 058 -job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +5m01s766ms (1) 058 +charging +cellular_high_tx_power
-          +5m01s807ms (2) 058 -cellular_high_tx_power +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m02s926ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m02s958ms (2) 058 +job=u0a155:"com.google.android.googlequicksearchbox/androidx.work.impl.background.systemjob.SystemJobService"
-          +5m03s133ms (2) 058 +job=u0a164:"com.google.android.as/com.google.android.apps.miphone.aiai.actions.service.ActionRankingDataTtlService"
-          +5m03s190ms (2) 058 +job=u0a164:"com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService"
-          +5m03s217ms (2) 058 +job=1000:"com.miui.daemon/.mqsas.jobs.FileUploadService"
-          +5m03s229ms (2) 058 -job=1000:"com.miui.daemon/.mqsas.jobs.FileUploadService"
-          +5m03s274ms (2) 058 +job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain"
-          +5m03s276ms (2) 058 -job=u0a164:"com.google.android.as/com.google.android.apps.miphone.aiai.actions.service.ActionRankingDataTtlService"
-          +5m03s305ms (2) 058 +job=u0a252:"com.google.android.apps.tachyon/androidx.work.impl.background.systemjob.SystemJobService"
-          +5m05s218ms (2) 058 -job=u0a252:"com.google.android.apps.tachyon/androidx.work.impl.background.systemjob.SystemJobService"
-          +5m05s244ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m05s852ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m05s885ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m06s031ms (2) 058 -job=u0a155:"com.google.android.googlequicksearchbox/androidx.work.impl.background.systemjob.SystemJobService"
-          +5m06s626ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m06s653ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m06s655ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m06s676ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m06s683ms (2) 058 -job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain"
-          +5m07s685ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m07s713ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m07s738ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m07s972ms (2) 058 -job=u0a164:"com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService"
-          +5m09s565ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m09s612ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m09s620ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m09s650ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m09s777ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m10s528ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m10s559ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m10s583ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m10s952ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m11s181ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m11s199ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m11s407ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m11s439ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m11s488ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m12s016ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m12s045ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m12s816ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m12s841ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m12s845ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m12s879ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m12s880ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m12s914ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m13s082ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m13s112ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m13s123ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m13s666ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m14s072ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m14s095ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m14s097ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m14s122ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m14s124ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m14s801ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m14s824ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m15s372ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m15s398ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m15s777ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m15s797ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m15s946ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m15s966ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m15s996ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m16s812ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m16s859ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m16s920ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m17s426ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m17s870ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m17s897ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m17s899ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m17s944ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m18s377ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m18s396ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m18s397ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m18s711ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m18s733ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m18s756ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m19s943ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m19s963ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m19s965ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m19s984ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m19s985ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m20s070ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m20s093ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m20s095ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m20s126ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m21s240ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m21s258ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m21s260ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m21s278ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m21s557ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m21s575ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m21s595ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m21s596ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m21s614ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m22s102ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m22s129ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m22s551ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m22s569ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m22s572ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m22s928ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m23s282ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m23s300ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m23s301ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m23s355ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m23s480ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m23s497ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m23s945ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m24s223ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m24s225ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m24s427ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m24s445ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m24s465ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m24s466ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m24s484ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m24s487ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m24s506ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m25s015ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m25s055ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m25s101ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m25s711ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m25s785ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m25s829ms (2) 058 +job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +5m25s865ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m25s878ms (2) 058 -job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +5m25s990ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m26s034ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m26s862ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m26s881ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m26s890ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m26s929ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m27s162ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m27s180ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m27s181ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m27s199ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m27s200ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m27s217ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m27s413ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m28s423ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m28s442ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m28s718ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m28s737ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m28s739ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m28s757ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m28s759ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m28s777ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m29s006ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m29s022ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m29s314ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m29s331ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m29s841ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m29s855ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m30s651ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m30s665ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m30s666ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m30s681ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m30s837ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m30s851ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m30s852ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m30s872ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m31s331ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m31s346ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m32s166ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m32s182ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m33s112ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m33s125ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m33s126ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m33s139ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m33s140ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m33s154ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m33s155ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m33s168ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m33s719ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m33s733ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m34s427ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m34s441ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m35s265ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m35s281ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m35s282ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m35s295ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m35s296ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m35s309ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m35s310ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m35s322ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m35s581ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m35s594ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m36s239ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m36s254ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m36s965ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m36s980ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m36s981ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m36s995ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m36s996ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m37s009ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m37s010ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m37s023ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m37s320ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m37s334ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m37s798ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m37s810ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m38s636ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m38s652ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m38s654ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m38s667ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m38s668ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m38s682ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m38s683ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m38s698ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m38s970ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m38s999ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m39s186ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m39s206ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m39s480ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m39s510ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m39s683ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m39s710ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m39s920ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m39s940ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m39s963ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m40s190ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m40s218ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m40s378ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m40s418ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m40s567ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m40s718ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m40s737ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m40s791ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m40s984ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m40s998ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s000ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s375ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s398ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s411ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s425ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s476ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s788ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s801ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s810ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s824ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s824ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s838ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s839ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s852ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m41s979ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m42s147ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m42s238ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m42s254ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m42s255ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m42s271ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m42s475ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m42s777ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m42s792ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m42s808ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m42s810ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m42s951ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m43s156ms (2) 058 stats=0:"write"
-          +5m43s294ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m43s321ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m43s335ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m43s350ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m44s242ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m44s256ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m44s257ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m44s270ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m44s271ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m44s286ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m44s300ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m44s300ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m44s316ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m45s349ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m45s375ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m45s546ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m45s560ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m45s574ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m45s575ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m45s589ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m46s112ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m46s398ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m46s413ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m46s891ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
-          +5m46s905ms (2) 058 +job=u0a204:"com.google.android.webview/org.chromium.android_webview.services.AwVariationsSeedFetcher"
-          +5m46s942ms (2) 058 +job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.backgroundimpl.PhoneskyJobServiceBackground"
-          +5m47s348ms (2) 058 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.JobRescheduleService"
-          +5m47s357ms (2) 058 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.JobRescheduleService"
-          +5m47s466ms (2) 058 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.JobRescheduleService"
-          +5m48s450ms (2) 058 -job=u0a204:"com.google.android.webview/org.chromium.android_webview.services.AwVariationsSeedFetcher"
-          +5m50s394ms (2) 058 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.JobRescheduleService"
-          +5m50s500ms (2) 058 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.JobRescheduleService"
-          +5m50s707ms (2) 058 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.JobRescheduleService"
-          +6m18s195ms (2) 058 +job=u0a276:"com.instagram.android/com.instagram.jobscheduler.bgfetch.scheduler.IgBgFetchSchedulerService"
-          +6m18s201ms (2) 058 +job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +6m18s211ms (2) 058 +job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +6m18s217ms (2) 058 +job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +6m18s228ms (2) 058 -job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +6m18s392ms (2) 058 -job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +6m18s405ms (2) 058 -job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +6m20s048ms (2) 058 -job=u0a276:"com.instagram.android/com.instagram.jobscheduler.bgfetch.scheduler.IgBgFetchSchedulerService"
-          +6m20s550ms (2) 058 +tmpwhitelist=u0a173:"package verifier"
-          +6m20s809ms (2) 058 -job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.backgroundimpl.PhoneskyJobServiceBackground"
-          +6m36s919ms (2) 058 volt=3955
-          +6m37s302ms (2) 058 +tmpwhitelist=1000:"keychain"
-          +6m37s407ms (2) 058 pkginst=85511130:"com.android.vending"
-          +6m37s464ms (2) 058 pkginst=85511130:"com.android.vending"
-          +6m37s760ms (2) 058 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.common.jobqueue.JobQueueService"
-          +6m37s775ms (2) 058 -tmpwhitelist=u0a173:"package verifier"
-          +6m38s224ms (2) 058 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
-          +6m38s301ms (2) 058 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
-          +6m38s371ms (2) 058 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.common.jobqueue.JobQueueService"
-          +6m39s642ms (2) 058 +tmpwhitelist=u0a173:"broadcast:1000:android.intent.action.MY_PACKAGE_REPLACED,reason:"
-          +6m39s678ms (2) 058 +job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain"
-          +6m40s784ms (2) 058 +job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.backgroundimpl.PhoneskyJobServiceBackground"
-          +6m41s027ms (2) 058 -job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.backgroundimpl.PhoneskyJobServiceBackground"
-          +6m43s277ms (2) 058 stats=0:"procstate-change"
-          +6m49s716ms (2) 058 temp=381
-          +6m52s564ms (2) 058 +job=u0a154:"com.google.android.gms.chromesync/com.google/marjansaidi1353@gmail.com:android"
-          +6m52s589ms (2) 058 +job=u0a171:"com.google.android.partnersetup/.PhenotypeJobService"
-          +6m52s608ms (2) 058 +job=u0a171:"com.google.android.partnersetup/.AppHidingJobService"
-          +6m52s614ms (2) 058 +job=u0a171:"com.google.android.partnersetup/.ClientIdJobService"
-          +6m52s703ms (2) 058 +sync=u0a154:"com.google.android.gms.chromesync/com.google/marjansaidi1353@gmail.com"
-          +6m52s719ms (2) 058 -job=u0a171:"com.google.android.partnersetup/.PhenotypeJobService"
-          +6m52s739ms (2) 058 -job=u0a171:"com.google.android.partnersetup/.AppHidingJobService"
-          +6m52s833ms (2) 058 +job=u0a171:"com.google.android.partnersetup/.PhenotypeJobService"
-          +6m52s932ms (2) 058 -job=u0a171:"com.google.android.partnersetup/.ClientIdJobService"
-          +6m52s953ms (2) 058 -job=u0a171:"com.google.android.partnersetup/.PhenotypeJobService"
-          +6m53s066ms (2) 058 +job=u0a171:"com.google.android.partnersetup/.ClientIdJobService"
-          +6m53s467ms (2) 058 -job=u0a154:"com.google.android.gms.chromesync/com.google/marjansaidi1353@gmail.com:android"
-          +6m53s489ms (2) 058 -sync=u0a154:"com.google.android.gms.chromesync/com.google/marjansaidi1353@gmail.com"
-          +6m53s681ms (2) 058 -job=u0a171:"com.google.android.partnersetup/.ClientIdJobService"
-          +6m53s781ms (2) 058 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.common.jobqueue.JobQueueService"
-          +6m53s829ms (2) 058 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
-          +6m53s864ms (2) 058 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.common.jobqueue.JobQueueService"
-          +6m53s933ms (2) 058 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
-          +6m58s214ms (2) 058 -job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain"
-          +6m59s724ms (2) 058 -tmpwhitelist=u0a173:"broadcast:1000:android.intent.action.MY_PACKAGE_REPLACED,reason:"
-          +6m59s742ms (2) 058 +job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.backgroundimpl.PhoneskyJobServiceBackground"
-          +7m02s070ms (2) 058 +job=u0a162:"com.google.android.configupdater/.MainJobService"
-          +7m02s321ms (2) 058 -job=u0a162:"com.google.android.configupdater/.MainJobService"
-          +7m07s313ms (2) 058 -tmpwhitelist=1000:"keychain"
-          +7m19s874ms (2) 058 phone_signal_strength=moderate
-          +7m25s234ms (2) 058 phone_signal_strength=good
-          +7m56s492ms (2) 058 temp=391
-          +7m59s726ms (2) 058 +longwake=u0a173:"*job*/com.android.vending/com.google.android.finsky.scheduler.process.backgroundimpl.PhoneskyJobServiceBackground"
-          +8m02s112ms (2) 058 phone_signal_strength=moderate
-          +8m11s618ms (2) 058 +job=1000:"android/com.android.server.MountServiceIdler"
-          +8m11s650ms (2) 058 +job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +8m11s684ms (2) 058 +job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain"
-          +8m11s721ms (2) 058 -job=1000:"android/com.android.server.MountServiceIdler"
-          +8m11s748ms (2) 058 -job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-          +8m11s817ms (2) 058 -job=u0a173:"com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain"
-          +8m17s722ms (2) 058 phone_signal_strength=good
-          +8m29s723ms (2) 058 volt=4029
-          +8m55s878ms (2) 058 phone_signal_strength=moderate
-          +8m56s116ms (2) 058 phone_signal_strength=good
-          +8m57s237ms (2) 059 charge=2884
-          +9m04s119ms (2) 059 +job=u0a171:"com.google.android.partnersetup/.InstalledAppJobService"
-          +9m04s120ms (2) 059 stats=0:"wakelock-change"
-          +9m04s146ms (2) 059 +job=u0a249:"com.lenovo.anyshare.gps/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
-          +9m04s166ms (2) 059 +job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +9m04s188ms (2) 059 +job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +9m04s316ms (2) 059 -job=u0a171:"com.google.android.partnersetup/.InstalledAppJobService"
-          +9m04s495ms (2) 059 -job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +9m04s507ms (2) 059 -job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-          +9m05s005ms (2) 059 -job=u0a249:"com.lenovo.anyshare.gps/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
-          +9m22s762ms (2) 059 phone_signal_strength=moderate
-          +9m54s996ms (2) 059 phone_signal_strength=good
-         +10m10s122ms (2) 059 phone_signal_strength=moderate
-         +10m43s775ms (2) 059 +job=u0a308:"com.zariat.pishgam.ir/androidx.work.impl.background.systemjob.SystemJobService"
-         +10m43s803ms (2) 059 +job=u0a271:"com.saffat.pishgam.ir/androidx.work.impl.background.systemjob.SystemJobService"
-         +10m43s836ms (2) 059 +job=u0a263:"com.mazhabi.soreyeyasin.ir/androidx.work.impl.background.systemjob.SystemJobService"
-         +10m43s860ms (2) 059 -job=u0a271:"com.saffat.pishgam.ir/androidx.work.impl.background.systemjob.SystemJobService"
-         +10m43s898ms (2) 059 -job=u0a263:"com.mazhabi.soreyeyasin.ir/androidx.work.impl.background.systemjob.SystemJobService"
-         +10m52s008ms (2) 059 -job=u0a308:"com.zariat.pishgam.ir/androidx.work.impl.background.systemjob.SystemJobService"
-         +10m52s594ms (2) 059 phone_signal_strength=good
-         +10m58s970ms (2) 059 +job=u0a168:"com.google.android.apps.turbo/com.google.android.libraries.smartbattery.appusage.library.InferAppBucketsJob"
-         +10m59s004ms (2) 059 +job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-         +10m59s038ms (2) 059 -job=u0a157:"com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService"
-         +10m59s696ms (2) 059 -job=u0a168:"com.google.android.apps.turbo/com.google.android.libraries.smartbattery.appusage.library.InferAppBucketsJob"
-         +11m09s005ms (2) 059 phone_signal_strength=moderate
-         +11m19s479ms (2) 059 phone_signal_strength=good
-         +11m40s321ms (2) 059 +fg=u0a378:"com.whatsapp"
-         +11m41s103ms (2) 059 +job=u0a378:"com.whatsapp/androidx.work.impl.background.systemjob.SystemJobService"
-         +11m41s342ms (2) 059 +job=u0a378:"com.whatsapp/.infra.push.RegistrationIntentService"
-         +11m41s366ms (2) 059 -job=u0a378:"com.whatsapp/.infra.push.RegistrationIntentService"
-         +11m41s396ms (2) 059 +tmpwhitelist=u0a378:"com.whatsapp"
-         +11m43s691ms (2) 059 -fg=u0a378:"com.whatsapp"
-         +11m44s844ms (2) 059 phone_signal_strength=moderate
-         +11m51s476ms (2) 059 phone_signal_strength=good
-         +11m53s851ms (2) 059 +job=u0a265:"com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService"
-         +11m53s909ms (2) 059 -job=u0a265:"com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService"
-         +12m01s422ms (2) 059 -tmpwhitelist=u0a378:"com.whatsapp"
-         +12m11s461ms (2) 059 -job=u0a378:"com.whatsapp/androidx.work.impl.background.systemjob.SystemJobService"
-         +12m14s740ms (2) 060 charge=2933
-         +12m38s595ms (2) 060 phone_signal_strength=moderate
-         +12m38s596ms (2) 060 stats=0:"wakelock-change"
-         +12m43s956ms (2) 060 phone_signal_strength=good
-         +13m10s598ms (2) 060 phone_signal_strength=moderate
-         +13m38s993ms (2) 060 phone_signal_strength=good
-         +13m54s118ms (2) 060 phone_signal_strength=moderate
-         +13m57s266ms (2) 060 stats=0:"battery-level"
-         +14m04s595ms (2) 060 phone_signal_strength=good
-         +14m29s962ms (2) 060 phone_signal_strength=moderate
-         +14m30s194ms (2) 060 phone_signal_strength=good
-         +14m38s719ms (2) 060 +job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-         +14m38s739ms (2) 060 +job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-         +14m38s757ms (2) 060 +job=u0a378:"com.whatsapp/.alarmservice.AlarmService"
-         +14m38s843ms (2) 060 -job=u0a378:"com.whatsapp/.alarmservice.AlarmService"
-         +14m38s995ms (2) 060 -job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-         +14m39s007ms (2) 060 -job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
-         +14m45s321ms (2) 060 phone_signal_strength=moderate
-         +14m50s674ms (2) 060 phone_signal_strength=good
-         +15m05s801ms (2) 060 phone_signal_strength=moderate
-         +15m16s276ms (2) 060 phone_signal_strength=good
-         +15m38s681ms (2) 060 stats=0:"procstate-change"
-         +15m40s232ms (2) 061 charge=2982
-         +16m32s459ms (2) 061 stats=0:"dump"
-         +16m32s574ms (2) 061 stats=0:"wakelock-change"
+﻿Battery History (0% used, 12KB used of 4096KB, 33 strings using 1481):
+                    0 (14) RESET:TIME: ۲۰۲۶-۱۲-۱۸-۱۷-۵۱-۵۱
+                    0 (1) 071 status=charging health=good plug=ac temp=382 volt=4196 charge=3471 modemRailChargemAh=۰ wifiRailChargemAh=۰ +running +wake_lock +sensor +wifi_radio +screen +plugged phone_signal_strength=good +wifi +charging +usb_data wifi_signal_strength=3 wifi_suppl=completed +ble_scan +cellular_high_tx_power gps_signal_quality=good
+                    0 (2) 071 -cellular_high_tx_power fg=1000:"com.miui.securitycenter"
+                    0 (2) 071 fg=u0a150:"com.miui.cleaner"
+                    0 (2) 071 top=u0a149:"com.miui.home"
+                    0 (2) 071 sync=u0a378:"com.android.contacts/com.whatsapp/WhatsApp"
+                    0 (2) 071 job=u0a378:"com.android.contacts/com.whatsapp/WhatsApp:android"
+                    0 (2) 071 job=u0a367:"com.codegraphi.simba2/com.evernote.android.job.v21.PlatformJobService"
+                    0 (2) 071 user=0:"0"
+                    0 (2) 071 userfg=0:"0"
+                    0 (2) 071 longwake=u0a378:"*job*/com.android.contacts/com.whatsapp/WhatsApp:android"
+                    0 (2) 071 longwake=u0a378:"*sync*/com.android.contacts/com.whatsapp/WhatsApp"
+                 +5ms (2) 071 -job=u0a367:"com.codegraphi.simba2/com.evernote.android.job.v21.PlatformJobService"
+               +125ms (2) 071 stats=0:"reset"
+               +257ms (2) 071 -top=u0a149:"com.miui.home"
+               +305ms (2) 071 +top=u0a387:"com.biodino.edge"
+            +21s424ms (2) 071 volt=4108
+            +33s427ms (2) 071 volt=4152
+            +55s577ms (2) 071 stats=0:"get-stats"
+          +1m25s444ms (2) 071 volt=4193
+          +2m16s479ms (2) 071 volt=4154
+          +2m35s670ms (1) 071 +wifi_scan
+          +2m36s560ms (1) 071 -wifi_scan
+          +2m42s253ms (2) 071 +job=1000:"com.miui.daemon/.mqsas.jobs.HeartBeatUploadService"
+          +2m42s257ms (2) 071 -job=1000:"com.miui.daemon/.mqsas.jobs.HeartBeatUploadService"
+          +2m59s730ms (2) 071 stats=0:"get-stats"
+          +3m13s450ms (2) 072 volt=4109 charge=3520
+          +3m15s029ms (2) 072 phone_signal_strength=moderate
+          +3m15s030ms (2) 072 stats=0:"wakelock-change"
+          +4m06s470ms (2) 072 phone_signal_strength=good
+          +4m13s497ms (2) 072 stats=0:"procstate-change"
+          +4m21s582ms (2) 072 +job=u0a91:"com.android.providers.calendar/.CalendarProviderJobService"
+          +4m21s598ms (2) 072 phone_signal_strength=moderate
+          +4m21s618ms (2) 072 -job=u0a91:"com.android.providers.calendar/.CalendarProviderJobService"
+          +4m36s485ms (2) 072 volt=4159
+          +4m55s105ms (2) 072 phone_signal_strength=good
+          +5m28s218ms (2) 072 +job=u0a218:"com.xiaomi.discover/com.xiaomi.market.service.AutoUpdateScheduler"
+          +5m28s226ms (2) 072 +fg=u0a218:"com.xiaomi.discover"
+          +5m28s246ms (2) 072 -job=u0a218:"com.xiaomi.discover/com.xiaomi.market.service.AutoUpdateScheduler"
+          +5m28s249ms (2) 072 -fg=u0a218:"com.xiaomi.discover"
+          +5m29s190ms (2) 072 +job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
+          +5m33s603ms (2) 072 -job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
+          +5m51s200ms (2) 072 phone_signal_strength=moderate
+          +6m21s691ms (2) 072 +job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
+          +6m21s926ms (2) 072 -job=u0a102:"com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
+          +6m46s763ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m46s786ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m46s812ms (2) 072 -job=u0a378:"com.android.contacts/com.whatsapp/WhatsApp:android"
+          +6m46s812ms (2) 072 -longwake=u0a378:"*job*/com.android.contacts/com.whatsapp/WhatsApp:android"
+          +6m46s821ms (2) 072 -sync=u0a378:"com.android.contacts/com.whatsapp/WhatsApp"
+          +6m46s822ms (2) 072 -longwake=u0a378:"*sync*/com.android.contacts/com.whatsapp/WhatsApp"
+          +6m46s939ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m47s166ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m47s174ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m47s407ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m47s538ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m47s643ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m47s653ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m47s655ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m47s664ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m47s677ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m47s839ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m47s852ms (2) 072 +job=u0a378:"com.android.contacts/com.whatsapp/WhatsApp:android"
+          +6m47s899ms (2) 072 +sync=u0a378:"com.android.contacts/com.whatsapp/WhatsApp"
+          +6m48s586ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m48s606ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m48s622ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m48s623ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m48s636ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m48s637ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m48s663ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m48s898ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m48s926ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m49s325ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m49s466ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m49s482ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m49s496ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m49s498ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m49s517ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m49s852ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m49s867ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m50s003ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m50s239ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m50s249ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m50s263ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m50s267ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m50s286ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m50s368ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m50s474ms (2) 072 temp=392
+          +6m50s728ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m51s105ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m51s114ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m51s115ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m51s126ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m51s278ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m51s299ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m51s308ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m51s314ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m51s352ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m51s654ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m51s668ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m52s251ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m52s266ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m52s284ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m52s287ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m52s303ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m52s616ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m52s659ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m53s050ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m53s069ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m53s386ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m53s465ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m53s485ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m53s529ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m53s836ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m53s855ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m54s284ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m54s603ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m54s615ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m54s828ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m54s842ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m54s844ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m54s859ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m56s283ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m56s298ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m56s299ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m56s318ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m56s579ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m56s593ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m56s594ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m56s607ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m56s610ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m56s631ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m57s104ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m57s150ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m57s766ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m57s785ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m58s470ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +6m58s486ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m00s364ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m00s381ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m00s385ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m00s400ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m00s405ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m00s418ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m00s423ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m00s437ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m00s441ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m00s464ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m02s264ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m02s277ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m02s281ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m02s292ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m02s527ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m02s547ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m02s561ms (2) 072 +job=6110:"com.xiaomi.finddevice/.v2.securitypush.SecurityContextPeriodicUpdateJob"
+          +7m02s563ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m02s586ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m02s590ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m02s613ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m02s992ms (2) 072 -job=6110:"com.xiaomi.finddevice/.v2.securitypush.SecurityContextPeriodicUpdateJob"
+          +7m04s476ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m04s487ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m04s489ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m04s500ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m04s502ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m04s511ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m04s514ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m04s526ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m04s530ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m04s541ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m05s669ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m05s688ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m05s864ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m05s888ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m05s891ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m05s925ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m06s120ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m06s140ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m06s145ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m06s177ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m06s481ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m06s503ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m07s474ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m07s488ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m07s491ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m07s502ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m07s506ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m07s525ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m07s539ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m07s831ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m07s861ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m08s284ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m08s328ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m08s350ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m08s542ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m08s547ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m08s783ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m08s795ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m08s821ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m08s834ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m09s068ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m09s083ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m09s436ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m09s811ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m09s828ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m09s835ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m09s863ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m09s991ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m10s008ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m10s637ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m10s671ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m10s831ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m10s842ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m10s845ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m10s872ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m11s462ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m11s474ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m11s477ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m11s670ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m11s681ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m11s783ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m11s795ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m11s861ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m11s872ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m11s887ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m12s193ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m12s210ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m12s669ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m12s701ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m12s795ms (1) 072 wifi_signal_strength=2 +cellular_high_tx_power
+          +7m12s802ms (2) 072 -cellular_high_tx_power conn=1:"CONNECTED"
+          +7m12s904ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m12s914ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m12s916ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m13s074ms (2) 072 conn=1:"CONNECTED"
+          +7m13s534ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m13s545ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m13s694ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m13s708ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m13s722ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m13s958ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m13s975ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m13s978ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m14s334ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m14s346ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m14s364ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m14s720ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m14s741ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m14s744ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m14s975ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m14s989ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m15s002ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m15s496ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m15s525ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m15s529ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m15s558ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m15s812ms (1) 072 wifi_signal_strength=4 +cellular_high_tx_power
+          +7m15s825ms (2) 072 -cellular_high_tx_power conn=1:"CONNECTED"
+          +7m16s013ms (2) 072 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m16s094ms (2) 072 conn=1:"CONNECTED"
+          +7m16s742ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m16s767ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m16s770ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m16s798ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m16s821ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m17s261ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m18s314ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m18s328ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m18s330ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m18s344ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m18s346ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m18s360ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m18s362ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m18s379ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m20s053ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m20s067ms (2) 072 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m20s069ms (2) 072 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m20s096ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m20s457ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m20s465ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m21s850ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m21s870ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m21s871ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m21s886ms (2) 072 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m21s901ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m21s902ms (2) 072 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m21s915ms (2) 072 +job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m21s938ms (2) 073 charge=3568
+          +7m22s242ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m22s242ms (2) 073 stats=0:"wakelock-change"
+          +7m22s250ms (2) 073 -job=u0a271:"com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m22s267ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m23s260ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m23s277ms (2) 073 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m23s288ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m23s732ms (2) 073 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m23s801ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m23s814ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m24s566ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m24s581ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m24s582ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m24s594ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m24s596ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m24s609ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m24s983ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m24s994ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m25s482ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m25s491ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s164ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s189ms (2) 073 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s207ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s208ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s220ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s517ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s528ms (2) 073 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s562ms (2) 073 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s568ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s899ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s975ms (2) 073 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m26s986ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m27s234ms (2) 073 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m27s341ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m27s352ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m27s353ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m27s777ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m27s872ms (1) 073 wifi_signal_strength=2 +cellular_high_tx_power
+          +7m27s887ms (2) 073 -cellular_high_tx_power conn=1:"CONNECTED"
+          +7m28s110ms (2) 073 conn=1:"CONNECTED"
+          +7m28s145ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m28s265ms (2) 073 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m28s291ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m28s306ms (2) 073 +job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m28s454ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m28s466ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m28s645ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m28s659ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m29s035ms (2) 073 -job=u0a308:"com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m29s571ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m29s582ms (2) 073 +job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m29s584ms (2) 073 -job=u0a263:"com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService"
+          +7m30s899ms (1) 073 wifi_signal_strength=3 +cellular_high_tx_power
+          +7m30s907ms (2) 073 -cellular_high_tx_power conn=1:"CONNECTED"
+          +7m31s119ms (2) 073 conn=1:"CONNECTED"
+          +7m39s256ms (2) 073 +tmpwhitelist=1000:"broadcast:1000:HistoryNotificationController.fold,reason:"
+          +7m47s847ms (2) 073 +longwake=u0a378:"*job*/com.android.contacts/com.whatsapp/WhatsApp:android"
+          +7m47s882ms (2) 073 +longwake=u0a378:"*sync*/com.android.contacts/com.whatsapp/WhatsApp"
+          +7m49s865ms (2) 073 -tmpwhitelist=1000:"broadcast:1000:HistoryNotificationController.fold,reason:"
+          +8m13s493ms (2) 073 stats=0:"battery-level"
+          +8m22s908ms (2) 073 +job=u0a367:"com.codegraphi.simba2/com.evernote.android.job.v21.PlatformJobService"
+          +8m22s932ms (2) 073 -job=u0a367:"com.codegraphi.simba2/com.evernote.android.job.v21.PlatformJobService"
+          +8m47s720ms (2) 073 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.scheduler.schedulers.jobscheduler.JobSchedulerService"
+          +8m48s341ms (2) 073 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
+          +8m48s926ms (2) 073 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
+          +8m50s987ms (2) 073 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.scheduler.schedulers.jobscheduler.JobSchedulerService"
+          +9m22s904ms (2) 073 stats=0:"procstate-change"
+          +9m36s568ms (2) 073 volt=4211
+          +9m58s925ms (2) 073 +job=u0a155:"com.google.android.googlequicksearchbox/androidx.work.impl.background.systemjob.SystemJobService"
+          +9m58s934ms (2) 073 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.scheduler.schedulers.jobscheduler.JobSchedulerService"
+          +9m59s071ms (2) 073 -job=u0a155:"com.google.android.googlequicksearchbox/androidx.work.impl.background.systemjob.SystemJobService"
+          +9m59s241ms (2) 073 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
+          +9m59s631ms (2) 073 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
+         +10m00s981ms (2) 073 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.scheduler.schedulers.jobscheduler.JobSchedulerService"
+         +10m21s422ms (2) 073 volt=4126
+         +10m40s944ms (2) 074 volt=4173 charge=3617
+         +11m27s319ms (1) 074 wifi_suppl=group-handshake +cellular_high_tx_power
+         +11m27s320ms (2) 074 -cellular_high_tx_power stats=0:"wakelock-change"
+         +11m27s330ms (2) 074 conn=1:"CONNECTED"
+         +11m27s338ms (1) 074 wifi_suppl=completed +cellular_high_tx_power
+         +11m27s372ms (2) 074 -cellular_high_tx_power conn=1:"CONNECTED"
+         +12m12s482ms (2) 074 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.scheduler.schedulers.jobscheduler.JobSchedulerService"
+         +12m13s254ms (2) 074 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
+         +12m14s252ms (2) 074 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
+         +12m17s038ms (2) 074 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.scheduler.schedulers.jobscheduler.JobSchedulerService"
+         +12m36s602ms (1) 074 +wifi_scan
+         +12m37s488ms (1) 074 -wifi_scan
+         +13m31s444ms (2) 075 charge=3666
+         +13m40s850ms (2) 075 stats=0:"write"
+         +13m40s916ms (2) 075 stats=0:"wakelock-change"
+         +14m56s384ms (2) 075 stats=0:"procstate-change"
+         +15m10s797ms (2) 075 phone_signal_strength=good
+         +15m29s014ms (2) 075 +job=u0a378:"com.whatsapp/.alarmservice.AlarmService"
+         +15m29s055ms (2) 075 -job=u0a378:"com.whatsapp/.alarmservice.AlarmService"
+         +16m15s837ms (2) 075 phone_signal_strength=moderate
+         +16m26s311ms (2) 075 phone_signal_strength=good
+         +16m34s447ms (2) 076 charge=3715
+         +16m42s721ms (2) 076 phone_signal_strength=moderate
+         +16m42s722ms (2) 076 stats=0:"wakelock-change"
+         +16m48s065ms (2) 076 phone_signal_strength=good
+         +16m53s141ms (2) 076 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.scheduler.schedulers.jobscheduler.JobSchedulerService"
+         +16m53s478ms (2) 076 +job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
+         +16m54s415ms (2) 076 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService"
+         +16m54s546ms (2) 076 +job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
+         +16m54s854ms (2) 076 -job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
+         +16m56s343ms (2) 076 -job=u0a131:"com.facebook.appmanager/com.facebook.oxygen.appmanager.scheduler.schedulers.jobscheduler.JobSchedulerService"
+         +17m04s464ms (2) 076 phone_signal_strength=moderate
+         +19m39s445ms (2) 077 volt=4194 charge=3764
+         +20m28s274ms (2) 077 +job=u0a131:"com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
+         +20m28s275ms (2) 077 stats=0:"wakelock-change"
+         +20m33s770ms (2) 077 stats=0:"dump"
 
 Per-PID Stats:
-  PID 1562 wake time: +2s423ms
-  PID 2194 wake time: +139ms
-  PID 2194 wake time: +1s431ms
-  PID 4477 wake time: +20ms
-  PID 23293 wake time: +743ms
-  PID 1562 wake time: +1s520ms
-  PID 1562 wake time: +2s449ms
-  PID 1562 wake time: +1s29ms
-  PID 22100 wake time: +4s613ms
-  PID 1562 wake time: +14s533ms
-  PID 14059 wake time: +3s978ms
-  PID 14182 wake time: +1s807ms
-  PID 22100 wake time: +1s7ms
-  PID 1562 wake time: +547ms
-  PID 17667 wake time: +170ms
-  PID 1562 wake time: +257ms
-  PID 1562 wake time: +4s851ms
-  PID 1562 wake time: +738ms
-  PID 1562 wake time: +1s276ms
-  PID 1562 wake time: +10m50s899ms
-  PID 22100 wake time: +157ms
-  PID 26740 wake time: +1s546ms
-  PID 1562 wake time: +32ms
-  PID 1562 wake time: +1s552ms
-  PID 1562 wake time: +133ms
-  PID 1562 wake time: +885ms
-  PID 1562 wake time: +1s931ms
-  PID 25849 wake time: +505ms
-  PID 1562 wake time: +36s543ms
-  PID 26140 wake time: +13s735ms
-  PID 1562 wake time: +82ms
-  PID 1562 wake time: +14s958ms
-  PID 25678 wake time: +4s663ms
-  PID 1562 wake time: +1s875ms
-  PID 1562 wake time: +657ms
-  PID 1562 wake time: +37s858ms
-  PID 26122 wake time: +9s646ms
-  PID 1562 wake time: +3m11s457ms
-  PID 22100 wake time: +1s188ms
-  PID 24831 wake time: +2m40s816ms
-  PID 1562 wake time: +397ms
+  PID 1813 wake time: +1s76ms
+  PID 2546 wake time: +182ms
+  PID 2680 wake time: +32ms
+  PID 2546 wake time: +3s346ms
+  PID 3025 wake time: +119ms
+  PID 1813 wake time: +3ms
+  PID 4008 wake time: +28ms
+  PID 11084 wake time: +1s137ms
+  PID 1813 wake time: +443ms
+  PID 1813 wake time: +248ms
+  PID 1813 wake time: +270ms
+  PID 1813 wake time: +23s311ms
+  PID 1813 wake time: +73ms
+  PID 2546 wake time: +33ms
+  PID 2680 wake time: +3s561ms
+  PID 1813 wake time: +153ms
+  PID 3556 wake time: +384ms
+  PID 5411 wake time: +345ms
+  PID 10342 wake time: +1s214ms
+  PID 1813 wake time: +20ms
+  PID 1813 wake time: +58ms
+  PID 1813 wake time: +41ms
+  PID 2680 wake time: +1s728ms
+  PID 22532 wake time: +6ms
+  PID 1813 wake time: +29s772ms
+  PID 18755 wake time: +13s473ms
+  PID 1813 wake time: +14s125ms
+  PID 18468 wake time: +5s725ms
+  PID 1813 wake time: +23s542ms
+  PID 18469 wake time: +8s908ms
+  PID 1813 wake time: +7s625ms
+  PID 18981 wake time: +287ms
+  PID 1813 wake time: +1h29m43s810ms
+  PID 1813 wake time: +259ms
 
 Charge step durations:
-  #0: +3m25s492ms to 61 (screen-on, power-save-off, device-idle-off)
-  #1: +3m17s503ms to 60 (screen-on, power-save-off, device-idle-off)
-  #2: +5m6s955ms to 59 (screen-on, power-save-off, device-idle-off)
-  Estimated charge time remaining: +2h50m26s0ms
+  #0: +3m4s998ms to 77 (screen-on, power-save-off, device-idle-off)
+  #1: +3m3s3ms to 76 (screen-on, power-save-off, device-idle-off)
+  #2: +2m50s500ms to 75 (screen-on, power-save-off, device-idle-off)
+  #3: +3m19s6ms to 74 (screen-on, power-save-off, device-idle-off)
+  #4: +4m8s488ms to 73 (screen-on, power-save-off, device-idle-off)
+  Estimated charge time remaining: +1h39m49s0ms
 
 Daily stats:
   Current start time: ۲۰۲۶-۱۲-۱۸-۰۳-۱۷-۳۹
   Next min deadline: ۲۰۲۶-۱۲-۱۹-۰۱-۰۰-۰۰
   Next max deadline: ۲۰۲۶-۱۲-۱۹-۰۳-۰۰-۰۰
   Current daily discharge step durations:
-    #0: +4m43s574ms to 45 (screen-on, power-save-off, device-idle-off)
-    #1: +5m17s494ms to 46 (screen-on, power-save-off, device-idle-off)
-    #2: +5m9s503ms to 47 (screen-on, power-save-off, device-idle-off)
-    #3: +5m23s483ms to 48 (screen-on, power-save-off, device-idle-off)
-    #4: +5m20s507ms to 49 (screen-on, power-save-off, device-idle-off)
-    #5: +5m37s8ms to 50 (screen-on, power-save-off, device-idle-off)
-    #6: +5m35s503ms to 51 (screen-on, power-save-off, device-idle-off)
-    #7: +5m40s490ms to 52 (screen-on, power-save-off, device-idle-off)
-    #8: +5m37s504ms to 53 (screen-on, power-save-off, device-idle-off)
-    #9: +5m22s503ms to 54 (screen-on, power-save-off, device-idle-off)
-    #10: +5m34s5ms to 55 (screen-on, power-save-off, device-idle-off)
-    #11: +5m21s478ms to 56 (screen-on, power-save-off, device-idle-off)
-    #12: +5m37s509ms to 57 (screen-on, power-save-off, device-idle-off)
-    #13: +5m23s491ms to 58 (screen-on, power-save-off, device-idle-off)
-    #14: +6m7s3ms to 59 (screen-on, power-save-off, device-idle-off)
-    #15: +6m8s954ms to 60 (screen-on, power-save-off, device-idle-off)
-    #16: +6m1s45ms to 61 (screen-on, power-save-off, device-idle-off)
-    #17: +3m23s491ms to 17 (screen-on, power-save-off, device-idle-off)
-    #18: +3m23s497ms to 18 (screen-on, power-save-off, device-idle-off)
-    #19: +3m24s22ms to 19 (screen-on, power-save-off, device-idle-off)
-    #20: +3m44s999ms to 20 (screen-on, power-save-off, device-idle-off)
-    #21: +3m20s485ms to 21 (screen-on, power-save-off, device-idle-off)
-    #22: +3m31s502ms to 22 (screen-on, power-save-off, device-idle-off)
-    #23: +3m34s966ms to 23 (screen-on, power-save-off, device-idle-off)
-    #24: +3m34s540ms to 24 (screen-on, power-save-off, device-idle-off)
-    #25: +3m39s997ms to 25 (screen-on, power-save-off, device-idle-off)
-    #26: +3m36s487ms to 26 (screen-on, power-save-off, device-idle-off)
-    #27: +3m58s506ms to 27 (power-save-off, device-idle-off)
-    #28: +3m55s1ms to 28 (power-save-off, device-idle-off)
-    #29: +4m5s499ms to 29 (screen-on, power-save-off, device-idle-off)
-    #30: +4m6s3ms to 30 (screen-on, power-save-off, device-idle-off)
-    #31: +4m13s505ms to 31 (screen-on, power-save-off, device-idle-off)
-    #32: +4m10s504ms to 32 (screen-on, power-save-off, device-idle-off)
-    #33: +3m50s2ms to 33 (screen-on, power-save-off, device-idle-off)
-    #34: +4m11s998ms to 34 (screen-on, power-save-off, device-idle-off)
-    #35: +4m22s492ms to 35 (screen-on, power-save-off, device-idle-off)
-    #36: +4m30s5ms to 36 (screen-on, power-save-off, device-idle-off)
-    #37: +4m40s502ms to 37 (screen-on, power-save-off, device-idle-off)
-    #38: +4m44s0ms to 38 (screen-on, power-save-off, device-idle-off)
-    #39: +4m53s996ms to 39 (screen-on, power-save-off, device-idle-off)
-    #40: +4m41s505ms to 40 (screen-on, power-save-off, device-idle-off)
-    #41: +5m58s498ms to 41 (screen-on, power-save-off, device-idle-off)
-    #42: +4m43s10ms to 42 (screen-on, power-save-off, device-idle-off)
-    #43: +5m48s984ms to 43 (screen-on, power-save-off, device-idle-off)
-    #44: +4m45s473ms to 44 (screen-on, power-save-off, device-idle-off)
-    #45: +31m46s35ms to 45 (power-save-off, device-idle-off)
-    #46: +33m13s995ms to 46 (power-save-off, device-idle-off)
-    #47: +26m8s4ms to 47 (power-save-off, device-idle-off)
-    #48: +36m59s499ms to 48 (screen-off, power-save-off, device-idle-off)
-    #49: +34m58s495ms to 49 (screen-off, power-save-off, device-idle-off)
-    #50: +32m59s499ms to 50 (screen-off, power-save-off, device-idle-off)
-      Discharge total time: 13h 18m 2s 400ms  (from 51 steps)
-      Discharge screen off time: 2d 10h 18m 36s 400ms  (from 3 steps)
-      Discharge screen on time: 7h 52m 7s 900ms  (from 43 steps)
+    #0: +5m43s506ms to 43 (screen-on, power-save-off, device-idle-off)
+    #1: +4m25s992ms to 44 (screen-on, power-save-off, device-idle-off)
+    #2: +12m55s960ms to 45 (power-save-off)
+    #3: +1h19m34s513ms to 46 (screen-off, power-save-off, device-idle-on)
+    #4: +1h9m38s32ms to 47 (power-save-off)
+    #5: +4m44s995ms to 48 (screen-on, power-save-off, device-idle-off)
+    #6: +4m28s500ms to 49 (screen-on, power-save-off, device-idle-off)
+    #7: +5m52s6ms to 50 (screen-on, power-save-off, device-idle-off)
+    #8: +5m46s0ms to 51 (screen-on, power-save-off, device-idle-off)
+    #9: +5m32s483ms to 52 (screen-on, power-save-off, device-idle-off)
+    #10: +5m42s454ms to 53 (screen-on, power-save-off, device-idle-off)
+    #11: +5m53s550ms to 54 (screen-on, power-save-off, device-idle-off)
+    #12: +5m37s6ms to 55 (screen-on, power-save-off, device-idle-off)
+    #13: +5m32s998ms to 56 (screen-on, power-save-off, device-idle-off)
+    #14: +5m50s460ms to 57 (screen-on, power-save-off, device-idle-off)
+    #15: +5m22s541ms to 58 (screen-on, power-save-off, device-idle-off)
+    #16: +34m23s494ms to 59 (power-save-off, device-idle-off)
+    #17: +30m14s964ms to 60 (power-save-off, device-idle-off)
+    #18: +4m43s574ms to 45 (screen-on, power-save-off, device-idle-off)
+    #19: +5m17s494ms to 46 (screen-on, power-save-off, device-idle-off)
+    #20: +5m9s503ms to 47 (screen-on, power-save-off, device-idle-off)
+    #21: +5m23s483ms to 48 (screen-on, power-save-off, device-idle-off)
+    #22: +5m20s507ms to 49 (screen-on, power-save-off, device-idle-off)
+    #23: +5m37s8ms to 50 (screen-on, power-save-off, device-idle-off)
+    #24: +5m35s503ms to 51 (screen-on, power-save-off, device-idle-off)
+    #25: +5m40s490ms to 52 (screen-on, power-save-off, device-idle-off)
+    #26: +5m37s504ms to 53 (screen-on, power-save-off, device-idle-off)
+    #27: +5m22s503ms to 54 (screen-on, power-save-off, device-idle-off)
+    #28: +5m34s5ms to 55 (screen-on, power-save-off, device-idle-off)
+    #29: +5m21s478ms to 56 (screen-on, power-save-off, device-idle-off)
+    #30: +5m37s509ms to 57 (screen-on, power-save-off, device-idle-off)
+    #31: +5m23s491ms to 58 (screen-on, power-save-off, device-idle-off)
+    #32: +6m7s3ms to 59 (screen-on, power-save-off, device-idle-off)
+    #33: +6m8s954ms to 60 (screen-on, power-save-off, device-idle-off)
+    #34: +6m1s45ms to 61 (screen-on, power-save-off, device-idle-off)
+    #35: +3m23s491ms to 17 (screen-on, power-save-off, device-idle-off)
+    #36: +3m23s497ms to 18 (screen-on, power-save-off, device-idle-off)
+    #37: +3m24s22ms to 19 (screen-on, power-save-off, device-idle-off)
+    #38: +3m44s999ms to 20 (screen-on, power-save-off, device-idle-off)
+    #39: +3m20s485ms to 21 (screen-on, power-save-off, device-idle-off)
+    #40: +3m31s502ms to 22 (screen-on, power-save-off, device-idle-off)
+    #41: +3m34s966ms to 23 (screen-on, power-save-off, device-idle-off)
+    #42: +3m34s540ms to 24 (screen-on, power-save-off, device-idle-off)
+    #43: +3m39s997ms to 25 (screen-on, power-save-off, device-idle-off)
+    #44: +3m36s487ms to 26 (screen-on, power-save-off, device-idle-off)
+    #45: +3m58s506ms to 27 (power-save-off, device-idle-off)
+    #46: +3m55s1ms to 28 (power-save-off, device-idle-off)
+    #47: +4m5s499ms to 29 (screen-on, power-save-off, device-idle-off)
+    #48: +4m6s3ms to 30 (screen-on, power-save-off, device-idle-off)
+    #49: +4m13s505ms to 31 (screen-on, power-save-off, device-idle-off)
+    #50: +4m10s504ms to 32 (screen-on, power-save-off, device-idle-off)
+    #51: +3m50s2ms to 33 (screen-on, power-save-off, device-idle-off)
+    #52: +4m11s998ms to 34 (screen-on, power-save-off, device-idle-off)
+    #53: +4m22s492ms to 35 (screen-on, power-save-off, device-idle-off)
+    #54: +4m30s5ms to 36 (screen-on, power-save-off, device-idle-off)
+    #55: +4m40s502ms to 37 (screen-on, power-save-off, device-idle-off)
+    #56: +4m44s0ms to 38 (screen-on, power-save-off, device-idle-off)
+    #57: +4m53s996ms to 39 (screen-on, power-save-off, device-idle-off)
+    #58: +4m41s505ms to 40 (screen-on, power-save-off, device-idle-off)
+    #59: +5m58s498ms to 41 (screen-on, power-save-off, device-idle-off)
+    #60: +4m43s10ms to 42 (screen-on, power-save-off, device-idle-off)
+    #61: +5m48s984ms to 43 (screen-on, power-save-off, device-idle-off)
+    #62: +4m45s473ms to 44 (screen-on, power-save-off, device-idle-off)
+    #63: +31m46s35ms to 45 (power-save-off, device-idle-off)
+    #64: +33m13s995ms to 46 (power-save-off, device-idle-off)
+    #65: +26m8s4ms to 47 (power-save-off, device-idle-off)
+    #66: +36m59s499ms to 48 (screen-off, power-save-off, device-idle-off)
+    #67: +34m58s495ms to 49 (screen-off, power-save-off, device-idle-off)
+    #68: +32m59s499ms to 50 (screen-off, power-save-off, device-idle-off)
+      Discharge total time: 17h 0m 45s 600ms  (from 69 steps)
+      Discharge screen off time: 3d 4h 53m 20s 100ms  (from 4 steps)
+      Discharge screen off device idle time: 5d 12h 37m 31s 300ms  (from 1 steps)
+      Discharge screen on time: 8h 8m 29s 800ms  (from 56 steps)
   Current daily charge step durations:
-    #0: +3m25s492ms to 61 (screen-on, power-save-off, device-idle-off)
-    #1: +3m17s503ms to 60 (screen-on, power-save-off, device-idle-off)
-    #2: +5m6s955ms to 59 (screen-on, power-save-off, device-idle-off)
-    #3: +4m42s50ms to 58 (power-save-off, device-idle-off)
-    #4: +2m18s984ms to 57 (screen-on, power-save-off, device-idle-off)
-    #5: +2m25s4ms to 56 (power-save-off, device-idle-off)
-    #6: +2m12s997ms to 55 (power-save-off, device-idle-off)
-    #7: +2m9s485ms to 54 (power-save-off, device-idle-off)
-    #8: +8m27s524ms to 53 (power-save-off, device-idle-off)
-    #9: +1m8s992ms to 52 (screen-off, power-save-off, device-idle-off)
-    #10: +1m9s507ms to 51 (screen-off, power-save-off, device-idle-off)
-    #11: +1m10s501ms to 50 (screen-off, power-save-off, device-idle-off)
-    #12: +1m8s999ms to 49 (screen-off, power-save-off, device-idle-off)
-    #13: +1m11s496ms to 48 (screen-off, power-save-off, device-idle-off)
-    #14: +1m11s993ms to 47 (power-save-off, device-idle-off)
-    #15: +1h41m4s508ms to 46 (screen-on, power-save-off, device-idle-off)
-    #16: +57s2ms to 63 (screen-off, power-save-off, device-idle-off)
-    #17: +57s1ms to 62 (screen-off, power-save-off, device-idle-off)
-    #18: +56s996ms to 61 (screen-off, power-save-off, device-idle-off)
-    #19: +57s998ms to 60 (screen-off, power-save-off, device-idle-off)
-    #20: +56s504ms to 59 (screen-off, power-save-off, device-idle-off)
-    #21: +57s2ms to 58 (screen-off, power-save-off, device-idle-off)
-    #22: +57s439ms to 57 (screen-off, power-save-off, device-idle-off)
-    #23: +57s554ms to 56 (screen-off, power-save-off, device-idle-off)
-    #24: +56s498ms to 55 (screen-off, power-save-off, device-idle-off)
-    #25: +58s5ms to 54 (screen-off, power-save-off, device-idle-off)
-    #26: +57s999ms to 53 (screen-off, power-save-off, device-idle-off)
-    #27: +57s506ms to 52 (screen-off, power-save-off, device-idle-off)
-    #28: +57s995ms to 51 (screen-off, power-save-off, device-idle-off)
-    #29: +57s500ms to 50 (screen-off, power-save-off, device-idle-off)
-    #30: +58s4ms to 49 (screen-off, power-save-off, device-idle-off)
-    #31: +58s994ms to 48 (screen-off, power-save-off, device-idle-off)
-    #32: +59s1ms to 47 (screen-off, power-save-off, device-idle-off)
-    #33: +1m0s503ms to 46 (screen-off, power-save-off, device-idle-off)
-    #34: +1m0s8ms to 45 (screen-off, power-save-off, device-idle-off)
-    #35: +1m1s0ms to 44 (screen-off, power-save-off, device-idle-off)
-    #36: +1m1s991ms to 43 (screen-off, power-save-off, device-idle-off)
-    #37: +1m2s7ms to 42 (screen-off, power-save-off, device-idle-off)
-    #38: +1m2s488ms to 41 (screen-off, power-save-off, device-idle-off)
-    #39: +1m3s516ms to 40 (screen-off, power-save-off, device-idle-off)
-    #40: +1m3s484ms to 39 (screen-off, power-save-off, device-idle-off)
-    #41: +1m5s504ms to 38 (screen-off, power-save-off, device-idle-off)
-    #42: +1m5s8ms to 37 (screen-off, power-save-off, device-idle-off)
-    #43: +1m5s998ms to 36 (screen-off, power-save-off, device-idle-off)
-    #44: +1m6s496ms to 35 (screen-off, power-save-off, device-idle-off)
-    #45: +1m6s301ms to 34 (screen-off, power-save-off, device-idle-off)
-    #46: +1m7s208ms to 33 (screen-off, power-save-off, device-idle-off)
-    #47: +1m8s499ms to 32 (screen-off, power-save-off, device-idle-off)
-    #48: +1m8s993ms to 31 (screen-off, power-save-off, device-idle-off)
-    #49: +1m8s496ms to 30 (screen-off, power-save-off, device-idle-off)
-    #50: +1m9s500ms to 29 (screen-off, power-save-off, device-idle-off)
-    #51: +1m9s500ms to 28 (screen-off, power-save-off, device-idle-off)
-    #52: +1m10s504ms to 27 (screen-off, power-save-off, device-idle-off)
-    #53: +1m11s500ms to 26 (screen-off, power-save-off, device-idle-off)
-    #54: +1m11s992ms to 25 (screen-off, power-save-off, device-idle-off)
-    #55: +1m12s15ms to 24 (screen-off, power-save-off, device-idle-off)
-    #56: +1m12s989ms to 23 (screen-off, power-save-off, device-idle-off)
-    #57: +1m12s991ms to 22 (screen-off, power-save-off, device-idle-off)
-    #58: +1m14s22ms to 21 (screen-off, power-save-off, device-idle-off)
-    #59: +1m13s489ms to 20 (screen-off, power-save-off, device-idle-off)
-    #60: +1m15s477ms to 19 (screen-off, power-save-off, device-idle-off)
-      Charge total time: 5h 11m 32s 500ms  (from 61 steps)
-      Charge screen off time: 1h 47m 19s 900ms  (from 50 steps)
-      Charge screen on time: 1d 14h 24m 28s 800ms  (from 5 steps)
+    #0: +3m4s998ms to 77 (screen-on, power-save-off, device-idle-off)
+    #1: +3m3s3ms to 76 (screen-on, power-save-off, device-idle-off)
+    #2: +2m50s500ms to 75 (screen-on, power-save-off, device-idle-off)
+    #3: +3m19s6ms to 74 (screen-on, power-save-off, device-idle-off)
+    #4: +4m8s488ms to 73 (screen-on, power-save-off, device-idle-off)
+    #5: +3m38s508ms to 72 (screen-on, power-save-off, device-idle-off)
+    #6: +3m18s4ms to 71 (screen-on, power-save-off, device-idle-off)
+    #7: +4m0s493ms to 70 (screen-on, power-save-off, device-idle-off)
+    #8: +2m18s978ms to 69 (screen-on, power-save-off, device-idle-off)
+    #9: +4m27s523ms to 68 (screen-on, power-save-off, device-idle-off)
+    #10: +3m8s488ms to 67 (screen-on, power-save-off, device-idle-off)
+    #11: +2m30s22ms to 66 (screen-on, power-save-off, device-idle-off)
+    #12: +2m11s486ms to 65 (screen-on, power-save-off, device-idle-off)
+    #13: +2m11s995ms to 64 (screen-on, power-save-off, device-idle-off)
+    #14: +3m11s509ms to 63 (power-save-off, device-idle-off)
+    #15: +1m10s499ms to 62 (screen-off, power-save-off, device-idle-off)
+    #16: +1m9s2ms to 61 (screen-off, power-save-off, device-idle-off)
+    #17: +1m9s500ms to 60 (screen-off, power-save-off, device-idle-off)
+    #18: +1m9s9ms to 59 (screen-off, power-save-off, device-idle-off)
+    #19: +1m9s496ms to 58 (screen-off, power-save-off, device-idle-off)
+    #20: +1m8s994ms to 57 (screen-off, power-save-off, device-idle-off)
+    #21: +1m9s502ms to 56 (screen-off, power-save-off, device-idle-off)
+    #22: +1m9s494ms to 55 (screen-off, power-save-off, device-idle-off)
+    #23: +1m9s501ms to 54 (screen-off, power-save-off, device-idle-off)
+    #24: +1m8s999ms to 53 (screen-off, power-save-off, device-idle-off)
+    #25: +1m9s504ms to 52 (screen-off, power-save-off, device-idle-off)
+    #26: +1m10s2ms to 51 (screen-off, power-save-off, device-idle-off)
+    #27: +1m8s491ms to 50 (screen-off, power-save-off, device-idle-off)
+    #28: +1m11s6ms to 49 (screen-off, power-save-off, device-idle-off)
+    #29: +1m9s5ms to 48 (screen-off, power-save-off, device-idle-off)
+    #30: +1m8s492ms to 47 (screen-off, power-save-off, device-idle-off)
+    #31: +1m10s1ms to 46 (screen-off, power-save-off, device-idle-off)
+    #32: +1m13s501ms to 45 (screen-off, power-save-off, device-idle-off)
+    #33: +1m52s548ms to 64 (power-save-off, device-idle-off)
+    #34: +2m2s502ms to 63 (screen-on, power-save-off, device-idle-off)
+    #35: +2m24s511ms to 62 (screen-on, power-save-off, device-idle-off)
+    #36: +3m25s492ms to 61 (screen-on, power-save-off, device-idle-off)
+    #37: +3m17s503ms to 60 (screen-on, power-save-off, device-idle-off)
+    #38: +5m6s955ms to 59 (screen-on, power-save-off, device-idle-off)
+    #39: +4m42s50ms to 58 (power-save-off, device-idle-off)
+    #40: +2m18s984ms to 57 (screen-on, power-save-off, device-idle-off)
+    #41: +2m25s4ms to 56 (power-save-off, device-idle-off)
+    #42: +2m12s997ms to 55 (power-save-off, device-idle-off)
+    #43: +2m9s485ms to 54 (power-save-off, device-idle-off)
+    #44: +8m27s524ms to 53 (power-save-off, device-idle-off)
+    #45: +1m8s992ms to 52 (screen-off, power-save-off, device-idle-off)
+    #46: +1m9s507ms to 51 (screen-off, power-save-off, device-idle-off)
+    #47: +1m10s501ms to 50 (screen-off, power-save-off, device-idle-off)
+    #48: +1m8s999ms to 49 (screen-off, power-save-off, device-idle-off)
+    #49: +1m11s496ms to 48 (screen-off, power-save-off, device-idle-off)
+    #50: +1m11s993ms to 47 (power-save-off, device-idle-off)
+    #51: +1h41m4s508ms to 46 (screen-on, power-save-off, device-idle-off)
+    #52: +57s2ms to 63 (screen-off, power-save-off, device-idle-off)
+    #53: +57s1ms to 62 (screen-off, power-save-off, device-idle-off)
+    #54: +56s996ms to 61 (screen-off, power-save-off, device-idle-off)
+    #55: +57s998ms to 60 (screen-off, power-save-off, device-idle-off)
+    #56: +56s504ms to 59 (screen-off, power-save-off, device-idle-off)
+    #57: +57s2ms to 58 (screen-off, power-save-off, device-idle-off)
+    #58: +57s439ms to 57 (screen-off, power-save-off, device-idle-off)
+    #59: +57s554ms to 56 (screen-off, power-save-off, device-idle-off)
+    #60: +56s498ms to 55 (screen-off, power-save-off, device-idle-off)
+    #61: +58s5ms to 54 (screen-off, power-save-off, device-idle-off)
+    #62: +57s999ms to 53 (screen-off, power-save-off, device-idle-off)
+    #63: +57s506ms to 52 (screen-off, power-save-off, device-idle-off)
+    #64: +57s995ms to 51 (screen-off, power-save-off, device-idle-off)
+    #65: +57s500ms to 50 (screen-off, power-save-off, device-idle-off)
+    #66: +58s4ms to 49 (screen-off, power-save-off, device-idle-off)
+    #67: +58s994ms to 48 (screen-off, power-save-off, device-idle-off)
+    #68: +59s1ms to 47 (screen-off, power-save-off, device-idle-off)
+    #69: +1m0s503ms to 46 (screen-off, power-save-off, device-idle-off)
+    #70: +1m0s8ms to 45 (screen-off, power-save-off, device-idle-off)
+    #71: +1m1s0ms to 44 (screen-off, power-save-off, device-idle-off)
+    #72: +1m1s991ms to 43 (screen-off, power-save-off, device-idle-off)
+    #73: +1m2s7ms to 42 (screen-off, power-save-off, device-idle-off)
+    #74: +1m2s488ms to 41 (screen-off, power-save-off, device-idle-off)
+    #75: +1m3s516ms to 40 (screen-off, power-save-off, device-idle-off)
+    #76: +1m3s484ms to 39 (screen-off, power-save-off, device-idle-off)
+    #77: +1m5s504ms to 38 (screen-off, power-save-off, device-idle-off)
+    #78: +1m5s8ms to 37 (screen-off, power-save-off, device-idle-off)
+    #79: +1m5s998ms to 36 (screen-off, power-save-off, device-idle-off)
+    #80: +1m6s496ms to 35 (screen-off, power-save-off, device-idle-off)
+    #81: +1m6s301ms to 34 (screen-off, power-save-off, device-idle-off)
+    #82: +1m7s208ms to 33 (screen-off, power-save-off, device-idle-off)
+    #83: +1m8s499ms to 32 (screen-off, power-save-off, device-idle-off)
+    #84: +1m8s993ms to 31 (screen-off, power-save-off, device-idle-off)
+    #85: +1m8s496ms to 30 (screen-off, power-save-off, device-idle-off)
+    #86: +1m9s500ms to 29 (screen-off, power-save-off, device-idle-off)
+    #87: +1m9s500ms to 28 (screen-off, power-save-off, device-idle-off)
+    #88: +1m10s504ms to 27 (screen-off, power-save-off, device-idle-off)
+    #89: +1m11s500ms to 26 (screen-off, power-save-off, device-idle-off)
+    #90: +1m11s992ms to 25 (screen-off, power-save-off, device-idle-off)
+    #91: +1m12s15ms to 24 (screen-off, power-save-off, device-idle-off)
+    #92: +1m12s989ms to 23 (screen-off, power-save-off, device-idle-off)
+    #93: +1m12s991ms to 22 (screen-off, power-save-off, device-idle-off)
+    #94: +1m14s22ms to 21 (screen-off, power-save-off, device-idle-off)
+    #95: +1m13s489ms to 20 (screen-off, power-save-off, device-idle-off)
+    #96: +1m15s477ms to 19 (screen-off, power-save-off, device-idle-off)
+      Charge total time: 4h 32m 50s 100ms  (from 97 steps)
+      Charge screen off time: 1h 49m 39s 300ms  (from 68 steps)
+      Charge screen on time: 13h 0m 18s 700ms  (from 21 steps)
     Package changes:
       Update com.biodino.edge vers=2
       Update com.biodino.edge vers=2
       Update com.android.vending vers=85511130
       Update com.android.vending vers=85511130
+      Update com.google.mainline.adservices vers=373058000
+      Update com.google.mainline.adservices vers=373058000
+      Update com.google.mainline.telemetry vers=373506000
+      Update com.google.mainline.telemetry vers=373506000
+      Update com.google.android.modulemetadata vers=373588000
+      Update com.google.android.modulemetadata vers=373588000
+      Update com.google.android.networkstack vers=373511000
+      Update com.google.android.networkstack vers=373511000
+      Update com.google.android.captiveportallogin vers=373511000
+      Update com.google.android.captiveportallogin vers=373511000
+      Update com.google.android.documentsui vers=373040040
+      Update com.google.android.documentsui vers=373040040
+      Update com.biodino.edge vers=0
+      Update com.biodino.edge vers=2
+      Update com.biodino.edge vers=2
+      Update com.biodino.edge vers=2
+      Update com.biodino.edge vers=2
+      Update com.biodino.edge vers=2
   Daily from ۲۰۲۶-۱۲-۱۷-۰۳-۳۳-۱۴ to ۲۰۲۶-۱۲-۱۸-۰۳-۱۷-۳۹:
     Discharge step durations:
       #0: +39m36s0ms to 52 (screen-off, power-save-off, device-idle-off)
@@ -2872,17 +2849,18 @@ Statistics since last charge:
   Time on battery: 0ms (۰٫۰%) realtime, 0ms (--%) uptime
   Time on battery screen off: 0ms (--%) realtime, 0ms (--%) uptime
   Time on battery screen doze: 0ms (--%)
-  Total run time: 16m 32s 655ms realtime, 16m 32s 654ms uptime
-  Charge time remaining: 2h 50m 26s 0ms 
+  Total run time: 20m 34s 17ms realtime, 20m 34s 17ms uptime
+  Charge time remaining: 1h 39m 49s 0ms 
   Discharge: 0 mAh
   Screen off discharge: 0 mAh
   Screen doze discharge: 0 mAh
   Screen on discharge: 0 mAh
   Device light doze discharge: 0 mAh
   Device deep doze discharge: 0 mAh
-  Start clock time: ۲۰۲۶-۱۲-۱۸-۱۱-۲۵-۴۳
+  Start clock time: ۲۰۲۶-۱۲-۱۸-۱۷-۵۱-۵۱
   Screen on: 0ms (--%) 0x, Interactive: 0ms (--%)
   Screen brightnesses: (no activity)
+  Connectivity changes: 10
 
   CONNECTIVITY POWER SUMMARY START
   Logging duration for connectivity statistics: 0ms 
@@ -2946,24 +2924,23 @@ Statistics since last charge:
 
   1000:
     Wake lock *alarm* realtime
+    Wake lock time_detector realtime
+    Wake lock StatsCompanionService:Pull realtime
     Wake lock NetworkStats realtime
     Wake lock *telephony-radio* realtime
-    Wake lock *job*/android/com.android.server.MountServiceIdler realtime
-    Wake lock *job*/com.miui.daemon/.performance.system.am.MemCompactService realtime
+    Wake lock PendingIntentClient realtime
     Wake lock com.android.server.stats.StatsCompanionService$PullingAlarmListener realtime
     Wake lock SyncLoopWakeLock realtime
-    Wake lock *job*/com.miui.daemon/.mqsas.jobs.FileUploadService realtime
-    Job android/com.android.server.MountServiceIdler: (not used)
-    Job com.miui.daemon/.mqsas.jobs.FileUploadService: (not used)
-    Job com.miui.daemon/.performance.system.am.MemCompactService: (not used)
+    Wake lock *job*/com.miui.daemon/.mqsas.jobs.HeartBeatUploadService realtime
+    Job com.miui.daemon/.mqsas.jobs.HeartBeatUploadService: (not used)
     Sensor 33554437: (not used)
     Sensor 33554449: (not used)
     Sensor 33554459: (not used)
     Sensor 33554533: (not used)
-    Apk com.android.keychain:
-      (nothing executed)
     Apk android:
-      (nothing executed)
+      Service com.android.server.content.SyncJobService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
     Apk com.miui.daemon:
       (nothing executed)
     Apk com.miui.securitycenter:
@@ -2974,21 +2951,29 @@ Statistics since last charge:
       Service com.miui.powerkeeper.PowerKeeperBackgroundService:
         Created for: 0ms uptime
         Starts: 1, launches: 0
+    Apk com.miui.screenrecorder:
+      (nothing executed)
   1001:
+    Wake lock NitzSignalInputFilterPredicateFactory realtime
     Wake lock RILJ_ACK_WL realtime
     Wake lock *telephony-radio* realtime
+    Wake lock MwiRIL realtime
   1002:
+    Wake lock *alarm* realtime
     Wake lock bluetooth_timer realtime
   1068:
     (nothing executed)
   1073:
     (nothing executed)
+  2000:
+    (nothing executed)
   6101:
     Wake lock wake:com.google.firebase.messaging realtime
-  6102:
-    (nothing executed)
   6110:
-    (nothing executed)
+    Wake lock *job*/com.xiaomi.finddevice/.v2.securitypush.SecurityContextPeriodicUpdateJob realtime
+    Job com.xiaomi.finddevice/.v2.securitypush.SecurityContextPeriodicUpdateJob: (not used)
+    Apk com.xiaomi.finddevice:
+      (nothing executed)
   u0a78:
     (nothing executed)
   u0a81:
@@ -2997,8 +2982,14 @@ Statistics since last charge:
     (nothing executed)
   u0a85:
     (nothing executed)
-  u0a91:
+  u0a88:
     (nothing executed)
+  u0a91:
+    Wake lock *alarm* realtime
+    Wake lock *job*/com.android.providers.calendar/.CalendarProviderJobService realtime
+    Job com.android.providers.calendar/.CalendarProviderJobService: (not used)
+    Apk com.android.providers.calendar:
+      (nothing executed)
   u0a101:
     (nothing executed)
   u0a102:
@@ -3006,23 +2997,23 @@ Statistics since last charge:
     Wake lock *job*/com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService realtime
     Job com.facebook.services/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService: (not used)
     Apk com.facebook.services:
-      Service com.facebook.oxygen.services.fbns.PreloadedFbnsService:
-        Created for: 0ms uptime
-        Starts: 1, launches: 0
+      (nothing executed)
   u0a103:
     (nothing executed)
   u0a106:
-    Apk com.android.htmlviewer:
-      (nothing executed)
+    (nothing executed)
   u0a131:
     Wake lock *job*/com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService realtime
+    Wake lock *alarm* realtime
     Wake lock *job*/com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService realtime
-    Wake lock *job*/com.facebook.appmanager/com.facebook.oxygen.common.jobqueue.JobQueueService realtime
-    Job com.facebook.appmanager/com.facebook.oxygen.common.jobqueue.JobQueueService: (not used)
+    Wake lock *job*/com.facebook.appmanager/com.facebook.oxygen.appmanager.scheduler.schedulers.jobscheduler.JobSchedulerService realtime
     Job com.facebook.appmanager/com.facebook.oxygen.appmanager.update.core.UpdateService: (not used)
+    Job com.facebook.appmanager/com.facebook.oxygen.appmanager.scheduler.schedulers.jobscheduler.JobSchedulerService: (not used)
     Job com.facebook.appmanager/com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService: (not used)
     Apk com.facebook.appmanager:
-      (nothing executed)
+      Service com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
   u0a134:
     (nothing executed)
   u0a137:
@@ -3033,135 +3024,71 @@ Statistics since last charge:
     (nothing executed)
   u0a147:
     (nothing executed)
-  u0a148:
-    (nothing executed)
   u0a149:
     (nothing executed)
   u0a150:
     (nothing executed)
-  u0a151:
-    (nothing executed)
   u0a152:
     (nothing executed)
   u0a154:
-    Wake lock *gms_scheduler*/com.google.android.gms/.auth.account.be.accountstate.GcmTaskService realtime
+    Wake lock GCoreFlp realtime
     Wake lock *gms_scheduler*:internal realtime
     Wake lock *alarm* realtime
-    Wake lock *gms_scheduler*/com.google.android.gms/.checkin.CheckinService realtime
     Wake lock IntentOp:.common.broadcast.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation realtime
     Wake lock GCM_WORK realtime
     Wake lock GCM_READ realtime
-    Wake lock *gms_scheduler*/com.google.android.gms/.gass.chimera.SchedulePeriodicTasksService realtime
+    Wake lock NetworkLocationScanner realtime
+    Wake lock GCM_HB_ALARM realtime
     Wake lock CallbackRunner realtime
-    Wake lock Icing realtime
-    Wake lock IntentOp:.common.broadcast.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation realtime
-    Wake lock *sync*/com.google.android.gms.chromesync/com.google/marjansaidi1353@gmail.com realtime
+    Wake lock *gms_scheduler*/com.google.android.gms/.tapandpay.gcmtask.TapAndPayGcmTaskService realtime
+    Wake lock *telephony-radio* realtime
+    Wake lock PendingIntentClient realtime
     Wake lock *location* realtime
-    Wake lock *job*/com.google.android.gms.chromesync/com.google/marjansaidi1353@gmail.com:android realtime
+    Wake lock GmsAlarm:NetworkLocationScanner realtime
+    Wake lock NetworkLocationLocator realtime
+    Wake lock GCM_CONN_ALARM realtime
     Wake lock *gms_scheduler*/com.google.android.gms/.ipa.base.IpaGcmTaskService realtime
-    Wake lock *gms_scheduler*/com.google.android.gms/.clearcut.uploader.QosUploaderService realtime
-    Wake lock CMWakeLock realtime
-    Wake lock UlrDispSvcFastWL realtime
-    Wake lock *gms_scheduler*/com.google.android.gms/.games.chimera.GamesSyncServiceMainProxy realtime
-    Sync com.google.android.gms.chromesync/com.google/marjansaidi1353@gmail.com: (not used)
-    Job com.google.android.gms.chromesync/com.google/marjansaidi1353@gmail.com:android: (not used)
-    Sensor 33554442: (not used)
-    Sensor 33554443: (not used)
     Sensor 33554449: (not used)
     Apk com.google.android.gms:
-      Service com.google.android.location.internal.server.GoogleLocationService:
-        Created for: 0ms uptime
-        Starts: 1, launches: 0
-      Service com.google.android.gms.gcm.GcmService:
+      Service com.google.android.location.internal.PendingIntentCallbackService:
         Created for: 0ms uptime
         Starts: 1, launches: 0
   u0a155:
     Wake lock SyncManager: Syncing realtime
     Wake lock *job*/com.google.android.googlequicksearchbox/androidx.work.impl.background.systemjob.SystemJobService realtime
-    Wake lock GOOGLE_C2DM realtime
     Wake lock SyncManager: Scheduling inline realtime
-    Wake lock *alarm* realtime
+    Wake lock WorkManager:TikTokListenableWorker startWork -> com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker startWork() -> com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker startWork() -> NoAccountWorkerFactory startWork() -> Synclet: SearchWidgetDailySynclet 3 realtime
+    Wake lock WorkManager:TikTokListenableWorker startWork -> com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker startWork() -> com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker startWork() -> NoAccountWorkerFactory startWork() -> Synclet: SearchWidgetDailySynclet 1 realtime
     Job com.google.android.googlequicksearchbox/androidx.work.impl.background.systemjob.SystemJobService: (not used)
     Apk com.google.android.googlequicksearchbox:
-      Service com.google.android.libraries.notifications.platform.entrypoints.firebase.FirebaseMessagingServiceImpl:
-        Created for: 0ms uptime
-        Starts: 0, launches: 1
-  u0a156:
-    Apk com.android.settings.intelligence:
       (nothing executed)
+  u0a156:
+    (nothing executed)
   u0a157:
     Wake lock bugle_datamodel_executor_wakelock realtime
-    Wake lock *alarm* realtime
-    Wake lock *job*/com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService realtime
-    Job com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionJobService: (not used)
+    Wake lock SyncManager: Syncing realtime
+    Wake lock WorkManager:TikTokListenableWorker startWork -> com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker startWork() -> com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker startWork() -> NoAccountWorkerFactory startWork() -> Synclet: PhoneTmdeDataSynclet -> WorkQueueBatchingImpl#queueWorkItems -> WorkQueueBatchingImpl#schedulingDeferred realtime
+    Wake lock SyncManager: Scheduling in parallel realtime
     Apk com.google.android.apps.messaging:
       (nothing executed)
   u0a160:
     (nothing executed)
   u0a161:
-    Apk com.google.android.as.oss:
-      (nothing executed)
-  u0a162:
-    Wake lock *job*/com.google.android.configupdater/.MainJobService realtime
-    Job com.google.android.configupdater/.MainJobService: (not used)
-    Apk com.google.android.configupdater:
-      (nothing executed)
-  u0a164:
-    Wake lock *job*/com.google.android.as/com.google.android.apps.miphone.aiai.actions.service.ActionRankingDataTtlService realtime
-    Wake lock *job*/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService realtime
-    Job com.google.android.as/com.google.android.apps.miphone.aiai.actions.service.ActionRankingDataTtlService: (not used)
-    Job com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService: (not used)
-    Apk com.google.android.as:
-      (nothing executed)
-  u0a166:
     (nothing executed)
-  u0a167:
+  u0a164:
     (nothing executed)
   u0a168:
-    Wake lock *alarm* realtime
-    Wake lock *job*/com.google.android.apps.turbo/com.google.android.libraries.smartbattery.appusage.library.InferAppBucketsJob realtime
-    Job com.google.android.apps.turbo/com.google.android.libraries.smartbattery.appusage.library.InferAppBucketsJob: (not used)
-    Apk com.google.android.apps.turbo:
-      (nothing executed)
-  u0a169:
     (nothing executed)
-  u0a171:
-    Wake lock *job*/com.google.android.partnersetup/.InstalledAppJobService realtime
-    Wake lock *alarm* realtime
-    Wake lock *job*/com.google.android.partnersetup/.ClientIdJobService realtime
-    Wake lock *job*/com.google.android.partnersetup/.AppHidingJobService realtime
-    Wake lock *job*/com.google.android.partnersetup/.PhenotypeJobService realtime
-    Job com.google.android.partnersetup/.ClientIdJobService: (not used)
-    Job com.google.android.partnersetup/.InstalledAppJobService: (not used)
-    Job com.google.android.partnersetup/.AppHidingJobService: (not used)
-    Job com.google.android.partnersetup/.PhenotypeJobService: (not used)
-    Apk com.google.android.partnersetup:
-      (nothing executed)
   u0a173:
-    Wake lock *dexopt* realtime
-    Wake lock *alarm* realtime
-    Wake lock *job*/com.android.vending/com.google.android.finsky.scheduler.process.backgroundimpl.PhoneskyJobServiceBackground realtime
-    Wake lock fiid-sync realtime
-    Wake lock Icing realtime
-    Wake lock *job*/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain realtime
-    Job com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain: (not used)
-    Job com.android.vending/com.google.android.finsky.scheduler.process.backgroundimpl.PhoneskyJobServiceBackground: (not used)
     Apk com.android.vending:
-      Service com.google.android.finsky.multiusercoordinator.MultiUserCoordinatorService:
-        Created for: 0ms uptime
-        Starts: 0, launches: 1
-      Service com.google.android.finsky.crossprofile.ProfileStateService:
-        Created for: 0ms uptime
-        Starts: 0, launches: 1
-      Service com.google.android.finsky.scheduler.process.backgroundimpl.PhoneskyJobServiceBackground:
-        Created for: 0ms uptime
-        Starts: 0, launches: 1
+      (nothing executed)
   u0a174:
-    (nothing executed)
+    Wake lock *alarm* realtime
+    Apk com.miui.msa.global:
+      (nothing executed)
   u0a177:
-    (nothing executed)
-  u0a178:
-    (nothing executed)
+    Apk com.miui.cloudservice:
+      (nothing executed)
   u0a179:
     Wake lock *alarm* realtime
     Apk com.xiaomi.xmsf:
@@ -3172,8 +3099,6 @@ Statistics since last charge:
     (nothing executed)
   u0a185:
     (nothing executed)
-  u0a186:
-    (nothing executed)
   u0a189:
     (nothing executed)
   u0a191:
@@ -3182,53 +3107,28 @@ Statistics since last charge:
     (nothing executed)
   u0a193:
     (nothing executed)
-  u0a194:
-    (nothing executed)
-  u0a195:
-    (nothing executed)
   u0a196:
-    (nothing executed)
-  u0a197:
-    (nothing executed)
+    Apk com.milink.service:
+      (nothing executed)
   u0a198:
     (nothing executed)
-  u0a201:
-    (nothing executed)
-  u0a202:
-    (nothing executed)
   u0a204:
-    Wake lock *job*/com.google.android.webview/org.chromium.android_webview.services.AwVariationsSeedFetcher realtime
-    Job com.google.android.webview/org.chromium.android_webview.services.AwVariationsSeedFetcher: (not used)
-    Apk com.google.android.webview:
-      Service org.chromium.android_webview.services.MetricsBridgeService:
-        Created for: 0ms uptime
-        Starts: 0, launches: 1
-  u0a205:
-    (nothing executed)
-  u0a207:
     (nothing executed)
   u0a209:
     (nothing executed)
   u0a210:
-    Sensor 33554433: (not used)
-    Sensor 33554434: (not used)
-    Sensor 33554436: (not used)
-    Apk com.miui.global.packageinstaller:
-      (nothing executed)
+    (nothing executed)
   u0a217:
     (nothing executed)
   u0a218:
-    Wake lock *job*/com.xiaomi.discover/androidx.work.impl.background.systemjob.SystemJobService realtime
-    Job com.xiaomi.discover/androidx.work.impl.background.systemjob.SystemJobService: (not used)
+    Wake lock *job*/com.xiaomi.discover/com.xiaomi.market.service.AutoUpdateScheduler realtime
+    Job com.xiaomi.discover/com.xiaomi.market.service.AutoUpdateScheduler: (not used)
     Apk com.xiaomi.discover:
       (nothing executed)
-  u0a219:
-    (nothing executed)
   u0a220:
     (nothing executed)
   u0a222:
-    Apk com.android.remoteprovisioner:
-      (nothing executed)
+    (nothing executed)
   u0a226:
     (nothing executed)
   u0a230:
@@ -3241,113 +3141,92 @@ Statistics since last charge:
   u0a238:
     (nothing executed)
   u0a245:
-    Apk com.google.android.ext.services:
-      (nothing executed)
+    (nothing executed)
   u0a248:
     (nothing executed)
   u0a249:
-    Wake lock *job*/com.lenovo.anyshare.gps/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService realtime
-    Job com.lenovo.anyshare.gps/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService: (not used)
+    Wake lock GOOGLE_C2DM realtime
+    Wake lock List:Record realtime
+    Sensor 33554433: (not used)
+    Sensor 33554434: (not used)
+    Sensor 33554443: (not used)
     Apk com.lenovo.anyshare.gps:
-      (nothing executed)
-  u0a252:
-    Wake lock SyncManager: Syncing realtime
-    Wake lock *job*/com.google.android.apps.tachyon/androidx.work.impl.background.systemjob.SystemJobService realtime
-    Wake lock SyncManager: Scheduling in parallel realtime
-    Wake lock Application creation -> Application.onCreate -> Startup Listeners -> CrashStartupListener realtime
-    Job com.google.android.apps.tachyon/androidx.work.impl.background.systemjob.SystemJobService: (not used)
-    Apk com.google.android.apps.tachyon:
-      (nothing executed)
+      Service com.ushareit.tools.core.services.PkgExtractorService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
+      Service com.ushareit.push.fcm.service.FcmPushService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
+      Service com.ushareit.cleanit.sdk.service.CleanService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
   u0a253:
     (nothing executed)
-  u0a259:
-    (nothing executed)
-  u0a260:
+  u0a255:
     (nothing executed)
   u0a263:
     Wake lock JobExecutor realtime
     Wake lock *job*/com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService realtime
-    Wake lock *job*/com.mazhabi.soreyeyasin.ir/com.evernote.android.job.JobRescheduleService realtime
-    Wake lock *job*/com.mazhabi.soreyeyasin.ir/androidx.work.impl.background.systemjob.SystemJobService realtime
     Job com.mazhabi.soreyeyasin.ir/com.evernote.android.job.v21.PlatformJobService: (not used)
-    Job com.mazhabi.soreyeyasin.ir/com.evernote.android.job.JobRescheduleService: (not used)
-    Job com.mazhabi.soreyeyasin.ir/androidx.work.impl.background.systemjob.SystemJobService: (not used)
     Apk com.mazhabi.soreyeyasin.ir:
       (nothing executed)
   u0a265:
-    Wake lock *job*/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService realtime
-    Job com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService: (not used)
-    Apk com.google.android.apps.photos:
-      (nothing executed)
-  u0a267:
     (nothing executed)
   u0a271:
-    Wake lock *job*/com.saffat.pishgam.ir/com.evernote.android.job.JobRescheduleService realtime
     Wake lock JobExecutor realtime
     Wake lock *job*/com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService realtime
-    Wake lock *job*/com.saffat.pishgam.ir/androidx.work.impl.background.systemjob.SystemJobService realtime
-    Job com.saffat.pishgam.ir/com.evernote.android.job.JobRescheduleService: (not used)
-    Job com.saffat.pishgam.ir/androidx.work.impl.background.systemjob.SystemJobService: (not used)
     Job com.saffat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService: (not used)
     Apk com.saffat.pishgam.ir:
       (nothing executed)
-  u0a273:
-    (nothing executed)
   u0a276:
-    Wake lock *alarm* realtime
-    Wake lock *job*/com.instagram.android/com.instagram.jobscheduler.bgfetch.scheduler.IgBgFetchSchedulerService realtime
-    Job com.instagram.android/com.instagram.jobscheduler.bgfetch.scheduler.IgBgFetchSchedulerService: (not used)
-    Apk com.instagram.android:
+    (nothing executed)
+  u0a287:
+    Apk com.google.android.contactkeys:
       (nothing executed)
-  u0a303:
-    Wake lock *alarm* realtime
   u0a308:
     Wake lock *job*/com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService realtime
-    Wake lock *job*/com.zariat.pishgam.ir/androidx.work.impl.background.systemjob.SystemJobService realtime
     Wake lock JobExecutor realtime
-    Wake lock *job*/com.zariat.pishgam.ir/com.evernote.android.job.JobRescheduleService realtime
-    Job com.zariat.pishgam.ir/androidx.work.impl.background.systemjob.SystemJobService: (not used)
     Job com.zariat.pishgam.ir/com.evernote.android.job.v21.PlatformJobService: (not used)
-    Job com.zariat.pishgam.ir/com.evernote.android.job.JobRescheduleService: (not used)
     Apk com.zariat.pishgam.ir:
       (nothing executed)
+  u0a354:
+    (nothing executed)
+  u0a367:
+    Wake lock JobExecutor realtime
+    Wake lock *job*/com.codegraphi.simba2/com.evernote.android.job.v21.PlatformJobService realtime
+    Job com.codegraphi.simba2/com.evernote.android.job.v21.PlatformJobService: (not used)
+    Sensor 33554433: (not used)
+    Sensor 33554436: (not used)
+    Apk com.codegraphi.simba2:
+      (nothing executed)
   u0a378:
-    Wake lock *job*/com.whatsapp/androidx.work.impl.background.systemjob.SystemJobService realtime
-    Wake lock GOOGLE_C2DM realtime
-    Wake lock *job*/com.whatsapp/.infra.push.RegistrationIntentService realtime
     Wake lock *alarm* realtime
-    Wake lock *job*/com.whatsapp/.infra.crash.upload.ExceptionsUploadService realtime
-    Wake lock FBNSPreloadWakefulExecutor realtime
-    Wake lock com.whatsapp:NtpAction#updateNtp realtime
     Wake lock *job*/com.whatsapp/.alarmservice.AlarmService realtime
-    Job com.whatsapp/androidx.work.impl.background.systemjob.SystemJobService: (not used)
-    Job com.whatsapp/.infra.push.RegistrationIntentService: (not used)
-    Job com.whatsapp/.infra.crash.upload.ExceptionsUploadService: (not used)
+    Wake lock *sync*/com.android.contacts/com.whatsapp/WhatsApp realtime
+    Wake lock *job*/com.android.contacts/com.whatsapp/WhatsApp:android realtime
+    Sync com.android.contacts/com.whatsapp/WhatsApp: (not used)
+    Job com.android.contacts/com.whatsapp/WhatsApp:android: (not used)
     Job com.whatsapp/.alarmservice.AlarmService: (not used)
     Apk com.whatsapp:
-      Service com.whatsapp.infra.push.GcmListenerService:
+      Service com.whatsapp.contact.ui.sync.ContactsSyncAdapterService:
         Created for: 0ms uptime
         Starts: 0, launches: 1
-  u0a386:
+  u0a387:
     Wake lock *launch* realtime
     Wake lock WindowManager realtime
   u0a393:
-    Apk com.google.android.verifier:
-      (nothing executed)
+    (nothing executed)
 
 Per process state tracking available: true
-Total cpu time reads: 787564
-Batching Duration (min): 86892
-All UID cpu time reads since the later of device start or stats reset: 36
-UIDs removed since the later of device start or stats reset: 3
+Total cpu time reads: 4253
+Batching Duration (min): 214
+All UID cpu time reads since the later of device start or stats reset: 48
+UIDs removed since the later of device start or stats reset: 0
 Currently mapped isolated uids:
   1037->1000 (ref count = 1)
-  99400->10155 (ref count = 1)
-  99407->10249 (ref count = 1)
-  99408->10144 (ref count = 1)
-  99411->10191 (ref count = 1)
-  99412->10219 (ref count = 1)
-  99415->10210 (ref count = 1)
+  99007->10144 (ref count = 1)
+  99009->10154 (ref count = 1)
+  99019->10210 (ref count = 1)
 
 BatteryStats constants:
     track_cpu_active_cluster_time=true

@@ -1,0 +1,1109 @@
+{
+  "total_images": 110,
+  "per_class": 10,
+  "calibration_pool_size": 4662,
+  "heldout_pool_size": 4668,
+  "expected_python_tier1_fast_exit_pct": 45.45,
+  "images": [
+    {
+      "asset": "pv_000_apple___apple_scab.jpg",
+      "class_idx": 0,
+      "class_name": "Apple___Apple_scab",
+      "is_healthy": false,
+      "tier1_pred": 0,
+      "tier1_conf": 0.9578,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Apple_scab\\2d5265d2-be99-4e9f-a085-d309cc01b751___FREC_Scab 3023.JPG"
+    },
+    {
+      "asset": "pv_001_apple___apple_scab.jpg",
+      "class_idx": 0,
+      "class_name": "Apple___Apple_scab",
+      "is_healthy": false,
+      "tier1_pred": 0,
+      "tier1_conf": 0.7974,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Apple_scab\\6105e3bd-339c-47bd-9764-4ba9b7059a6b___FREC_Scab 3096.JPG"
+    },
+    {
+      "asset": "pv_002_apple___apple_scab.jpg",
+      "class_idx": 0,
+      "class_name": "Apple___Apple_scab",
+      "is_healthy": false,
+      "tier1_pred": 0,
+      "tier1_conf": 0.9984,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Apple_scab\\6e17c808-c071-4eae-befd-bf7e2ed0d9e1___FREC_Scab 3256.JPG"
+    },
+    {
+      "asset": "pv_003_apple___apple_scab.jpg",
+      "class_idx": 0,
+      "class_name": "Apple___Apple_scab",
+      "is_healthy": false,
+      "tier1_pred": 0,
+      "tier1_conf": 0.3906,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Apple_scab\\792c3972-8724-45b6-8ba0-eec0f675bc50___FREC_Scab 3120.JPG"
+    },
+    {
+      "asset": "pv_004_apple___apple_scab.jpg",
+      "class_idx": 0,
+      "class_name": "Apple___Apple_scab",
+      "is_healthy": false,
+      "tier1_pred": 0,
+      "tier1_conf": 0.9977,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Apple_scab\\be0ae8eb-76ea-4aba-bc29-175812af0f8d___FREC_Scab 3421.JPG"
+    },
+    {
+      "asset": "pv_005_apple___apple_scab.jpg",
+      "class_idx": 0,
+      "class_name": "Apple___Apple_scab",
+      "is_healthy": false,
+      "tier1_pred": 0,
+      "tier1_conf": 0.9977,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Apple_scab\\0812e1e4-6d1b-4264-8f23-6519354fc5a6___FREC_Scab 3293.JPG"
+    },
+    {
+      "asset": "pv_006_apple___apple_scab.jpg",
+      "class_idx": 0,
+      "class_name": "Apple___Apple_scab",
+      "is_healthy": false,
+      "tier1_pred": 0,
+      "tier1_conf": 0.9731,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Apple_scab\\8edca1d5-7ab9-47b6-bdd0-b61e4a11621e___FREC_Scab 3512.JPG"
+    },
+    {
+      "asset": "pv_007_apple___apple_scab.jpg",
+      "class_idx": 0,
+      "class_name": "Apple___Apple_scab",
+      "is_healthy": false,
+      "tier1_pred": 0,
+      "tier1_conf": 0.8627,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Apple_scab\\b67039ac-fa02-4db5-9aad-a429c329263f___FREC_Scab 3435.JPG"
+    },
+    {
+      "asset": "pv_008_apple___apple_scab.jpg",
+      "class_idx": 0,
+      "class_name": "Apple___Apple_scab",
+      "is_healthy": false,
+      "tier1_pred": 0,
+      "tier1_conf": 0.9384,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Apple_scab\\dc12e2fd-e41b-43b5-9874-09661913316e___FREC_Scab 3073.JPG"
+    },
+    {
+      "asset": "pv_009_apple___apple_scab.jpg",
+      "class_idx": 0,
+      "class_name": "Apple___Apple_scab",
+      "is_healthy": false,
+      "tier1_pred": 0,
+      "tier1_conf": 0.9949,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Apple_scab\\8406c2d8-abac-4992-bf23-6728a84d5437___FREC_Scab 3371.JPG"
+    },
+    {
+      "asset": "pv_010_apple___black_rot.jpg",
+      "class_idx": 1,
+      "class_name": "Apple___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 1,
+      "tier1_conf": 0.9813,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Black_rot\\05421496-3901-424d-b44a-1be1f2734cf1___JR_FrgE.S 3005.JPG"
+    },
+    {
+      "asset": "pv_011_apple___black_rot.jpg",
+      "class_idx": 1,
+      "class_name": "Apple___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 1,
+      "tier1_conf": 0.936,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Black_rot\\b4607568-7941-42d9-98e6-fdaae7bd6530___JR_FrgE.S 2756.JPG"
+    },
+    {
+      "asset": "pv_012_apple___black_rot.jpg",
+      "class_idx": 1,
+      "class_name": "Apple___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 1,
+      "tier1_conf": 0.9561,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Black_rot\\86ccf889-8755-4331-a520-d31f49eb06a7___JR_FrgE.S 8711.JPG"
+    },
+    {
+      "asset": "pv_013_apple___black_rot.jpg",
+      "class_idx": 1,
+      "class_name": "Apple___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 1,
+      "tier1_conf": 0.9612,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Black_rot\\a716360d-b3c2-4fcb-9ac0-98c5f3cc429b___JR_FrgE.S 2810.JPG"
+    },
+    {
+      "asset": "pv_014_apple___black_rot.jpg",
+      "class_idx": 1,
+      "class_name": "Apple___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 1,
+      "tier1_conf": 0.9883,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Black_rot\\079d0ba3-b207-4fc7-ace3-f2fe25c796b3___JR_FrgE.S 3038.JPG"
+    },
+    {
+      "asset": "pv_015_apple___black_rot.jpg",
+      "class_idx": 1,
+      "class_name": "Apple___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 1,
+      "tier1_conf": 0.9936,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Black_rot\\445448e9-b429-45df-942d-fb46932540d7___JR_FrgE.S 2804.JPG"
+    },
+    {
+      "asset": "pv_016_apple___black_rot.jpg",
+      "class_idx": 1,
+      "class_name": "Apple___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 1,
+      "tier1_conf": 0.8981,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Black_rot\\0c7c7992-fb1c-444b-b226-69de186cea14___JR_FrgE.S 8627.JPG"
+    },
+    {
+      "asset": "pv_017_apple___black_rot.jpg",
+      "class_idx": 1,
+      "class_name": "Apple___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 1,
+      "tier1_conf": 0.9961,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Black_rot\\e43cb49a-44ff-4ee5-9dae-aa2e89fb643b___JR_FrgE.S 2927.JPG"
+    },
+    {
+      "asset": "pv_018_apple___black_rot.jpg",
+      "class_idx": 1,
+      "class_name": "Apple___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 1,
+      "tier1_conf": 0.8364,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Black_rot\\fef17b16-ce22-4cb6-ba6a-270f5e08a17d___JR_FrgE.S 2843.JPG"
+    },
+    {
+      "asset": "pv_019_apple___black_rot.jpg",
+      "class_idx": 1,
+      "class_name": "Apple___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 1,
+      "tier1_conf": 0.8361,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Black_rot\\26c9d50e-7169-4241-951a-2334e2a513b3___JR_FrgE.S 8784.JPG"
+    },
+    {
+      "asset": "pv_020_apple___cedar_apple_rust.jpg",
+      "class_idx": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "is_healthy": false,
+      "tier1_pred": 2,
+      "tier1_conf": 0.9206,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Cedar_apple_rust\\30ae56d0-6974-4ad2-b4bf-486a97dcff5f___FREC_C.Rust 4088.JPG"
+    },
+    {
+      "asset": "pv_021_apple___cedar_apple_rust.jpg",
+      "class_idx": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "is_healthy": false,
+      "tier1_pred": 2,
+      "tier1_conf": 0.9953,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Cedar_apple_rust\\ec8120c7-f9b9-4831-a7b3-242a9c22a17a___FREC_C.Rust 3720.JPG"
+    },
+    {
+      "asset": "pv_022_apple___cedar_apple_rust.jpg",
+      "class_idx": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "is_healthy": false,
+      "tier1_pred": 2,
+      "tier1_conf": 0.9994,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Cedar_apple_rust\\18ba5927-bf67-47ff-bdcf-11056e368b60___FREC_C.Rust 4258.JPG"
+    },
+    {
+      "asset": "pv_023_apple___cedar_apple_rust.jpg",
+      "class_idx": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "is_healthy": false,
+      "tier1_pred": 2,
+      "tier1_conf": 0.872,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Cedar_apple_rust\\a9c36955-73f5-43d5-9e1e-03672ed95b38___FREC_C.Rust 3893.JPG"
+    },
+    {
+      "asset": "pv_024_apple___cedar_apple_rust.jpg",
+      "class_idx": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "is_healthy": false,
+      "tier1_pred": 2,
+      "tier1_conf": 0.9734,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Cedar_apple_rust\\2dd8a8e6-8774-49a9-a712-9fa6b9ef21f3___FREC_C.Rust 3594.JPG"
+    },
+    {
+      "asset": "pv_025_apple___cedar_apple_rust.jpg",
+      "class_idx": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "is_healthy": false,
+      "tier1_pred": 2,
+      "tier1_conf": 0.9994,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Cedar_apple_rust\\9251881a-0cf0-48e1-80c5-562704abb40c___FREC_C.Rust 3681.JPG"
+    },
+    {
+      "asset": "pv_026_apple___cedar_apple_rust.jpg",
+      "class_idx": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "is_healthy": false,
+      "tier1_pred": 2,
+      "tier1_conf": 0.9971,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Cedar_apple_rust\\6ddafe85-27e6-4ca2-915f-2db6015cdf29___FREC_C.Rust 3983.JPG"
+    },
+    {
+      "asset": "pv_027_apple___cedar_apple_rust.jpg",
+      "class_idx": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "is_healthy": false,
+      "tier1_pred": 0,
+      "tier1_conf": 0.6296,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Cedar_apple_rust\\9ace7aaf-8950-43b5-bafb-2c63f8839c20___FREC_C.Rust 9867.JPG"
+    },
+    {
+      "asset": "pv_028_apple___cedar_apple_rust.jpg",
+      "class_idx": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "is_healthy": false,
+      "tier1_pred": 2,
+      "tier1_conf": 0.996,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Cedar_apple_rust\\19335371-d443-4629-bb10-ef4e0b7215c0___FREC_C.Rust 0064.JPG"
+    },
+    {
+      "asset": "pv_029_apple___cedar_apple_rust.jpg",
+      "class_idx": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "is_healthy": false,
+      "tier1_pred": 2,
+      "tier1_conf": 0.97,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___Cedar_apple_rust\\69ceb6f0-6e63-4676-90a6-288ae97b0c2f___FREC_C.Rust 0107.JPG"
+    },
+    {
+      "asset": "pv_030_apple___healthy.jpg",
+      "class_idx": 3,
+      "class_name": "Apple___healthy",
+      "is_healthy": true,
+      "tier1_pred": 3,
+      "tier1_conf": 0.925,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___healthy\\139ff5a7-102b-4434-b540-eb6930e6d968___RS_HL 7910.JPG"
+    },
+    {
+      "asset": "pv_031_apple___healthy.jpg",
+      "class_idx": 3,
+      "class_name": "Apple___healthy",
+      "is_healthy": true,
+      "tier1_pred": 3,
+      "tier1_conf": 0.9847,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___healthy\\cc2bdee9-6965-4a72-9e00-b5cf39074c88___RS_HL 8114.JPG"
+    },
+    {
+      "asset": "pv_032_apple___healthy.jpg",
+      "class_idx": 3,
+      "class_name": "Apple___healthy",
+      "is_healthy": true,
+      "tier1_pred": 3,
+      "tier1_conf": 0.9992,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___healthy\\bf73cd4a-c19c-457c-827b-144d15f88b37___RS_HL 7830.JPG"
+    },
+    {
+      "asset": "pv_033_apple___healthy.jpg",
+      "class_idx": 3,
+      "class_name": "Apple___healthy",
+      "is_healthy": true,
+      "tier1_pred": 3,
+      "tier1_conf": 0.6495,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___healthy\\0580ddaa-0221-4adc-8b64-8ce1842f5f07___RS_HL 6242.JPG"
+    },
+    {
+      "asset": "pv_034_apple___healthy.jpg",
+      "class_idx": 3,
+      "class_name": "Apple___healthy",
+      "is_healthy": true,
+      "tier1_pred": 3,
+      "tier1_conf": 0.322,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___healthy\\5eea6ca0-2fb5-4382-bd60-2893d4367bc3___RS_HL 6007.JPG"
+    },
+    {
+      "asset": "pv_035_apple___healthy.jpg",
+      "class_idx": 3,
+      "class_name": "Apple___healthy",
+      "is_healthy": true,
+      "tier1_pred": 3,
+      "tier1_conf": 0.9921,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___healthy\\c854044d-2c8f-4c16-9601-7183b71e25cc___RS_HL 8047.JPG"
+    },
+    {
+      "asset": "pv_036_apple___healthy.jpg",
+      "class_idx": 3,
+      "class_name": "Apple___healthy",
+      "is_healthy": true,
+      "tier1_pred": 3,
+      "tier1_conf": 0.9954,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___healthy\\b30e7ae6-7ea7-4eaf-8ffa-06b0093c9f75___RS_HL 8030.JPG"
+    },
+    {
+      "asset": "pv_037_apple___healthy.jpg",
+      "class_idx": 3,
+      "class_name": "Apple___healthy",
+      "is_healthy": true,
+      "tier1_pred": 3,
+      "tier1_conf": 0.9388,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___healthy\\725e9b8f-f55c-44ce-a0d8-7b6829f86630___RS_HL 7532.JPG"
+    },
+    {
+      "asset": "pv_038_apple___healthy.jpg",
+      "class_idx": 3,
+      "class_name": "Apple___healthy",
+      "is_healthy": true,
+      "tier1_pred": 3,
+      "tier1_conf": 0.9721,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___healthy\\5c320c7a-e164-43d0-adab-b966ff9e2c1a___RS_HL 8055.JPG"
+    },
+    {
+      "asset": "pv_039_apple___healthy.jpg",
+      "class_idx": 3,
+      "class_name": "Apple___healthy",
+      "is_healthy": true,
+      "tier1_pred": 3,
+      "tier1_conf": 0.9441,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Apple___healthy\\2116b976-703d-46af-b8a0-ee3ff8e4afa4___RS_HL 5793.JPG"
+    },
+    {
+      "asset": "pv_040_grape___black_rot.jpg",
+      "class_idx": 4,
+      "class_name": "Grape___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 5,
+      "tier1_conf": 0.3361,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Black_rot\\844fb4ec-7ec0-4a8a-9c1f-a704b9df40db___FAM_B.Rot 0388.JPG"
+    },
+    {
+      "asset": "pv_041_grape___black_rot.jpg",
+      "class_idx": 4,
+      "class_name": "Grape___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 4,
+      "tier1_conf": 0.7519,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Black_rot\\bab6b786-44ed-4471-bf33-aa7b611e0591___FAM_B.Rot 3381.JPG"
+    },
+    {
+      "asset": "pv_042_grape___black_rot.jpg",
+      "class_idx": 4,
+      "class_name": "Grape___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 4,
+      "tier1_conf": 0.8513,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Black_rot\\4fa94bfb-d2d9-448e-b3f5-498ed75e467b___FAM_B.Rot 0507.JPG"
+    },
+    {
+      "asset": "pv_043_grape___black_rot.jpg",
+      "class_idx": 4,
+      "class_name": "Grape___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 4,
+      "tier1_conf": 0.9827,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Black_rot\\883258f4-f61d-413f-8231-f2cf18947b72___FAM_B.Rot 0459.JPG"
+    },
+    {
+      "asset": "pv_044_grape___black_rot.jpg",
+      "class_idx": 4,
+      "class_name": "Grape___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 4,
+      "tier1_conf": 0.3876,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Black_rot\\2442faf8-279d-44a3-9b81-22db5be3d477___FAM_B.Rot 0555.JPG"
+    },
+    {
+      "asset": "pv_045_grape___black_rot.jpg",
+      "class_idx": 4,
+      "class_name": "Grape___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 4,
+      "tier1_conf": 0.9369,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Black_rot\\c2c50cb0-e553-432d-8a51-71daf24d5332___FAM_B.Rot 0735.JPG"
+    },
+    {
+      "asset": "pv_046_grape___black_rot.jpg",
+      "class_idx": 4,
+      "class_name": "Grape___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 4,
+      "tier1_conf": 0.9823,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Black_rot\\ab0d0af3-5f10-4eb9-a043-9c7a3a696075___FAM_B.Rot 3306.JPG"
+    },
+    {
+      "asset": "pv_047_grape___black_rot.jpg",
+      "class_idx": 4,
+      "class_name": "Grape___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 4,
+      "tier1_conf": 0.9367,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Black_rot\\0aff8add-93ad-4099-97ae-23515744e620___FAM_B.Rot 0748.JPG"
+    },
+    {
+      "asset": "pv_048_grape___black_rot.jpg",
+      "class_idx": 4,
+      "class_name": "Grape___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 4,
+      "tier1_conf": 0.6606,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Black_rot\\cd7bc6d0-0a45-4d7f-8474-1cb3bfc8adba___FAM_B.Rot 3268.JPG"
+    },
+    {
+      "asset": "pv_049_grape___black_rot.jpg",
+      "class_idx": 4,
+      "class_name": "Grape___Black_rot",
+      "is_healthy": false,
+      "tier1_pred": 4,
+      "tier1_conf": 0.5772,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Black_rot\\458d2f09-f646-42e6-ac1f-0aa5e123c127___FAM_B.Rot 0583.JPG"
+    },
+    {
+      "asset": "pv_050_grape___esca_black_measl.jpg",
+      "class_idx": 5,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "is_healthy": false,
+      "tier1_pred": 5,
+      "tier1_conf": 0.7587,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Esca_(Black_Measles)\\4ff51eae-ad78-4149-8cf6-e3f98c6f25a6___FAM_B.Msls 1275.JPG"
+    },
+    {
+      "asset": "pv_051_grape___esca_black_measl.jpg",
+      "class_idx": 5,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "is_healthy": false,
+      "tier1_pred": 5,
+      "tier1_conf": 0.0851,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Esca_(Black_Measles)\\35879ac5-ac50-40ff-a7fd-34740981ee40___FAM_B.Msls 1121.JPG"
+    },
+    {
+      "asset": "pv_052_grape___esca_black_measl.jpg",
+      "class_idx": 5,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "is_healthy": false,
+      "tier1_pred": 5,
+      "tier1_conf": 0.9843,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Esca_(Black_Measles)\\724b1840-273d-45d5-9eb8-6ee7bb862adb___FAM_B.Msls 1268.JPG"
+    },
+    {
+      "asset": "pv_053_grape___esca_black_measl.jpg",
+      "class_idx": 5,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "is_healthy": false,
+      "tier1_pred": 5,
+      "tier1_conf": 0.9251,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Esca_(Black_Measles)\\fbd63b88-1847-4c8d-a743-54c15b220b15___FAM_B.Msls 1287.JPG"
+    },
+    {
+      "asset": "pv_054_grape___esca_black_measl.jpg",
+      "class_idx": 5,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "is_healthy": false,
+      "tier1_pred": 5,
+      "tier1_conf": 0.9707,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Esca_(Black_Measles)\\5842cfba-3b53-461d-b3e2-0205e19be9b1___FAM_B.Msls 3855.JPG"
+    },
+    {
+      "asset": "pv_055_grape___esca_black_measl.jpg",
+      "class_idx": 5,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "is_healthy": false,
+      "tier1_pred": 5,
+      "tier1_conf": 0.0284,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Esca_(Black_Measles)\\e26fdc75-a617-44bf-be78-1d18d4aa62cf___FAM_B.Msls 4365.JPG"
+    },
+    {
+      "asset": "pv_056_grape___esca_black_measl.jpg",
+      "class_idx": 5,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "is_healthy": false,
+      "tier1_pred": 4,
+      "tier1_conf": 0.1098,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Esca_(Black_Measles)\\756e3fbd-bdb2-47d3-bb3f-40a8ec80184b___FAM_B.Msls 4060.JPG"
+    },
+    {
+      "asset": "pv_057_grape___esca_black_measl.jpg",
+      "class_idx": 5,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "is_healthy": false,
+      "tier1_pred": 5,
+      "tier1_conf": 0.9288,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Esca_(Black_Measles)\\86cb82ff-f6d9-40c7-9d4e-3434e8061af1___FAM_B.Msls 4109.JPG"
+    },
+    {
+      "asset": "pv_058_grape___esca_black_measl.jpg",
+      "class_idx": 5,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "is_healthy": false,
+      "tier1_pred": 5,
+      "tier1_conf": 0.1633,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Esca_(Black_Measles)\\1e505833-0c67-447c-96c4-40ac841e275b___FAM_B.Msls 3920.JPG"
+    },
+    {
+      "asset": "pv_059_grape___esca_black_measl.jpg",
+      "class_idx": 5,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "is_healthy": false,
+      "tier1_pred": 5,
+      "tier1_conf": 0.969,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Esca_(Black_Measles)\\37c03ad3-b659-4dd3-a402-68e4d9e64201___FAM_B.Msls 1008.JPG"
+    },
+    {
+      "asset": "pv_060_grape___leaf_blight_isar.jpg",
+      "class_idx": 6,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "is_healthy": false,
+      "tier1_pred": 6,
+      "tier1_conf": 0.9998,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Leaf_blight_(Isariopsis_Leaf_Spot)\\94ccd9b8-2669-4ec0-8ad9-be62feaf4f6c___FAM_L.Blight 1471.JPG"
+    },
+    {
+      "asset": "pv_061_grape___leaf_blight_isar.jpg",
+      "class_idx": 6,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "is_healthy": false,
+      "tier1_pred": 6,
+      "tier1_conf": 0.987,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Leaf_blight_(Isariopsis_Leaf_Spot)\\0b267a2e-c32d-47cd-8494-efc12a326493___FAM_L.Blight 0815.JPG"
+    },
+    {
+      "asset": "pv_062_grape___leaf_blight_isar.jpg",
+      "class_idx": 6,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "is_healthy": false,
+      "tier1_pred": 6,
+      "tier1_conf": 1.0,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Leaf_blight_(Isariopsis_Leaf_Spot)\\5926a096-60be-4f1f-bf8c-a665ab588861___FAM_L.Blight 1609.JPG"
+    },
+    {
+      "asset": "pv_063_grape___leaf_blight_isar.jpg",
+      "class_idx": 6,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "is_healthy": false,
+      "tier1_pred": 6,
+      "tier1_conf": 0.9962,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Leaf_blight_(Isariopsis_Leaf_Spot)\\9af2f0f7-49ae-4ce4-b7b4-fd03497d4605___FAM_L.Blight 1403.JPG"
+    },
+    {
+      "asset": "pv_064_grape___leaf_blight_isar.jpg",
+      "class_idx": 6,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "is_healthy": false,
+      "tier1_pred": 6,
+      "tier1_conf": 1.0,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Leaf_blight_(Isariopsis_Leaf_Spot)\\1f1bdf2c-e908-413f-ac30-9ac372b46764___FAM_L.Blight 4830.JPG"
+    },
+    {
+      "asset": "pv_065_grape___leaf_blight_isar.jpg",
+      "class_idx": 6,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "is_healthy": false,
+      "tier1_pred": 6,
+      "tier1_conf": 0.9849,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Leaf_blight_(Isariopsis_Leaf_Spot)\\e9f3a45e-b9ba-4b5c-9c24-d8fa0385a393___FAM_L.Blight 4976.JPG"
+    },
+    {
+      "asset": "pv_066_grape___leaf_blight_isar.jpg",
+      "class_idx": 6,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "is_healthy": false,
+      "tier1_pred": 6,
+      "tier1_conf": 0.9987,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Leaf_blight_(Isariopsis_Leaf_Spot)\\15aa16b2-7bcb-40b6-938e-be72cb6a9eb0___FAM_L.Blight 4662.JPG"
+    },
+    {
+      "asset": "pv_067_grape___leaf_blight_isar.jpg",
+      "class_idx": 6,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "is_healthy": false,
+      "tier1_pred": 6,
+      "tier1_conf": 0.9961,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Leaf_blight_(Isariopsis_Leaf_Spot)\\598bae53-ccaf-478c-b593-e96b6c0591fd___FAM_L.Blight 1570.JPG"
+    },
+    {
+      "asset": "pv_068_grape___leaf_blight_isar.jpg",
+      "class_idx": 6,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "is_healthy": false,
+      "tier1_pred": 6,
+      "tier1_conf": 0.999,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Leaf_blight_(Isariopsis_Leaf_Spot)\\e3e40cca-5e8f-4815-9cfa-b15acf369da8___FAM_L.Blight 4631.JPG"
+    },
+    {
+      "asset": "pv_069_grape___leaf_blight_isar.jpg",
+      "class_idx": 6,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "is_healthy": false,
+      "tier1_pred": 6,
+      "tier1_conf": 0.9976,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___Leaf_blight_(Isariopsis_Leaf_Spot)\\cfe478f6-9bc2-4c85-9405-dc94c520a1ad___FAM_L.Blight 4713.JPG"
+    },
+    {
+      "asset": "pv_070_grape___healthy.jpg",
+      "class_idx": 7,
+      "class_name": "Grape___healthy",
+      "is_healthy": true,
+      "tier1_pred": 7,
+      "tier1_conf": 0.6489,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___healthy\\d36e68e3-09bf-4249-96cc-d806c55bfeed___Mt.N.V_HL 9048.JPG"
+    },
+    {
+      "asset": "pv_071_grape___healthy.jpg",
+      "class_idx": 7,
+      "class_name": "Grape___healthy",
+      "is_healthy": true,
+      "tier1_pred": 7,
+      "tier1_conf": 0.9991,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___healthy\\1665e179-a04d-4c61-8a64-d228e0344b62___Mt.N.V_HL 6073.JPG"
+    },
+    {
+      "asset": "pv_072_grape___healthy.jpg",
+      "class_idx": 7,
+      "class_name": "Grape___healthy",
+      "is_healthy": true,
+      "tier1_pred": 7,
+      "tier1_conf": 0.9995,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___healthy\\bed370e7-2f48-4102-81a0-4e960d47d8c9___Mt.N.V_HL 8936.JPG"
+    },
+    {
+      "asset": "pv_073_grape___healthy.jpg",
+      "class_idx": 7,
+      "class_name": "Grape___healthy",
+      "is_healthy": true,
+      "tier1_pred": 7,
+      "tier1_conf": 0.9999,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___healthy\\509fba3a-503b-4b72-b969-8b4aae39f7da___Mt.N.V_HL 8915.JPG"
+    },
+    {
+      "asset": "pv_074_grape___healthy.jpg",
+      "class_idx": 7,
+      "class_name": "Grape___healthy",
+      "is_healthy": true,
+      "tier1_pred": 7,
+      "tier1_conf": 0.7483,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___healthy\\304f5d6d-b17f-4e89-9196-9e649f117d03___Mt.N.V_HL 6189.JPG"
+    },
+    {
+      "asset": "pv_075_grape___healthy.jpg",
+      "class_idx": 7,
+      "class_name": "Grape___healthy",
+      "is_healthy": true,
+      "tier1_pred": 7,
+      "tier1_conf": 0.9967,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___healthy\\fed74aa9-511b-4958-824b-41066b2e5406___Mt.N.V_HL 8918.JPG"
+    },
+    {
+      "asset": "pv_076_grape___healthy.jpg",
+      "class_idx": 7,
+      "class_name": "Grape___healthy",
+      "is_healthy": true,
+      "tier1_pred": 7,
+      "tier1_conf": 0.9999,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___healthy\\22b7199f-581e-4330-b14f-4cb7b382340a___Mt.N.V_HL 6115.JPG"
+    },
+    {
+      "asset": "pv_077_grape___healthy.jpg",
+      "class_idx": 7,
+      "class_name": "Grape___healthy",
+      "is_healthy": true,
+      "tier1_pred": 7,
+      "tier1_conf": 0.9489,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___healthy\\0681edcd-e6f2-4ebe-8ef9-24d3e058e1ec___Mt.N.V_HL 8948.JPG"
+    },
+    {
+      "asset": "pv_078_grape___healthy.jpg",
+      "class_idx": 7,
+      "class_name": "Grape___healthy",
+      "is_healthy": true,
+      "tier1_pred": 7,
+      "tier1_conf": 1.0,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___healthy\\55b69a06-7f10-41b1-8033-cc9e6c2bea5c___Mt.N.V_HL 8949.JPG"
+    },
+    {
+      "asset": "pv_079_grape___healthy.jpg",
+      "class_idx": 7,
+      "class_name": "Grape___healthy",
+      "is_healthy": true,
+      "tier1_pred": 7,
+      "tier1_conf": 0.9806,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Grape___healthy\\8898c438-18f9-49f9-a9a0-17c86cd12b74___Mt.N.V_HL 9115.JPG"
+    },
+    {
+      "asset": "pv_080_potato___early_blight.jpg",
+      "class_idx": 8,
+      "class_name": "Potato___Early_blight",
+      "is_healthy": false,
+      "tier1_pred": 10,
+      "tier1_conf": 0.0852,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Early_blight\\c5cb3e89-f00f-4032-80ca-eb39bead0796___RS_Early.B 8645.JPG"
+    },
+    {
+      "asset": "pv_081_potato___early_blight.jpg",
+      "class_idx": 8,
+      "class_name": "Potato___Early_blight",
+      "is_healthy": false,
+      "tier1_pred": 8,
+      "tier1_conf": 0.9134,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Early_blight\\425e5f26-56b0-404d-b537-dc3353ecee09___RS_Early.B 7058.JPG"
+    },
+    {
+      "asset": "pv_082_potato___early_blight.jpg",
+      "class_idx": 8,
+      "class_name": "Potato___Early_blight",
+      "is_healthy": false,
+      "tier1_pred": 8,
+      "tier1_conf": 0.7319,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Early_blight\\904770c5-2c05-43a1-a4d7-bccb5eafe1b7___RS_Early.B 7129.JPG"
+    },
+    {
+      "asset": "pv_083_potato___early_blight.jpg",
+      "class_idx": 8,
+      "class_name": "Potato___Early_blight",
+      "is_healthy": false,
+      "tier1_pred": 8,
+      "tier1_conf": 0.9857,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Early_blight\\56a6692b-15ba-4097-aba1-ba428b6fefcd___RS_Early.B 7899.JPG"
+    },
+    {
+      "asset": "pv_084_potato___early_blight.jpg",
+      "class_idx": 8,
+      "class_name": "Potato___Early_blight",
+      "is_healthy": false,
+      "tier1_pred": 8,
+      "tier1_conf": 0.9719,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Early_blight\\da3115aa-a34b-42b2-97a9-9a1922770c8d___RS_Early.B 6708.JPG"
+    },
+    {
+      "asset": "pv_085_potato___early_blight.jpg",
+      "class_idx": 8,
+      "class_name": "Potato___Early_blight",
+      "is_healthy": false,
+      "tier1_pred": 8,
+      "tier1_conf": 0.9778,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Early_blight\\d8efc91f-6e85-4508-8d49-9c4a11c4c71a___RS_Early.B 7484.JPG"
+    },
+    {
+      "asset": "pv_086_potato___early_blight.jpg",
+      "class_idx": 8,
+      "class_name": "Potato___Early_blight",
+      "is_healthy": false,
+      "tier1_pred": 8,
+      "tier1_conf": 0.9958,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Early_blight\\d03ee4f8-b77d-4f0f-8d13-d0a019a37a66___RS_Early.B 6970.JPG"
+    },
+    {
+      "asset": "pv_087_potato___early_blight.jpg",
+      "class_idx": 8,
+      "class_name": "Potato___Early_blight",
+      "is_healthy": false,
+      "tier1_pred": 8,
+      "tier1_conf": 0.9687,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Early_blight\\4b484f0f-82dc-45d1-a5b6-72c8a6a96323___RS_Early.B 7262.JPG"
+    },
+    {
+      "asset": "pv_088_potato___early_blight.jpg",
+      "class_idx": 8,
+      "class_name": "Potato___Early_blight",
+      "is_healthy": false,
+      "tier1_pred": 8,
+      "tier1_conf": 0.6803,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Early_blight\\88e29276-8c4f-4d15-b3d4-d1db0a05cac1___RS_Early.B 6973.JPG"
+    },
+    {
+      "asset": "pv_089_potato___early_blight.jpg",
+      "class_idx": 8,
+      "class_name": "Potato___Early_blight",
+      "is_healthy": false,
+      "tier1_pred": 8,
+      "tier1_conf": 0.9911,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Early_blight\\3ebc2af4-fe74-4918-b46f-09ec268884ef___RS_Early.B 7856.JPG"
+    },
+    {
+      "asset": "pv_090_potato___late_blight.jpg",
+      "class_idx": 9,
+      "class_name": "Potato___Late_blight",
+      "is_healthy": false,
+      "tier1_pred": 9,
+      "tier1_conf": 0.7584,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Late_blight\\b4e52186-de58-4c06-bbd2-2fb3dbeda13e___RS_LB 2655.JPG"
+    },
+    {
+      "asset": "pv_091_potato___late_blight.jpg",
+      "class_idx": 9,
+      "class_name": "Potato___Late_blight",
+      "is_healthy": false,
+      "tier1_pred": 9,
+      "tier1_conf": 0.7505,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Late_blight\\09287918-9f73-4707-823f-f4331f5114a3___RS_LB 2604.JPG"
+    },
+    {
+      "asset": "pv_092_potato___late_blight.jpg",
+      "class_idx": 9,
+      "class_name": "Potato___Late_blight",
+      "is_healthy": false,
+      "tier1_pred": 9,
+      "tier1_conf": 0.979,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Late_blight\\bbdf98a1-9e54-4afd-bdfc-870d91627a52___RS_LB 2853.JPG"
+    },
+    {
+      "asset": "pv_093_potato___late_blight.jpg",
+      "class_idx": 9,
+      "class_name": "Potato___Late_blight",
+      "is_healthy": false,
+      "tier1_pred": 8,
+      "tier1_conf": 0.3153,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Late_blight\\ff7160f9-f8d7-4576-82b8-009bf1b63b3b___RS_LB 4974.JPG"
+    },
+    {
+      "asset": "pv_094_potato___late_blight.jpg",
+      "class_idx": 9,
+      "class_name": "Potato___Late_blight",
+      "is_healthy": false,
+      "tier1_pred": 10,
+      "tier1_conf": 0.247,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Late_blight\\df40ffa7-8efd-4720-8786-a30b9011dcfc___RS_LB 4150.JPG"
+    },
+    {
+      "asset": "pv_095_potato___late_blight.jpg",
+      "class_idx": 9,
+      "class_name": "Potato___Late_blight",
+      "is_healthy": false,
+      "tier1_pred": 9,
+      "tier1_conf": 0.75,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Late_blight\\e4d454e4-c1e4-4597-8e76-77a93465b41d___RS_LB 2868.JPG"
+    },
+    {
+      "asset": "pv_096_potato___late_blight.jpg",
+      "class_idx": 9,
+      "class_name": "Potato___Late_blight",
+      "is_healthy": false,
+      "tier1_pred": 9,
+      "tier1_conf": 0.9966,
+      "expected_fast_exit": true,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Late_blight\\4d085c80-4d57-4377-8fb3-eab3a25e5f5c___RS_LB 3060.JPG"
+    },
+    {
+      "asset": "pv_097_potato___late_blight.jpg",
+      "class_idx": 9,
+      "class_name": "Potato___Late_blight",
+      "is_healthy": false,
+      "tier1_pred": 10,
+      "tier1_conf": 0.7487,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Late_blight\\19d8aac3-db88-4a07-84f2-40f7597c2a25___RS_LB 3867.JPG"
+    },
+    {
+      "asset": "pv_098_potato___late_blight.jpg",
+      "class_idx": 9,
+      "class_name": "Potato___Late_blight",
+      "is_healthy": false,
+      "tier1_pred": 9,
+      "tier1_conf": 0.6671,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Late_blight\\f2676f08-798e-4291-8aa2-0655ca54cb07___RS_LB 4292.JPG"
+    },
+    {
+      "asset": "pv_099_potato___late_blight.jpg",
+      "class_idx": 9,
+      "class_name": "Potato___Late_blight",
+      "is_healthy": false,
+      "tier1_pred": 8,
+      "tier1_conf": 0.0849,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___Late_blight\\a6b27bfe-0e60-4984-98ca-af4b2316dfff___RS_LB 3881.JPG"
+    },
+    {
+      "asset": "pv_100_potato___healthy.jpg",
+      "class_idx": 10,
+      "class_name": "Potato___healthy",
+      "is_healthy": true,
+      "tier1_pred": 10,
+      "tier1_conf": 0.9999,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___healthy\\c6abf1da-b06f-4cd2-8af6-d68be5eff6f9___RS_HL 1766.JPG"
+    },
+    {
+      "asset": "pv_101_potato___healthy.jpg",
+      "class_idx": 10,
+      "class_name": "Potato___healthy",
+      "is_healthy": true,
+      "tier1_pred": 10,
+      "tier1_conf": 0.9999,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___healthy\\71c06efe-089f-49b3-beed-095bd7640e32___RS_HL 1947.JPG"
+    },
+    {
+      "asset": "pv_102_potato___healthy.jpg",
+      "class_idx": 10,
+      "class_name": "Potato___healthy",
+      "is_healthy": true,
+      "tier1_pred": 10,
+      "tier1_conf": 0.9994,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___healthy\\dbe4f332-9189-4b76-b30c-f0c9a55e48d3___RS_HL 1841.JPG"
+    },
+    {
+      "asset": "pv_103_potato___healthy.jpg",
+      "class_idx": 10,
+      "class_name": "Potato___healthy",
+      "is_healthy": true,
+      "tier1_pred": 10,
+      "tier1_conf": 1.0,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___healthy\\de9a8669-d437-40f0-aa56-fe2d8276a1e0___RS_HL 1910.JPG"
+    },
+    {
+      "asset": "pv_104_potato___healthy.jpg",
+      "class_idx": 10,
+      "class_name": "Potato___healthy",
+      "is_healthy": true,
+      "tier1_pred": 10,
+      "tier1_conf": 1.0,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___healthy\\d287be3d-cac6-4485-8c31-674fb8b459be___RS_HL 1973.JPG"
+    },
+    {
+      "asset": "pv_105_potato___healthy.jpg",
+      "class_idx": 10,
+      "class_name": "Potato___healthy",
+      "is_healthy": true,
+      "tier1_pred": 10,
+      "tier1_conf": 1.0,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___healthy\\3a1dbeee-089c-43f0-8f51-a92d3687a515___RS_HL 1754.JPG"
+    },
+    {
+      "asset": "pv_106_potato___healthy.jpg",
+      "class_idx": 10,
+      "class_name": "Potato___healthy",
+      "is_healthy": true,
+      "tier1_pred": 10,
+      "tier1_conf": 0.9997,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___healthy\\369479a9-3c28-4d77-8731-9ae54e719af3___RS_HL 1785.JPG"
+    },
+    {
+      "asset": "pv_107_potato___healthy.jpg",
+      "class_idx": 10,
+      "class_name": "Potato___healthy",
+      "is_healthy": true,
+      "tier1_pred": 10,
+      "tier1_conf": 0.8198,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___healthy\\a3ec91aa-8503-4711-a912-0d1427e25686___RS_HL 5409.JPG"
+    },
+    {
+      "asset": "pv_108_potato___healthy.jpg",
+      "class_idx": 10,
+      "class_name": "Potato___healthy",
+      "is_healthy": true,
+      "tier1_pred": 10,
+      "tier1_conf": 0.9996,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___healthy\\7e6c8297-dfe1-4826-826e-01d696cc263b___RS_HL 1863.JPG"
+    },
+    {
+      "asset": "pv_109_potato___healthy.jpg",
+      "class_idx": 10,
+      "class_name": "Potato___healthy",
+      "is_healthy": true,
+      "tier1_pred": 10,
+      "tier1_conf": 0.1162,
+      "expected_fast_exit": false,
+      "source_rel": "plantvillage\\plantvillage dataset\\color\\Potato___healthy\\b0fe9fe9-52e7-40e4-b4c0-769f1a0c7fb9___RS_HL 4175.JPG"
+    }
+  ]
+}

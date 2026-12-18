@@ -50,7 +50,7 @@ class DeviceBenchmark(private val context: Context) {
 
     private fun listImageRefs(): List<BenchmarkImages.ImageRef> = BenchmarkImages.list(context)
 
-    fun deviceJson(): JSONObject {
+    fun deviceJson(intraThreads: Int = 4, interThreads: Int = 2): JSONObject {
         val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
         val memInfo = ActivityManager.MemoryInfo()
         am?.getMemoryInfo(memInfo)
@@ -68,8 +68,8 @@ class DeviceBenchmark(private val context: Context) {
             .put("cores", Runtime.getRuntime().availableProcessors())
             .put("total_ram_mb", BenchmarkStats.round(memInfo.totalMem / (1024.0 * 1024.0), 1))
             .put("onnxruntime_version", "1.18.0")
-            .put("cpu_threads_intra", 4)
-            .put("cpu_threads_inter", 2)
+            .put("cpu_threads_intra", intraThreads)
+            .put("cpu_threads_inter", interThreads)
             .put("nnapi_enabled", false)
             .put("quantization", "INT8")
     }
@@ -183,17 +183,19 @@ class DeviceBenchmark(private val context: Context) {
         nIters: Int, warmup: Int, sustainedSeconds: Int, tau: Float,
         betaH: Float = 0.70f, nohf: Boolean = true,
         log: (String) -> Unit,
-        adaptation: ((EdgeSessions, List<BenchmarkImages.ImageRef>) -> JSONObject)? = null
+        adaptation: ((EdgeSessions, List<BenchmarkImages.ImageRef>) -> JSONObject)? = null,
+        intraThreads: Int = 4, interThreads: Int = 2,
+        nPasses: Int = 1, passCooldownSeconds: Int = 30
     ): JSONObject {
         val imageRefs = listImageRefs()
         require(imageRefs.isNotEmpty()) { "No benchmark images found in benchmark_images or assets/images" }
         log("Indexed ${imageRefs.size} benchmark images (streaming decode)")
 
         val idlePss = pssMb()
-        val sessions = EdgeSessions(context)
+        val sessions = EdgeSessions(context, intraThreads, interThreads)
         sessions.load()
         val afterT1Pss = pssMb()
-        log("Tier-1 load: read ${sessions.tier1AssetReadMs} ms + session ${sessions.tier1SessionCreateMs} ms")
+        log("Tier-1 load (intra=$intraThreads, inter=$interThreads): read ${sessions.tier1AssetReadMs} ms + session ${sessions.tier1SessionCreateMs} ms")
         var afterT2Pss = afterT1Pss
         if (sessions.tier2Available) {
             afterT2Pss = pssMb()
@@ -203,10 +205,6 @@ class DeviceBenchmark(private val context: Context) {
         }
 
         val withTier2 = sessions.tier2Available
-        // Phase 1 (cool device): warmup + latency loop. Thermal state recorded so the
-        // per-query numbers can be qualified. Adaptation runs next, sustained loop LAST,
-        // so the heat soak never contaminates the latency or algebra measurements.
-        val thermalLatencyStart = thermalStatus()
         // Warmup (JIT + ORT kernel warm-up), excluded from statistics.
         repeat(warmup) {
             val bmp = imageRefs[it % imageRefs.size].decode(context)
@@ -214,28 +212,71 @@ class DeviceBenchmark(private val context: Context) {
             bmp.recycle()
         }
 
-        val pre = DoubleArray(nIters); val enc1 = DoubleArray(nIters)
-        val gate = DoubleArray(nIters); val enc2 = DoubleArray(nIters)
-        val dec = DoubleArray(nIters); val e2eCascade = DoubleArray(nIters); val e2eAll = DoubleArray(nIters)
-        var fastExit = 0
-        var nohfBlocked = 0
         var peakPss = afterT2Pss; var peakNative = nativeHeapMb()
+        val passesArr = org.json.JSONArray()
+        val passT1Means = DoubleArray(nPasses); val passT2AllMeans = DoubleArray(nPasses)
+        val passCascadeMeans = DoubleArray(nPasses); val passCascadeMeds = DoubleArray(nPasses)
+        val passCascadeP95s = DoubleArray(nPasses); val passFastExits = DoubleArray(nPasses)
 
-        for (i in 0 until nIters) {
-            val bmp = imageRefs[i % imageRefs.size].decode(context)
-            val it = runOnce(sessions, bmp, tau, betaH, nohf, withTier2)
-            bmp.recycle()
-            pre[i] = it.pre; enc1[i] = it.enc1; gate[i] = it.gate; enc2[i] = it.enc2; dec[i] = it.decision
-            val cascade = it.pre + it.enc1 + it.gate + (if (it.escalated) it.enc2 else 0.0) + it.decision
-            val all = it.pre + it.enc1 + it.gate + it.enc2 + it.decision
-            e2eCascade[i] = cascade; e2eAll[i] = all
-            if (!it.escalated) fastExit++
-            if (it.healthyBlockedFastExit) nohfBlocked++
-            val p = pssMb(); if (p > peakPss) peakPss = p
-            val nh = nativeHeapMb(); if (nh > peakNative) peakNative = nh
+        lateinit var firstPre: DoubleArray; lateinit var firstEnc1: DoubleArray
+        lateinit var firstGate: DoubleArray; lateinit var firstEnc2: DoubleArray
+        lateinit var firstDec: DoubleArray; lateinit var firstCascade: DoubleArray
+        lateinit var firstAll: DoubleArray; lateinit var firstT1Total: DoubleArray
+        var firstFastExit = 0; var firstNohfBlocked = 0
+        var firstThermalStart = -1; var firstThermalEnd = -1
+
+        for (passIdx in 0 until nPasses) {
+            if (passIdx > 0 && passCooldownSeconds > 0) {
+                log("Pass ${passIdx + 1}/$nPasses cooling down ${passCooldownSeconds}s...")
+                Thread.sleep(passCooldownSeconds * 1000L)
+            }
+            val thStart = thermalStatus()
+            val pre = DoubleArray(nIters); val enc1 = DoubleArray(nIters)
+            val gate = DoubleArray(nIters); val enc2 = DoubleArray(nIters)
+            val dec = DoubleArray(nIters); val e2eCascade = DoubleArray(nIters); val e2eAll = DoubleArray(nIters)
+            val t1Total = DoubleArray(nIters)
+            var fastExit = 0; var nohfBlocked = 0
+            for (i in 0 until nIters) {
+                val bmp = imageRefs[i % imageRefs.size].decode(context)
+                val it = runOnce(sessions, bmp, tau, betaH, nohf, withTier2)
+                bmp.recycle()
+                pre[i] = it.pre; enc1[i] = it.enc1; gate[i] = it.gate; enc2[i] = it.enc2; dec[i] = it.decision
+                t1Total[i] = it.pre + it.enc1 + it.gate + it.decision
+                e2eCascade[i] = it.pre + it.enc1 + it.gate + (if (it.escalated) it.enc2 else 0.0) + it.decision
+                e2eAll[i] = it.pre + it.enc1 + it.gate + it.enc2 + it.decision
+                if (!it.escalated) fastExit++
+                if (it.healthyBlockedFastExit) nohfBlocked++
+                val p = pssMb(); if (p > peakPss) peakPss = p
+                val nh = nativeHeapMb(); if (nh > peakNative) peakNative = nh
+            }
+            val thEnd = thermalStatus()
+            val t1Stats = BenchmarkStats.latencyJson(t1Total)
+            val allStats = BenchmarkStats.latencyJson(e2eAll)
+            val casStats = BenchmarkStats.latencyJson(e2eCascade)
+            passT1Means[passIdx] = t1Stats.getDouble("mean")
+            passT2AllMeans[passIdx] = allStats.getDouble("mean")
+            passCascadeMeans[passIdx] = casStats.getDouble("mean")
+            passCascadeMeds[passIdx] = casStats.getDouble("median")
+            passCascadeP95s[passIdx] = casStats.getDouble("p95")
+            passFastExits[passIdx] = fastExit.toDouble() / nIters
+            passesArr.put(JSONObject()
+                .put("pass", passIdx + 1)
+                .put("thermal_start", thStart)
+                .put("thermal_end", thEnd)
+                .put("fast_exit_fraction", BenchmarkStats.round(passFastExits[passIdx]))
+                .put("tier1_total_mean_ms", t1Stats.getDouble("mean"))
+                .put("tier2_on_all_mean_ms", allStats.getDouble("mean"))
+                .put("cascade_mean_ms", casStats.getDouble("mean"))
+                .put("cascade_median_ms", casStats.getDouble("median"))
+                .put("cascade_p95_ms", casStats.getDouble("p95")))
+            log("Pass ${passIdx + 1}/$nPasses done: t1=${passT1Means[passIdx]} ms, cascade=${passCascadeMeans[passIdx]} ms, fast_exit=${100.0 * fastExit / nIters}% (th $thStart->$thEnd)")
+            if (passIdx == 0) {
+                firstPre = pre; firstEnc1 = enc1; firstGate = gate; firstEnc2 = enc2
+                firstDec = dec; firstCascade = e2eCascade; firstAll = e2eAll; firstT1Total = t1Total
+                firstFastExit = fastExit; firstNohfBlocked = nohfBlocked
+                firstThermalStart = thStart; firstThermalEnd = thEnd
+            }
         }
-        log("Latency loop done: $nIters iters, fast-exit ${100.0 * fastExit / nIters}% (nohf_blocked=$nohfBlocked)")
-        val thermalLatencyEnd = thermalStatus()
 
         // Phase 2: adaptation breakdown on the (still cool) device, before the heat soak.
         val adaptationJson = adaptation?.invoke(sessions, imageRefs)
@@ -283,27 +324,38 @@ class DeviceBenchmark(private val context: Context) {
             .put("peak_native_heap_mb", BenchmarkStats.round(peakNative, 2))
 
         val tier1Json = JSONObject()
-            .put("preprocess_ms", BenchmarkStats.latencyJson(pre))
-            .put("encoder_ms", BenchmarkStats.latencyJson(enc1))
-            .put("gate_ms", BenchmarkStats.latencyJson(gate))
-            .put("total_ms", BenchmarkStats.latencyJson(DoubleArray(nIters) { pre[it] + enc1[it] + gate[it] + dec[it] }))
+            .put("preprocess_ms", BenchmarkStats.latencyJson(firstPre))
+            .put("encoder_ms", BenchmarkStats.latencyJson(firstEnc1))
+            .put("gate_ms", BenchmarkStats.latencyJson(firstGate))
+            .put("total_ms", BenchmarkStats.latencyJson(firstT1Total))
         val tier2Json = JSONObject()
-            .put("incremental_ms", BenchmarkStats.latencyJson(enc2))
+            .put("incremental_ms", BenchmarkStats.latencyJson(firstEnc2))
             .put("note", "BioCLIP encoder + Split-Fisher head (512-D + 384-D + beta_h + text fusion)")
 
         val latencyJson = JSONObject()
             .put("tier1", tier1Json)
             .put("tier2", tier2Json)
-            .put("decision_ms", BenchmarkStats.latencyJson(dec))
-            .put("cascade_end_to_end_ms", BenchmarkStats.latencyJson(e2eCascade))
-            .put("tier2_on_all_end_to_end_ms", BenchmarkStats.latencyJson(e2eAll))
-            .put("fast_exit_fraction", BenchmarkStats.round(fastExit.toDouble() / nIters))
-            .put("nohf_blocked_fraction", BenchmarkStats.round(nohfBlocked.toDouble() / nIters))
+            .put("decision_ms", BenchmarkStats.latencyJson(firstDec))
+            .put("cascade_end_to_end_ms", BenchmarkStats.latencyJson(firstCascade))
+            .put("tier2_on_all_end_to_end_ms", BenchmarkStats.latencyJson(firstAll))
+            .put("fast_exit_fraction", BenchmarkStats.round(firstFastExit.toDouble() / nIters))
+            .put("nohf_blocked_fraction", BenchmarkStats.round(firstNohfBlocked.toDouble() / nIters))
             .put("tau", tau.toDouble())
             .put("beta_h", betaH.toDouble())
             .put("nohf", nohf)
-            .put("thermal_start", thermalLatencyStart)
-            .put("thermal_end", thermalLatencyEnd)
+            .put("thermal_start", firstThermalStart)
+            .put("thermal_end", firstThermalEnd)
+        if (nPasses > 1) {
+            latencyJson.put("n_passes", nPasses)
+            latencyJson.put("pass_cooldown_seconds", passCooldownSeconds)
+            latencyJson.put("passes", passesArr)
+            latencyJson.put("repeatability", JSONObject()
+                .put("tier1_total_ms", BenchmarkStats.latencyJson(passT1Means))
+                .put("tier2_on_all_ms", BenchmarkStats.latencyJson(passT2AllMeans))
+                .put("cascade_end_to_end_ms", BenchmarkStats.latencyJson(passCascadeMeans))
+                .put("cascade_median_ms", BenchmarkStats.latencyJson(passCascadeMeds))
+                .put("cascade_p95_ms", BenchmarkStats.latencyJson(passCascadeP95s)))
+        }
 
         val sustainedJson = JSONObject()
             .put("iterations", sustainedIters)
@@ -315,7 +367,7 @@ class DeviceBenchmark(private val context: Context) {
             .put("energy_method", "batterystats (parsed externally by run_device_benchmark.ps1)")
 
         val result = JSONObject()
-            .put("device", deviceJson())
+            .put("device", deviceJson(intraThreads, interThreads))
             .put("model_load", loadJson)
             .put("memory", memJson)
             .put("latency", latencyJson)

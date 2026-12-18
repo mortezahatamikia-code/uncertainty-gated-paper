@@ -58,12 +58,16 @@ class BenchmarkActivity : Activity() {
         val adaptationRepeats = intent.getIntExtra("adaptation_repeats", 5)
         val runAdaptation = intent.getIntExtra("run_adaptation", 1) == 1
         val cooldownSeconds = intent.getIntExtra("cooldown_seconds", 45)
+        val intraThreads = intent.getIntExtra("intra_threads", 4)
+        val interThreads = intent.getIntExtra("inter_threads", 2)
+        val nPasses = intent.getIntExtra("n_passes", 1)
+        val passCooldownSeconds = intent.getIntExtra("pass_cooldown_seconds", 30)
 
         Thread {
             val report = JSONObject()
             try {
                 log("Device: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
-                log("Config: iters=$nIters warmup=$warmup sustained=${sustainedSeconds}s tau=$tau beta_h=$betaH nohf=$nohf cooldown=${cooldownSeconds}s")
+                log("Config: iters=$nIters warmup=$warmup passes=$nPasses pass_cd=${passCooldownSeconds}s sustained=${sustainedSeconds}s intra=$intraThreads inter=$interThreads tau=$tau beta_h=$betaH nohf=$nohf cooldown=${cooldownSeconds}s")
                 // Adaptation runs between the latency loop and the sustained heat soak (see
                 // DeviceBenchmark), on a cool device, with a cool-down before algebra timing.
                 val deviceResult = DeviceBenchmark(this).run(
@@ -76,7 +80,8 @@ class BenchmarkActivity : Activity() {
                             log("Adaptation skipped: no Tier-2 companion")
                             JSONObject().put("skipped", "Tier-2 companion not present; push biodino_companion_int8.onnx")
                         }
-                    } else null
+                    } else null,
+                    intraThreads, interThreads, nPasses, passCooldownSeconds
                 )
                 for (key in deviceResult.keys()) report.put(key, deviceResult.get(key))
 
@@ -84,8 +89,10 @@ class BenchmarkActivity : Activity() {
                 report.put("timestamp_utc", utcNow())
                 report.put("config", JSONObject()
                     .put("n_iters", nIters).put("warmup", warmup)
+                    .put("n_passes", nPasses).put("pass_cooldown_seconds", passCooldownSeconds)
                     .put("sustained_seconds", sustainedSeconds).put("tau", tau.toDouble())
                     .put("beta_h", betaH.toDouble()).put("nohf", nohf)
+                    .put("intra_threads", intraThreads).put("inter_threads", interThreads)
                     .put("adaptation_views", adaptationViews).put("adaptation_repeats", adaptationRepeats)
                     .put("cooldown_seconds", cooldownSeconds))
                 report.put("status", "complete")

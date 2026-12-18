@@ -19,7 +19,11 @@ import java.nio.FloatBuffer
  *   1. <externalFilesDir>/biodino_companion_int8.onnx  (adb-pushed for the benchmark)
  *   2. the app's downloaded companion file (ModelDownloadManager), if present.
  */
-class EdgeSessions(context: Context) : AutoCloseable {
+class EdgeSessions(
+    context: Context,
+    val intraThreads: Int = 4,
+    val interThreads: Int = 2
+) : AutoCloseable {
 
     val env: OrtEnvironment = OrtEnvironment.getEnvironment("BioDINO-Bench")
     private val prealloc = PreallocatedTensor()
@@ -41,8 +45,8 @@ class EdgeSessions(context: Context) : AutoCloseable {
 
     private fun cpuOptions(): OrtSession.SessionOptions =
         OrtSession.SessionOptions().apply {
-            setIntraOpNumThreads(4)
-            setInterOpNumThreads(2)
+            setIntraOpNumThreads(intraThreads)
+            setInterOpNumThreads(interThreads)
             setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
             // Deliberately no addNnapi(): CPU-only for a controlled, comparable measurement.
         }

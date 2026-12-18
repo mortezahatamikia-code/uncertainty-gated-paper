@@ -1,0 +1,148 @@
+{
+  "device": {
+    "manufacturer": "Xiaomi",
+    "model": "2201117SG",
+    "device": "miel",
+    "soc": "Mediatek MT6781",
+    "android_release": "13",
+    "sdk_int": 33,
+    "abi": "arm64-v8a",
+    "cores": 8,
+    "total_ram_mb": 7738.7,
+    "onnxruntime_version": "1.18.0",
+    "cpu_threads_intra": 4,
+    "cpu_threads_inter": 2,
+    "nnapi_enabled": false,
+    "quantization": "INT8"
+  },
+  "model_load": {
+    "tier1_asset_read_ms": 254.3892,
+    "tier1_session_create_ms": 330.0992,
+    "tier1_total_ms": 584.4884,
+    "tier2_available": true,
+    "tier2_source": "adb_pushed",
+    "tier2_file_read_ms": 0,
+    "tier2_session_create_ms": 670.9653,
+    "tier2_total_ms": 670.9653
+  },
+  "memory": {
+    "idle_pss_mb": 16.16,
+    "after_tier1_load_pss_mb": 328.13,
+    "after_tier2_load_pss_mb": 328.26,
+    "peak_pss_mb": 328.26,
+    "peak_native_heap_mb": 421.77
+  },
+  "latency": {
+    "tier1": {
+      "preprocess_ms": {
+        "n": 110,
+        "mean": 5.5183,
+        "std": 0.9519,
+        "median": 5.8444,
+        "p95": 6.4552,
+        "min": 3.335,
+        "max": 7.3005
+      },
+      "encoder_ms": {
+        "n": 110,
+        "mean": 193.4421,
+        "std": 22.1603,
+        "median": 197.9318,
+        "p95": 224.2832,
+        "min": 140.2392,
+        "max": 252.0228
+      },
+      "gate_ms": {
+        "n": 110,
+        "mean": 0.0724,
+        "std": 0.0439,
+        "median": 0.0791,
+        "p95": 0.104,
+        "min": 0.0301,
+        "max": 0.4038
+      },
+      "total_ms": {
+        "n": 110,
+        "mean": 199.0342,
+        "std": 22.8954,
+        "median": 203.8112,
+        "p95": 230.1612,
+        "min": 144.0074,
+        "max": 257.8121
+      }
+    },
+    "tier2": {
+      "incremental_ms": {
+        "n": 110,
+        "mean": 405.9756,
+        "std": 47.7707,
+        "median": 418.6046,
+        "p95": 459.1115,
+        "min": 298.8676,
+        "max": 542.2188
+      },
+      "note": "BioCLIP encoder + Split-Fisher head (512-D + 384-D + beta_h + text fusion)"
+    },
+    "decision_ms": {
+      "n": 110,
+      "mean": 0.0014,
+      "std": 5.0E-4,
+      "median": 0.0015,
+      "p95": 0.0018,
+      "min": 4.0E-4,
+      "max": 0.0049
+    },
+    "cascade_end_to_end_ms": {
+      "n": 110,
+      "mean": 409.7498,
+      "std": 216.1382,
+      "median": 444.3637,
+      "p95": 644.9643,
+      "min": 148.2427,
+      "max": 766.4948
+    },
+    "tier2_on_all_end_to_end_ms": {
+      "n": 110,
+      "mean": 605.0098,
+      "std": 68.9676,
+      "median": 624.039,
+      "p95": 691.5803,
+      "min": 444.3637,
+      "max": 766.4948
+    },
+    "fast_exit_fraction": 0.4909,
+    "nohf_blocked_fraction": 0.2,
+    "tau": 0.8999999761581421,
+    "beta_h": 0.699999988079071,
+    "nohf": true,
+    "thermal_start": 0,
+    "thermal_end": 0
+  },
+  "sustained": {
+    "iterations": 0,
+    "wall_seconds": 0,
+    "throughput_fps": 0,
+    "thermal_start": 0,
+    "thermal_end": 0,
+    "thermal_max": 0,
+    "energy_method": "batterystats (parsed externally by run_device_benchmark.ps1)"
+  },
+  "schema": "biodino_edge_device_benchmark_v2",
+  "timestamp_utc": "2026-12-18T14:20:34Z",
+  "config": {
+    "n_iters": 110,
+    "warmup": 10,
+    "n_passes": 1,
+    "pass_cooldown_seconds": 30,
+    "sustained_seconds": 0,
+    "tau": 0.8999999761581421,
+    "beta_h": 0.699999988079071,
+    "nohf": true,
+    "intra_threads": 4,
+    "inter_threads": 2,
+    "adaptation_views": 440,
+    "adaptation_repeats": 5,
+    "cooldown_seconds": 45
+  },
+  "status": "complete"
+}
