@@ -1,6 +1,6 @@
 # BioDINO-Edge Android
 
-[![Version](https://img.shields.io/badge/Release-v1.0.1%20(Build%202)-blue)](#-getting-started)
+[![Version](https://img.shields.io/badge/Release-v1.0.2%20(Build%203)-blue)](#-getting-started)
 [![Platform](https://img.shields.io/badge/Platform-Android%207.0%2B%20(API%2024%2B)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0%20%7C%20Compose%20M3-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Runtime](https://img.shields.io/badge/Inference-ONNX%20Runtime%20Mobile-005CED)](https://onnxruntime.ai)
@@ -133,11 +133,11 @@ com.biodino.edge/
 ## Getting Started
 
 ### Current Build
-* **Version:** `1.0.1` (`versionCode = 2`)
+* **Version:** `1.0.2` (`versionCode = 3`)
 * **Min SDK:** API 24 (Android 7.0) | **Target / Compile SDK:** API 35 (Android 15)
 
 ### Option A: Install Pre-Compiled APK
-Download the latest release APK (`BioDINO-Edge-v1.0.1-*.apk`) from [Releases](https://github.com/reyhane-code/BioDINO-Edge-android/releases).
+Download the latest release APK (`BioDINO-Edge-v1.0.2-*.apk`) from [Releases](https://github.com/reyhane-code/BioDINO-Edge-android/releases).
 
 ### Option B: Build from Source
 
@@ -162,7 +162,7 @@ cd BioDINO-Edge-android
 ```
 
 ### GitHub Actions Automated CI/CD
-The release workflow (`.github/workflows/build-release.yml`) builds multi-ABI APKs, generates SHA-256 checksums, extracts release notes from [`CHANGELOG.md`](CHANGELOG.md), and publishes GitHub Releases on version tags (e.g., `v1.0.1`).
+The release workflow (`.github/workflows/build-release.yml`) builds multi-ABI APKs, generates SHA-256 checksums, extracts release notes from [`CHANGELOG.md`](CHANGELOG.md), and publishes GitHub Releases on version tags (e.g., `v1.0.2`).
 
 ---
 

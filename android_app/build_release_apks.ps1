@@ -11,7 +11,7 @@
 # ==============================================================================
 
 param(
-    [string]$Version = "1.0.0"
+    [string]$Version = "1.0.2"
 )
 
 $ErrorActionPreference = "Stop"
@@ -28,14 +28,19 @@ Write-Host "==========================================================" -Foregro
 Write-Host " BioDINO-Edge: Multi-ABI Automated Release Build (v$Version)" -ForegroundColor Green
 Write-Host "==========================================================" -ForegroundColor Green
 
-$SourceApk = Join-Path $ScriptDir "app\build\outputs\apk\release\app-release.apk"
+$ReleaseApkDir = Join-Path $ScriptDir "app\build\outputs\apk\release"
+function Get-BuiltReleaseApk {
+    $apk = Get-ChildItem -Path $ReleaseApkDir -Filter "*.apk" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $apk) {
+        Write-Error "Failed to locate generated release APK in $ReleaseApkDir"
+    }
+    return $apk.FullName
+}
 
 # 1. Build arm64-v8a (Primary high-efficiency edge binary)
 Write-Host "`n[1/3] Building arm64-v8a release APK..." -ForegroundColor Cyan
 .\gradlew.bat assembleRelease -PtargetAbi=arm64-v8a --no-daemon
-if (-not (Test-Path $SourceApk)) {
-    Write-Error "Failed to locate generated arm64-v8a APK at $SourceApk"
-}
+$SourceApk = Get-BuiltReleaseApk
 $Arm64Dest = Join-Path $OutputDir "BioDINO-Edge-v$Version-arm64-v8a.apk"
 Move-Item -Path $SourceApk -Destination $Arm64Dest -Force
 $Arm64Size = [math]::Round(((Get-Item $Arm64Dest).Length / 1MB), 2)
@@ -44,9 +49,7 @@ Write-Host "  -> Generated: BioDINO-Edge-v$Version-arm64-v8a.apk ($Arm64Size MB)
 # 2. Build armeabi-v7a (Legacy 32-bit fallback)
 Write-Host "`n[2/3] Building armeabi-v7a release APK..." -ForegroundColor Cyan
 .\gradlew.bat assembleRelease -PtargetAbi=armeabi-v7a --no-daemon
-if (-not (Test-Path $SourceApk)) {
-    Write-Error "Failed to locate generated armeabi-v7a APK at $SourceApk"
-}
+$SourceApk = Get-BuiltReleaseApk
 $ArmV7Dest = Join-Path $OutputDir "BioDINO-Edge-v$Version-armeabi-v7a.apk"
 Move-Item -Path $SourceApk -Destination $ArmV7Dest -Force
 $ArmV7Size = [math]::Round(((Get-Item $ArmV7Dest).Length / 1MB), 2)
@@ -55,9 +58,7 @@ Write-Host "  -> Generated: BioDINO-Edge-v$Version-armeabi-v7a.apk ($ArmV7Size M
 # 3. Build Universal Multi-Arch APK
 Write-Host "`n[3/3] Building Universal multi-arch release APK..." -ForegroundColor Cyan
 .\gradlew.bat assembleRelease -PallAbis --no-daemon
-if (-not (Test-Path $SourceApk)) {
-    Write-Error "Failed to locate generated Universal APK at $SourceApk"
-}
+$SourceApk = Get-BuiltReleaseApk
 $UnivDest = Join-Path $OutputDir "BioDINO-Edge-v$Version-universal.apk"
 Move-Item -Path $SourceApk -Destination $UnivDest -Force
 $UnivSize = [math]::Round(((Get-Item $UnivDest).Length / 1MB), 2)
