@@ -142,43 +142,24 @@ object InferenceMath {
         }
 
         var top1 = 0f
-        var top2 = 0f
         var topIdx = 0
         for (i in 0 until totalClasses) {
             val p = combinedProbs[i]
             if (p > top1) {
-                top2 = top1
                 top1 = p
                 topIdx = i
-            } else if (p > top2) {
-                top2 = p
             }
         }
 
-        val margin = max(0f, top1 - top2)
-        val lnK = ln(totalClasses.toDouble())
-        var entropy = 0.0
-        for (p in combinedProbs) {
-            if (p > 1e-12f) entropy -= p * ln(p.toDouble())
-        }
-        val normEntropy = (entropy / lnK).toFloat()
-        val rawConf = margin * max(0f, 1.0f - normEntropy)
-
-        val isFoliage = effectiveFoliageScore >= 0.12f && !isDark
-        val foliageGate = if (!isDark) {
-            min(1.0f, max(0.0f, (effectiveFoliageScore - 0.35f) / 0.20f))
-        } else {
-            0.0f
-        }
-        var dynamicConfidence = if (isFoliage) rawConf * foliageGate else 0.0f
+        var activeConfidence = computeShannonConfidence(combinedProbs, effectiveFoliageScore, isDark)
 
         if (legacyBaseConf != null) {
             if (topIdx < baseClassesCount) {
                 if (legacyFoliageScore < 0.28f || legacyBaseConf < 0.20f) {
-                    dynamicConfidence = min(dynamicConfidence, legacyBaseConf)
+                    activeConfidence = min(activeConfidence, legacyBaseConf)
                 }
             } else if (legacyMaxCustomDot < 0.65f) {
-                dynamicConfidence = dynamicConfidence.coerceAtMost(0.12f)
+                activeConfidence = activeConfidence.coerceAtMost(0.12f)
             }
         }
 
@@ -191,12 +172,42 @@ object InferenceMath {
         return DiagnosisResult(
             diseaseInfo = selectedDisease,
             probability = top1,
-            confidence = dynamicConfidence,
+            confidence = activeConfidence,
             latencyMs = latencyMs,
             allProbabilities = combinedProbs,
             foliageScore = effectiveFoliageScore,
-            isFoliage = isFoliage,
+            isFoliage = effectiveFoliageScore >= 0.12f && !isDark,
             isTooDark = isDark
         )
+    }
+
+    /**
+     * Computes Shannon margin-entropy confidence M * (1 - H_norm) weighted by the
+     * soft foliage gate [(foliageScore - 0.35) / 0.20]_0^1, matching BioDINOEdgeMobile.
+     */
+    fun computeShannonConfidence(
+        probs: FloatArray,
+        foliageScore: Float,
+        isDark: Boolean
+    ): Float {
+        if (isDark || foliageScore < 0.12f || probs.isEmpty()) return 0.0f
+        var top1 = 0f
+        var top2 = 0f
+        var entropy = 0.0
+        for (p in probs) {
+            if (p > top1) {
+                top2 = top1
+                top1 = p
+            } else if (p > top2) {
+                top2 = p
+            }
+            if (p > 1e-12f) entropy -= p * ln(p.toDouble())
+        }
+        val margin = max(0f, top1 - top2)
+        val lnK = if (probs.size > 1) ln(probs.size.toDouble()) else 1.0
+        val normEntropy = (entropy / lnK).toFloat()
+        val rawConf = margin * max(0f, 1.0f - normEntropy)
+        val foliageGate = min(1.0f, max(0.0f, (foliageScore - 0.35f) / 0.20f))
+        return rawConf * foliageGate
     }
 }

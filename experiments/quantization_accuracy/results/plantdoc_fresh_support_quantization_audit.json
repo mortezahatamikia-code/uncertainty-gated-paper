@@ -2577,5 +2577,5 @@
   "dataset": "plantdoc-official",
   "protocol": "5-way 5-shot FRESH support (resampled per episode)",
   "method": "Mahal_cal T1 + Split-Fisher T2 + beta_h=0.70 + tau=0.90 + nohf",
-  "runtime_s": 2756.6
+  "runtime_s": 745.8
 }
