@@ -152,16 +152,16 @@ Three design choices keep this update stable. First, the $\tau_{\text{anchor}} =
 \label{sec:packaging}
 Because agricultural field connectivity is often unreliable~\cite{sharif2026real}, BioDINO-Edge processes every query locally without network calls or cloud offloading. The framework is split into two INT8-quantized Open Neural Network Exchange (ONNX) binaries (Fig.~\ref{fig:android_deployment}):
 
-\textbf{Tier 1 Standalone Engine} (\path{biodino_mobile_int8.onnx}): The $\approx$22.0\,MB binary (in a $\approx$22.8\,MB base APK) bundles INT8 DINOv2-Small, the calibrated Mahalanobis head with Bayesian cost weighting, and Shannon confidence and foliage gates via ONNX Runtime C++ for offline diagnosis. Without Tier~2 installed, the standalone APK enforces only confidence and foliage-quality gates (withholding low-certainty, dark, or non-foliage frames with a re-scan prompt while still permitting confident healthy predictions); once the Tier-2 package is installed, the full asymmetric cascade routes both uncertain and Tier-1 healthy queries to Tier~2.
+\textbf{Tier 1 Standalone Engine} (\path{biodino_mobile_int8.onnx}): The $\approx$22.1\,MB binary (in a $\approx$22.8\,MB base Android application package, APK) bundles INT8 DINOv2-Small, the calibrated Mahalanobis head with Bayesian cost weighting, and Shannon confidence and foliage gates via ONNX Runtime C++ for offline diagnosis. Without Tier~2 installed, the standalone APK enforces only confidence and foliage-quality gates (withholding low-certainty, dark, or non-foliage frames with a re-scan prompt while still permitting confident healthy predictions); once the Tier-2 package is installed, the full asymmetric cascade routes both uncertain and Tier-1 healthy queries to Tier~2.
 
-\textbf{Tier 2 Package} (\path{biodino_companion_int8.onnx}): The $\approx$85.3\,MB Tier-2 package contains the BioCLIP ViT-B/16 INT8 backbone and the split-backbone Mahalanobis heads. It is downloaded on demand and runs offline once stored, bringing total storage for both binaries to $\approx$107.3\,MB.
+\textbf{Tier 2 Package} (\path{biodino_companion_int8.onnx}): The $\approx$85.3\,MB Tier-2 package contains the BioCLIP ViT-B/16 INT8 backbone and the split-backbone Mahalanobis heads. It is downloaded on demand and runs offline once stored, bringing total storage for both binaries to $\approx$107.4\,MB.
 
-\textbf{On-Device Few-Shot Pathogen Enrollment.} For uncataloged field pathologies, the Android application includes an on-device enrollment workflow. Users register a new class by adding 1--5 labeled leaf photos to the existing catalog; after on-device 8-view feature extraction, Efficient Java Matrix Library (EJML) Cholesky factorization solves the updated split-backbone discriminant projection in closed form offline.
+\textbf{On-Device Few-Shot Pathogen Enrollment.} For uncataloged field pathologies, the Android application includes an offline enrollment workflow. Users register a new class from 1--5 labeled leaf photos; the application extracts 8-view 384-D DINOv2 support embeddings, merges them with cached base-class sufficient statistics, and applies Efficient Java Matrix Library (EJML) Cholesky factorization to solve the updated unified Ledoit--Wolf Mahalanobis head in closed form on device.
 
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{fig_android_deployment.png}
-\caption{Offline Android deployment and closed-form enrollment architecture. The base APK executes Tier-1 inference and asymmetric gating locally, escalating uncertain or healthy-flagged queries to the on-demand Tier-2 ONNX companion package, while EJML Cholesky factorization updates discriminant weights $(\mathbf{A}_m, \mathbf{b}_m)$ offline from 1--5 field leaf photos.}
+\caption{Offline Android deployment and closed-form enrollment architecture. The base APK executes Tier-1 inference and asymmetric gating locally, escalating uncertain or healthy-flagged queries to the on-demand Tier-2 ONNX companion package, while EJML Cholesky factorization updates the unified 384-D Mahalanobis head offline from 1--5 field leaf photos.}
 \label{fig:android_deployment}
 \end{figure*}
 
