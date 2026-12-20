@@ -9,6 +9,7 @@ data class CustomEnrolledDisease(
     val primarySymptom: String,
     val actionableAdvice: String,
     val prototypeEmbedding: FloatArray,
+    val supportEmbeddings: FloatArray = FloatArray(0),
     val shotCount: Int = 5,
     val enrolledTimestamp: Long = System.currentTimeMillis()
 ) {
@@ -18,13 +19,15 @@ data class CustomEnrolledDisease(
         other as CustomEnrolledDisease
         return id == other.id &&
                 commonName == other.commonName &&
-                prototypeEmbedding.contentEquals(other.prototypeEmbedding)
+                prototypeEmbedding.contentEquals(other.prototypeEmbedding) &&
+                supportEmbeddings.contentEquals(other.supportEmbeddings)
     }
 
     override fun hashCode(): Int {
         var result = id.hashCode()
         result = 31 * result + commonName.hashCode()
         result = 31 * result + prototypeEmbedding.contentHashCode()
+        result = 31 * result + supportEmbeddings.contentHashCode()
         return result
     }
 

@@ -50,7 +50,11 @@ class FrameAnalysisCoordinator(
                 val tooDark = ImageQualityEvaluator.isTooDark(bitmap)
 
                 // Run inference
-                val result = engine.classify(bitmap, currentState.customEnrolledDiseases)
+                val result = engine.classify(
+                    bitmap,
+                    currentState.customEnrolledDiseases,
+                    currentState.mahalanobisHead
+                )
 
                 // Re-read state after inference so a paused/gallery/stopped camera doesn't get overwritten
                 val latestState = uiState.value
@@ -134,7 +138,11 @@ class FrameAnalysisCoordinator(
             try {
                 val blurred = ImageQualityEvaluator.isBlurred(bitmap)
                 val tooDark = ImageQualityEvaluator.isTooDark(bitmap)
-                val result = engine.classify(bitmap, uiState.value.customEnrolledDiseases)
+                val result = engine.classify(
+                    bitmap,
+                    uiState.value.customEnrolledDiseases,
+                    uiState.value.mahalanobisHead
+                )
 
                 val effectiveDark = result.isTooDark || tooDark
                 val isNonLeaf = !result.isFoliage && !effectiveDark

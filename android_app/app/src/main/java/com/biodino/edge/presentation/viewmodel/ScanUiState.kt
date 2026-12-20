@@ -1,6 +1,7 @@
 package com.biodino.edge.presentation.viewmodel
 
 import android.graphics.Bitmap
+import com.biodino.edge.data.engine.MahalanobisHead
 import com.biodino.edge.data.locale.AppLanguage
 import com.biodino.edge.data.network.ModelDownloadManager
 import com.biodino.edge.domain.model.CustomEnrolledDisease
@@ -38,6 +39,7 @@ data class ScanUiState(
     val successMessage: String? = null,
     val scanHistory: List<ScanHistoryItem> = emptyList(),
     val customEnrolledDiseases: List<CustomEnrolledDisease> = emptyList(),
+    val mahalanobisHead: MahalanobisHead? = null,
     val isModelManagerOpen: Boolean = false,
     val isDownloadingModel: Boolean = false,
     val modelDownloadProgress: Float = 0f,

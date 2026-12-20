@@ -206,13 +206,15 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
     }
 
     /**
-     * Runs model inference on the input bitmap and combines base predictions
-     * with any custom enrolled prototypes.
+     * Runs Tier-1 fast-path ONNX inference with asymmetric two-tier cascade gating
+     * (tau = 0.90, healthy classes always escalate to Tier-2 when companion is installed),
+     * and fuses user-enrolled few-shot prototypes if present.
      */
     @Synchronized
     fun classify(
         bitmap: Bitmap,
-        customPrototypes: List<CustomEnrolledDisease> = emptyList()
+        customPrototypes: List<CustomEnrolledDisease> = emptyList(),
+        mahalanobisHead: MahalanobisHead? = null
     ): DiagnosisResult {
         val t0 = System.nanoTime()
 
@@ -232,8 +234,6 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
                 @Suppress("UNCHECKED_CAST")
                 val queryFeatures = (results[2].value as Array<FloatArray>)[0]
 
-                val latencyMs = (System.nanoTime() - t0) / 1_000_000.0f
-
                 val foliageScore = if (results.size() > 3) {
                     @Suppress("UNCHECKED_CAST")
                     (results[3].value as Array<FloatArray>)[0][0]
@@ -243,9 +243,20 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
 
                 val isDark = ImageQualityEvaluator.isTooDark(bitmap)
 
-                // If companion model is active, run it with input_leaf + dino_features
+                var topIdx = 0
+                for (i in 1 until activeProbabilities.size) {
+                    if (activeProbabilities[i] > activeProbabilities[topIdx]) {
+                        topIdx = i
+                    }
+                }
+                val isTopHealthy = PathologyCatalog.NOVEL_DISEASES.getOrNull(topIdx)?.isHealthy == true
+                val foliagePasses = !isDark && foliageScore >= 0.35f
+                val canFastExit = foliagePasses && baseConfidence >= 0.90f && !isTopHealthy
+
+                // Asymmetric Two-Tier Cascade: escalate unless Tier-1 passes foliage/brightness,
+                // exceeds tau=0.90, AND predicts a non-healthy class.
                 val currentCustomSession = customSession
-                if (currentCustomSession != null) {
+                if (!canFastExit && currentCustomSession != null) {
                     try {
                         val inputMap = mutableMapOf<String, OnnxTensor>()
                         val leafName = if (currentCustomSession.inputNames.contains("input_leaf")) "input_leaf" else currentCustomSession.inputNames.first()
@@ -275,11 +286,13 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
                     }
                 }
 
+                val latencyMs = (System.nanoTime() - t0) / 1_000_000.0f
+
                 if (customPrototypes.isEmpty()) {
                     return PathologyCatalog.buildDiagnosis(activeProbabilities, baseConfidence, latencyMs, foliageScore, isDark)
                 }
 
-                // If custom classes exist, evaluate similarity against custom support vectors
+                // If custom classes exist, evaluate unified Ledoit-Wolf Mahalanobis head
                 return InferenceMath.fuseCustomPrototypes(
                     baseProbabilities = activeProbabilities,
                     baseConfidence = baseConfidence,
@@ -287,7 +300,8 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
                     customPrototypes = customPrototypes,
                     foliageScore = foliageScore,
                     isDark = isDark,
-                    latencyMs = latencyMs
+                    latencyMs = latencyMs,
+                    mahalanobisHead = mahalanobisHead
                 )
             }
         }

@@ -7,44 +7,12 @@ BioDINO-Edge pairs closed-form discriminative projection over frozen foundation 
 
 \subsection{Pipeline Overview}
 \label{sec:system_architecture}
-BioDINO-Edge separates offline analytical calibration (Phase~0) from an adaptive two-tier runtime cascade (Phase~1), as shown in Fig.~\ref{fig:architecture}. In Phase~0, a support set ($K = 5$ labeled leaves per class) is expanded via multi-view augmentation. We extract frozen DINOv2 and BioCLIP embeddings separately, fit a closed-form Ledoit--Wolf Mahalanobis head for each backbone, and cache BioCLIP botanical text prototypes. At inference (Phase~1), each query first runs through the Tier-1 DINOv2 encoder and its calibrated Mahalanobis head with Bayesian healthy-class cost weighting. Confident diseased predictions exit early, whereas uncertain or Tier-1 healthy predictions escalate to Tier-2, which reuses the DINOv2 head alongside the BioCLIP head and the cached text prior. High-confidence queries can then update both Tier-2 heads via background transductive recalibration. Table~\ref{tab:notation} summarizes the notations used across the framework.
-
-\begin{table*}[htbp]
-\caption{Summary of mathematical notations and descriptions used in BioDINO-Edge.}
-\label{tab:notation}
-\centering
-\footnotesize
-\begin{tabularx}{\textwidth}{lX}
-\toprule
-\textbf{Notation} & \textbf{Mathematical Description and Operational Meaning} \\
-\midrule
-$C, K, N_s, N$ & Number of pathology classes, shots per class ($K=5$), labeled support size ($N_s = C \cdot K$), and 8-view augmented support size ($N = 8CK$). \\
-$\mathcal{S}_c, \tilde{\mathcal{S}}_c, \mathcal{Q}_{\text{stream}}$ & Class-$c$ support set, 8-view augmented support set ($|\tilde{\mathcal{S}}_c| = 40$), and sequential query stream. \\
-$\mathcal{Y}_{\text{novel}}, \mathcal{Y}_{\text{healthy}}$ & Downstream target classes (frozen encoders receive no target-task fine-tuning) and healthy class indices. \\
-$\phi_{\text{dino}}(\cdot), \phi_{\text{bio}}(\cdot)$ & Frozen INT8 DINOv2-Small ($d_1 = 384$) and BioCLIP ViT-B/16 ($d_2 = 512$) encoders ($d_m$ for $m \in \{\text{dino}, \text{bio}\}$). \\
-$\phi_{\text{bio,txt}}(\cdot), T_c^{(r)}, R$ & BioCLIP text encoder and $R=3$ botanical prompt templates for class $c$. \\
-$\mathbf{f}_{\text{dino}}, \mathbf{f}_{\text{bio}}$ & $\ell_2$-normalized DINOv2-Small ($\mathbb{R}^{384}$) and BioCLIP ViT-B/16 ($\mathbb{R}^{512}$) embeddings. \\
-$\boldsymbol{\mu}_{m,c}, \pi_c, \mathbf{P}_{\text{text}}$ & Class-$c$ centroid under backbone $m$, uniform class prior ($\pi_c = 1/C$), and cached BioCLIP text prototypes ($\mathbb{R}^{C \times 512}$). \\
-$\mathbf{S}_{W,m}, \hat{\mathbf{\Sigma}}_m$ & Empirical pooled within-class covariance matrix and Ledoit--Wolf regularized covariance matrix for backbone $m \in \{\text{dino}, \text{bio}\}$. \\
-$\rho_m^*, \nu_m$ & Analytical shrinkage intensity $\rho_m^* \in (0, 1]$ and mean trace shrinkage target $\nu_m = \frac{1}{d_m}\text{Tr}(\mathbf{S}_{W,m})$. \\
-$\mathbf{A}_m, \mathbf{b}_m$ & Mahalanobis discriminant projection matrix ($\hat{\mathbf{\Sigma}}_m^{-1}[\boldsymbol{\mu}_{m,1}, \dots, \boldsymbol{\mu}_{m,C}]$) and bias vector ($\mathbb{R}^C$) for backbone $m$. \\
-$s_{\text{cal}}, s_{\text{split}}, \beta_h$ & Tier-1 negative log-likelihood (NLL) logit calibration scale ($0.0438$), Tier-2 pre-blend smoothing scale ($0.02$), and Bayesian healthy cost factor ($\beta_h = 0.70$). \\
-$\mathcal{H}_{\text{norm}}(\mathbf{x}), \mathcal{C}(\mathbf{x}), \tau$ & Normalized Shannon entropy, Shannon margin-entropy confidence score, and escalation threshold ($\tau = 0.90$, paired with healthy escalation). \\
-$w_{\text{lda}}, w_{\text{bio}}, w_{\mathrm{sup}}$ & Visual-vs-text weight ($0.75$), BioCLIP-vs-DINOv2 split weight ($0.65$), and transductive support repetition weight ($w_{\mathrm{sup}} = 3$). \\
-$\gamma$ & Inverse temperature logit scaling parameter for BioCLIP text matching ($\gamma = 20.0$). \\
-$\mathcal{Q}_{\text{anchor}}^{(c)}, \tau_{\text{anchor}}$ & High-confidence streaming query buffer ($\max_c p_c \ge \tau_{\text{anchor}}$, $\tau_{\text{anchor}} = 0.70$) for background transductive recalibration. \\
-$\epsilon_{\text{esc}}, \text{FNR}$ & Agronomic disease escape bound ($\epsilon_{\text{esc}} = 1.0\%$) and false-negative disease rate. \\
-$L_{\max}, \overline{L}_{\text{inf}}$ & Intermittent per-frame response budget ($L_{\max} = 170$\,ms) and mean cascading per-frame latency. \\
-$T_{\max}, T_{\text{adapt}}$ & Sub-second on-device adaptation budget ($T_{\max} = 1.0$\,s) and novel-pathology algebraic solve latency. \\
-$M_{\max}, \text{Mem}_{\text{PSS}}$ & Mobile resident memory budget ($M_{\max} = 500$\,MB) and measured PSS footprint. \\
-\bottomrule
-\end{tabularx}
-\end{table*}
+BioDINO-Edge separates offline analytical calibration (Phase~0) from an adaptive two-tier runtime cascade (Phase~1), as shown in Fig.~\ref{fig:architecture}. In Phase~0, a support set ($K = 5$ labeled leaves per class) is expanded via multi-view augmentation. We extract frozen DINOv2 and BioCLIP embeddings separately, fit a closed-form Ledoit--Wolf Mahalanobis head for each backbone, and cache BioCLIP botanical text prototypes. At inference (Phase~1), each query first runs through the Tier-1 DINOv2 encoder and its calibrated Mahalanobis head with Bayesian healthy-class cost weighting. Confident diseased predictions exit early, whereas uncertain or Tier-1 healthy predictions escalate to Tier-2, which reuses the DINOv2 head alongside the BioCLIP head and the cached text prior. High-confidence queries can then update both Tier-2 heads via background transductive recalibration. All mathematical notations used across the framework are summarized in Appendix~\ref{app:repro} (Table~\ref{tab:notation}).
 
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig_architecture.png}
-\caption{Architecture of BioDINO-Edge. Phase~0 (offline) fits the Tier-1 calibrated DINOv2 Mahalanobis head and Tier-2 split-backbone regularized Mahalanobis heads while caching BioCLIP botanical text prototypes. During inference, the Bayesian cost-adjusted Shannon-margin gate with asymmetric healthy escalation routes confident diseased foliage to exit at Tier-1 and escalates uncertain or healthy-flagged queries to Tier-2 split-backbone multimodal consensus, followed by closed-form soft-anchored transductive recalibration.}
+\caption{Overview of the two-tier BioDINO-Edge architecture: offline Phase~0 support calibration, asymmetric Tier-1 fast-exit gating, Tier-2 split-backbone multimodal consensus, and background soft-anchored transductive recalibration.}
 \label{fig:architecture}
 \end{figure*}
 
@@ -58,16 +26,17 @@ BioDINO-Edge extracts complementary features from two frozen backbones: DINOv2 V
 and each backbone is modeled with its own class centroids $\boldsymbol{\mu}_{m,c}$ and regularized covariance $\hat{\mathbf{\Sigma}}_m$ ($m \in \{\text{dino}, \text{bio}\}$).
 
 \subsubsection{Few-Shot Multi-View Support Augmentation}
-To mitigate sample covariance rank deficiency and spectral ill-conditioning under scarce reference data ($K = 5$), each support leaf $\mathbf{x} \in \mathcal{S}_c$ is resized to $224 \times 224$ pixels, normalized, and passed through an 8-view stochastic augmentation pipeline approximating field variations. The pipeline applies random horizontal and vertical flips, rotations within $\pm 15^\circ$, and color jitter (brightness, contrast, and saturation factors of $0.2$). Generating eight views per leaf yields $|\tilde{\mathcal{S}}_c| = 8K = 40$ augmented views per class. Because transformed views from the same leaf are strongly correlated rather than independent observations, they expand geometric support diversity without increasing the number of independent leaves; paired with analytical shrinkage, this expansion stabilizes covariance conditioning and guarantees a strictly positive-definite scatter estimate.
+To mitigate sample covariance rank deficiency and spectral ill-conditioning under scarce reference data ($K = 5$), each support leaf $\mathbf{x} \in \mathcal{S}_c$ is resized to $224 \times 224$ pixels, normalized, and passed through an 8-view stochastic augmentation pipeline approximating field variations. The pipeline applies random horizontal and vertical flips, rotations within $\pm 15^\circ$, and color jitter (brightness, contrast, and saturation factors of $0.2$). Generating eight views per leaf yields $|\tilde{\mathcal{S}}_c| = 8K = 40$ augmented views per class, expanding geometric support diversity and, paired with analytical shrinkage, stabilizing covariance conditioning for a strictly positive-definite scatter estimate.
 
 \subsubsection{Botanical Taxonomic Prompts and Negation Avoidance}
+\label{sec:prompts}
 BioCLIP provides a shared vision--language space, but running text decoders on device costs latency and memory. We therefore define $R = 3$ botanical prompt templates $\{T_c^{(r)}\}_{r=1}^R$ offline for each disease class $c \in \{1, \dots, C\}$. Each template covers three elements:
 \begin{enumerate}
     \item \textbf{Host species:} Botanical genus and species (e.g., \textit{Malus domestica}, \textit{Vitis vinifera}, \textit{Solanum tuberosum}).
     \item \textbf{Pathogen name:} Scientific name of the causal agent (e.g., \textit{Venturia inaequalis}, \textit{Guignardia bidwellii}, \textit{Phytophthora infestans}).
     \item \textbf{Visible symptoms:} Diagnostic foliar symptoms (e.g., ``olive-green velvety lesions'', ``tiger-stripe interveinal chlorosis'', ``target-board concentric rings'').
 \end{enumerate}
-Syntactic negations such as ``healthy leaf without lesions'' or ``no necrotic spots'' are excluded because vision--language models often encode negated phrases near the disease terms they mention~\cite{yuksekgonul2023when,alhamoud2025vision}. On frozen BioCLIP text prototypes, negated healthy prompts exhibit a higher mean cosine similarity to disease prototypes than affirmative descriptions (0.557 vs.\ 0.483; in an auxiliary single-view prompt-ablation diagnostic, this shifts transductive FNR from 1.25\% to 2.57\%). Every healthy template therefore uses purely affirmative descriptions (e.g., ``clean green foliage'', ``intact smooth leaf lamina'').
+Syntactic negations such as ``healthy leaf without lesions'' or ``no necrotic spots'' are excluded because vision--language models often encode negated phrases near the disease terms they mention~\cite{yuksekgonul2023when,alhamoud2025vision} (quantified in~\ref{app:prompt_ablation}). Every healthy template therefore uses purely affirmative descriptions (e.g., ``clean green foliage'', ``intact smooth leaf lamina'').
 
 During Phase~0, BioCLIP's text encoder $\phi_{\text{bio,txt}}(\cdot)$ encodes each prompt ensemble, and the results are averaged and $\ell_2$-normalized:
 \begin{equation}
@@ -98,24 +67,34 @@ As established in Section~\ref{sec:covariance_degeneracy}, Eq.~\eqref{eq:fisher_
 \end{equation}
 Under i.i.d.\ sampling, the Ledoit--Wolf formula~\cite{ledoit2004well} gives the shrinkage intensity $\rho_m^* \in (0, 1]$ minimizing expected quadratic Frobenius risk in closed form:
 \begin{equation}
-    \rho_m^* = \min\left(1, \frac{\sum_{i=1}^N \|(\mathbf{f}_{m,i} - \boldsymbol{\mu}_{m,c_i})(\mathbf{f}_{m,i} - \boldsymbol{\mu}_{m,c_i})^T - \mathbf{S}_{W,m}\|_F^2}{N^2 \left[\text{Tr}(\mathbf{S}_{W,m}^2) - \frac{1}{d_m}\text{Tr}^2(\mathbf{S}_{W,m})\right]}\right).
-    \label{eq:lw_shrinkage}
+\begin{aligned}
+    \rho_m^* &= \min\left(1, \frac{\sum_{i=1}^N \|(\mathbf{f}_{m,i} - \boldsymbol{\mu}_{m,c_i})(\mathbf{f}_{m,i} - \boldsymbol{\mu}_{m,c_i})^T - \tilde{\mathbf{S}}_{W,m}\|_F^2}{N^2 \left[\text{Tr}(\tilde{\mathbf{S}}_{W,m}^2) - \frac{1}{d_m}\text{Tr}^2(\tilde{\mathbf{S}}_{W,m})\right]}\right), \\
+    \tilde{\mathbf{S}}_{W,m} &= \frac{N-C}{N}\mathbf{S}_{W,m} = \frac{1}{N}\sum_{i=1}^N (\mathbf{f}_{m,i} - \boldsymbol{\mu}_{m,c_i})(\mathbf{f}_{m,i} - \boldsymbol{\mu}_{m,c_i})^T.
+\end{aligned}
+\label{eq:lw_shrinkage}
 \end{equation}
 When applied to correlated multi-view augmentations of $K=5$ leaves, the i.i.d.\ optimality guarantee no longer holds strictly, so Eq.~\eqref{eq:lw_shrinkage} operates as an analytical dispersion-scaled regularizer rather than an i.i.d.-optimal risk estimator.
-In the 1-shot single-view boundary case ($N = C$, zero within-class degrees of freedom), $\rho_m^* = 1$ and $\nu_m$ falls back to the mean feature variance. Adding $\rho_m^* \nu_m \mathbf{I}_{d_m}$ places a positive floor on every eigenvalue, making $\hat{\mathbf{\Sigma}}_m$ strictly positive-definite and invertible via Cholesky decomposition ($\hat{\mathbf{\Sigma}}_m = \mathbf{L}_m\mathbf{L}_m^T$). Scoring a query row vector $\mathbf{f}_m$ as $\mathbf{l}_m = \mathbf{f}_m \mathbf{A}_m + \mathbf{b}_m$ then takes $C \cdot d_m$ multiply-accumulate (MAC) operations ($4{,}224$ MACs for Tier-1 at $C=11, d_1=384$, and $9{,}856$ MACs across both backbones).
+In the 1-shot single-view boundary case ($N = C$, zero within-class degrees of freedom), $\rho_m^* = 1$ and $\nu_m$ falls back to the mean feature variance. Adding $\rho_m^* \nu_m \mathbf{I}_{d_m}$ places a positive floor on every eigenvalue, making $\hat{\mathbf{\Sigma}}_m$ strictly positive-definite and invertible via Cholesky decomposition ($\hat{\mathbf{\Sigma}}_m = \mathbf{L}_m\mathbf{L}_m^T$). Scoring a query row vector $\mathbf{f}_m$ as $\mathbf{l}_m = \mathbf{f}_m \mathbf{A}_m + \mathbf{b}_m$ then takes $C \cdot d_m$ multiply-accumulate (MAC) operations ($384C$ MACs for Tier~1 and $896C$ MACs across both backbones).
 
 Weighting by $\hat{\mathbf{\Sigma}}_m^{-1}$ rescales each eigen-direction of variance $\lambda_i$ by $1/\lambda_i$, dampening common leaf morphology while highlighting lesion differences. The condition number
 \begin{equation}
     \kappa(\hat{\mathbf{\Sigma}}_m) = \lambda_{\max}(\hat{\mathbf{\Sigma}}_m) / \lambda_{\min}(\hat{\mathbf{\Sigma}}_m)
     \label{eq:whitening_spread}
 \end{equation}
-measures the dynamic range of this rescaling, keeping regularized covariance eigenvalues strictly bounded across all tested sample sizes.
+measures the dynamic range of this rescaling, keeping regularized covariance eigenvalues strictly bounded across all tested sample sizes (illustrated on PlantVillage Episode~0 in Fig.~\ref{fig:whitening_geometry}).
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_whitening_geometry.png}
+\caption{Effect of Ledoit--Wolf covariance whitening on DINOv2-Small support embeddings (PlantVillage Episode~0). (a) Unwhitened principal component analysis (PCA) spreads intra-class samples along shared vegetative directions. (b) Ledoit--Wolf regularized Fisher-LDA compresses shared variance and cleanly separates visually similar apple pathologies. (c) Analytical shrinkage replaces the ill-conditioned tail of $\mathbf{S}_{W,\text{dino}}$ ($\kappa = 1.2 \times 10^{12}$) with a strictly positive eigenvalue floor $\rho^*\nu = 3.50 \times 10^{-5}$ ($\kappa = 371$).}
+\label{fig:whitening_geometry}
+\end{figure*}
 
 \subsection{Adaptive Two-Tier Classification and Edge Deployment}
 \label{sec:edge_cascade}
 
 \subsubsection{Tier-1 Calibrated Mahalanobis Path and Asymmetric Uncertainty Gating}
-For an incoming leaf image $\mathbf{x}$, Tier~1 extracts the normalized DINOv2 embedding $\mathbf{f}_{\text{dino}} \in \mathbb{R}^{384}$ and scores it with $(\mathbf{A}_{\text{dino}}, \mathbf{b}_{\text{dino}})$. Multiplying by $\hat{\mathbf{\Sigma}}_{\text{dino}}^{-1}$ stretches discriminant logits across a wide dynamic range, which saturates unscaled softmax outputs near $0$ or $1$ and produces over-confident Tier-1 exits. We therefore scale logits by an inverse-scale temperature fitted via negative log-likelihood (NLL) minimization on the disjoint 50\% calibration split of canonical PlantVillage episode~0 ($T_{\text{cal}} = 22.8438$, i.e., $s_{\text{cal}} = 1/T_{\text{cal}} = 0.0438$). Scaling by $s_{\text{cal}}$ preserves within-Tier-1 class rankings ($\arg\max$) while regulating posterior confidence for the cascade gate; $s_{\text{cal}}$ is held fixed across both PlantVillage episodes (which overlap with that initial calibration pool) and PlantDoc (which has zero calibration overlap):
+For an incoming leaf image $\mathbf{x}$, Tier~1 extracts the normalized DINOv2 embedding $\mathbf{f}_{\text{dino}} \in \mathbb{R}^{384}$ and scores it with $(\mathbf{A}_{\text{dino}}, \mathbf{b}_{\text{dino}})$. Multiplying by $\hat{\mathbf{\Sigma}}_{\text{dino}}^{-1}$ stretches discriminant logits across a wide dynamic range, which saturates unscaled softmax outputs near $0$ or $1$ and produces over-confident Tier-1 exits. We therefore scale logits by an inverse-scale temperature $s_{\text{cal}} = 1/T_{\text{cal}} = 0.0438$ fitted via negative log-likelihood (NLL) minimization on a disjoint calibration split (Section~\ref{sec:experiments_setup}). Scaling by $s_{\text{cal}}$ preserves within-Tier-1 class rankings ($\arg\max$) while regulating posterior confidence for the cascade gate:
 \begin{equation}
     \label{eq:tier1_logits}
     \mathbf{l}_{\text{tier1}} = s_{\text{cal}} \cdot \left(\mathbf{f}_{\text{dino}} \mathbf{A}_{\text{dino}} + \mathbf{b}_{\text{dino}}\right), \qquad
@@ -144,7 +123,7 @@ where $p_{\text{tier1}, (1)}$ and $p_{\text{tier1}, (2)}$ are the top-1 and top-
 with $\epsilon = 10^{-12}$. Near-uniform posteriors drive $\mathcal{H}_{\text{norm}} \to 1$ and $\mathcal{C}(\mathbf{x}) \to 0$. Under the non-healthy fast-exit rule, Tier~1 accepts a query only if $\mathcal{C}(\mathbf{x}) \ge \tau$ ($\tau = 0.90$) \emph{and} $\hat{y}_{\text{tier1}} \notin \mathcal{Y}_{\text{healthy}}$; uncertain queries and all Tier-1 healthy predictions escalate to Tier~2.
 
 \subsubsection{Tier-2 Split-Backbone Multimodal Consensus Escalation}
-When a query escalates to Tier~2, BioCLIP ViT-B extracts $\mathbf{f}_{\text{bio}} \in \mathbb{R}^{512}$ while reusing $\mathbf{f}_{\text{dino}} \in \mathbb{R}^{384}$. Separate split-backbone Mahalanobis posteriors are computed with a stronger smoothing factor $s_{\text{split}} = 0.02$ ($< s_{\text{cal}}$):
+When a query escalates to Tier~2, BioCLIP ViT-B/16 extracts $\mathbf{f}_{\text{bio}} \in \mathbb{R}^{512}$ while reusing $\mathbf{f}_{\text{dino}} \in \mathbb{R}^{384}$. Separate split-backbone Mahalanobis posteriors use a stronger smoothing scale $s_{\text{split}} = 0.02$ ($< s_{\text{cal}}$):
 \begin{equation}
     \label{eq:split_posteriors}
     \mathbf{p}_{\text{bio}} = \operatorname{softmax}\!\big(s_{\text{split}}(\mathbf{f}_{\text{bio}}\mathbf{A}_{\text{bio}} + \mathbf{b}_{\text{bio}})\big), \qquad
@@ -165,18 +144,25 @@ In 5-shot calibration, each centroid $\boldsymbol{\mu}_{m,c}$ is estimated from 
     \tilde{\mathcal{S}}_c^{\text{trans}} = \tilde{\mathcal{S}}_c^{(3\times)} \cup \mathcal{Q}_{\text{anchor}}^{(c)}, \qquad
     \boldsymbol{\mu}_{m,c}^{\text{trans}} = \frac{w_{\mathrm{sup}}\sum_{\mathbf{x}\in\tilde{\mathcal{S}}_c}\mathbf{f}_{m,\mathbf{x}} + \sum_{\mathbf{q}\in\mathcal{Q}_{\text{anchor}}^{(c)}}\mathbf{f}_{m,\mathbf{q}}}{w_{\mathrm{sup}}|\tilde{\mathcal{S}}_c| + |\mathcal{Q}_{\text{anchor}}^{(c)}|}.
 \end{equation}
-Once the anchor buffer is populated, class centroids, pooled scatter matrices, shrinkage factors $\rho_m^*$, and split-backbone parameters $(\mathbf{A}_m^{\text{trans}}, \mathbf{b}_m^{\text{trans}})$ are recomputed per backbone via Cholesky substitution. Because query embeddings are cached during inference, this update re-runs the closed-form solver ($0.14$\,s split-backbone, $0.32$\,s joint upper bound for $N=440$ in Phase~0, with scatter accumulation scaling linearly in $N$) on a background thread, leaving Tier-1 throughput unaffected.
+Once the anchor buffer is populated, class centroids, pooled scatter matrices, shrinkage factors $\rho_m^*$, and split-backbone parameters $(\mathbf{A}_m^{\text{trans}}, \mathbf{b}_m^{\text{trans}})$ are recomputed per backbone via Cholesky substitution, leaving the Tier-1 encoder and discriminant head fixed and updating only the Tier-2 split-backbone heads. Because query embeddings are cached during inference, this update re-runs the closed-form Tier-2 split-backbone solver in the background with scatter accumulation scaling linearly in $N$, leaving Tier-1 throughput unaffected.
 
-Three design choices keep this update stable. First, the $\tau_{\text{anchor}} = 0.70$ confidence threshold maintains $100.0\%$ pseudo-label purity at full $2.36\%$ buffer fill without the anchor starvation seen at stricter thresholds ($\ge 0.80$). Second, repeating the 8-view support embeddings $w_{\mathrm{sup}}$ times keeps prototype mass anchored on verified labels: on PlantVillage ($\approx$850 queries per class), $w_{\mathrm{sup}} = 3$ with 40 support views and at most 20 anchors assigns $85.7\%$ of the centroid mass ($120/140$) to support views. On small-sample field benchmarks such as PlantDoc ($<10$ test queries per class on average), an absolute threshold leaves the buffer empty, so the episodic protocol selects the top-$k$ queries per class ($k = 2$) with $w_{\mathrm{sup}} = 1$, keeping $95.2\%$ of the mass on support views ($40/42$). This relative top-$k$ ranking is solely an offline episodic convention across small pools, whereas deployed streaming operates one leaf at a time via the online first-in, first-out (FIFO) buffer and absolute gate $\tau_{\text{anchor}} = 0.70$. Third, capping $\mathcal{Q}_{\text{anchor}}^{(c)}$ at 20 samples per class keeps the total sample count $N$ small, bounding the $O(N d_m^2)$ scatter-matrix update time and preventing abundant classes from dominating the pooled within-class covariance $\mathbf{S}_{W,m}$ and prior estimates.
+Three design choices keep this update stable. First, the $\tau_{\text{anchor}} = 0.70$ confidence threshold filters ambiguous queries without causing anchor starvation in sustained query streams. Second, repeating the 8-view support embeddings $w_{\mathrm{sup}}$ times keeps prototype mass anchored on verified labels: in large streaming evaluations ($w_{\mathrm{sup}} = 3$), 40 support views and at most 20 anchors assign $85.7\%$ of the centroid mass ($120/140$) to verified support views. Under sparse per-class query pools ($<10$ test queries per class on average), an absolute threshold can leave the buffer empty, so the offline episodic protocol selects the top-$k$ queries per class ($k = 2$) with $w_{\mathrm{sup}} = 1$, keeping $95.2\%$ of the mass on support views ($40/42$). This relative top-$k$ ranking is solely an offline episodic convention for sparse pools, whereas deployed streaming operates one leaf at a time via the online first-in, first-out (FIFO) buffer and absolute gate $\tau_{\text{anchor}} = 0.70$. Third, capping $\mathcal{Q}_{\text{anchor}}^{(c)}$ at 20 samples per class keeps the total sample count $N$ small, bounding the $O(N d_m^2)$ scatter-matrix update time and preventing abundant classes from dominating the pooled within-class covariance $\mathbf{S}_{W,m}$ and prior estimates.
 
 \subsection{Two-Tier Quantized Edge Model Packaging and Android Architecture}
 \label{sec:packaging}
-Because agricultural field connectivity is often unreliable~\cite{sharif2026real}, BioDINO-Edge processes every query locally without network calls or cloud offloading. The framework is split into two INT8-quantized Open Neural Network Exchange (ONNX) binaries:
+Because agricultural field connectivity is often unreliable~\cite{sharif2026real}, BioDINO-Edge processes every query locally without network calls or cloud offloading. The framework is split into two INT8-quantized Open Neural Network Exchange (ONNX) binaries (Fig.~\ref{fig:android_deployment}):
 
-\textbf{Tier 1 Standalone Engine} (\path{biodino_mobile_int8.onnx}): The $\approx$22.0\,MB binary (in a $\approx$22.8\,MB base APK) bundles INT8 DINOv2 Small, the calibrated Mahalanobis head with Bayesian cost weighting, and Shannon confidence and foliage gates via ONNX Runtime C++ for offline diagnosis. Without Tier~2 installed, the standalone APK enforces only confidence and foliage-quality gates (withholding low-certainty, dark, or non-foliage frames with a re-scan prompt while still permitting confident healthy predictions); once the companion module is installed, the full asymmetric cascade routes both uncertain and Tier-1 healthy queries to Tier~2.
+\textbf{Tier 1 Standalone Engine} (\path{biodino_mobile_int8.onnx}): The $\approx$22.0\,MB binary (in a $\approx$22.8\,MB base APK) bundles INT8 DINOv2-Small, the calibrated Mahalanobis head with Bayesian cost weighting, and Shannon confidence and foliage gates via ONNX Runtime C++ for offline diagnosis. Without Tier~2 installed, the standalone APK enforces only confidence and foliage-quality gates (withholding low-certainty, dark, or non-foliage frames with a re-scan prompt while still permitting confident healthy predictions); once the Tier-2 package is installed, the full asymmetric cascade routes both uncertain and Tier-1 healthy queries to Tier~2.
 
-\textbf{Tier 2 Companion Module} (\path{biodino_companion_int8.onnx}): The $\approx$85.3\,MB companion binary packages the BioCLIP ViT-B INT8 backbone and the split-backbone Mahalanobis heads. It is downloaded on demand and runs offline once stored, bringing total storage for both binaries to $\approx$107.3\,MB.
+\textbf{Tier 2 Package} (\path{biodino_companion_int8.onnx}): The $\approx$85.3\,MB Tier-2 package contains the BioCLIP ViT-B/16 INT8 backbone and the split-backbone Mahalanobis heads. It is downloaded on demand and runs offline once stored, bringing total storage for both binaries to $\approx$107.3\,MB.
 
-\textbf{On-Device Few-Shot Pathogen Enrollment.} For uncataloged field pathologies, the Android application includes an on-device enrollment workflow. Users register a new class by adding 1--5 labeled leaf photos to the existing catalog; after on-device 8-view feature extraction ($\approx$7.59\,s for five leaves), Efficient Java Matrix Library (EJML) Cholesky factorization solves the updated split-backbone discriminant projection in $0.14$\,s ($0.32$\,s joint upper bound) offline.
+\textbf{On-Device Few-Shot Pathogen Enrollment.} For uncataloged field pathologies, the Android application includes an on-device enrollment workflow. Users register a new class by adding 1--5 labeled leaf photos to the existing catalog; after on-device 8-view feature extraction, Efficient Java Matrix Library (EJML) Cholesky factorization solves the updated split-backbone discriminant projection in closed form offline.
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_android_deployment.png}
+\caption{Offline Android deployment and closed-form enrollment architecture. The base APK executes Tier-1 inference and asymmetric gating locally, escalating uncertain or healthy-flagged queries to the on-demand Tier-2 ONNX companion package, while EJML Cholesky factorization updates discriminant weights $(\mathbf{A}_m, \mathbf{b}_m)$ offline from 1--5 field leaf photos.}
+\label{fig:android_deployment}
+\end{figure*}
 
 % =============================================================================

@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.biodino.edge.data.engine.BioDinoOnnxEngine
+import com.biodino.edge.data.engine.MahalanobisSolver
 import com.biodino.edge.data.image.ImageQualityEvaluator
 import com.biodino.edge.data.network.ModelDownloadManager
 import com.biodino.edge.data.locale.AppLanguage
@@ -19,7 +20,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.math.sqrt
 
 class ScanViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -75,6 +75,13 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             customPrototypesRepo.customPrototypes.collect { customClasses ->
                 _uiState.update { it.copy(customEnrolledDiseases = customClasses) }
+            }
+        }
+
+        // Collect fitted Mahalanobis head stream
+        viewModelScope.launch {
+            customPrototypesRepo.mahalanobisHead.collect { head ->
+                _uiState.update { it.copy(mahalanobisHead = head) }
             }
         }
 
@@ -212,10 +219,10 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /**
-     * Executes In-Field Few-Shot Calibration across 5 captured leaf photos:
-     * 1. Extracts 384-dimensional DINOv2 embeddings for all 5 shots.
-     * 2. Computes the normalized centroid prototype vector in R^384.
-     * 3. Persists new prototype for live inference.
+     * Executes In-Field Few-Shot Calibration across captured leaf photos:
+     * 1. Expands each captured leaf photo into 8 geometric/photometric views.
+     * 2. Extracts 384-D DINOv2 embeddings and solves closed-form Ledoit-Wolf + Cholesky Mahalanobis.
+     * 3. Persists 8-view support embeddings and updated classifier weights.
      */
     fun enrollCustomClass(
         name: String,
@@ -230,21 +237,33 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
 
         viewModelScope.launch(Dispatchers.Default) {
             try {
-                val proto = computePrototype(photos)
+                val (proto, supportFlat) = computeEightViewSupport(photos)
                 customPrototypesRepo.enrollNewDisease(
                     commonName = name,
                     hostPlant = hostPlant,
                     latinName = latin,
                     isHealthy = isHealthy,
-                    symptom = "Calibrated on-device via ${photos.size} live foliar shots.",
+                    symptom = "Calibrated on-device via ${photos.size} live foliar shots (${photos.size * MahalanobisSolver.N_VIEWS} views).",
                     advice = advice,
-                    calibratedPrototype = proto
+                    calibratedPrototype = proto,
+                    supportEmbeddings = supportFlat,
+                    shotCount = photos.size
                 )
 
                 if (healthyPhotos.isNotEmpty()) {
-                    val hProto = computePrototype(healthyPhotos)
+                    val (hProto, hSupportFlat) = computeEightViewSupport(healthyPhotos)
                     val hName = if (hostPlant.isNotBlank()) "$hostPlant (Healthy)" else "$name (Healthy)"
-                    customPrototypesRepo.enrollNewDisease(hName, hostPlant, latin, true, "Healthy baseline foliage.", "Plant is healthy. Continue balanced monitoring.", hProto)
+                    customPrototypesRepo.enrollNewDisease(
+                        commonName = hName,
+                        hostPlant = hostPlant,
+                        latinName = latin,
+                        isHealthy = true,
+                        symptom = "Healthy baseline foliage (${healthyPhotos.size * MahalanobisSolver.N_VIEWS} views).",
+                        advice = "Plant is healthy. Continue balanced monitoring.",
+                        calibratedPrototype = hProto,
+                        supportEmbeddings = hSupportFlat,
+                        shotCount = healthyPhotos.size
+                    )
                 }
 
                 val strings = I18n.getStrings(_uiState.value.currentLanguage)
@@ -256,23 +275,10 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun computePrototype(bitmaps: List<Bitmap>): FloatArray {
-        val embeddings = bitmaps.map { engine.extractEmbedding(it) }
-        val dim = embeddings.firstOrNull()?.size ?: 384
-        val sum = FloatArray(dim)
-        for (emb in embeddings) {
-            val limit = minOf(dim, emb.size)
-            for (i in 0 until limit) sum[i] += emb[i]
-        }
-        val count = bitmaps.size.toFloat()
-        var sumSq = 0.0
-        for (i in 0 until dim) {
-            val avg = sum[i] / count
-            sum[i] = avg
-            sumSq += (avg * avg)
-        }
-        val norm = sqrt(sumSq).toFloat()
-        return FloatArray(dim) { i -> if (norm > 0f) sum[i] / norm else 0f }
+    private fun computeEightViewSupport(bitmaps: List<Bitmap>): Pair<FloatArray, FloatArray> {
+        val supportFlat = MahalanobisSolver.extractEightViewEmbeddings(bitmaps) { engine.extractEmbedding(it) }
+        val centroid = MahalanobisSolver.centroidFromFlat(supportFlat, dim = 384)
+        return centroid to supportFlat
     }
 
     fun analyzeFrame(bitmap: Bitmap) = frameCoordinator.analyzeFrame(bitmap)

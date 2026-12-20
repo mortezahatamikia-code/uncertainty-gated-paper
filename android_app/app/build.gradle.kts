@@ -175,8 +175,8 @@ dependencies {
     // Kotlin Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
-    // EJML dense linear algebra: only linked into the research 'benchmark' build type
-    // (closed-form Fisher / Ledoit-Wolf / Cholesky adaptation-cost breakdown).
+    // EJML dense double linear algebra: shared Ledoit-Wolf + Cholesky solver across main & benchmark
+    implementation("org.ejml:ejml-ddense:0.43.1")
     "benchmarkImplementation"("org.ejml:ejml-all:0.43.1")
 
     // Testing

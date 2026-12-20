@@ -3,6 +3,7 @@ package com.biodino.edge.data.engine
 import com.biodino.edge.domain.model.CustomEnrolledDisease
 import com.biodino.edge.domain.model.DiagnosisResult
 import com.biodino.edge.data.repository.PathologyCatalog
+import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
@@ -16,49 +17,130 @@ object InferenceMath {
         customPrototypes: List<CustomEnrolledDisease>,
         foliageScore: Float,
         isDark: Boolean,
-        latencyMs: Float
+        latencyMs: Float,
+        mahalanobisHead: MahalanobisHead? = null
     ): DiagnosisResult {
         val baseClassesCount = baseProbabilities.size
         val totalClasses = baseClassesCount + customPrototypes.size
-        val combinedLogits = FloatArray(totalClasses)
 
-        // Base class logits reconstructed from probabilities
-        for (i in 0 until baseClassesCount) {
-            val p = max(baseProbabilities[i], 1e-12f)
-            combinedLogits[i] = ln(p)
+        if (mahalanobisHead != null && mahalanobisHead.weights.size == totalClasses) {
+            return scoreMahalanobisHead(
+                head = mahalanobisHead,
+                queryFeatures = queryFeatures,
+                baseClassesCount = baseClassesCount,
+                customPrototypes = customPrototypes,
+                foliageScore = foliageScore,
+                isDark = isDark,
+                latencyMs = latencyMs
+            )
         }
 
-        // Custom class logits: centered cosine similarity
+        // Legacy fallback if no MahalanobisHead is available
+        val combinedLogits = FloatArray(totalClasses)
+        for (i in 0 until baseClassesCount) {
+            combinedLogits[i] = ln(max(baseProbabilities[i], 1e-12f))
+        }
         var maxCustomDot = 0f
         for (j in customPrototypes.indices) {
             val proto = customPrototypes[j].prototypeEmbedding
             val dim = minOf(queryFeatures.size, proto.size)
             var dot = 0f
-            for (k in 0 until dim) {
-                dot += queryFeatures[k] * proto[k]
-            }
+            for (k in 0 until dim) dot += queryFeatures[k] * proto[k]
             if (dot > maxCustomDot) maxCustomDot = dot
-            val centeredSim = dot - 0.68f
-            combinedLogits[baseClassesCount + j] = 22.0f * centeredSim
+            combinedLogits[baseClassesCount + j] = 22.0f * (dot - 0.68f)
+        }
+        return finalizeDecision(
+            logits = combinedLogits,
+            healthyFlags = null,
+            effectiveFoliageScore = max(foliageScore, maxCustomDot),
+            isDark = isDark,
+            baseClassesCount = baseClassesCount,
+            customPrototypes = customPrototypes,
+            latencyMs = latencyMs,
+            legacyBaseConf = baseConfidence,
+            legacyFoliageScore = foliageScore,
+            legacyMaxCustomDot = maxCustomDot
+        )
+    }
+
+    private fun scoreMahalanobisHead(
+        head: MahalanobisHead,
+        queryFeatures: FloatArray,
+        baseClassesCount: Int,
+        customPrototypes: List<CustomEnrolledDisease>,
+        foliageScore: Float,
+        isDark: Boolean,
+        latencyMs: Float
+    ): DiagnosisResult {
+        val totalClasses = head.weights.size
+        val logits = FloatArray(totalClasses)
+        var maxCentroidDot = -1.0f
+
+        for (c in 0 until totalClasses) {
+            val w = head.weights[c]
+            val centroid = head.classCentroids[c]
+            val dim = minOf(queryFeatures.size, w.size)
+            var acc = 0.0
+            var dot = 0.0f
+            for (k in 0 until dim) {
+                val qk = queryFeatures[k]
+                acc += w[k].toDouble() * qk.toDouble()
+                dot += centroid[k] * qk
+            }
+            logits[c] = (head.sCal.toDouble() * (acc + head.biases[c].toDouble())).toFloat()
+            if (dot > maxCentroidDot) maxCentroidDot = dot
         }
 
-        // Softmax over all classes
+        val effectiveFoliage = max(foliageScore, maxCentroidDot)
+        return finalizeDecision(
+            logits = logits,
+            healthyFlags = head.healthyFlags,
+            effectiveFoliageScore = effectiveFoliage,
+            isDark = isDark,
+            baseClassesCount = baseClassesCount,
+            customPrototypes = customPrototypes,
+            latencyMs = latencyMs
+        )
+    }
+
+    private fun finalizeDecision(
+        logits: FloatArray,
+        healthyFlags: BooleanArray?,
+        effectiveFoliageScore: Float,
+        isDark: Boolean,
+        baseClassesCount: Int,
+        customPrototypes: List<CustomEnrolledDisease>,
+        latencyMs: Float,
+        legacyBaseConf: Float? = null,
+        legacyFoliageScore: Float = 1.0f,
+        legacyMaxCustomDot: Float = 0f
+    ): DiagnosisResult {
+        val totalClasses = logits.size
         var maxLogit = Float.NEGATIVE_INFINITY
-        for (l in combinedLogits) {
-            if (l > maxLogit) maxLogit = l
-        }
+        for (l in logits) if (l > maxLogit) maxLogit = l
+
         var sumExp = 0.0
-        val combinedProbs = FloatArray(totalClasses)
+        val rawProbs = DoubleArray(totalClasses)
         for (i in 0 until totalClasses) {
-            val e = Math.exp((combinedLogits[i] - maxLogit).toDouble())
-            combinedProbs[i] = e.toFloat()
+            val e = exp((logits[i] - maxLogit).toDouble())
+            rawProbs[i] = e
             sumExp += e
         }
+        val combinedProbs = FloatArray(totalClasses)
+        var weightedSum = 0.0
         for (i in 0 until totalClasses) {
-            combinedProbs[i] = (combinedProbs[i] / sumExp).toFloat()
+            var p = rawProbs[i] / sumExp
+            if (healthyFlags != null && healthyFlags[i]) {
+                p *= MahalanobisSolver.BETA_H_DEFAULT.toDouble()
+            }
+            combinedProbs[i] = p.toFloat()
+            weightedSum += p
+        }
+        val norm = if (weightedSum > 1e-12) weightedSum else 1e-12
+        for (i in 0 until totalClasses) {
+            combinedProbs[i] = (combinedProbs[i] / norm).toFloat()
         }
 
-        // Dynamic Shannon Confidence calculation
         var top1 = 0f
         var top2 = 0f
         var topIdx = 0
@@ -73,29 +155,29 @@ object InferenceMath {
             }
         }
 
-        val margin = top1 - top2
-        val lnK = ln(totalClasses.toDouble()).toFloat()
+        val margin = max(0f, top1 - top2)
+        val lnK = ln(totalClasses.toDouble())
         var entropy = 0.0
         for (p in combinedProbs) {
-            if (p > 1e-12f) {
-                entropy -= p * ln(p.toDouble())
-            }
+            if (p > 1e-12f) entropy -= p * ln(p.toDouble())
         }
         val normEntropy = (entropy / lnK).toFloat()
-        val effectiveFoliageScore = max(foliageScore, maxCustomDot)
-        val isFoliage = (effectiveFoliageScore >= 0.12f || maxCustomDot >= 0.45f) && !isDark
-        val foliageGate = if (isFoliage) min(1.0f, max(0.60f, (effectiveFoliageScore - 0.08f) / 0.25f)) else 0.0f
-        var dynamicConfidence = margin * max(0f, 1.0f - normEntropy) * foliageGate
+        val rawConf = margin * max(0f, 1.0f - normEntropy)
 
-        // OOD Uncertainty Gate:
-        // If a base class won, verify that the foliage is actually consistent with base crops
-        if (topIdx < baseClassesCount) {
-            if (foliageScore < 0.28f || baseConfidence < 0.20f) {
-                dynamicConfidence = min(dynamicConfidence, baseConfidence)
-            }
+        val isFoliage = effectiveFoliageScore >= 0.12f && !isDark
+        val foliageGate = if (!isDark) {
+            min(1.0f, max(0.0f, (effectiveFoliageScore - 0.35f) / 0.20f))
         } else {
-            // If a custom class won but dot product is weak (< 0.65), penalize confidence
-            if (maxCustomDot < 0.65f) {
+            0.0f
+        }
+        var dynamicConfidence = if (isFoliage) rawConf * foliageGate else 0.0f
+
+        if (legacyBaseConf != null) {
+            if (topIdx < baseClassesCount) {
+                if (legacyFoliageScore < 0.28f || legacyBaseConf < 0.20f) {
+                    dynamicConfidence = min(dynamicConfidence, legacyBaseConf)
+                }
+            } else if (legacyMaxCustomDot < 0.65f) {
                 dynamicConfidence = dynamicConfidence.coerceAtMost(0.12f)
             }
         }

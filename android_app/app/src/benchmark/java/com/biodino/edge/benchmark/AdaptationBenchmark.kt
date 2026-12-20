@@ -10,11 +10,9 @@ import android.graphics.Paint
 import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
-import org.ejml.data.DMatrixRMaj
-import org.ejml.dense.row.factory.DecompositionFactory_DDRM
+import com.biodino.edge.data.engine.MahalanobisSolver
 import org.ejml.simple.SimpleMatrix
 import org.json.JSONObject
-import kotlin.math.ln
 import kotlin.math.min
 
 /**
@@ -142,10 +140,7 @@ class AdaptationBenchmark(
 
         // ---- Stage 4: Cholesky factorization of shrunk covariance ----
         val sigma = s.scale(1.0 - alpha).plus(SimpleMatrix.identity(d).scale(alpha * mu))
-        val chol = DecompositionFactory_DDRM.chol(d, true)
-        val ok = chol.decompose(sigma.getDDRM())
-        if (!ok) throw IllegalStateException("Cholesky failed: shrunk covariance not positive definite")
-        val l: DMatrixRMaj = chol.getT(null)
+        val l = MahalanobisSolver.choleskyLower(sigma.getDDRM())
         val tChol1 = SystemClock.elapsedRealtimeNanos()
 
         // ---- Stage 5: triangular solves for W (C x d) + bias ----
@@ -157,29 +152,9 @@ class AdaptationBenchmark(
         }
         for (c in 0 until nClasses) if (counts[c] > 0) for (j in 0 until d) means[c][j] /= counts[c]
 
-        val w = Array(nClasses) { DoubleArray(d) }
-        val bias = DoubleArray(nClasses)
-        val z = DoubleArray(d)
-        val y = DoubleArray(d)
-        for (c in 0 until nClasses) {
-            // rhs = mean_c - global_mean
-            // forward: L z = rhs
-            for (i in 0 until d) {
-                var acc = means[c][i] - global[i]
-                for (j in 0 until i) acc -= l.get(i, j) * z[j]
-                z[i] = acc / l.get(i, i)
-            }
-            // back: L^T y = z
-            for (i in d - 1 downTo 0) {
-                var acc = z[i]
-                for (j in i + 1 until d) acc -= l.get(j, i) * y[j]
-                y[i] = acc / l.get(i, i)
-            }
-            var dot = 0.0
-            for (j in 0 until d) { w[c][j] = y[j]; dot += means[c][j] * y[j] }
-            val prior = if (counts[c] > 0) counts[c].toDouble() / n else 1e-6
-            bias[c] = -0.5 * dot + ln(prior)
-        }
+        val rhs = Array(nClasses) { c -> DoubleArray(d) { j -> means[c][j] - global[j] } }
+        val priors = DoubleArray(nClasses) { c -> if (counts[c] > 0) counts[c].toDouble() / n else 1e-6 }
+        MahalanobisSolver.solveTriangularWeights(l, means, rhs, priors)
         val tSolve1 = SystemClock.elapsedRealtimeNanos()
 
         return AlgebraMs(
