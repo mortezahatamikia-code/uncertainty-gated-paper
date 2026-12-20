@@ -4,7 +4,10 @@
 \appendix
 \section{Reproducibility Details}
 \label{app:repro}
-This appendix specifies the exact splits, seeds, model versions, hyperparameters, and code needed to reproduce every reported number, and summarizes the provenance of all reported values in Table~\ref{tab:provenance}. Table~\ref{tab:notation} consolidates the mathematical notations used throughout Section~\ref{sec:methodology}.
+\setcounter{table}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\theHtable}{A.\arabic{table}}
+This appendix provides the dataset splits, random seeds, hyperparameters, software environment, and script paths required to reproduce every reported result. Table~\ref{tab:notation} summarizes the mathematical notation used in Section~\ref{sec:methodology}, and Table~\ref{tab:provenance} maps each table and audit in the manuscript to its source file or literature reference.
 
 \begin{table*}[htbp]
 \caption{Summary of mathematical notations and descriptions used in BioDINO-Edge.}
@@ -103,13 +106,13 @@ BioDINO-Edge (Cascaded, $\tau=0.90$) & 83.98$\pm$10.91 & 83.89$\pm$11.09 & \text
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Mean $\pm$ std (41.06 queries/episode); $\Delta$ vs.\ 236 reports the paired accuracy shift from Table~\ref{tab:plantdoc_context} (all shifts $p \ge 0.28$). Against LaplacianShot, transductive and cascaded BioDINO-Edge win 47 of 50 episodes ($p \le 1.67\times 10^{-17}$; Sign test $p = 4.36\times 10^{-12}$, 47/2/1). Bold marks best per column.
+\textit{Notes.} Mean $\pm$ std (41.06 queries/episode); $\Delta$ vs.\ 236 reports the paired accuracy shift from Table~\ref{tab:plantdoc_context} (paired $t$-test $p \ge 0.28$; Wilcoxon $p = 0.041$ for inductive). Against LaplacianShot, transductive and cascaded BioDINO-Edge win 47 of 50 episodes ($p \le 1.67\times 10^{-17}$; Sign test $p = 4.36\times 10^{-12}$, 47/2/1). Bold marks best per column.
 \end{minipage}
 \end{table*}
 
 \subsection{PlantDoc 27-way 30-seed Stress Test}
 \label{app:plantdoc_stress}
-We repeat a 27-way 5-shot evaluation over 30 independent support draws (\texttt{seed = 42 + 17e}); each draw selects 135 support leaves (5 per class, 8-view expanded) and evaluates all 236 official test queries. Across draws, transductive and cascaded BioDINO-Edge remain statistically tied with Static Blend on top-1 accuracy while improving Macro F1 and lowering clinical FNR; Static Blend retains lower uncalibrated ECE (9.23\% vs.\ 25.52\%--25.77\%) because the fixed Tier-2 smoothing factor ($s_{\text{split}} = 0.02$) produces under-confident 27-way posteriors without domain-specific temperature scaling, while leaving Macro F1 higher (56.51\%--56.64\% vs.\ 55.37\%) and FNR substantially lower (1.58\% vs.\ 3.97\%) through rank-preserving classification and conservative Tier-1 escalation. Full means, standard deviations, and paired significance tests are reported in Table~\ref{tab:plantdoc_27way_30seed}.
+We repeat a 27-way 5-shot evaluation over 30 independent support draws (\texttt{seed = 42 + 17e}); each draw selects 135 support leaves (5 per class, 8-view expanded) and evaluates all 236 official test queries. Full results are summarized in Table~\ref{tab:plantdoc_27way_30seed}. Compared against Static Blend ($n=30$ paired draws), transductive and cascaded BioDINO-Edge leave top-1 accuracy statistically tied ($p=0.93$ and $p=0.68$), improve Macro F1 ($p=0.025$ and $p=0.044$), and reduce FNR ($p=1.38\times 10^{-7}$, Binomial Sign Test $p=8.05\times 10^{-7}$). Static Blend retains lower uncalibrated ECE (9.23\% vs.\ 25.52\%--25.77\%) because the fixed Tier-2 smoothing factor ($s_{\text{split}} = 0.02$) produces under-confident 27-way posteriors without domain-specific temperature scaling.
 
 \begin{table*}[htbp]
 \caption{PlantDoc 27-way 5-shot stress test across 30 independent support selections (mean $\pm$ std over 236 official field queries; 8-view support expansion). Component-level attribution is given in the main ablation (Table~\ref{tab:ablation}); this table reports the deployed system against the strongest baseline.}
@@ -130,20 +133,45 @@ Cascaded Edge ($\tau=0.90$, $w_{\text{sup}}=1$) & 57.08$\pm$3.00 & \underline{56
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} Each episode draws 135 fresh training leaves ($27 \times 5$) via \texttt{random.Random(42+17e)} and evaluates all 236 official test queries. Compared against Static Blend ($n=30$ paired draws), transductive and cascaded BioDINO-Edge leave top-1 accuracy statistically tied ($p=0.93$ and $p=0.68$), improve Macro F1 ($p=0.025$ and $p=0.044$), and reduce FNR ($p=1.38\times 10^{-7}$, Binomial Sign Test $p=8.05\times 10^{-7}$). Bold denotes best per column; underline denotes second-best.
+\textit{Notes.} Each episode draws 135 fresh training leaves ($27 \times 5$) via \texttt{random.Random(42+17e)} and evaluates all 236 official test queries. Bold denotes best per column; underline denotes second-best.
 \end{minipage}
 \end{table*}
 
 \textbf{Equal-coverage analysis.} To compare selective ranking at a matched operating point, we fix coverage at the level of the deployed gate (4.75\% $\pm$ 1.43\% across 30 seeds) and rank queries by Shannon confidence. Transductive Split-Fisher accepts 96.08\% $\pm$ 5.18\% of them correctly (Static Blend: 100.00\% $\pm$ 0.00\%), whereas the Tier-1 Mahalanobis gate alone reaches 75.54\% $\pm$ 12.75\% before escalation.
 
-\textbf{Crop-guided analysis.} Supplying the host species is the single largest lever on 27-way accuracy, raising INT8/8-view accuracy from the 54.24\% flat baseline to 72.46\% (Macro F1 72.62\%, FNR 0.68\%) on the official split and 70.25\% $\pm$ 3.23\% across 30 FP32 seeds. An automated router predicts the host species at 78.81\% top-1 accuracy (81.33\% $\pm$ 2.76\% across 30 FP32 seeds), yielding 58.05\% end-to-end INT8 accuracy (55.92\% $\pm$ 3.05\% over 30 FP32 seeds). Soft crop priors therefore outperform hard routing when host identity is uncertain.
+\textbf{Crop-guided analysis.} Supplying the host species is the single largest lever on 27-way accuracy, raising INT8/8-view accuracy from the 54.24\% flat baseline to 72.46\% (Macro F1 72.62\%, FNR 0.68\%) on the official split and 70.25\% $\pm$ 3.23\% across 30 FP32 seeds. An automated router predicts the host species at 78.81\% top-1 accuracy (81.33\% $\pm$ 2.76\% across 30 FP32 seeds), yielding 58.05\% end-to-end INT8 accuracy (55.92\% $\pm$ 3.05\% over 30 FP32 seeds). By comparison, soft top-2 and top-3 routing underperform hard top-1 routing on the official INT8 split (53.81\% and 52.97\%, respectively), indicating that soft mixtures over noisy host probabilities dilute class discrimination in this 27-way regime.
 
 \subsection{Healthy-Class Prompt Negation Ablation}
 \label{app:prompt_ablation}
-To quantify the effect of syntactic negation in zero-shot text supervision (Section~\ref{sec:prompts}), we compare three healthy-class prompt formulations on the canonical 11-class PlantVillage 5-shot split (\texttt{seed = 42}, single-view cached embeddings, $9{,}330$ queries, $w_{\text{lda}} = 0.75$, $\gamma = 20.0$) using \path{experiments/paper_rerun/run_prompt_ablation.py}. Across the three healthy prototypes vs.\ the eight disease prototypes, affirmative botanical prompts yield a lower mean cosine similarity to disease prototypes ($0.483$, range $0.359$--$0.633$) than syntactically negated healthy descriptions ($0.557$, range $0.422$--$0.666$) or generic species templates ($0.721$, range $0.525$--$1.000$). Under frozen text matching alone, negated healthy prompts drop accuracy from $19.20\%$ to $12.81\%$ and raise false-negative disease escape (FNR) from $33.99\%$ to $50.58\%$. When fused with Fisher-LDA, inductive accuracy and FNR stay matched ($95.89\%$ accuracy and $1.56\%$ FNR for both botanical and negated prompts), whereas transductive adaptation degrades under negated prompts ($96.63\%$ accuracy, $94.25\%$ Macro F1, $2.57\%$ FNR) relative to affirmative botanical templates ($97.74\%$ accuracy, $97.05\%$ Macro F1, $1.25\%$ FNR) and generic species prompts ($96.95\%$ accuracy, $96.73\%$ Macro F1, $0.46\%$ FNR).
+To quantify syntactic negation in zero-shot text supervision (Section~\ref{sec:prompts}), we compare three healthy-class prompt formulations on the canonical 11-class PlantVillage 5-shot split (\texttt{seed = 42}, single-view cached embeddings, $9{,}330$ queries, $w_{\text{lda}} = 0.75$, $\gamma = 20.0$) using \path{experiments/paper_rerun/run_prompt_ablation.py}. Table~\ref{tab:prompt_ablation} summarizes healthy-to-disease prototype cosine similarity alongside text-only, inductive, and transductive diagnostic metrics. Affirmative botanical prompts keep healthy prototypes furthest from disease prototypes and achieve the highest transductive accuracy and Macro F1. Under text matching alone, negated healthy prompts degrade accuracy and raise FNR, whereas generic species templates achieve zero FNR only by collapsing toward disease predictions (evidenced by low Macro F1). When fused with Fisher-LDA, inductive performance is nearly invariant across formulations, but transductive adaptation still degrades under negated prompts.
+
+\begin{table*}[htbp]
+\caption{Healthy-class prompt negation ablation on canonical 11-class PlantVillage (5-shot, single-view cached embeddings, $9{,}330$ queries).}
+\label{tab:prompt_ablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X c *{9}{c}@{}}
+\toprule
+& \textbf{H--D Cos.} & \multicolumn{3}{c}{\textbf{Text-only (\%)}} & \multicolumn{3}{c}{\textbf{Inductive (\%)}} & \multicolumn{3}{c}{\textbf{Transductive (\%)}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+\textbf{Prompt formulation} & \textbf{mean [min--max]} & \textbf{Acc.} & \textbf{F1} & \textbf{FNR} & \textbf{Acc.} & \textbf{F1} & \textbf{FNR} & \textbf{Acc.} & \textbf{F1} & \textbf{FNR} \\
+\midrule
+Affirmative botanical & \textbf{0.483} [0.359--0.633] & 19.20 & \textbf{18.55} & 33.99 & \textbf{95.89} & \textbf{94.71} & 1.56 & \textbf{97.74} & \textbf{97.05} & 1.25 \\
+Negated healthy & 0.557 [0.422--0.666] & 12.81 & 8.24 & 50.58 & \textbf{95.89} & \textbf{94.71} & 1.56 & 96.63 & 94.25 & 2.57 \\
+Generic species & 0.721 [0.525--1.000] & \textbf{22.56} & 9.57 & \textbf{0.00} & 95.87 & 94.68 & 1.56 & 96.95 & 96.73 & \textbf{0.46} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes.} H--D Cos.\ measures cosine similarity between the three healthy prototypes and the eight disease prototypes (lower indicates better separation). F1 denotes Macro F1. Bold marks best per column (lowest for H--D Cos.\ and FNR; highest for Acc.\ and F1).
+\end{minipage}
+\end{table*}
 
 \subsection{Models and Hyperparameters}
-Table~\ref{tab:hyperparameters} lists the architecture and solver configurations across evaluation regimes. Anchor constants apply to streaming PlantVillage evaluation, whereas PlantDoc uses relative top-$k$ anchor ranking to prevent buffer starvation in small query episodes. The Python implementation (scikit-learn) and mobile runtime (dense Cholesky in EJML) solve equivalent normal equations, and the FP32-to-INT8 ONNX quantization audits are reported in Table~\ref{tab:quantization}.
+Table~\ref{tab:hyperparameters} lists the architecture and solver configurations across evaluation regimes. Anchor constants apply to streaming PlantVillage (PV) evaluation, where the buffer preserves $85.7\%$ verified support mass ($120/140$). On PlantDoc (PD, averaging $<10$ test queries per class), relative top-$k$ anchor ranking without an absolute score gate avoids buffer starvation while retaining $95.2\%$ support mass ($40/42$). The Python implementation (scikit-learn) and mobile runtime (dense Cholesky in EJML) solve equivalent normal equations, and the FP32-to-INT8 ONNX quantization audits are reported in Table~\ref{tab:quantization}.
 
 \begin{table}[htbp]
 \caption{System hyperparameters and implementation specifications.}
@@ -158,7 +186,6 @@ Table~\ref{tab:hyperparameters} lists the architecture and solver configurations
 \midrule
 DINOv2 backbone & Frozen visual patch encoder ($d_{\text{dino}}$) & ViT-S/14 (384-D) \\
 BioCLIP backbone & Frozen botanical vision--language ($d_{\text{bio}}$) & ViT-B/16 (512-D) \\
-Split visual backbones & Split-backbone visual dims ($d_{\text{dino}}, d_{\text{bio}}$) & 384-D, 512-D \\
 Tier-1 calibration scale & NLL-fitted logit temperature ($s_{\text{cal}} = 1/22.84$) & 0.0438 \\
 Tier-2 logit scales & Split-Fisher smoothing / text temp.\ ($s_{\text{split}}, \gamma$) & 0.02, 20.0 \\
 Multimodal blend weights & Visual-vs-text / BioCLIP-vs-DINOv2 ($w_{\text{lda}}, w_{\text{bio}}$) & 0.75, 0.65 \\
@@ -177,7 +204,7 @@ Mobile / Server solvers & Dense Cholesky (EJML) $\equiv$ Normal-equation solver 
 \vspace{3pt}
 \begin{minipage}{\columnwidth}
 \footnotesize
-\textit{Notes.} $s_{\text{cal}}$ calibrates Tier-1 Mahalanobis logits before gating, $s_{\text{split}}$ prevents Tier-2 visual saturation prior to blending, and $\beta_h$ penalizes missed infections under Bayes minimum risk. On streaming PlantVillage (PV), the buffer preserves $85.7\%$ verified support mass; on PlantDoc (PD, averaging $<10$ test queries per class), relative top-$k$ ranking without an absolute score gate avoids buffer starvation while retaining $95.2\%$ support mass ($40/42$).
+\textit{Notes.} $s_{\text{cal}}$ calibrates Tier-1 Mahalanobis logits before gating, $s_{\text{split}}$ prevents Tier-2 visual saturation prior to blending, and $\beta_h$ penalizes missed infections under Bayes minimum risk.
 \end{minipage}
 \end{table}
 
@@ -207,7 +234,7 @@ Tables~\ref{tab:device_perf}--\ref{tab:adaptation_breakdown} & On-device profili
 Table~\ref{tab:shot_ladder} literature rows & As reported; controlled: \path{plantvillage_singleview_baselines.json} \\
 Table~\ref{tab:plantdoc_27way_30seed} & 30-seed 27-way PlantDoc (\path{plantdoc_27way_30seed_cropguided_dedup.json}) \\
 Table~\ref{tab:plantdoc_dedup_5way} \& \ref{app:plantdoc_official} (225-leaf dedup) & 30-seed 27-way (\path{plantdoc_27way_30seed_cropguided_dedup.json}); 5-way \& MD5 labels (\path{plantdoc_5way_dedup_audit.json}) \\
-\ref{app:prompt_ablation} (Prompt ablation) & Single-view canonical ablation (\path{prompt_ablation_2026-11-17.json}) \\
+Table~\ref{tab:prompt_ablation} \& \ref{app:prompt_ablation} (Prompt ablation) & Single-view canonical ablation (\path{prompt_ablation_2026-11-17.json}) \\
 Sections~\ref{sec:calibration} \& \ref{sec:discussion} (30-ep.\ held-out) & Calibration-disjoint 50\% split audit (\path{calibration_disjoint_heldout_30ep.json}) \\
 \bottomrule
 \end{tabularx}

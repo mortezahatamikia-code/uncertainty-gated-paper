@@ -467,7 +467,7 @@ def create_architecture_diagram():
                   ("PlantVillage (30-Ep): 96.72% (FNR 0.65%)", "#A7F3D0", 6.5, True),
                   ("PlantDoc (5-Way): 84.13% (FNR 0.92%)", "#FFFFFF", 6.5, True),
                   ("Fast-Exit Rate: 49.07% (PlantVillage)", "#E2E8F0", 6.4, False),
-                  (r"APK: $\approx$22.8 MB | 100% Offline ARM64", "#6EE7B7", 6.6, True)
+                  (r"APK: $\approx$23.6 MB | 100% Offline ARM64", "#6EE7B7", 6.6, True)
               ], title_color="#A7F3D0", title_fs=8.3)
 
     # Save vector PDF and high-res raster PNG (paper/ and paper/sections/ where LaTeX compiles)

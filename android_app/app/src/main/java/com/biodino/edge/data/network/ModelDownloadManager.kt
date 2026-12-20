@@ -17,10 +17,10 @@ object ModelDownloadManager {
 
     /**
      * GitHub raw URL for Tier-2 companion model (biodino_companion_int8.onnx, 85.3 MB).
-     * Sourced from pipeline/export_edge_models.py.
+     * Hosted in https://github.com/reyhane-code/BioDINO-Edge (exported by pipeline/export_edge_models.py).
      */
     const val URL_COMPANION_MODEL: String =
-        "https://github.com/mortezahatamikia-code/uncertainty-gated-paper/raw/master/biodino_companion_int8.onnx"
+        "https://github.com/reyhane-code/BioDINO-Edge/raw/master/models/biodino_companion_int8.onnx"
 
     const val URL_COMPANION_85MB: String = URL_COMPANION_MODEL
     const val COMPANION_MODEL_EXACT_SIZE_MB: Float = 85.3f

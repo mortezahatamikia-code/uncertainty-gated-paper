@@ -35,8 +35,11 @@
                             ▼
 ┌────────────────────────────────────────────────────────┐
 │       BioDinoOnnxEngine (ONNX Runtime Mobile)          │
-│  - Tier-1: Bundled DINOv2-Small INT8 (~22 MB)          │
+│  - Tier-1: Bundled DINOv2-Small INT8 (~22.1 MB)        │
+│    8-view Ledoit-Wolf Mahalanobis + β_h = 0.70         │
 │  - Tier-2: Optional Companion INT8 (~85.3 MB)          │
+│    BioCLIP ViT-B/16 + Split 512+384-D Fisher + Text    │
+│    (Downloaded from reyhane-code/BioDINO-Edge)         │
 │  - NNAPI (Android 10+, >=3.5 GB RAM, >=6 cores)        │
 │    with automatic multi-threaded CPU fallback          │
 └───────────────────────────┬────────────────────────────┘
@@ -52,16 +55,16 @@
 ```
 
 ### Dual-Tier On-Device Inference
-* **Tier-1 Base Model (Bundled, ~22 MB):** `biodino_mobile_int8.onnx` is packaged directly inside the APK (`assets/`). It outputs base class probabilities across 11 crop pathology/healthy classes (Apple, Grape, Potato), a confidence score, a 384-dimensional L2-normalized DINOv2 embedding, and a foliage score.
-* **Tier-2 Companion Model (Optional In-App Download, ~85.3 MB):** `biodino_companion_int8.onnx` can be downloaded directly from the in-app **Model Manager** sheet. When active, it is loaded from internal storage and refines base class probabilities using both `input_leaf` and `dino_features`.
+* **Tier-1 Base Model (Bundled, 22.07 MB):** `biodino_mobile_int8.onnx` is packaged directly inside the APK (`assets/`). It runs DINOv2-Small with a calibrated 8-view Ledoit–Wolf Mahalanobis head, Bayesian healthy-class cost weighting ($\beta_h = 0.70$), a Shannon margin-entropy confidence gate, and a foliage OOD gate across 11 crop pathology/healthy classes (Apple, Grape, Potato) — **44.01 ms** (**22.72 FPS**) on Samsung Galaxy S24 FE.
+* **Tier-2 Companion Model (Optional In-App Download, 85.31 MB):** `biodino_companion_int8.onnx` is downloaded on demand from [`reyhane-code/BioDINO-Edge`](https://github.com/reyhane-code/BioDINO-Edge/raw/master/models/biodino_companion_int8.onnx) via the in-app **Model Manager** sheet. It combines BioCLIP ViT-B/16 with split 512+384-D Fisher heads, botanical text priors, and $\beta_h = 0.70$ cost weighting — reaching **96.72% accuracy** and **0.65% FNR** in the full cascade.
 
 ### Image Quality & Uncertainty Gating
 * **Pre-Inference Quality Checks:** `ImageQualityEvaluator` evaluates center-crop luminance and discrete Laplacian variance to flag dark or blurred frames before reporting results.
-* **Foliage & OOD Confidence Gate:** `InferenceMath` combines base probabilities with custom prototype logits, applies softmax, and computes Shannon margin-entropy confidence (`margin * (1 - normEntropy) * foliageGate`) alongside foliage-score and dot-product OOD guards.
+* **Foliage & OOD Confidence Gate:** `InferenceMath` fuses Tier-1/Tier-2 logits with custom Mahalanobis head outputs, applies Bayesian healthy-class cost weighting ($\beta_h = 0.70$), and computes Shannon margin-entropy confidence (`margin * (1 - normEntropy) * foliageGate`) alongside foliage-score and dot-product OOD guards.
 
 ### In-Field 1-to-5-Shot Custom Enrollment
 * Growers and scouts can enroll new plant diseases directly on the device using **1 to 5 leaf photos** (plus optional healthy baseline photos).
-* `ScanViewModel` extracts 384-dimensional DINOv2 embeddings per shot, computes the L2-normalized mean prototype, and stores it locally for live inference.
+* `MahalanobisSolver` combines precomputed base class statistics (`assets/base_dino_support_stats.bin`) with 8-view embeddings of the enrolled photos using closed-form analytical Ledoit–Wolf shrinkage and EJML dense Cholesky factorization — matching `pipeline/core_math.fit_mahalanobis` without backpropagation.
 
 ---
 
@@ -87,7 +90,8 @@ com.biodino.edge/
 ├── data/
 │   ├── engine/
 │   │   ├── BioDinoOnnxEngine.kt                # ONNX Runtime sessions, NNAPI & CPU fallback
-│   │   ├── InferenceMath.kt                    # Custom prototype fusion, softmax & OOD gating
+│   │   ├── InferenceMath.kt                    # Custom head fusion, β_h weighting, softmax & OOD gating
+│   │   ├── MahalanobisSolver.kt                # Closed-form Ledoit-Wolf + Cholesky solver (EJML)
 │   │   └── PreallocatedTensor.kt               # Direct FloatBuffer NCHW ImageNet preprocessing
 │   ├── image/
 │   │   ├── BitmapUtils.kt                      # Safe ARGB_8888 decoding, EXIF fix & center-crop
@@ -144,14 +148,17 @@ Download the latest release APK (`BioDINO-Edge-v1.0.1-*.apk`) from [Releases](ht
 
 ```bash
 # Clone the repository
-git clone https://github.com/mortezahatamikia-code/uncertainty-gated-paper.git
-cd uncertainty-gated-paper/android_app
+git clone https://github.com/reyhane-code/BioDINO-Edge-android.git
+cd BioDINO-Edge-android
 
 # Build debug APK
 ./gradlew assembleDebug --no-daemon
 
 # Or build release APK
 ./gradlew assembleRelease --no-daemon
+
+# Or build on-device benchmark APK (research-only, excludes release bloat)
+./gradlew assembleBenchmark --no-daemon
 ```
 
 ### GitHub Actions Automated CI/CD
