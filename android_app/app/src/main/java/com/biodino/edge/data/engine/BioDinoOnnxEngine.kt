@@ -230,6 +230,7 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
 
                 @Suppress("UNCHECKED_CAST")
                 val baseConfidence = (results[1].value as Array<FloatArray>)[0][0]
+                var activeConfidence = baseConfidence
 
                 @Suppress("UNCHECKED_CAST")
                 val queryFeatures = (results[2].value as Array<FloatArray>)[0]
@@ -276,6 +277,11 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
                             currentCustomSession.run(inputMap).use { companionResults ->
                                 @Suppress("UNCHECKED_CAST")
                                 activeProbabilities = (companionResults[0].value as Array<FloatArray>)[0]
+                                activeConfidence = InferenceMath.computeShannonConfidence(
+                                    activeProbabilities,
+                                    foliageScore,
+                                    isDark
+                                )
                             }
                         } finally {
                             dinoTensor?.close()
@@ -289,13 +295,13 @@ class BioDinoOnnxEngine(context: Context) : AutoCloseable {
                 val latencyMs = (System.nanoTime() - t0) / 1_000_000.0f
 
                 if (customPrototypes.isEmpty()) {
-                    return PathologyCatalog.buildDiagnosis(activeProbabilities, baseConfidence, latencyMs, foliageScore, isDark)
+                    return PathologyCatalog.buildDiagnosis(activeProbabilities, activeConfidence, latencyMs, foliageScore, isDark)
                 }
 
                 // If custom classes exist, evaluate unified Ledoit-Wolf Mahalanobis head
                 return InferenceMath.fuseCustomPrototypes(
                     baseProbabilities = activeProbabilities,
-                    baseConfidence = baseConfidence,
+                    baseConfidence = activeConfidence,
                     queryFeatures = queryFeatures,
                     customPrototypes = customPrototypes,
                     foliageScore = foliageScore,

@@ -25,7 +25,7 @@ import java.util.TimeZone
  *   n_iters            latency samples (default 100)
  *   warmup             warm-up iterations excluded from stats (default 10)
  *   sustained_seconds  sustained-loop duration for thermal/energy (default 120)
- *   tau                gate threshold (default 0.35)
+ *   tau                gate threshold (default 0.90)
  *   adaptation_views   support views for the adaptation breakdown (default 440)
  *   adaptation_repeats algebra repeat count (default 5)
  *   run_adaptation     0 to skip the adaptation benchmark (default 1)

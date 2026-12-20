@@ -191,7 +191,7 @@ fun ModelManagementSheet(
                                     text = if (isUsingCustomModel) {
                                         String.format(Locale.US, "~%.1f MB", customModelSizeMb)
                                     } else {
-                                        "~22.0 MB"
+                                        "~22.1 MB"
                                     },
                                     color = if (isUsingCustomModel) Color(0xFF00B0FF) else EmeraldNeon,
                                     fontSize = 10.sp,
