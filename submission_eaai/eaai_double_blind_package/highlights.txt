@@ -1,5 +1,5 @@
-Gradient-free two-tier cascade enables on-device few-shot plant disease diagnosis.
-Closed-form covariance adaptation updates novel disease heads in 0.14 s on CPU.
-Cascade: 96.72% acc., 0.65% FNR; 89.07 ms on-device (86.47 ms stage-weighted).
-Official PlantDoc 5-way tests reach 84.13% accuracy and 0.92% false-negative rate.
-Runs offline on two ARM64 CPUs in a 22.8 MB app with an 85.3 MB Tier-2 module.
+Gradient-free few-shot Fisher linear discriminant adapts to new crop diseases.
+Two-tier gating fast-exits routine foliage, reserving Tier-2 for deep inspection.
+Reaches 96.72% accuracy, 0.65% false-negative rate, and 86.47 ms cascade time.
+Achieves 84.13% accuracy and 0.92% false-negative rate on in-field PlantDoc.
+Deploys as a 23.6-megabyte base Android app for internet-free field diagnosis.
