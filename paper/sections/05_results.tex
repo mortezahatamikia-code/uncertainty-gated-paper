@@ -239,7 +239,7 @@ PlantDoc (5-way) & Tier-1 calibrated & 78.04 & 77.70 & $-0.34$ \\
 \vspace{3pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textit{Notes.} $\Delta$ denotes INT8 relative to FP32. Both datasets execute the deployed ONNX binaries with calibrated Mahalanobis Tier-1 ($\beta_h=0.70$), split-backbone Fisher Tier-2, and $\tau=0.90$ routing.
+\textit{Notes.} $\Delta$ denotes INT8 relative to FP32. Both datasets execute the deployed ONNX binaries with calibrated Mahalanobis Tier-1 ($\beta_h=0.70$), split-backbone Fisher Tier-2, and $\tau=0.90$ routing. Under INT8 execution, the deployed cascade preserves a 0.95\% false-negative rate on PlantVillage and 0.66\% on 5-way PlantDoc.
 \end{minipage}
 \end{table}
 
