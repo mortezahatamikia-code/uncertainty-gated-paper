@@ -135,7 +135,9 @@ def tau_curve(data):
     ax1.axvline(0.90, color="black", ls="--", lw=1.0, label="Deployed $\\tau$=0.90 (nohf)")
     h1, l1 = ax1.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax1.legend(h1 + h2, l1 + l2, fontsize=7.2, loc="center left", frameon=False)
+    ax1.legend(h1 + h2, l1 + l2, fontsize=7.6, loc="lower center",
+               bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=False,
+               columnspacing=1.4, handlelength=2.2)
     ax1.grid(alpha=0.25, lw=0.5)
     save(fig, "fig_tau_sensitivity")
     plt.close(fig)
