@@ -143,7 +143,7 @@ Cascaded Edge ($\tau=0.90$, $w_{\text{sup}}=1$) & 57.08$\pm$3.00 & \underline{56
 
 \subsection{Healthy-Class Prompt Negation Ablation}
 \label{app:prompt_ablation}
-To quantify syntactic negation in zero-shot text supervision (Section~\ref{sec:prompts}), we compare three healthy-class prompt formulations on the canonical 11-class PlantVillage 5-shot split (\texttt{seed = 42}, single-view cached embeddings, $9{,}330$ queries, $w_{\text{lda}} = 0.75$, $\gamma = 20.0$) using \path{experiments/paper_rerun/run_prompt_ablation.py}. Table~\ref{tab:prompt_ablation} summarizes healthy-to-disease prototype cosine similarity alongside text-only, inductive, and transductive diagnostic metrics. Affirmative botanical prompts keep healthy prototypes furthest from disease prototypes and achieve the highest transductive accuracy and Macro F1. Under text matching alone, negated healthy prompts degrade accuracy and raise FNR, whereas generic species templates achieve zero FNR only by collapsing toward disease predictions (evidenced by low Macro F1). When fused with Fisher-LDA, inductive performance is nearly invariant across formulations, but transductive adaptation still degrades under negated prompts.
+To quantify syntactic negation in zero-shot text supervision (Section~\ref{sec:prompts}), we compare three healthy-class prompt formulations on the canonical 11-class PlantVillage 5-shot split (\texttt{seed = 42}, single-view cached embeddings, $9{,}330$ queries, $w_{\text{lda}} = 0.75$, $\gamma = 20.0$) using \path{experiments/routing_and_calibration/run_prompt_negation_ablation.py}. Table~\ref{tab:prompt_ablation} summarizes healthy-to-disease prototype cosine similarity alongside text-only, inductive, and transductive diagnostic metrics. Affirmative botanical prompts keep healthy prototypes furthest from disease prototypes and achieve the highest transductive accuracy and Macro F1. Under text matching alone, negated healthy prompts degrade accuracy and raise FNR, whereas generic species templates achieve zero FNR only by collapsing toward disease predictions (evidenced by low Macro F1). When fused with Fisher-LDA, inductive performance is nearly invariant across formulations, but transductive adaptation still degrades under negated prompts.
 
 \begin{table*}[htbp]
 \caption{Healthy-class prompt negation ablation on canonical 11-class PlantVillage (5-shot, single-view cached embeddings, $9{,}330$ queries).}
@@ -171,7 +171,7 @@ Generic species & 0.721 [0.525--1.000] & \textbf{22.56} & 9.57 & \textbf{0.00} &
 \end{table*}
 
 \subsection{Models and Hyperparameters}
-Table~\ref{tab:hyperparameters} lists the architecture and solver configurations across evaluation regimes. Anchor constants apply to streaming PlantVillage (PV) evaluation, where the buffer preserves $85.7\%$ verified support mass ($120/140$). On PlantDoc (PD, averaging $<10$ test queries per class), relative top-$k$ anchor ranking without an absolute score gate avoids buffer starvation while retaining $95.2\%$ support mass ($40/42$). The Python implementation (scikit-learn) and mobile runtime (dense Cholesky in EJML) solve equivalent normal equations, and the FP32-to-INT8 ONNX quantization audits are reported in Table~\ref{tab:quantization}.
+Table~\ref{tab:hyperparameters} lists the architecture and solver configurations across evaluation regimes. Anchor constants apply to streaming PlantVillage evaluation, where the buffer preserves $85.7\%$ verified support mass ($120/140$). On PlantDoc (averaging $<10$ test queries per class), relative top-$k$ anchor ranking without an absolute score gate avoids buffer starvation while retaining $95.2\%$ support mass ($40/42$). The Python implementation (scikit-learn) and mobile runtime (dense Cholesky in EJML) solve equivalent normal equations, and the FP32-to-INT8 ONNX quantization audits are reported in Table~\ref{tab:quantization}.
 
 \begin{table}[htbp]
 \caption{System hyperparameters and implementation specifications.}
@@ -191,9 +191,9 @@ Tier-2 logit scales & Split-Fisher smoothing / text temp.\ ($s_{\text{split}}, \
 Multimodal blend weights & Visual-vs-text / BioCLIP-vs-DINOv2 ($w_{\text{lda}}, w_{\text{bio}}$) & 0.75, 0.65 \\
 Uncertainty gate & Shannon confidence threshold ($\tau$, non-healthy exit) & 0.90 \\
 Healthy prior discount & Bayesian false-negative cost factor ($\beta_h$) & 0.70 \\
-Transductive support weight & Pseudo-label anchor weighting ($w_{\mathrm{sup}}$) & $3\times$ (PV) / $1\times$ (PD) \\
-Anchor buffer capacity & Maximum anchors per class & 20 (PV) / 2 (PD) \\
-Anchor confidence gate & Pseudo-label entry threshold ($\tau_{\text{anchor}}$) & 0.70 (PV) / Top-$k$ (PD) \\
+Transductive support weight & Pseudo-label anchor weighting ($w_{\mathrm{sup}}$) & $3\times$ (PlantVillage) / $1\times$ (PlantDoc) \\
+Anchor buffer capacity & Maximum anchors per class & 20 (PlantVillage) / 2 (PlantDoc) \\
+Anchor confidence gate & Pseudo-label entry threshold ($\tau_{\text{anchor}}$) & 0.70 (PlantVillage) / Top-$k$ (PlantDoc) \\
 Covariance shrinkage & Regularization estimator & Ledoit--Wolf \\
 Singular ridge floor ($N=C$) & Degenerate 1-shot limit & Mean feature variance \\
 Tip-Adapter baseline & Blending constants ($\alpha, \beta$) & 1.0, 5.5 \\
@@ -224,17 +224,17 @@ Reference environment: Python 3.12.1, torch 2.6.0 (Compute Unified Device Archit
 \midrule
 Core framework \& inference & \path{pipeline/biodino_edge_pipeline.py} \\
 ONNX export \& INT8 quantization & \path{pipeline/export_edge_models.py} \\
-Controlled single-view baselines & \path{experiments/baseline_comparison/run_controlled_baselines.py} \\
-Canonical PlantVillage validation & \path{experiments/transductive_validation/run_transductive_validation.py} \\
-Routing, gating \& calibration & \path{experiments/routing_calibration_validation/run_routing_and_calibration_validation.py} \\
-30-ep.\ calibration-disjoint audit & \path{experiments/routing_calibration_validation/run_heldout_calibration_audit.py} (output: \path{calibration_disjoint_heldout_30ep.json}; 96.72\% $\pm$ 0.87\% acc., 0.69\% $\pm$ 0.29\% FNR across 4,642.17 $\pm$ 5.64 held-out queries/ep.) \\
+Controlled single-view baselines & \path{experiments/baselines/run_controlled_baselines.py} \\
+Canonical PlantVillage validation & \path{experiments/plantvillage_validation/run_transductive_and_ablations.py} \\
+Routing, gating \& calibration & \path{experiments/routing_and_calibration/run_routing_and_calibration.py} \\
+30-ep.\ calibration-disjoint audit & \path{experiments/routing_and_calibration/run_heldout_calibration_audit.py} (output: \path{calibration_disjoint_heldout_30ep.json}; 96.72\% $\pm$ 0.87\% acc., 0.69\% $\pm$ 0.29\% FNR across 4,642.17 $\pm$ 5.64 held-out queries/ep.) \\
 Augmentation sensitivity & \path{experiments/augmentation_sensitivity/run_augmentation_sensitivity.py} \\
-McNemar, Brier \& 225-leaf audit & \path{experiments/paper_rerun/run_mcnemar_brier_dedup_audit.py} \\
-30-seed 27-way \& crop-guided PD & \path{experiments/paper_rerun/run_plantdoc_27way_30seed_and_cropguided.py} \\
-50-ep.\ 5-way PlantDoc comparison & \path{experiments/paper_rerun/run_plantdoc_5way_50ep_comparison.py} \\
-5-way 225-query MD5 dedup audit & \path{experiments/paper_rerun/run_plantdoc_5way_dedup_audit.py} \\
+McNemar, Brier \& 225-leaf audit & \path{experiments/routing_and_calibration/run_statistical_and_brier_audit.py} \\
+30-seed 27-way \& crop-guided PlantDoc & \path{experiments/plantdoc_evaluation/run_plantdoc_27way_and_cropguided.py} \\
+50-ep.\ 5-way PlantDoc comparison & \path{experiments/plantdoc_evaluation/run_plantdoc_5way_ablation.py} \\
+5-way 225-query MD5 dedup audit & \path{experiments/plantdoc_evaluation/run_plantdoc_5way_dedup_audit.py} \\
 On-device profiling logs & \path{experiments/edge_device_benchmark/results/mobile_cpu_profiling_report.json} (Galaxy S24 FE); \path{experiments/edge_device_benchmark/results_redmi_note_11s/mobile_cpu_profiling_report.json} and \path{threading_sweep.json} (Redmi Note 11S) \\
-Publication figure regeneration & \path{experiments/paper_rerun/plot_evaluation_figures.py} \\
+Publication figure regeneration & \path{experiments/routing_and_calibration/plot_paper_figures.py} \\
 Edge deployment \& INT8 models & \path{README.md}, \path{docs/edge_hardware_deployment_guide.md}, and \path{models/} \\
 \bottomrule
 \end{tabularx}
@@ -258,7 +258,7 @@ Table~\ref{tab:provenance} maps every reported table and audit to its local repr
 Tables~\ref{tab:comparative}--\ref{tab:batchsize} & Single-view (\path{plantvillage_singleview_baselines.json}, \path{streaming_chunk_size_sensitivity.json}) \\
 Table~\ref{tab:plantdoc_context} & 5-way PlantDoc (\path{plantdoc_5way_laplacianshot_baseline.json}, \path{eightview_cascade_matched_results.json}) \\
 Tables~\ref{tab:ablation}--\ref{tab:fnr_ablation}, \ref{tab:per_class}, \ref{tab:calibration_metrics}--\ref{tab:aug_sensitivity}, Section~\ref{sec:significance} & 8-view audits (\path{plantvillage_transductive_validation.json}, \path{eightview_cascade_matched_results.json}, \path{uncertainty_routing_and_calibration.json}, \path{multiview_augmentation_sensitivity.json}) \\
-Table~\ref{tab:quantization} & FP32/INT8 audit (PV: \path{plantvillage_fp32_int8_quantization_audit.json}; PD: \path{plantdoc_fresh_support_quantization_audit.json}) \\
+Table~\ref{tab:quantization} & FP32/INT8 audit (PlantVillage: \path{plantvillage_fp32_int8_quantization_audit.json}; PlantDoc: \path{plantdoc_fresh_support_quantization_audit.json}) \\
 Tables~\ref{tab:device_perf}--\ref{tab:adaptation_breakdown} & On-device profiling (S24 FE: \path{mobile_cpu_profiling_report.json}; Note 11S: \path{results_redmi_note_11s/mobile_cpu_profiling_report.json}) \\
 Table~\ref{tab:shot_ladder} literature rows & As reported; controlled: \path{plantvillage_singleview_baselines.json} \\
 Table~\ref{tab:plantdoc_27way_30seed} & 30-seed 27-way PlantDoc (\path{plantdoc_27way_30seed_cropguided_dedup.json}) \\
