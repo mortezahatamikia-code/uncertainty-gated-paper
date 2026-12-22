@@ -29,7 +29,7 @@ Thank you for your time and consideration. We look forward to the editorial asse
 Sincerely,
 
 **Reyhane Javidi Alsaadi** (Corresponding Author)
-Department of Computer Engineering, Dr. Shariaty Technical University, Tehran, Iran
+Department of Computer Engineering, Dr. Shariaty Technical College, National University of Skills, Tehran, Iran
 Email: reyhane.code@gmail.com | ORCID: 0009-0000-0296-7467
 
 On behalf of all authors: Reyhane Javidi Alsaadi and Mohammad Reza Samadzadeh.
