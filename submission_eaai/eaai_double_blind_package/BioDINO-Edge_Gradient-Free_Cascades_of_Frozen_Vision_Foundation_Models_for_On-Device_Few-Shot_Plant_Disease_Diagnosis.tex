@@ -1331,13 +1331,13 @@ ONNX export \& INT8 quantization & \path{pipeline/export_edge_models.py} \\
 Controlled single-view baselines & \path{experiments/baselines/run_controlled_baselines.py} \\
 Canonical PlantVillage validation & \path{experiments/plantvillage_validation/run_transductive_and_ablations.py} \\
 Routing, gating \& calibration & \path{experiments/routing_and_calibration/run_routing_and_calibration.py} \\
-30-ep.\ calibration-disjoint audit & \path{experiments/routing_and_calibration/run_heldout_calibration_audit.py} (output: \path{calibration_disjoint_heldout_30ep.json}; 96.72\% $\pm$ 0.87\% acc., 0.69\% $\pm$ 0.29\% FNR across 4,642.17 $\pm$ 5.64 held-out queries/ep.) \\
+30-ep.\ calibration-disjoint audit & \path{experiments/routing_and_calibration/run_heldout_calibration_audit.py} (output: \path{experiments/routing_and_calibration/calibration_disjoint_heldout_30ep.json}; 96.72\% $\pm$ 0.87\% acc., 0.69\% $\pm$ 0.29\% FNR across 4,642.17 $\pm$ 5.64 held-out queries/ep.) \\
 Augmentation sensitivity & \path{experiments/augmentation_sensitivity/run_augmentation_sensitivity.py} \\
 McNemar, Brier \& 225-leaf audit & \path{experiments/routing_and_calibration/run_statistical_and_brier_audit.py} \\
 30-seed 27-way \& crop-guided PlantDoc & \path{experiments/plantdoc_evaluation/run_plantdoc_27way_and_cropguided.py} \\
 50-ep.\ 5-way PlantDoc comparison & \path{experiments/plantdoc_evaluation/run_plantdoc_5way_ablation.py} \\
 5-way 225-query MD5 dedup audit & \path{experiments/plantdoc_evaluation/run_plantdoc_5way_dedup_audit.py} \\
-On-device profiling logs & \path{experiments/edge_device_benchmark/results/mobile_cpu_profiling_report.json} (Galaxy S24 FE); \path{experiments/edge_device_benchmark/results_redmi_note_11s/mobile_cpu_profiling_report.json} and \path{threading_sweep.json} (Redmi Note 11S) \\
+On-device profiling logs & \path{experiments/edge_device_benchmark/results/mobile_cpu_profiling_report.json} (Galaxy S24 FE); \path{experiments/edge_device_benchmark/results_redmi_note_11s/mobile_cpu_profiling_report.json} and \path{experiments/edge_device_benchmark/results_redmi_note_11s/threading_sweep.json} (Redmi Note 11S) \\
 Publication figure regeneration & \path{experiments/routing_and_calibration/plot_paper_figures.py} \\
 Edge deployment \& INT8 models & \path{README.md}, \path{docs/edge_hardware_deployment_guide.md}, and \path{models/} \\
 \bottomrule
@@ -1359,16 +1359,16 @@ Table~\ref{tab:provenance} maps every reported table and audit to its local repr
 \toprule
 \textbf{Value} & \textbf{Provenance} \\
 \midrule
-Tables~\ref{tab:comparative}--\ref{tab:batchsize} & Single-view (\path{plantvillage_singleview_baselines.json}, \path{streaming_chunk_size_sensitivity.json}) \\
-Table~\ref{tab:plantdoc_context} & 5-way PlantDoc (\path{plantdoc_5way_laplacianshot_baseline.json}, \path{eightview_cascade_matched_results.json}) \\
-Tables~\ref{tab:ablation}--\ref{tab:fnr_ablation}, \ref{tab:per_class}, \ref{tab:calibration_metrics}--\ref{tab:aug_sensitivity}, Section~\ref{sec:significance} & 8-view audits (\path{plantvillage_transductive_validation.json}, \path{eightview_cascade_matched_results.json}, \path{uncertainty_routing_and_calibration.json}, \path{multiview_augmentation_sensitivity.json}) \\
-Table~\ref{tab:quantization} & FP32/INT8 audit (PlantVillage: \path{plantvillage_fp32_int8_quantization_audit.json}; PlantDoc: \path{plantdoc_fresh_support_quantization_audit.json}) \\
-Tables~\ref{tab:device_perf}--\ref{tab:adaptation_breakdown} & On-device profiling (S24 FE: \path{mobile_cpu_profiling_report.json}; Note 11S: \path{results_redmi_note_11s/mobile_cpu_profiling_report.json}) \\
-Table~\ref{tab:shot_ladder} literature rows & As reported; controlled: \path{plantvillage_singleview_baselines.json} \\
-Table~\ref{tab:plantdoc_27way_30seed} & 30-seed 27-way PlantDoc (\path{plantdoc_27way_30seed_cropguided_dedup.json}) \\
-Table~\ref{tab:plantdoc_dedup_5way} \& \ref{app:plantdoc_official} (225-leaf dedup) & 30-seed 27-way (\path{plantdoc_27way_30seed_cropguided_dedup.json}); 5-way \& MD5 labels (\path{plantdoc_5way_dedup_audit.json}) \\
-Table~\ref{tab:prompt_ablation} \& \ref{app:prompt_ablation} (Prompt ablation) & Single-view canonical ablation (\path{prompt_ablation_2026-11-17.json}) \\
-Sections~\ref{sec:calibration} \& \ref{sec:discussion} (30-ep.\ held-out) & Calibration-disjoint 50\% split audit (\path{calibration_disjoint_heldout_30ep.json}) \\
+Tables~\ref{tab:comparative}--\ref{tab:batchsize} & Single-view (\path{experiments/baselines/plantvillage_singleview_baselines.json}, \path{experiments/baselines/streaming_chunk_size_sensitivity.json}) \\
+Table~\ref{tab:plantdoc_context} & 5-way PlantDoc (\path{experiments/plantdoc_evaluation/plantdoc_5way_laplacianshot_baseline.json}, \path{experiments/routing_and_calibration/eightview_cascade_matched_results.json}) \\
+Tables~\ref{tab:ablation}--\ref{tab:fnr_ablation}, \ref{tab:per_class}, \ref{tab:calibration_metrics}--\ref{tab:aug_sensitivity}, Section~\ref{sec:significance} & 8-view audits (\path{experiments/plantvillage_validation/plantvillage_transductive_validation.json}, \path{experiments/routing_and_calibration/eightview_cascade_matched_results.json}, \path{experiments/routing_and_calibration/uncertainty_routing_and_calibration.json}, \path{experiments/augmentation_sensitivity/results/multiview_augmentation_sensitivity.json}) \\
+Table~\ref{tab:quantization} & FP32/INT8 audit (PlantVillage: \path{experiments/quantization_audit/results/plantvillage_fp32_int8_quantization_audit.json}; PlantDoc: \path{experiments/quantization_audit/results/plantdoc_fresh_support_quantization_audit.json}) \\
+Tables~\ref{tab:device_perf}--\ref{tab:adaptation_breakdown} & On-device profiling (S24 FE: \path{experiments/edge_device_benchmark/results/mobile_cpu_profiling_report.json}; Note 11S: \path{experiments/edge_device_benchmark/results_redmi_note_11s/mobile_cpu_profiling_report.json}) \\
+Table~\ref{tab:shot_ladder} literature rows & As reported; controlled: \path{experiments/baselines/plantvillage_singleview_baselines.json} \\
+Table~\ref{tab:plantdoc_27way_30seed} & 30-seed 27-way PlantDoc (\path{experiments/plantdoc_evaluation/plantdoc_27way_30seed_cropguided_dedup.json}) \\
+Table~\ref{tab:plantdoc_dedup_5way} \& \ref{app:plantdoc_official} (225-leaf dedup) & 30-seed 27-way (\path{experiments/plantdoc_evaluation/plantdoc_27way_30seed_cropguided_dedup.json}); 5-way \& MD5 labels (\path{experiments/plantdoc_evaluation/plantdoc_5way_dedup_audit.json}) \\
+Table~\ref{tab:prompt_ablation} \& \ref{app:prompt_ablation} (Prompt ablation) & Single-view canonical ablation (\path{experiments/routing_and_calibration/prompt_ablation_2026-11-17.json}) \\
+Sections~\ref{sec:calibration} \& \ref{sec:discussion} (30-ep.\ held-out) & Calibration-disjoint 50\% split audit (\path{experiments/routing_and_calibration/calibration_disjoint_heldout_30ep.json}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
