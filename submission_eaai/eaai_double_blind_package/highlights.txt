@@ -1,5 +1,0 @@
-Gradient-free few-shot Fisher linear discriminant adapts to new crop diseases.
-Two-tier gating fast-exits routine foliage, reserving Tier-2 for deep inspection.
-Reaches 96.72% accuracy, 0.65% false-negative rate, and 86.47 ms cascade time.
-Achieves 84.13% accuracy and 0.92% false-negative rate on in-field PlantDoc.
-Deploys as a 23.6-megabyte base Android app for internet-free field diagnosis.
